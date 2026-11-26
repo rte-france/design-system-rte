@@ -67,6 +67,8 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
       showAssistiveIcon = false,
       assistiveTextLink,
       width = "248px",
+      hasTodayButton = false,
+      todayText = "Aujourd'hui",
     }: DatepickerProps,
     ref,
   ) => {
@@ -340,6 +342,8 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
             minDate={minDate}
             maxDate={maxDate}
             disabledDates={disabledDates}
+            hasTodayButton={hasTodayButton}
+            todayText={todayText}
           />
         </Dropdown>
         {shouldDisplayAssistiveText && (

@@ -69,4 +69,6 @@ export interface DatepickerProps extends DatepickerDisabledConstraints, InputPro
   isError?: boolean;
   hasActions?: boolean;
   width?: string | number;
+  hasTodayButton?: boolean;
+  todayText?: string;
 }

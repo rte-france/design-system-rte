@@ -64,6 +64,8 @@ interface DatePickerMenuProps {
   maxDate?: Date;
   disabledDates?: readonly Date[];
   onChange?: (date: Date | null) => void;
+  hasTodayButton?: boolean;
+  todayText: string;
 }
 
 const DatePickerMenu = ({
@@ -79,6 +81,8 @@ const DatePickerMenu = ({
   maxDate,
   disabledDates,
   onChange,
+  hasTodayButton,
+  todayText,
 }: DatePickerMenuProps) => {
   const [calendarType, setCalendarType] = useState<DateSegmentEnum>(DateSegmentEnum.DAY);
   const datePickerMenuRef = useRef<HTMLDivElement>(null);
@@ -93,6 +97,8 @@ const DatePickerMenu = ({
   const [activeDate, setActiveDate] = useState<Date>(currentValue ?? viewDate);
   const [initialDate] = useState<Date | null>(currentValue);
   const weekdayLongLabels = useMemo(() => getWeekdayLongLabels(), []);
+
+  const isTodayButtonDisabled = isDateDisabled({ date: new Date(), minDate, maxDate, disabledDates });
 
   const pickerConstraints: DatepickerDisabledConstraints = useMemo(
     () => ({
@@ -234,6 +240,19 @@ const DatePickerMenu = ({
   const isDayCellSelected = (date: Date): boolean => {
     const selectedDate = pendingDate ?? currentValue;
     return selectedDate !== null && isSameDay(date, selectedDate);
+  };
+
+  const handleTodayButtonClick = () => {
+    const today = new Date();
+    if (isDayDisabledInCalendar(today)) {
+      return;
+    }
+
+    handleOnClickDayCell(today);
+    setCalendarType(DateSegmentEnum.DAY);
+    if (hasActions) {
+      queueFocusActiveDayCell();
+    }
   };
 
   const handleOnKeyDown = (event: React.KeyboardEvent) => {
@@ -765,6 +784,19 @@ const DatePickerMenu = ({
             )}
           </div>
         </div>
+        {hasTodayButton && (
+          <div className={styles["today-button-wrapper"]}>
+            <Button
+              appearance="brand"
+              hierarchy="transparent"
+              onClick={handleTodayButtonClick}
+              data-datepicker-tab={DATEPICKER_TAB_DATA.today}
+              disabled={isTodayButtonDisabled}
+              label={todayText}
+              size="s"
+            />
+          </div>
+        )}
         {calendarType === DateSegmentEnum.DAY ? (
           <div
             className={concatClassNames(styles["rte-datepicker-day-grid"], "rte-datepicker-day-grid")}
