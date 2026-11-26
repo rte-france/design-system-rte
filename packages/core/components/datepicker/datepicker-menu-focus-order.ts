@@ -22,21 +22,25 @@ export function collectDatepickerMenuTabOrder(
   calendarType: DatepickerCalendarType,
   activeCell: HTMLElement | null,
 ): HTMLElement[] {
+  const activeCellFocusables = activeCell ? [activeCell] : [];
+  let orderedFocusables: HTMLElement[];
+
   if (calendarType === "day") {
     const tabKeys = getDatepickerMenuRestTabKeysInOrder(calendarType);
     const rest = resolveTabDataKeysToFocusables(menuHost, tabKeys);
-    if (activeCell) {
-      return [activeCell, ...rest];
-    }
-    return rest;
+    orderedFocusables = [...activeCellFocusables, ...rest];
+  } else {
+    const headerFocusables = resolveTabDataKeysToFocusables(menuHost, [
+      ...DATEPICKER_MENU_HEADER_TAB_KEYS_COMPACT,
+      "today",
+    ]);
+    const footerFocusables = resolveTabDataKeysToFocusables(menuHost, DATEPICKER_MENU_FOOTER_TAB_KEYS);
+    orderedFocusables = [...headerFocusables, ...activeCellFocusables, ...footerFocusables];
   }
 
-  const headerFocusables = resolveTabDataKeysToFocusables(menuHost, DATEPICKER_MENU_HEADER_TAB_KEYS_COMPACT);
-  const footerFocusables = resolveTabDataKeysToFocusables(menuHost, DATEPICKER_MENU_FOOTER_TAB_KEYS);
-  if (activeCell) {
-    return [...headerFocusables, activeCell, ...footerFocusables];
-  }
-  return [...headerFocusables, ...footerFocusables];
+  return orderedFocusables.filter(
+    (element) => !element.matches(":disabled") && element.getAttribute("aria-disabled") !== "true",
+  );
 }
 
 export function getDatepickerMenuInitialFocusIndex(

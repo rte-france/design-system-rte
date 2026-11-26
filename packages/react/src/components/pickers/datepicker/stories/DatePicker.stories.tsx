@@ -1,4 +1,5 @@
 import {
+  formatDate,
   TESTING_ARROW_DOWN_KEY,
   TESTING_ARROW_LEFT_KEY,
   TESTING_ARROW_RIGHT_KEY,
@@ -42,6 +43,7 @@ export const Default: Story = {
     hasActions: true,
     required: false,
     showLabelRequirement: false,
+    hasTodayButton: false,
   },
 
   render: (args) => {
@@ -60,6 +62,113 @@ export const Default: Story = {
         <DatePicker {...args} value={date} onChange={onChange} />
       </>
     );
+  },
+};
+
+export const TodayButton: Story = {
+  args: { ...Default.args, hasTodayButton: true, todayText: "Date du jour" },
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: calendarTriggerAccessibleName }));
+    const dropdown = await getDropdown();
+    const menu = within(dropdown);
+    const todayButton = menu.getByRole("button", { name: "Date du jour" });
+    expect(todayButton).toBeEnabled();
+
+    await userEvent.click(menu.getByRole("button", { name: "Mois précédent" }));
+    await userEvent.click(menu.getByRole("button", { name: /afficher les mois/i }));
+    await waitFor(() => expect(dropdown.querySelector(".month-cell[data-datepicker-active='true']")).toHaveFocus());
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(menu.getByRole("button", { name: "Année suivante" })).toHaveFocus();
+
+    await userEvent.click(menu.getByRole("button", { name: /afficher les années/i }));
+    await waitFor(() => expect(dropdown.querySelector(".year-cell[data-datepicker-active='true']")).toHaveFocus());
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(menu.getByRole("button", { name: "Décennie suivante" })).toHaveFocus();
+    await userEvent.tab();
+    expect(todayButton).toHaveFocus();
+
+    const expectTodayFocused = () =>
+      waitFor(() => expect(menu.getByRole("gridcell", { current: "date", selected: true })).toHaveFocus());
+
+    await userEvent.keyboard("{Enter}");
+    await expectTodayFocused();
+
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.keyboard(" ");
+    await expectTodayFocused();
+
+    await userEvent.click(todayButton);
+    await expectTodayFocused();
+
+    await userEvent.click(menu.getByRole("button", { name: "Confirmer" }));
+    await waitFor(() =>
+      expect(normalizedDateInputValue(canvasElement.querySelector("input"))).toBe(formatDate(new Date())),
+    );
+  },
+};
+
+export const TodayButtonConstraints: Story = {
+  tags: ["!autodocs"],
+  args: { ...Default.args },
+  render: () => {
+    const today = new Date();
+    const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    return (
+      <div>
+        <section data-case="default">
+          <DatePicker id="today-default" label="Date" />
+        </section>
+        <section data-case="min">
+          <DatePicker id="today-min" label="Date" hasTodayButton minDate={tomorrow} defaultValue={tomorrow} />
+        </section>
+        <section data-case="max">
+          <DatePicker id="today-max" label="Date" hasTodayButton maxDate={yesterday} defaultValue={yesterday} />
+        </section>
+        <section data-case="disabled">
+          <DatePicker
+            id="today-disabled"
+            label="Date"
+            hasTodayButton
+            disabledDates={[today]}
+            defaultValue={yesterday}
+          />
+        </section>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    for (const testCase of ["default", "min", "max", "disabled"]) {
+      const host = canvasElement.querySelector<HTMLElement>(`[data-case="${testCase}"]`)!;
+      await userEvent.click(within(host).getByRole("button", { name: calendarTriggerAccessibleName }));
+      const dropdown = await getDropdown();
+      const menu = within(dropdown);
+      const todayButton = menu.queryByRole("button", { name: "Aujourd'hui" });
+      await waitFor(() => {
+        expect(dropdown.querySelector(".day-cell[data-datepicker-active='true']:not([disabled])")).toHaveFocus();
+      });
+      if (testCase === "default") {
+        expect(todayButton).not.toBeInTheDocument();
+      } else {
+        expect(todayButton).toBeDisabled();
+        const activeCell = dropdown.querySelector<HTMLElement>(
+          ".day-cell[data-datepicker-active='true']:not([disabled])",
+        );
+        await waitFor(() => expect(activeCell).toHaveFocus());
+        await userEvent.tab({ shift: true });
+        expect(menu.getByRole("button", { name: "Année suivante" })).toHaveFocus();
+        await userEvent.tab();
+        expect(activeCell).toHaveFocus();
+      }
+      await userEvent.keyboard(TESTING_ESCAPE_KEY);
+      await waitFor(() => expect(dropdown).not.toBeInTheDocument());
+    }
   },
 };
 
@@ -324,6 +433,30 @@ export const WithAction: Story = {
     expect(activeDayButton).toBeInTheDocument();
     expect(activeDayButton).toHaveFocus();
     await userEvent.keyboard("{Escape}");
+  },
+};
+
+export const TabNavigationSkipsDisabled: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    value: new Date(new Date().getFullYear() + 1, 5, 15),
+    minDate: new Date(new Date().getFullYear() + 1, 0, 1),
+    hasTodayButton: true,
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: calendarTriggerAccessibleName }));
+    const dropdown = await getDropdown();
+    const menu = within(dropdown);
+    const activeCell = menu.getByRole("gridcell", { selected: true });
+    const nextYear = menu.getByRole("button", { name: /^année suivante$/i });
+    expect(menu.getByRole("button", { name: "Aujourd'hui" })).toBeDisabled();
+    await waitFor(() => expect(activeCell).toHaveFocus());
+
+    await userEvent.tab({ shift: true });
+    await waitFor(() => expect(nextYear).toHaveFocus());
+    await userEvent.tab();
+    await waitFor(() => expect(activeCell).toHaveFocus());
   },
 };
 

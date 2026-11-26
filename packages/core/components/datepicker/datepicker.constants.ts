@@ -20,6 +20,7 @@ export const DATEPICKER_TAB_DATA = {
   monthLabel: "month-label",
   navNextMonth: "nav-next-month",
   navNextYear: "nav-next-year",
+  today: "today",
   navPrevCompact: "nav-prev-compact",
   navNextCompact: "nav-next-compact",
 } as const;
@@ -40,12 +41,14 @@ export const DATEPICKER_MENU_REST_TAB_KEYS_DAY = [
   "monthLabel",
   "navNextMonth",
   "navNextYear",
+  "today",
 ] as const satisfies readonly DatepickerTabDataKey[];
 
 export const DATEPICKER_MENU_HEADER_TAB_KEYS_COMPACT = [
   "navPrevCompact",
   "monthLabel",
   "navNextCompact",
+  "today",
 ] as const satisfies readonly DatepickerTabDataKey[];
 
 export const DATEPICKER_MENU_FOOTER_TAB_KEYS = ["cancel", "confirm"] as const satisfies readonly DatepickerTabDataKey[];

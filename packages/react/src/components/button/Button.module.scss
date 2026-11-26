@@ -16,6 +16,7 @@
     display: inline-flex;
     flex-shrink: 0;
     justify-content: center;
+    width: fit-content;
 
     &:focus-visible {
         outline: 1px solid var(--border-brand-focused);
