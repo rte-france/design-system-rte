@@ -114,6 +114,10 @@ $width: 176px;
     }
   }
 
+  button.rte-base-input-picker-reset[data-appearance="neutral"][data-hierarchy="transparent"] {
+    color: var(--content-secondary);
+  }
+
   .rte-base-input-picker-button {
     display: flex;
     background: none;
