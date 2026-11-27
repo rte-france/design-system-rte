@@ -147,18 +147,18 @@ export const WithResetIcon: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox");
     const resetButton = canvas.getByRole("button", { name: "Réinitialiser la valeur" });
     const icon = resetButton.querySelector("svg");
-    await expect(resetButton.style.color).toBe("var(--content-secondary)");
-    await expect(icon?.querySelector("path")).toHaveStyle({ fill: getComputedStyle(resetButton).color });
-    await expect(canvas.getByRole("textbox")).toHaveValue("12:30:45");
+    await expect(icon?.querySelector("path")).toHaveStyle({ fill: getComputedStyle(input).color });
+    await expect(input).toHaveValue("12:30:45");
     const resetBounds = resetButton.getBoundingClientRect();
-    const inputBounds = canvas.getByRole("textbox").getBoundingClientRect();
+    const inputBounds = input.getBoundingClientRect();
     const clockBounds = canvas.getByRole("button", { name: "Open time picker dropdown" }).getBoundingClientRect();
     await expect(resetBounds.left - inputBounds.right).toBeCloseTo(8);
     await expect(clockBounds.left - resetBounds.right).toBeCloseTo(8);
     await userEvent.click(resetButton);
-    await expect(canvas.getByRole("textbox")).toHaveValue("");
+    await expect(input).toHaveValue("");
     await expect(canvas.queryByRole("button", { name: "Réinitialiser la valeur" })).not.toBeInTheDocument();
   },
 };

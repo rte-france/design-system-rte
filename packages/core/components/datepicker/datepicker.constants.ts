@@ -4,6 +4,8 @@ export const DATEPICKER_DEFAULT_WIDTH = "248px";
 
 export const DATEPICKER_DEFAULT_LOCALE = "fr-FR";
 
+export const DATEPICKER_DEFAULT_PLACEHOLDER = "jj / mm / aaaa";
+
 export const DATEPICKER_DEFAULT_CALENDAR_TYPE = "day" as const satisfies DatepickerCalendarType;
 
 export const DATEPICKER_ARIA_OPEN_CALENDAR = "Ouvrir le calendrier";
