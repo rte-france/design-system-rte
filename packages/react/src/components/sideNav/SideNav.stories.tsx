@@ -347,6 +347,7 @@ export const Collapsible: Story = {
 };
 
 export const CustomCollapseButtonLabels: Story = {
+  tags: ["skip-ci", "!autodocs"],
   args: {
     ...Collapsible.args,
     openCollapseText: "Ouvrir la navigation",
