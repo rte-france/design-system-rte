@@ -1,6 +1,7 @@
 import { ThemeMode, Theme, Mode } from "@design-system-rte/core/common/common-types";
-import { Select } from "@design-system-rte/react";
 import { useState, useEffect } from "react";
+
+import Select from "../../../src/components/select/Select";
 
 import styles from "./ThemeSelector.module.scss";
 

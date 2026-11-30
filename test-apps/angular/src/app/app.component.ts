@@ -88,7 +88,6 @@ import { FormResetDemoComponent } from "./form-reset-demo/form-reset-demo.compon
     DaterangepickerComponent,
     FormResetDemoComponent,
   ],
-  providers: [ToastService],
   templateUrl: "./app.component.html",
   styleUrl: "./app.component.scss",
 })
