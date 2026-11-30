@@ -121,15 +121,24 @@
     </div>
   </div>
 
-  <button
-    type="button"
-    class="today-button"
-    [attr.tabindex]="tabIndexForKeyboardOrder()"
-    [attr.data-datepicker-tab]="datepickerTabData.today"
-    (click)="onTodayClick()"
-  >
-    Aujourd'hui
-  </button>
+  @if (hasTodayButton()) {
+    <div style="margin: auto">
+      <button
+        type="button"
+        rteButton
+        rteButtonAppearance="brand"
+        rteButtonHierarchy="transparent"
+        rteButtonSize="s"
+        class="today-button"
+        [attr.tabindex]="tabIndexForKeyboardOrder()"
+        [attr.data-datepicker-tab]="datepickerTabData.today"
+        [disabled]="isTodayButtonDisabled()"
+        (click)="onTodayClick()"
+      >
+        {{ todayText() }}
+      </button>
+    </div>
+  }
 
   @if (calendarType() === "day") {
     <div class="rte-datepicker-day-grid" role="grid" aria-label="Calendrier">

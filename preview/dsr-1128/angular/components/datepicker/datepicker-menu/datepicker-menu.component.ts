@@ -77,6 +77,8 @@ export class DatepickerMenuComponent {
   readonly focusSessionId = input(0);
   readonly initialActiveDate = input<Date | null>(null);
   readonly hasActions = input(true);
+  readonly hasTodayButton = input(false);
+  readonly todayText = input("Aujourd'hui");
 
   readonly navigateViewFromHeaderControls = output<Date>();
   readonly navigateViewFromStructurePick = output<Date>();
@@ -90,6 +92,15 @@ export class DatepickerMenuComponent {
 
   readonly weekdayLabels = computed(() => getWeekdayShortLabels(this.locale()));
   readonly weekdayLongLabels = computed(() => getWeekdayLongLabels(this.locale()));
+
+  readonly isTodayButtonDisabled = computed(() =>
+    isDateDisabled({
+      date: new Date(),
+      minDate: this.minDate(),
+      maxDate: this.maxDate(),
+      disabledDates: this.disabledDates(),
+    }),
+  );
 
   readonly headerTitle = computed(() => {
     const view = this.viewDate();

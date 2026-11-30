@@ -24,6 +24,8 @@ The `rte-datepicker` component is the public API. It implements `ControlValueAcc
 | `disabledDates` | `readonly Date[]` | `[]` | Individual dates that cannot be selected. |
 | `locale` | `string` | `"fr-FR"` | Locale used for calendar labels and field formatting. |
 | `hasActions` | `boolean` | `true` | When `true`, the calendar shows Cancel and Confirm actions and keeps selections pending until Confirm. When `false`, a day selection commits immediately and closes the menu. |
+| hasTodayButton | boolean | false | Affiche un bouton pour sélectionner la date du jour. Il est désactivé si cette date n'est pas sélectionnable. |
+| todayText | string | "Aujourd'hui" | Libellé du bouton de sélection de la date du jour. |
 
 | Output | Type | Description |
 | --- | --- | --- |
