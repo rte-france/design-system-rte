@@ -167,3 +167,7 @@ R : Consultez la section Limitations / Fermeture automatique et bouton d'action.
 Q : Mon toast neutral n'a pas d'icône
 
 R : Consultez la section Limitations / Icône du type neutral. Définissez `iconName` pour afficher une icône personnalisée sur le type `neutral`.
+
+Q : Dois-je déclarer `providers: [ToastService]` sur mon composant ?
+
+R : Non. `ToastService` est fourni via `providedIn: 'root'`. Le redéclarer au niveau d'un composant n'était qu'un contournement temporaire pour une ancienne version. Utilisez `inject(ToastService)` sans provider au niveau du composant, sinon vous risquez d'obtenir une file d'attente distincte.
