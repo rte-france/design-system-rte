@@ -1,4 +1,4 @@
-<div class="rte-checkbox-container" [ngClass]="{ 'read-only': readOnly(), disabled: disabled() }">
+<div class="rte-checkbox-container" [ngClass]="{ 'read-only': effectiveIsReadOnly(), disabled: effectiveIsDisabled() }">
   <input
     type="checkbox"
     class="rte-checkbox"
@@ -6,8 +6,8 @@
     [value]="value()"
     [attr.tabindex]="tabindex()"
     [attr.aria-label]="ariaLabel()"
-    [ngClass]="{ error: effectiveIsError(), 'read-only': readOnly() }"
-    [disabled]="disabled()"
+    [ngClass]="{ error: effectiveIsError(), 'read-only': effectiveIsReadOnly() }"
+    [disabled]="effectiveIsDisabled()"
     [indeterminate]="indeterminate()"
     [checked]="internalChecked()"
     (click)="onClick($event)"
@@ -16,7 +16,11 @@
   />
   <div
     class="rte-checkbox-background"
-    [ngClass]="{ error: effectiveIsError(), 'read-only': readOnly(), disabled: disabled() }"
+    [ngClass]="{
+      error: effectiveIsError(),
+      'read-only': effectiveIsReadOnly(),
+      disabled: effectiveIsDisabled(),
+    }"
   >
     <div class="rte-checkbox-outer"></div>
     <div class="rte-checkbox-inner"></div>
@@ -25,18 +29,18 @@
   </div>
   <div class="rte-checkbox-text-container">
     <label
-      *ngIf="!!label() && showLabel()"
+      *ngIf="showVisibleLabel()"
       class="rte-checkbox-label"
       [for]="id()"
       [ngClass]="{
         error: effectiveIsError(),
-        'read-only': readOnly(),
-        disabled: disabled(),
+        'read-only': effectiveIsReadOnly(),
+        disabled: effectiveIsDisabled(),
       }"
     >
-      {{ label() }}
+      {{ effectiveLabelText() }}
     </label>
-    <p class="rte-checkbox-description">{{ description() }}</p>
-    <p *ngIf="effectiveIsError() && errorMessage()" class="rte-checkbox-error">{{ errorMessage() }}</p>
+    <p *ngIf="effectiveDescriptionText()" class="rte-checkbox-description">{{ effectiveDescriptionText() }}</p>
+    <p *ngIf="effectiveIsError() && effectiveErrorText()" class="rte-checkbox-error">{{ effectiveErrorText() }}</p>
   </div>
 </div>
