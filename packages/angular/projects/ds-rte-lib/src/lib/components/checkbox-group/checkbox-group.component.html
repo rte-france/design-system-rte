@@ -38,10 +38,10 @@
     <ng-container *ngFor="let item of items(); let i = index">
       <rte-checkbox
         [id]="item + '-' + i"
-        [label]="showItemsLabel() ? item : ''"
-        [disabled]="disabled()"
+        [labelText]="showItemsLabel() ? item : ''"
+        [isDisabled]="disabled()"
         [isError]="error()"
-        [readOnly]="readOnly()"
+        [isReadOnly]="readOnly()"
         [ariaLabel]="showItemsLabel() ? undefined : item"
       />
     </ng-container>

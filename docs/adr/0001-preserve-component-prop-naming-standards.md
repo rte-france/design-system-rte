@@ -1,12 +1,14 @@
 # ADR 0001 — Preserve component public API naming standards
 
-| | |
-| --- | --- |
-| **Status** | Accepted |
-| **Date** | 2025-11-26 |
-| **Amended** | 2025-11-27 |
-| **Deciders** | Design System RTE engineering |
-| **Related** | [DSR-1118](https://gopro-tickets.rte-france.com/browse/DSR-1118) (Checkbox — label typography and API tweaks) |
+
+|              |                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------- |
+| **Status**   | Accepted                                                                                                      |
+| **Date**     | 2025-11-26                                                                                                    |
+| **Amended**  | 2026-12-01                                                                                                    |
+| **Deciders** | Design System RTE engineering                                                                                 |
+| **Related**  | [DSR-1118](https://gopro-tickets.rte-france.com/browse/DSR-1118) (Checkbox — label typography and API tweaks) |
+
 
 ## Context
 
@@ -14,103 +16,140 @@ Luciole (`@design-system-rte/angular`, `@design-system-rte/react`, `@design-syst
 
 Ticket DSR-1118 proposed several renames for Checkbox, including:
 
-| Proposed name | Previously used in Checkbox |
-| --- | --- |
-| `isReadOnly` | `readOnly` |
-| `descriptionText` | `description` |
-| `hasDescription` | *(not used — description optional by content)* |
-| `hasLabel` / `showLabel` | *(being retired — label visibility inferred from `label`)* |
-| `errorText` | `errorMessage` |
-| `labelText` | `label` |
-| `hasErrorMessage` (new) | *(not used — visibility inferred from `errorMessage`)* |
 
-DSR-1118 also proposed **`hasErrorMessage`** so a standalone Checkbox could show error styling without an inline message when validation copy lives on a parent **Checkbox group**. That flag duplicates information already carried by `errorMessage` and `isError`.
+| Standard name (this ADR) | Previously used in parts of the catalogue                                    |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| `isReadOnly`             | `readOnly`                                                                   |
+| `isDisabled`             | `disabled`                                                                   |
+| `descriptionText`        | `description`                                                                |
+| `hasLabel` / `showLabel` | *(being retired — label visibility inferred from* `labelText`*)*             |
+| `hasDescription`         | *(being retired — description visibility inferred from* `descriptionText`*)* |
+| `errorText`              | `errorMessage`                                                               |
+| `labelText`              | `label`                                                                      |
+| `hasErrorMessage` (new)  | *(not used — visibility inferred from* `errorText`*)*                        |
 
-Those proposals are consistent with a “typed suffix” style (`*Text`, `has*`, `is*`). That style is not wrong in isolation, but it conflicts with decisions already applied across the design system and with how web platform APIs name similar concepts.
 
-Today the catalogue is already mixed in a few places — for example `RadioButtonGroup` exposes `isReadOnly` and `errorText` while Checkbox, Text Input, Number Input, and File Upload use `readOnly` and `errorMessage`. Accepting the DSR-1118 renames on Checkbox would widen that gap instead of converging the library.
+DSR-1118 also proposed `hasErrorMessage` so a standalone Checkbox could show error styling without an inline message when validation copy lives on a parent **Checkbox group**. That flag duplicates information already carried by `errorText` and `isError`.
+
+An earlier revision of this ADR (2025-11-27) chose HTML-aligned names (`readOnly`, `disabled`, `label`, `description`, `errorMessage`) to match platform attributes and most existing input components. After review with product/design and engineering, we **revert that direction for the props listed in [Decision](#decision)** and standardize on names that match Figma templates and Zeroheight documentation.
+
+Today the catalogue is still mixed — for example `RadioButtonGroup` and Checkbox already expose `isReadOnly` and `errorText`, while Text Input, Number Input, and File Upload still use `readOnly`, `disabled`, `label`, `description`, and `errorMessage`. This ADR defines the target vocabulary and expects **progressive deprecation** of legacy names toward the standard below.
 
 ## Decision
 
-We **keep** the following public naming standards for form and selection components. New components and evolutions should follow them. **Do not** rename existing props to the DSR-1118 alternatives unless an explicit, catalogue-wide migration is planned (semver major, changelog, codemod, or deprecation period).
+We **keep and adopt** the following public naming standards for form and selection components. New components and evolutions should follow them. Existing props that use the legacy names should move toward these standards via deprecation (JSDoc, aliases, changelog) and coordinated releases — not silent dual names indefinitely.
 
 ### Canonical props
 
-| Role | Standard name | Do not introduce |
-| --- | --- | --- |
-| Primary visible caption | `label` | `labelText` (for standard field labels) |
-| Whether the label is shown | *(inferred from `label` — non-empty means show)* | `hasLabel`, `showLabel` |
-| Secondary help under the control | `description` | `descriptionText`, `hasDescription` |
-| Validation / error state (boolean) | `isError` | `error` (deprecated alias only) |
-| User-facing validation message (string) | `errorMessage` | `errorText`, `hasErrorMessage` |
-| Non-editable display state | `readOnly` | `isReadOnly` |
-| Native non-interactive state | `disabled` | `isDisabled` (where aligned with HTML) |
 
-Boolean props use an **`is*`** or **`has*`** prefix when they describe component state or optional UI that is **not** named after a native HTML attribute. Props that mirror HTML attributes keep the **platform spelling** (`readOnly`, `disabled`) so consumers and implementers can map mentally to the DOM.
+| Role                                    | Standard name                                                | Legacy / do not introduce as primary |
+| --------------------------------------- | ------------------------------------------------------------ | ------------------------------------ |
+| Primary visible caption                 | `labelText`                                                  | `label` (for standard field labels)  |
+| Whether the label is shown              | *(inferred from* `labelText` *— non-empty means show)*       | `hasLabel`, `showLabel`              |
+| Secondary help under the control        | `descriptionText`                                            | `description`                        |
+| Whether the description is shown        | *(inferred from* `descriptionText` *— non-empty means show)* | `hasDescription`                     |
+| Validation / error state (boolean)      | `isError`                                                    | `error` (deprecated alias only)      |
+| User-facing validation message (string) | `errorText`                                                  | `errorMessage`, `hasErrorMessage`    |
+| Non-editable display state              | `isReadOnly`                                                 | `readOnly`                           |
+| Native non-interactive state            | `isDisabled`                                                 | `disabled`                           |
 
-### Rationale (summary)
 
-1. **`readOnly` instead of `isReadOnly`**  
-   HTML defines a [`readonly`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly) attribute. We already mirror `disabled` without an `isDisabled` prefix for the same reason. Using `isReadOnly` on some components and `readOnly` on others forces consumers to remember two names for one behaviour and complicates cross-component reviews and accessibility audits.
+Boolean props use an `is*` or `has*` prefix when they describe component state or optional UI. **State props aligned with design documentation** (`isReadOnly`, `isDisabled`) use the `is`* form even though HTML attributes are `readonly` and `disabled`, so Figma property names and code share one vocabulary. Copy props use explicit `*Text` suffixes (`labelText`, `descriptionText`, `errorText`) so they are distinguishable from booleans and match design-system property naming in Figma and Zeroheight.
 
-2. **`description` instead of `descriptionText` / `hasDescription`**  
-   The rest of the catalogue exposes optional copy as `description` (string). Presence is implied: empty or omitted means no description. Splitting into `descriptionText` plus `hasDescription` adds API surface without behaviour that `description` cannot express.
+### Rationale
 
-3. **`errorMessage` instead of `errorText`**  
-   Most inputs and upload components already use `errorMessage`. In JavaScript an [`Error`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) is a structured object (`message`, `name`, `stack`, `cause`, …). A prop named `errorText` is ambiguous (which “text”?). `errorMessage` matches common form-library vocabulary and our existing types in `@design-system-rte/core`.
+1. **Figma and product/design as implementation source**
+  Developers can implement components using the Figma template as documentation, reading inputs and props directly from the template without a translation layer to HTML attribute names.
+2. **Precedent in the ecosystem**
+  Both HTML-aligned naming (`disabled`, `readOnly`) and explicit boolean/copy naming appear in widely used libraries (for example Angular Material, Material UI, PrimeNG versus patterns closer to React Aria). Neither approach is universally “correct”; we choose alignment with **our** design artefacts rather than only the most common HTML mirror.
+3. **Less drift for consumers who follow DS docs**
+  Teams that implement from Figma and Zeroheight see the same names in code. Drift mainly affects developers who assume native HTML prop names without reading the design-system contract.
+4. **AI agents and LLMs**
+  One-to-one mapping between Figma documentation and code props improves automated mapping, codegen, and review assistants.
+5. **Shared vocabulary with product and design**
+  Same terms in tickets, Figma, Zeroheight, and TypeScript interfaces reduce miscommunication during refinement and QA.
+6. **Progressive deprecation**
+  Legacy names can remain as deprecated aliases during migration, limiting integration breakage compared with a silent catalogue-wide rename.
+7. **Control over spread props on React**
+  Custom prop names (`isDisabled`, `labelText`, …) avoid colliding with DOM attributes when forwarding or spreading onto underlying elements; the component explicitly maps design props to the DOM.
 
-4. **`label` instead of `labelText` for field labels**  
-   Form controls overwhelmingly use `label` for the main caption. Reserving `*Text` suffixes for group-level titles (`groupTitleText`, `groupHelpText` on Radio Button Group) is acceptable where Figma or information architecture distinguishes group copy from item `label`; it should not become the default for every control.
 
-5. **`label` content instead of `hasLabel` / `showLabel` for label visibility**  
-   The catalogue previously used booleans (`hasLabel`, or `showLabel` as an alias) to toggle whether the visible label renders, while `label` still held the string. That duplicates the same information as optional `description` and `errorMessage`: **presence of content drives optional UI**. For labelled fields and selection controls (starting with Checkbox, 2025-11), a **non-empty `label`** means the caption is shown; **omit `label` or pass an empty string** to hide it. Consumers that need an accessible name without visible copy use platform props (`aria-label` / `ariaLabel`) rather than hiding the string behind `hasLabel: false`. Legacy `hasLabel` and `showLabel` may remain as deprecated props during migration; **do not** add them on new components.
 
-6. **`isError` instead of `error`**  
-   `error` as a boolean reads like an object or slot name. `isError` is already the standard; legacy `error` may remain as a deprecated alias during transition (as on Checkbox today).
+### Rules unchanged from prior guidance
 
-7. **No `hasErrorMessage` — infer visibility from `errorMessage`**  
-   The error line under the control is shown when **`isError` is true and `errorMessage` is non-empty** (see Checkbox implementations). That is enough for every case DSR-1118 describes:
+- `labelText` **content instead of** `hasLabel` **/** `showLabel` **for label visibility**  
+A **non-empty** `labelText` means the caption is shown; **omit** `labelText` **or pass an empty string** to hide it. Consumers that need an accessible name without visible copy use platform props (`aria-label` / `ariaLabel`). Legacy `hasLabel` and `showLabel` may remain deprecated during migration; **do not** add them on new components.
+- `descriptionText` **content instead of** `hasDescription` **for description visibility**  
+A **non-empty** `descriptionText` means the help line is shown; **omit** `descriptionText` **or pass an empty string** to hide it. Same rule as optional copy for `labelText`, `errorText`, and legacy `description` / `errorMessage`: **presence of content drives optional UI**. Legacy `hasDescription` may remain deprecated during migration; **do not** add it on new components.
+- `isError` **instead of** `error`  
+`error` as a boolean reads like an object or slot name. `isError` is the standard; legacy `error` may remain as a deprecated alias during transition.
+- **No** `hasErrorMessage` **— infer visibility from** `errorText`  
+The error line under the control is shown when `isError` **is true and** `errorText` **is non-empty**. Error styling only: set `isError` and leave `errorText` empty. Optional UI is driven by **content presence**, not a parallel `has`* switch.
 
-   - **With inline copy:** set `isError` and a non-empty `errorMessage`.
-   - **Error styling only** (typical when the item sits in a group and the group owns the message): set `isError` and leave `errorMessage` empty or omit it — the field still looks invalid; no redundant boolean is required.
-   - **No error UI:** `isError` false (default); `errorMessage` is ignored.
 
-   A separate `hasErrorMessage` would force consumers to keep two props in sync (`errorMessage` and `hasErrorMessage`) and repeats the same mistake as `hasDescription`: optional UI should be driven by **content presence**, not a parallel `has*` switch.
+
+### Concerns
+
+- **Distance from familiar HTML and “state of the art” form APIs**  
+Developers accustomed to `disabled`, `readOnly`, `label`, and `errorMessage` may misimplement or feel friction if they skip Figma/Zeroheight and assume platform naming. Mitigation: clear docs, Storybook arg names matching Figma, deprecated aliases, and migration notes in CHANGELOG.
+
+
 
 ### Known inconsistencies (technical debt)
 
-These are exceptions to the standard above. **New work must not copy them**; align them when the component is next changed in a breaking or coordinated release:
+These components still use **legacy** names. **New work must not extend legacy naming**; align them when the component is next changed in a breaking or coordinated release:
 
-| Component | Non-standard prop | Target standard |
-| --- | --- | --- |
-| Radio Button Group | `isReadOnly` | `readOnly` |
-| Radio Button Group | `errorText` | `errorMessage` |
-| Checkbox (transition) | `showLabel`, docs still mention `hasLabel` | visibility from `label` only |
-| File Upload, Time Picker, Text Input (group), etc. | `showLabel` | visibility from `label` where applicable |
 
-Other outliers (`labelText` on Treeview items, Segmented Control, etc.) reflect domain-specific data shapes, not the default pattern for labelled form fields.
+| Component / area                                   | Legacy prop                                      | Target standard                                        |
+| -------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------ |
+| Text Input, Number Input, File Upload, etc.        | `readOnly`                                       | `isReadOnly`                                           |
+| Same                                               | `disabled`                                       | `isDisabled`                                           |
+| Same                                               | `label`                                          | `labelText`                                            |
+| Same                                               | `description`                                    | `descriptionText`                                      |
+| Same                                               | `errorMessage`                                   | `errorText`                                            |
+| Checkbox (transition)                              | `showLabel`, deprecated `error` / `errorMessage` | `labelText`-driven visibility; `isError` / `errorText` |
+| Same / specs using `hasDescription`                | `hasDescription`                                 | visibility from `descriptionText` only                 |
+| File Upload, Time Picker, Text Input (group), etc. | `showLabel`                                      | visibility from `labelText` where applicable           |
+
+
+`RadioButtonGroup` already uses `isReadOnly` and `errorText` in several places — treat it as an early aligner, not an exception to migrate *away* from.
+
+Other outliers (`labelText` on Treeview items, Segmented Control, group titles such as `groupTitleText`) reflect domain-specific or group-level copy; they are consistent with the `*Text` suffix rule where Figma distinguishes group copy from item `labelText`.
 
 ## Consequences
 
+
+
 ### Positive
 
-- Stable public API for Checkbox and sibling components; DSR-1118 visual changes (typography, padding) can ship without forced renames.
-- Clear rule for designers and PMs when writing specs: use the canonical names in Figma properties and tickets.
-- Easier parity between Angular and React implementations (shared `*.interface.d.ts` in core).
+- One vocabulary across Figma, Zeroheight, Storybook, and `*.interface.d.ts` in core.
+- Checkbox and DSR-1118 visual work can ship with API names that match design specs without reverse translation.
+- Easier parity between Angular and React (shared types) when both use the same design-facing names.
+- Clearer React implementations when mapping design props to DOM without accidental spread of `disabled` / `label` onto wrong nodes.
+
+
 
 ### Negative
 
-- Figma or internal specs that use `labelText` / `errorText` / `isReadOnly` / `hasErrorMessage` / `hasLabel` / `showLabel` must be translated to canonical names at implementation time.
-- Radio Button Group remains inconsistent until a dedicated alignment ticket is done.
+- Consumers and libraries that expect HTML-like prop names must adopt deprecated aliases or update call sites.
+- Until migration completes, the catalogue remains mixed; reviews must check this ADR.
+- Teams that ignore design-system docs may implement the wrong prop names more often than under an HTML-first convention.
+
+
 
 ### Process
 
 - When a ticket proposes prop renames, check this ADR and `packages/core/components/**/*.interface.d.ts` before merging.
-- Prefer **deprecation** (`@deprecated` JSDoc + alias in the component) over silent dual names, when a rename is truly required.
+- Prefer **deprecation** (`@deprecated` JSDoc + alias on the component) over silent dual names when retiring legacy props.
 - Catalogue-wide renames require a **major** version bump and migration notes in component docs and CHANGELOG.
+- **Removal** of deprecated public API happens on **major** releases per [ADR 0002](./0002-remove-deprecated-api-on-major-releases.md); do not delete deprecated symbols in minors without hotfix exception.
+- Figma and Zeroheight property names should match the [Canonical props](#canonical-props) table; implementation should not invent a third spelling.
+
+
 
 ## References
 
-- DSR-1118 — Checkbox label size and related adjustments (proposed renames discussed in ticket comments, 2025-11-25; `showLabel` deprecated in favour of `label`-driven visibility, 2025-11-27).
+- DSR-1118 — Checkbox label size and related adjustments (proposed renames discussed in ticket comments, 2025-11-25; `showLabel` deprecated in favour of `labelText`-driven visibility; `hasDescription` retired in favour of `descriptionText`-driven visibility).
 - Core types: `packages/core/components/checkbox/checkbox.interface.d.ts`, `packages/core/components/common/input/input.interface.d.ts`.
-- MDN: [readonly](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly), [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error).
+- MDN (contrast only): [readonly](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly), [disabled](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/disabled).
+

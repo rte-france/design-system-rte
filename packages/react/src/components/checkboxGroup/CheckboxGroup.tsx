@@ -70,10 +70,10 @@ const CheckboxGroup = forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
             <Checkbox
               id={`${item}-${index}`}
               key={`${item}-${index}`}
-              label={showItemsLabel ? item : ""}
-              disabled={disabled}
+              labelText={showItemsLabel ? item : ""}
+              isDisabled={disabled}
               isError={error}
-              readOnly={readOnly}
+              isReadOnly={readOnly}
               aria-label={showItemsLabel ? undefined : item}
             />
           ))}

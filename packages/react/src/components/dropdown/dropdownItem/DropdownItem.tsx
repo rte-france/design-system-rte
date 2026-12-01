@@ -219,7 +219,7 @@ const DropdownItem = ({
         {hasCheckbox && (
           <Checkbox
             id={dropdownId + ":" + label}
-            label=""
+            labelText=""
             aria-label={label || ""}
             checked={isSelected}
             indeterminate={isIndeterminate}

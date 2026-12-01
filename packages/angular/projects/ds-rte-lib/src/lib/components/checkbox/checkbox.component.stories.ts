@@ -10,11 +10,11 @@ const meta: Meta<CheckboxComponent> = {
   component: CheckboxComponent,
   tags: ["autodocs"],
   argTypes: {
-    label: {
+    labelText: {
       control: "text",
       defaultValue: "Label",
     },
-    description: {
+    descriptionText: {
       control: "text",
       defaultValue: "Description",
     },
@@ -22,7 +22,7 @@ const meta: Meta<CheckboxComponent> = {
       control: "boolean",
       defaultValue: false,
     },
-    disabled: {
+    isDisabled: {
       control: "boolean",
       defaultValue: false,
     },
@@ -30,11 +30,11 @@ const meta: Meta<CheckboxComponent> = {
       control: "boolean",
       defaultValue: false,
     },
-    errorMessage: {
+    errorText: {
       control: "text",
       defaultValue: "",
     },
-    readOnly: {
+    isReadOnly: {
       control: "boolean",
       defaultValue: false,
     },
@@ -54,12 +54,12 @@ type Story = StoryObj<CheckboxComponent>;
 export const Default: Story = {
   args: {
     id: "my-checkbox",
-    label: "Label",
-    description: "Description",
-    disabled: false,
-    readOnly: false,
+    labelText: "Label",
+    descriptionText: "Description",
+    isDisabled: false,
+    isReadOnly: false,
     indeterminate: false,
-    errorMessage: "",
+    errorText: "",
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -76,7 +76,7 @@ export const Default: Story = {
 export const WithAriaLabel: Story = {
   args: {
     ...Default.args,
-    label: "",
+    labelText: "",
     ariaLabel: "Accessible checkbox label",
   },
   play: async ({ canvasElement }) => {
@@ -88,7 +88,7 @@ export const WithAriaLabel: Story = {
 export const Disabled: Story = {
   args: {
     ...Default.args,
-    disabled: true,
+    isDisabled: true,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -109,7 +109,7 @@ export const Indeterminated: Story = {
 export const ReadOnly: Story = {
   args: {
     ...Default.args,
-    readOnly: true,
+    isReadOnly: true,
     checked: true,
   },
   play: async ({ canvasElement }) => {
@@ -128,7 +128,7 @@ export const Error: Story = {
   args: {
     ...Default.args,
     isError: true,
-    errorMessage: "Error message",
+    errorText: "Error message",
   },
 };
 
@@ -166,14 +166,14 @@ export const CheckedChangeOutput: Story = {
       <div style="display: grid; gap: 12px;">
         <rte-checkbox
           [id]="id"
-          [label]="label"
+          [labelText]="labelText"
           [value]="value"
           [indeterminate]="indeterminate"
-          [description]="description"
-          [disabled]="disabled"
+          [descriptionText]="descriptionText"
+          [isDisabled]="isDisabled"
           [isError]="isError"
-          [errorMessage]="errorMessage"
-          [readOnly]="readOnly"
+          [errorText]="errorText"
+          [isReadOnly]="isReadOnly"
           [checked]="checked"
           [tabindex]="tabindex"
           [ariaLabel]="ariaLabel"

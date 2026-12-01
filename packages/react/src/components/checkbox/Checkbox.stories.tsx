@@ -11,7 +11,7 @@ const meta = {
   component: Checkbox,
   tags: ["autodocs"],
   argTypes: {
-    label: {
+    labelText: {
       control: "text",
       defaultValue: "Label",
     },
@@ -19,15 +19,15 @@ const meta = {
       control: "boolean",
       defaultValue: false,
     },
-    disabled: {
+    isDisabled: {
       control: "boolean",
       defaultValue: false,
     },
-    errorMessage: {
+    errorText: {
       control: "text",
       defaultValue: "",
     },
-    readOnly: {
+    isReadOnly: {
       control: "boolean",
       defaultValue: false,
     },
@@ -40,12 +40,12 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     id: "my-checkbox",
-    label: "Label",
-    description: "Description",
-    disabled: false,
-    readOnly: false,
+    labelText: "Label",
+    descriptionText: "Description",
+    isDisabled: false,
+    isReadOnly: false,
     indeterminate: false,
-    errorMessage: "",
+    errorText: "",
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -62,7 +62,7 @@ export const Default: Story = {
 export const WithAriaLabel: Story = {
   args: {
     ...Default.args,
-    label: "",
+    labelText: "",
     "aria-label": "Accessible checkbox label",
   },
   play: async ({ canvasElement }) => {
@@ -74,7 +74,7 @@ export const WithAriaLabel: Story = {
 export const Disabled: Story = {
   args: {
     ...Default.args,
-    disabled: true,
+    isDisabled: true,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -95,7 +95,7 @@ export const Indeterminated: Story = {
 export const ReadOnly: Story = {
   args: {
     ...Default.args,
-    readOnly: true,
+    isReadOnly: true,
     defaultChecked: true,
   },
   play: async ({ canvasElement }) => {
@@ -113,7 +113,7 @@ export const Error: Story = {
   args: {
     ...Default.args,
     isError: true,
-    errorMessage: "Error message",
+    errorText: "Error message",
   },
 };
 

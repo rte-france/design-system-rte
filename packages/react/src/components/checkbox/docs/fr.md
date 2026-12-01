@@ -5,8 +5,8 @@
 ```tsx
 <Checkbox
   id="my-checkbox"
-  label="Label"
-  description="Description"
+  labelText="Label"
+  descriptionText="Description"
 />
 ```
 
@@ -17,20 +17,29 @@ Le composant `Checkbox` constitue l'API publique. Il rend un input checkbox nati
 | Nom | Type | Valeur par défaut | Description |
 |-----|------|-------------------|-------------|
 | id | string | — (requis) | Identifiant unique lié au libellé et à l'input natif. |
-| label | string | `""` | Texte du libellé visible affiché à côté de la checkbox. Omettre la valeur ou passer une chaîne vide pour masquer le libellé. |
-| showLabel | boolean | `true` | Déprécié. L'affichage du libellé visible est contrôlé par `label`. |
-| description | string | `undefined` | Texte secondaire affiché sous le libellé. |
+| labelText | string | `""` | Texte du libellé visible affiché à côté de la checkbox. Omettre la valeur ou passer une chaîne vide pour masquer le libellé. |
+| descriptionText | string | `""` | Texte secondaire affiché sous le libellé lorsqu'il est non vide. |
 | isError | boolean | `false` | Applique le style d'erreur à la checkbox et au libellé. |
-| error | boolean | `undefined` | Alias déprécié de `isError`. Préférez `isError`. |
-| errorMessage | string | `undefined` | Texte d'erreur affiché sous la description lorsque `isError` est `true`. |
-| readOnly | boolean | `undefined` | Affiche l'état courant sans permettre de modification. |
+| isDisabled | boolean | `false` | Désactive les interactions et applique le style disabled. |
+| errorText | string | `""` | Texte d'erreur affiché sous la description lorsque `isError` est `true` et non vide. |
+| isReadOnly | boolean | `false` | Affiche l'état courant sans permettre de modification. |
 | indeterminate | boolean | `undefined` | Applique l'état visuel indéterminé sur l'input natif. |
 
-Le composant accepte également les attributs natifs standard d'un input checkbox issus de `React.InputHTMLAttributes<HTMLInputElement>` (sauf `id`), transmis à l'élément `<input type="checkbox">` sous-jacent.
+| Alias déprécié | Remplacer par |
+|----------|------|
+| label | `labelText` |
+| showLabel | `labelText` (non vide affiche le libellé) |
+| description | `descriptionText` |
+| disabled | `isDisabled` |
+| error | `isError` |
+| errorMessage | `errorText` |
+| readOnly | `isReadOnly` |
+
+Le composant accepte également les attributs natifs standard d'un input checkbox issus de `React.InputHTMLAttributes<HTMLInputElement>` (sauf `id`, `disabled` et `readOnly`), transmis à l'élément `<input type="checkbox">` sous-jacent.
 
 ## Usage
 
-Importez `Checkbox` depuis la librairie du design system et rendez-le avec un `id` unique et un `label`.
+Importez `Checkbox` depuis la librairie du design system et rendez-le avec un `id` unique et un `labelText`. Les attributs natifs standard (comme `checked`, `onChange` ou `aria-label`) sont transmis à l'input sous-jacent. Utilisez `isDisabled` et `isReadOnly` pour l'état du composant plutôt que les noms d'attributs natifs `disabled` et `readOnly`.
 
 ```tsx
 import { useState } from "react";
@@ -42,8 +51,8 @@ function Preferences() {
   return (
     <Checkbox
       id="my-checkbox"
-      label="Label"
-      description="Description"
+      labelText="Label"
+      descriptionText="Description"
       checked={isChecked}
       onChange={(event) => setIsChecked(event.target.checked)}
     />
@@ -58,8 +67,8 @@ Pour plusieurs options liées, préférez `CheckboxGroup` plutôt que de compose
 ```tsx
 <Checkbox
   id="my-checkbox"
-  label="Label"
-  description="Description"
+  labelText="Label"
+  descriptionText="Description"
   indeterminate
 />
 ```
@@ -71,14 +80,14 @@ Utilisez `indeterminate` pour refléter un groupe ou un nœud d'arborescence par
 ```tsx
 <Checkbox
   id="my-checkbox"
-  label="Label"
-  description="Description"
+  labelText="Label"
+  descriptionText="Description"
   isError
-  errorMessage="Error message"
+  errorText="Error message"
 />
 ```
 
-Définissez `isError` et `errorMessage` pour afficher un retour de validation.
+Définissez `isError` et un `errorText` non vide pour afficher un retour de validation. Le style d'erreur seul est disponible avec `isError` et un `errorText` vide.
 
 ## Limitations
 
