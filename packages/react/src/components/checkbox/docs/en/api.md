@@ -3,13 +3,22 @@ The `Checkbox` component is the public API. It renders a styled native checkbox 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | id | string | — (required) | Unique identifier linked to the label and native input. |
-| label | string | `""` | Visible label text displayed next to the checkbox. Omit the value or pass an empty string to hide the label. |
-| showLabel | boolean | `true` | Deprecated. Visible label display is controlled by `label` instead. |
-| description | string | `undefined` | Secondary text displayed below the label. |
+| labelText | string | `""` | Visible label text displayed next to the checkbox. Omit the value or pass an empty string to hide the label. |
+| descriptionText | string | `""` | Secondary text displayed below the label when non-empty. |
 | isError | boolean | `false` | Applies error styling to the checkbox and label. |
-| error | boolean | `undefined` | Deprecated alias of `isError`. Prefer `isError`. |
-| errorMessage | string | `undefined` | Error text displayed below the description when `isError` is `true`. |
-| readOnly | boolean | `undefined` | Displays the current state without allowing changes. |
+| isDisabled | boolean | `false` | Disables interaction and applies disabled styling. |
+| errorText | string | `""` | Error text displayed below the description when `isError` is `true` and non-empty. |
+| isReadOnly | boolean | `false` | Displays the current state without allowing changes. |
 | indeterminate | boolean | `undefined` | Sets the indeterminate visual state on the native input. |
 
-The component also accepts standard native checkbox input attributes from `React.InputHTMLAttributes<HTMLInputElement>` (except `id`), which are forwarded to the underlying `<input type="checkbox">`.
+| Deprecated alias | Use instead |
+|----------|------|
+| label | `labelText` |
+| showLabel | `labelText` (non-empty shows the label) |
+| description | `descriptionText` |
+| disabled | `isDisabled` |
+| error | `isError` |
+| errorMessage | `errorText` |
+| readOnly | `isReadOnly` |
+
+The component also accepts standard native checkbox input attributes from `React.InputHTMLAttributes<HTMLInputElement>` (except `id`, `disabled`, and `readOnly`), which are forwarded to the underlying `<input type="checkbox">`.

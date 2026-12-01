@@ -1,4 +1,4 @@
-Import `Checkbox` from the design system library and render it with a unique `id` and a `label`. Standard native checkbox input attributes (such as `checked`, `onChange`, `disabled`, or `aria-label`) are forwarded to the underlying `<input type="checkbox">`.
+Import `Checkbox` from the design system library and render it with a unique `id` and a `labelText`. Standard native checkbox input attributes (such as `checked`, `onChange`, or `aria-label`) are forwarded to the underlying `<input type="checkbox">`. Use `isDisabled` and `isReadOnly` for component state instead of the native `disabled` and `readOnly` attribute names.
 
 ```tsx
 import { useState } from "react";
@@ -10,8 +10,8 @@ function Preferences() {
   return (
     <Checkbox
       id="my-checkbox"
-      label="Label"
-      description="Description"
+      labelText="Label"
+      descriptionText="Description"
       checked={isChecked}
       onChange={(event) => setIsChecked(event.target.checked)}
     />
@@ -26,8 +26,8 @@ For multiple related options, prefer `CheckboxGroup` instead of composing severa
 ```tsx
 <Checkbox
   id="my-checkbox"
-  label="Label"
-  description="Description"
+  labelText="Label"
+  descriptionText="Description"
   indeterminate
 />
 ```
@@ -39,11 +39,11 @@ Use `indeterminate` to reflect a partially selected group or tree node.
 ```tsx
 <Checkbox
   id="my-checkbox"
-  label="Label"
-  description="Description"
+  labelText="Label"
+  descriptionText="Description"
   isError
-  errorMessage="Error message"
+  errorText="Error message"
 />
 ```
 
-Set both `isError` and `errorMessage` to display validation feedback.
+Set `isError` and a non-empty `errorText` to display validation feedback. Error styling alone is available with `isError` and an empty `errorText`.

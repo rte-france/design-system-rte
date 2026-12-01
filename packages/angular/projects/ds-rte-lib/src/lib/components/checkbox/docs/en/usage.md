@@ -1,4 +1,4 @@
-Import `CheckboxComponent` from the design system library and add it to the `imports` array of the consuming standalone component. Use `<rte-checkbox>` in the template with a unique `id` and a `label`.
+Import `CheckboxComponent` from the design system library and add it to the `imports` array of the consuming standalone component. Use `<rte-checkbox>` in the template with a unique `id` and a `labelText`.
 
 ```typescript
 import { Component } from "@angular/core";
@@ -6,12 +6,13 @@ import { CheckboxComponent } from "@design-system-rte/angular";
 
 @Component({
   selector: "app-preferences",
+  standalone: true,
   imports: [CheckboxComponent],
   template: `
     <rte-checkbox
       id="my-checkbox"
-      label="Label"
-      description="Description"
+      labelText="Label"
+      descriptionText="Description"
       [checked]="isChecked"
       (checkedChange)="isChecked = $event"
     />
@@ -29,8 +30,8 @@ For multiple related options, prefer `rte-checkbox-group` instead of composing s
 ```html
 <rte-checkbox
   id="my-checkbox"
-  label="Label"
-  description="Description"
+  labelText="Label"
+  descriptionText="Description"
   [indeterminate]="true"
 />
 ```
@@ -42,11 +43,11 @@ Use `indeterminate` to reflect a partially selected group or tree node.
 ```html
 <rte-checkbox
   id="my-checkbox"
-  label="Label"
-  description="Description"
+  labelText="Label"
+  descriptionText="Description"
   [isError]="true"
-  errorMessage="Error message"
+  errorText="Error message"
 />
 ```
 
-Set both `isError` and `errorMessage` to display validation feedback.
+Set `isError` and a non-empty `errorText` to display validation feedback. Error styling alone is available with `isError` and an empty `errorText`.

@@ -206,10 +206,10 @@ const TreeviewItem = ({
           >
             <Checkbox
               id={checkboxId}
-              label=""
+              labelText=""
               aria-label={labelText}
               tabIndex={-1}
-              disabled={disabled}
+              isDisabled={disabled}
               onChange={handleCheckedIdsChange}
               checked={isChecked}
               indeterminate={isIndeterminate}
