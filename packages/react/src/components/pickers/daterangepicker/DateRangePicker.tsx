@@ -56,6 +56,7 @@ const DateRangePicker = ({
   width = DATERANGEPICKER_DEFAULT_WIDTH,
   isCompact = false,
   placeholder = "jj / mm / aaaa",
+  showResetIcon = false,
 }: DateRangePickerProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -375,6 +376,18 @@ const DateRangePicker = ({
     updateFullDateEnd(nextRange[1]);
   };
 
+  const handleOnClickReset = () => {
+    const nextRange: [Date | null, Date | null] = [null, null];
+    internalRangeRef.current = nextRange;
+    setInternalRange(nextRange);
+    onChangeRef.current?.(nextRange);
+    setHasPendingChanges(false);
+    updateDisplayedDateStart(null);
+    updateDisplayedDateEnd(null);
+    updateFullDateStart(null);
+    updateFullDateEnd(null);
+  };
+
   useEffect(() => {
     internalRangeRef.current = internalRange;
   }, [internalRange]);
@@ -507,6 +520,8 @@ const DateRangePicker = ({
                   readonly={readonly}
                   placeholder={placeholder}
                   isCompact={isCompact}
+                  onClickReset={handleOnClickReset}
+                  showResetIcon={showResetIcon}
                 />
               </div>
               <Icon className={styles["date-range-picker-separator"]} name="arrow-double-right" size={20} />
@@ -552,6 +567,8 @@ const DateRangePicker = ({
                   readonly={readonly}
                   placeholder={placeholder}
                   isCompact={isCompact}
+                  onClickReset={handleOnClickReset}
+                  showResetIcon={showResetIcon}
                 />
               </div>
             </div>

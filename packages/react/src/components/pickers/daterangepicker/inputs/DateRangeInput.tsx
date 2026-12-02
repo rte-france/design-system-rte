@@ -35,6 +35,7 @@ interface DateRangeInputProps extends Omit<BaseInputPickerProps, "value" | "onCh
   isError?: boolean;
   readonly?: boolean;
   isCompact?: boolean;
+  onClickReset?: () => void;
 }
 
 const numberRegex = /^\d*$/;
@@ -73,6 +74,8 @@ const DateRangeInput = ({
   readonly,
   placeholder,
   isCompact,
+  onClickReset,
+  showResetIcon,
 }: DateRangeInputProps) => {
   const activeModifiedSegmentRef = useRef<DateSegmentEnum | null>(null);
   const onChangeRef = useRef(onChange);
@@ -194,6 +197,10 @@ const DateRangeInput = ({
     }
   };
 
+  const handleOnClickReset = () => {
+    onClickReset?.();
+  };
+
   useEffect(() => {
     if (disabled) return;
 
@@ -233,6 +240,8 @@ const DateRangeInput = ({
       readOnly={readonly}
       placeholder={placeholder}
       isCompact={isCompact}
+      onClickReset={handleOnClickReset}
+      showResetIcon={showResetIcon}
     />
   );
 };

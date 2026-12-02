@@ -27,12 +27,13 @@ import {
   type SegmentedDateFieldState,
 } from "@design-system-rte/core/components/datepicker";
 
+import { IconButtonComponent } from "../../icon-button/icon-button.component";
 import { BaseInputComponent } from "../../input/base-input/base-input.component";
 import { RteBaseInputControlDirective } from "../../input/rte-base-input-control.directive";
 
 @Component({
   selector: "rte-datepicker-segmented-field",
-  imports: [CommonModule, BaseInputComponent, RteBaseInputControlDirective],
+  imports: [CommonModule, BaseInputComponent, RteBaseInputControlDirective, IconButtonComponent],
   templateUrl: "./datepicker-segmented-field.component.html",
   styleUrl: "./datepicker-segmented-field.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,6 +55,9 @@ export class DatepickerSegmentedFieldComponent {
   readonly ariaLabelledby = input<string | null>(null);
   readonly ariaRequired = input<boolean>(false);
   readonly hasLabel = input<boolean>(true);
+  readonly showResetIcon = input<boolean>(true);
+  readonly resetIconAriaLabel = input("Réinitialiser la valeur");
+  readonly resetValueOnClick = input(true);
   readonly hasAssistiveText = input<boolean>(false);
   readonly width = input<string>("100%");
   readonly describedBy = input<string | null>(null);
@@ -70,8 +74,20 @@ export class DatepickerSegmentedFieldComponent {
   readonly rightIconClick = output<MouseEvent | KeyboardEvent>();
   readonly rightIconKeydown = output<KeyboardEvent>();
   readonly segmentedControlClick = output<void>();
+  readonly resetIconClick = output<MouseEvent | KeyboardEvent>();
+  readonly handleResetClick = (event: MouseEvent | KeyboardEvent): void => {
+    if (!this.canResetValue()) return;
+
+    event.stopPropagation();
+    this.segmentedState.set(createEmptySegmentedDateFieldState());
+    this.segmentA11yInteractionStarted.set(false);
+    if (this.resetValueOnClick()) this.valueChange.emit("");
+    this.resetIconClick.emit(event);
+    this.controlRef()?.nativeElement.focus();
+  };
 
   readonly segmentedState = signal<SegmentedDateFieldState>(createEmptySegmentedDateFieldState());
+  readonly canResetValue = computed(() => this.showResetIcon() && !this.disabled() && !this.readOnly());
 
   private readonly controlHasFocus = signal(false);
   readonly showSegments = computed(() => {

@@ -68,11 +68,7 @@ Disabling the picker blocks typing and calendar interaction and clears the selec
 Use `placeholder` to customize the text shown in both empty, editable fields.
 
 ```tsx
-<DateRangePicker
-  id="date-range-picker"
-  label="Période"
-  placeholder="Choisir une date"
-/>
+<DateRangePicker id="date-range-picker" label="Période" placeholder="Choisir une date" />
 ```
 
 #### Error

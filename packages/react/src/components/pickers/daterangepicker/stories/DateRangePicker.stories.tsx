@@ -81,6 +81,7 @@ export const Default: Story = {
     showLabelRequirement: false,
     isCompact: false,
     placeholder: "Choisir une date",
+    showResetIcon: false,
   },
 
   render: buildRender(defaultRange),

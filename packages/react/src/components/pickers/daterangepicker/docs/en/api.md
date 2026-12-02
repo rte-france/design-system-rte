@@ -19,6 +19,7 @@ The `DateRangePicker` component is the public API. Its props configure the start
 | disabled | boolean | false | Disables both fields and clears any selected range. Calls `onChange(null)` when a range was present. |
 | isCompact | boolean | false | Reduces the height of both fields. |
 | placeholder | string | "jj / mm / aaaa" | Shared placeholder for both empty, editable fields. |
+| showResetIcon | boolean | false | Shows a reset button in each populated, editable field. Either button clears the entire range. |
 | `readonly`             | `boolean`                                               | `false`         | Prevents editing the segmented inputs and opening the calendar.                                                    |
 | `isError`              | `boolean`                                               | `false`         | Applies error styling to the inputs.                                                                               |
 | `errorMessage`         | `string`                                                | —               | Error message displayed as assistive text when `isError` is `true`. It takes precedence over `assistiveTextLabel`. |

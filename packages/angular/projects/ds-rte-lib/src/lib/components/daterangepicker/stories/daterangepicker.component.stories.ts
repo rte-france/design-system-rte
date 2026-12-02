@@ -110,6 +110,7 @@ const typeRangeFieldDigits = async (field: HTMLElement, digits: string): Promise
       [locale]="locale()"
       [width]="width()"
       [isCompact]="isCompact()"
+      [showResetIcon]="showResetIcon()"
       [placeholder]="placeholder()"
       [minDate]="minDate()"
       [maxDate]="maxDate()"
@@ -140,6 +141,7 @@ class DaterangepickerStoryHostComponent {
   readonly locale = input("fr-FR");
   readonly width = input(DATERANGEPICKER_DEFAULT_WIDTH);
   readonly isCompact = input(false);
+  readonly showResetIcon = input(true);
   readonly placeholder = input("jj / mm / aaaa");
   readonly minDate = input<Date | undefined>(undefined);
   readonly maxDate = input<Date | undefined>(undefined);
@@ -196,6 +198,7 @@ const storyBindings = `
     [locale]="locale"
     [width]="width"
     [isCompact]="isCompact"
+    [showResetIcon]="showResetIcon"
     [placeholder]="placeholder"
     [minDate]="minDate"
     [maxDate]="maxDate"
@@ -243,6 +246,7 @@ const meta: Meta<DaterangepickerStoryHostComponent> = {
     hasActions: true,
     width: DATERANGEPICKER_DEFAULT_WIDTH,
     isCompact: false,
+    showResetIcon: true,
     placeholder: "jj / mm / aaaa",
   },
 };
@@ -252,6 +256,27 @@ type Story = StoryObj<DaterangepickerStoryHostComponent>;
 
 export const Default: Story = {
   render: buildRender(defaultRange),
+};
+
+export const ResetDates: Story = {
+  render: buildRender(defaultRange),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const end = canvas.getByRole("button", { name: "Réinitialiser la période depuis la date de fin" });
+    end.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByText("Date sélectionnée: Choisir une date - Choisir une date")).toBeInTheDocument();
+  },
+};
+
+export const WithoutResetIcon: Story = {
+  args: { showResetIcon: false },
+  render: buildRender(defaultRange),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole("button", { name: /Réinitialiser la période/i })).not.toBeInTheDocument();
+    await expect(canvas.getAllByRole("button", { name: /Ouvrir le sélecteur/i })).toHaveLength(2);
+  },
 };
 
 export const MinWidth: Story = {

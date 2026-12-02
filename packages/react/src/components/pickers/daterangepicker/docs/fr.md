@@ -42,6 +42,7 @@ Le composant `DateRangePicker` constitue l'API publique. Ses props configurent l
 | disabled               | boolean                                                 | false             | Désactive les deux champs.                                                                                             |
 | isCompact              | boolean                                                 | false             | Réduit la hauteur des deux champs.                                                                                     |
 | placeholder | string | "jj / mm / aaaa" | Texte indicatif commun aux deux champs vides et modifiables. |
+| showResetIcon | boolean | false | Affiche un bouton de réinitialisation dans chaque champ renseigné et modifiable. Chaque bouton efface toute la période. |
 | `readonly`             | `boolean`                                               | `false`           | Empêche la modification des champs segmentés et l'ouverture du calendrier.                                             |
 | `isError`              | `boolean`                                               | `false`           | Applique le style d'erreur aux champs.                                                                                 |
 | `errorMessage`         | `string`                                                | —                 | Message d'erreur affiché comme texte d'aide lorsque `isError` est `true`. Il est prioritaire sur `assistiveTextLabel`. |
@@ -125,6 +126,10 @@ Utilisez `placeholder` pour personnaliser le texte affiché dans les deux champs
 ```tsx
 <DateRangePicker id="date-range-picker" label="Période" placeholder="Choisir une date" />
 ```
+
+#### Réinitialisation de la période
+
+Activez `showResetIcon` pour afficher un bouton de réinitialisation dans chaque champ renseigné et modifiable. Chaque bouton efface les deux dates et appelle `onChange([null, null])`. Les boutons sont masqués par défaut et restent masqués en lecture seule ou lorsque le composant est désactivé.
 
 #### Error
 
