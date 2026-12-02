@@ -59,6 +59,7 @@ export class DatepickerSegmentedFieldComponent {
   readonly width = input<string>("100%");
   readonly describedBy = input<string | null>(null);
   readonly isCompact = input<boolean>(false);
+  readonly hideValueWhenDisabled = input(false);
 
   readonly value = input<string>("");
   readonly placeholder = input<string | undefined>("jj / mm / aaaa");
@@ -78,6 +79,8 @@ export class DatepickerSegmentedFieldComponent {
   private readonly segmentA11yInteractionStarted = signal(false);
 
   readonly isEmpty = computed(() => buildDigitsOnlyFromState(this.segmentedState()).length === 0);
+
+  readonly showSegments = computed(() => !(this.disabled() && this.hideValueWhenDisabled()) && !this.isEmpty());
 
   readonly showPlaceholder = computed(
     () => !!this.placeholder() && !this.disabled() && !this.readOnly() && this.isEmpty(),

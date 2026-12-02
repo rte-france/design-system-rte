@@ -21,10 +21,7 @@ import { DaterangepickerComponent } from "@design-system-rte/angular";
   `,
 })
 export class PeriodFieldComponent {
-  range: [Date | null, Date | null] = [
-    new Date(2026, 4, 1),
-    new Date(2026, 4, 10),
-  ];
+  range: [Date | null, Date | null] = [new Date(2026, 4, 1), new Date(2026, 4, 10)];
 }
 ```
 
@@ -41,15 +38,18 @@ The button is disabled if today is before `minDate`, after `maxDate`, or listed 
 #### Disabled
 
 ```html
-<rte-daterangepicker
-  id="date-range-picker"
-  labelText="Période"
-  [(ngModel)]="range"
-  [disabled]="true"
-/>
+<rte-daterangepicker id="date-range-picker" labelText="Période" [(ngModel)]="range" [disabled]="true" />
 ```
 
 Disable typing and calendar interaction with `disabled`.
+
+#### Placeholders
+
+Use `placeholder` to customize the text shown in both empty, editable fields before they receive focus.
+
+```html
+<rte-daterangepicker id="date-range-picker" placeholder="Choisir une date" />
+```
 
 #### Error
 
@@ -70,12 +70,7 @@ Show error styling on the inputs and assistive text with `error` and `assistiveT
 #### Readonly
 
 ```html
-<rte-daterangepicker
-  id="date-range-picker"
-  labelText="Période"
-  [(ngModel)]="range"
-  [readOnly]="true"
-/>
+<rte-daterangepicker id="date-range-picker" labelText="Période" [(ngModel)]="range" [readOnly]="true" />
 ```
 
 Prevent editing while keeping the current range visible with `readOnly`.

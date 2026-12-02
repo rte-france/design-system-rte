@@ -6,7 +6,7 @@ The calendar includes a button that selects today's date. It is disabled when to
 | --- | --- | --- | --- |
 | assistiveTextAppearance | "description" \| "error" | "description" | Assistive text appearance. Overridden by `"error"` when `error` is `true`. |
 | assistiveTextLabel | string | "" | Assistive text content. |
-| disabled | boolean | false | Disables both inputs and the calendar trigger buttons. |
+| disabled | boolean | false | Disables both inputs and the calendar triggers. If a range was selected, clears it and emits `null` to the form and through `valueChange`. |
 | disabledDates | readonly Date[] | [] | Individual dates that cannot be selected. |
 | error | boolean | false | Applies error styling to the inputs. |
 | errorMessage | string | "" | Error message displayed as assistive text when `error` is `true`. It takes precedence over `assistiveTextLabel`. |
@@ -16,11 +16,13 @@ The calendar includes a button that selects today's date. It is disabled when to
 | hasLabel | boolean | true | Shows or hides the label block. |
 | hasTodayButton | boolean | false | Shows the button that selects today's date in the calendar. |
 | id | string | - | Required unique identifier for the field group and its sub-elements. |
+| isCompact | boolean | false | Reduces the height of both fields. |
 | labelPosition | "top" \| "side" | "top" | Declared input. It does not change label placement in the current implementation. |
 | labelText | string | "Label" | Visible label displayed above the inputs. |
 | locale | string | "fr-FR" | Locale used for date formatting in the segmented fields. |
 | maxDate | Date \| undefined | - | Latest selectable date (inclusive). |
 | minDate | Date \| undefined | - | Earliest selectable date (inclusive). |
+| placeholder | string | "jj / mm / aaaa" | Shared placeholder for both empty, editable fields before they receive focus. |
 | openedChange | OutputEmitterRef\<boolean\> | - | Emits the initial open state and subsequent changes to it. |
 | readOnly | boolean | false | Prevents editing the segmented inputs and opening the calendar. |
 | required | boolean | false | Marks the field as required in the label. |
