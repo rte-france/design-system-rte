@@ -3,7 +3,10 @@ import {
   SELECT_DROPDOWN_OFFSET,
   THRESHOLD_BOTTOM_POSITION,
 } from "@design-system-rte/core/components/select/select.constants";
-import { SelectProps as coreSelectProps } from "@design-system-rte/core/components/select/select.interface";
+import {
+  SelectOption,
+  SelectProps as coreSelectProps,
+} from "@design-system-rte/core/components/select/select.interface";
 import { getSelectedOption } from "@design-system-rte/core/components/select/select.utils";
 import { ENTER_KEY, SPACE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
 import { forwardRef, useEffect, useRef, useState } from "react";
@@ -20,25 +23,33 @@ import { concatClassNames } from "../utils";
 
 import styles from "./Select.module.scss";
 
-interface SingleSelectProps extends Omit<coreSelectProps, "value" | "onChange"> {
+interface SingleSelectProps<T extends string = string> extends Omit<
+  coreSelectProps<T>,
+  "value" | "onChange" | "multiple"
+> {
   multiple?: false;
-  value?: string;
+  value?: T;
+  options?: SelectOption<T>[];
   header?: React.ReactNode;
   footer?: React.ReactNode;
-  onChange?: (value: string) => void;
+  onChange?: (value: T) => void;
   body?: React.ReactNode;
 }
 
-interface MultiSelectProps extends Omit<coreSelectProps, "value" | "onChange"> {
+interface MultiSelectProps<T extends string = string> extends Omit<
+  coreSelectProps<T>,
+  "value" | "onChange" | "multiple"
+> {
   multiple: true;
-  value?: string[];
+  value?: T[];
+  options?: SelectOption<T>[];
   header?: React.ReactNode;
   footer?: React.ReactNode;
-  onChange?: (value: string[]) => void;
+  onChange?: (value: T[]) => void;
   body?: React.ReactNode;
 }
 
-export type SelectProps = SingleSelectProps | MultiSelectProps;
+export type SelectProps<T extends string = string> = SingleSelectProps<T> | MultiSelectProps<T>;
 
 const Select = forwardRef<HTMLDivElement, SelectProps>(
   (
@@ -59,7 +70,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
       errorMessage,
       onClear,
       onChange,
-      options = [],
+      options = [] as SelectOption[],
       disabled,
       readonly,
       showResetButton,
