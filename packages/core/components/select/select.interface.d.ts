@@ -2,9 +2,14 @@ import { InputProps } from "../common/input/input.interface";
 
 export type OptionToDisplay = "first-selected" | "last-selected" | "highest-selected";
 
-export interface SelectProps extends InputProps<string | string[]> {
+export interface SelectOption<T extends string = string> {
+  value: T;
+  label: string;
+}
+
+export interface SelectProps<T extends string = string> extends InputProps<T | T[]> {
   onClear?: () => void;
-  options?: { value: string; label: string }[];
+  options?: SelectOption<T>[];
   showResetButton?: boolean;
   width?: number;
   multiple?: boolean;

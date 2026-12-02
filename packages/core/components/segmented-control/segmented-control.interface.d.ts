@@ -1,15 +1,15 @@
 import { BadgeHolderProps } from "../badge/badge.interface";
 
-export interface SegmentedControlProps {
-  options: SegmentOptions[];
-  onChange: (id: string) => void;
-  selectedSegment?: string;
+export interface SegmentedControlProps<T extends string = string> {
+  options: SegmentOptions<T>[];
+  onChange: (id: T) => void;
+  selectedSegment?: T;
   appearance?: "brand" | "neutral";
   isCompact?: boolean;
 }
 
-export interface SegmentOptions extends BadgeHolderProps {
-  id: string;
+export interface SegmentOptions<T extends string = string> extends BadgeHolderProps {
+  id: T;
   labelText?: string;
   icon?: string;
   ariaLabel?: string;

@@ -11,10 +11,8 @@ import useSelectedIndicatorPosition from "../../hooks/useSelectedIndicatorPositi
 import Segment from "./Segment";
 import style from "./SegmentedControl.module.scss";
 
-interface SegmentedControlProps
-  extends CoreSegmentedControlProps, Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
-  onChange: (id: string) => void;
-}
+export type SegmentedControlProps<T extends string = string> = CoreSegmentedControlProps<T> &
+  Omit<React.HTMLAttributes<HTMLDivElement>, "onChange">;
 
 const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
   ({ options, onChange, selectedSegment, appearance = "brand", isCompact = false, ...props }, ref) => {
