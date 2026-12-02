@@ -21,6 +21,9 @@ const [DAY, MONTH, YEAR] = DATE_SEGMENTS_ORDER;
 const placeholderDisplayValue = "jj / mm / aaaa";
 
 const buildDisplayValue = (dateState: DdMmYyyyDigitParts): string => {
+  if (dateState.dayDigits === "" && dateState.monthDigits === "" && dateState.yearDigits === "") {
+    return "";
+  }
   const day = dateState.dayDigits || "jj";
   const month = dateState.monthDigits || "mm";
   const year = dateState.yearDigits || "aaaa";
@@ -203,8 +206,6 @@ const useDatePickerInternalValue = (
         yearDigits: formatNumberToParseSegmentValue(date.getFullYear(), DateSegmentEnum.YEAR),
       } as DdMmYyyyDigitParts;
       setDisplayValue(buildDisplayValue(state));
-    } else {
-      setDisplayValue(placeholderDisplayValue);
     }
   };
 

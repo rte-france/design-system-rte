@@ -700,8 +700,7 @@ export const WithMinMax: Story = {
       expect(calendarButton).toHaveFocus();
     });
 
-    await userEvent.tab({ shift: true });
-    await userEvent.tab({ shift: true });
+    canvas.getByRole("textbox").focus();
     await userEvent.keyboard(TESTING_BACKSPACE_KEY);
     await userEvent.keyboard(TESTING_ARROW_LEFT_KEY);
     await userEvent.keyboard(TESTING_BACKSPACE_KEY);

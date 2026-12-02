@@ -55,7 +55,7 @@ const BaseInputPicker = ({
   required,
   isCompact = false,
   placeholder,
-  showResetIcon = true,
+  showResetIcon = false,
 }: BaseInputPickerProps) => {
   const canInteractWithPicker = !disabled && !readOnly;
   const canBeFocused = canInteractWithPicker && isFocused;
@@ -72,6 +72,7 @@ const BaseInputPicker = ({
         data-focused={canBeFocused ?? undefined}
         tabIndex={-1}
         onClick={canInteractWithPicker ? onFocus : undefined}
+        onMouseDown={disabled ? (event) => event.preventDefault() : undefined}
         data-is-error={isError || undefined}
         data-is-disabled={disabled || undefined}
         data-is-read-only={readOnly || undefined}

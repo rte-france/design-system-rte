@@ -44,7 +44,9 @@ Le composant `DateRangePicker` constitue l'API publique. Ses props configurent l
 | `minDate` | `Date` | — | Date sélectionnable la plus ancienne (inclusive). |
 | `maxDate` | `Date` | — | Date sélectionnable la plus récente (inclusive). |
 | `disabledDates` | `Date[]` | — | Dates individuelles non sélectionnables. |
-| `disabled` | `boolean` | `false` | Désactive les deux champs et les boutons d'ouverture du calendrier. |
+| `disabled` | `boolean` | `false` | Désactive les deux champs et les boutons d'ouverture du calendrier. Si une plage était renseignée, l'efface et appelle `onChange(null)`. |
+| isCompact | boolean | false | Réduit la hauteur des deux champs. |
+| placeholder | string | "jj / mm / aaaa" | Texte indicatif commun aux deux champs vides et modifiables. |
 | `readonly` | `boolean` | `false` | Empêche la modification des champs segmentés et l'ouverture du calendrier. |
 | `isError` | `boolean` | `false` | Applique le style d'erreur aux champs. |
 | `errorMessage` | `string` | — | Message d'erreur affiché comme texte d'aide lorsque `isError` est `true`. Il est prioritaire sur `assistiveTextLabel`. |
