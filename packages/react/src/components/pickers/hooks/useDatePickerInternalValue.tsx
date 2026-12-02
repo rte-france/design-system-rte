@@ -8,7 +8,7 @@ import {
   isDateDisabled,
   normalizeDate,
 } from "@design-system-rte/core";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
   formatNumberToParseSegmentValue,
@@ -21,6 +21,9 @@ const [DAY, MONTH, YEAR] = DATE_SEGMENTS_ORDER;
 const placeholderDisplayValue = "jj / mm / aaaa";
 
 const buildDisplayValue = (dateState: DdMmYyyyDigitParts): string => {
+  if (dateState.dayDigits === "" && dateState.monthDigits === "" && dateState.yearDigits === "") {
+    return "";
+  }
   const day = dateState.dayDigits || "jj";
   const month = dateState.monthDigits || "mm";
   const year = dateState.yearDigits || "aaaa";
@@ -161,7 +164,7 @@ const useDatePickerInternalValue = (
     setDateState(newDateState);
   };
 
-  const updateFullDate = (date: Date | null) => {
+  const updateFullDate = useCallback((date: Date | null) => {
     if (date) {
       const day = date.getDate();
       const month = date.getMonth() + 1;
@@ -193,7 +196,7 @@ const useDatePickerInternalValue = (
         };
       });
     }
-  };
+  }, []);
 
   const updateDisplayedDate = (date: Date | null) => {
     if (date) {
@@ -203,8 +206,6 @@ const useDatePickerInternalValue = (
         yearDigits: formatNumberToParseSegmentValue(date.getFullYear(), DateSegmentEnum.YEAR),
       } as DdMmYyyyDigitParts;
       setDisplayValue(buildDisplayValue(state));
-    } else {
-      setDisplayValue(placeholderDisplayValue);
     }
   };
 

@@ -18,41 +18,40 @@
 import { DaterangepickerComponent } from "@design-system-rte/angular";
 import { FormsModule } from "@angular/forms";
 
-range: [Date | null, Date | null] = [
-  new Date(2026, 4, 1),
-  new Date(2026, 4, 10),
-];
+range: [Date | null, Date | null] = [new Date(2026, 4, 1), new Date(2026, 4, 10)];
 ```
 
 ## API
 
 Le composant `rte-daterangepicker` (`DaterangepickerComponent`) constitue l'API publique. Liez la plage avec `ngModel` ou un contrôle de formulaire réactif ; écoutez `valueChange` pour une gestion explicite de la sortie.
 
-| Nom | Type | Valeur par défaut | Description |
-| --- | --- | --- | --- |
-| `id` | `string` | — (requis) | Identifiant unique du groupe de champs et de ses sous-éléments. |
-| `labelText` | `string` | `"Label"` | Libellé visible affiché au-dessus des champs. |
-| `hasLabel` | `boolean` | `true` | Affiche ou masque le bloc de libellé. |
-| `labelPosition` | `"top" \| "side"` | `"top"` | Position du libellé par rapport aux champs. |
-| `required` | `boolean` | `false` | Marque le champ comme requis dans le libellé. |
-| `showLabelRequirement` | `boolean` | `false` | Affiche l'indicateur de champ requis à côté du libellé lorsque `required` est `true`. |
-| `width` | `string` | `"490px"` | Largeur CSS du conteneur du sélecteur. |
-| `hasAssistiveText` | `boolean` | `false` | Active le texte d'aide sous le champ. |
-| `assistiveTextLabel` | `string` | `""` | Contenu du texte d'aide. |
-| `assistiveTextAppearance` | `"description" \| "error"` | `"description"` | Apparence du texte d'aide. Remplacée par `"error"` lorsque `error` est `true`. |
-| `showAssistiveIcon` | `boolean` | `false` | Affiche une icône à côté du texte d'aide. |
-| `fieldAriaLabelledby` | `string` | `""` | `aria-labelledby` personnalisé pour le groupe de champs. Si vide, utilise l'id du libellé lorsque `hasLabel` est `true`. |
-| `disabled` | `boolean` | `false` | Désactive les deux champs et les boutons d'ouverture du calendrier. |
-| `readOnly` | `boolean` | `false` | Empêche la modification des champs segmentés et l'ouverture du calendrier. |
-| `error` | `boolean` | `false` | Applique le style d'erreur aux champs. |
-| `errorMessage` | `string` | `""` | Message d'erreur affiché comme texte d'aide lorsque `error` est `true`. Il est prioritaire sur `assistiveTextLabel`. |
-| `minDate` | `Date` | — | Date sélectionnable la plus ancienne (inclusive). |
-| `maxDate` | `Date` | — | Date sélectionnable la plus récente (inclusive). |
-| `disabledDates` | `readonly Date[]` | `[]` | Dates individuelles non sélectionnables. |
-| `locale` | `string` | `"fr-FR"` | Locale utilisée pour le formatage des dates dans les champs segmentés. |
-| `hasActions` | `boolean` | `true` | Si `true`, le calendrier affiche les boutons Confirmer et Annuler ; la plage n'est validée qu'à la confirmation. |
-| `valueChange` | `EventEmitter<[Date \| null, Date \| null]>` | — | Émis lorsque la plage validée change. Également invoqué via `ControlValueAccessor` avec les formulaires. |
-| `openedChange` | `EventEmitter<boolean>` | — | Émis lorsque le calendrier s'ouvre ou se ferme. |
+| Nom                       | Type                                                     | Valeur par défaut | Description                                                                                                                                 |
+| ------------------------- | -------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                      | `string`                                                 | — (requis)        | Identifiant unique du groupe de champs et de ses sous-éléments.                                                                             |
+| `labelText`               | `string`                                                 | `"Label"`         | Libellé visible affiché au-dessus des champs.                                                                                               |
+| `hasLabel`                | `boolean`                                                | `true`            | Affiche ou masque le bloc de libellé.                                                                                                       |
+| `labelPosition`           | `"top" \| "side"`                                        | `"top"`           | Position du libellé par rapport aux champs.                                                                                                 |
+| `required`                | `boolean`                                                | `false`           | Marque le champ comme requis dans le libellé.                                                                                               |
+| `showLabelRequirement`    | `boolean`                                                | `false`           | Affiche l'indicateur de champ requis à côté du libellé lorsque `required` est `true`.                                                       |
+| `width`                   | `string`                                                 | `"490px"`         | Largeur CSS du conteneur du sélecteur.                                                                                                      |
+| `hasAssistiveText`        | `boolean`                                                | `false`           | Active le texte d'aide sous le champ.                                                                                                       |
+| `assistiveTextLabel`      | `string`                                                 | `""`              | Contenu du texte d'aide.                                                                                                                    |
+| `assistiveTextAppearance` | `"description" \| "error"`                               | `"description"`   | Apparence du texte d'aide. Remplacée par `"error"` lorsque `error` est `true`.                                                              |
+| `showAssistiveIcon`       | `boolean`                                                | `false`           | Affiche une icône à côté du texte d'aide.                                                                                                   |
+| `fieldAriaLabelledby`     | `string`                                                 | `""`              | `aria-labelledby` personnalisé pour le groupe de champs. Si vide, utilise l'id du libellé lorsque `hasLabel` est `true`.                    |
+| disabled                  | boolean                                                  | false             | Désactive les deux champs et efface la plage sélectionnée. Propage `null` au formulaire et via `valueChange` si une plage était renseignée. |
+| isCompact                 | boolean                                                  | false             | Réduit la hauteur des deux champs.                                                                                                          |
+| placeholder | string | "jj / mm / aaaa" | Texte indicatif commun aux deux champs vides et modifiables, avant la prise de focus. |
+| `readOnly`                | `boolean`                                                | `false`           | Empêche la modification des champs segmentés et l'ouverture du calendrier.                                                                  |
+| `error`                   | `boolean`                                                | `false`           | Applique le style d'erreur aux champs.                                                                                                      |
+| `errorMessage`            | `string`                                                 | `""`              | Message d'erreur affiché comme texte d'aide lorsque `error` est `true`. Il est prioritaire sur `assistiveTextLabel`.                        |
+| `minDate`                 | `Date`                                                   | —                 | Date sélectionnable la plus ancienne (inclusive).                                                                                           |
+| `maxDate`                 | `Date`                                                   | —                 | Date sélectionnable la plus récente (inclusive).                                                                                            |
+| `disabledDates`           | `readonly Date[]`                                        | `[]`              | Dates individuelles non sélectionnables.                                                                                                    |
+| `locale`                  | `string`                                                 | `"fr-FR"`         | Locale utilisée pour le formatage des dates dans les champs segmentés.                                                                      |
+| `hasActions`              | `boolean`                                                | `true`            | Si `true`, le calendrier affiche les boutons Confirmer et Annuler ; la plage n'est validée qu'à la confirmation.                            |
+| valueChange               | OutputEmitterRef\<[Date \| null, Date \| null] \| null\> | -                 | Émet la nouvelle plage ou `null` lors de la désactivation d'une plage renseignée.                                                           |
+| `openedChange`            | `EventEmitter<boolean>`                                  | —                 | Émis lorsque le calendrier s'ouvre ou se ferme.                                                                                             |
 
 ## Usage
 
@@ -79,10 +78,7 @@ import { DaterangepickerComponent } from "@design-system-rte/angular";
   `,
 })
 export class PeriodFieldComponent {
-  range: [Date | null, Date | null] = [
-    new Date(2026, 4, 1),
-    new Date(2026, 4, 10),
-  ];
+  range: [Date | null, Date | null] = [new Date(2026, 4, 1), new Date(2026, 4, 10)];
 }
 ```
 
@@ -93,15 +89,18 @@ Lorsque `hasActions` est `true`, les modifications du calendrier restent en atte
 #### Disabled
 
 ```html
-<rte-daterangepicker
-  id="date-range-picker"
-  labelText="Période"
-  [(ngModel)]="range"
-  [disabled]="true"
-/>
+<rte-daterangepicker id="date-range-picker" labelText="Période" [(ngModel)]="range" [disabled]="true" />
 ```
 
 Désactivez la saisie et l'interaction avec le calendrier avec `disabled`.
+
+#### Placeholder
+
+Utilisez `placeholder` pour personnaliser le texte affiché dans les deux champs vides et modifiables avant la prise de focus.
+
+```html
+<rte-daterangepicker id="date-range-picker" placeholder="Choisir une date" />
+```
 
 #### Error
 
@@ -122,12 +121,7 @@ Affichez le style d'erreur sur les champs et le texte d'aide avec `error` et `as
 #### Readonly
 
 ```html
-<rte-daterangepicker
-  id="date-range-picker"
-  labelText="Période"
-  [(ngModel)]="range"
-  [readOnly]="true"
-/>
+<rte-daterangepicker id="date-range-picker" labelText="Période" [(ngModel)]="range" [readOnly]="true" />
 ```
 
 Empêchez la modification tout en conservant la plage affichée avec `readOnly`.

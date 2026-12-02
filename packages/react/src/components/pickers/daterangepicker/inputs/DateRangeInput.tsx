@@ -25,6 +25,7 @@ interface DateRangeInputProps extends Omit<BaseInputPickerProps, "value" | "onCh
   disabledDates?: Date[];
   dateState: DdMmYyyyDigitParts;
   internalValue: Date | null;
+  placeholder: string;
   increaseActiveSegmentValue: (segment: DateSegmentEnum) => void;
   decreaseActiveSegmentValue: (segment: DateSegmentEnum) => void;
   resetActiveSegmentValue: (segment: DateSegmentEnum) => void;
@@ -33,6 +34,7 @@ interface DateRangeInputProps extends Omit<BaseInputPickerProps, "value" | "onCh
   displayValue: string;
   isError?: boolean;
   readonly?: boolean;
+  isCompact?: boolean;
 }
 
 const numberRegex = /^\d*$/;
@@ -69,6 +71,8 @@ const DateRangeInput = ({
   displayValue,
   isError,
   readonly,
+  placeholder,
+  isCompact,
 }: DateRangeInputProps) => {
   const activeModifiedSegmentRef = useRef<DateSegmentEnum | null>(null);
   const onChangeRef = useRef(onChange);
@@ -191,6 +195,8 @@ const DateRangeInput = ({
   };
 
   useEffect(() => {
+    if (disabled) return;
+
     if (internalValue === null && !isDateStateEmpty(dateState)) {
       onChangeRef.current?.(internalValue);
       return;
@@ -202,7 +208,7 @@ const DateRangeInput = ({
 
     lastEmittedValueRef.current = internalValue;
     onChangeRef.current?.(internalValue);
-  }, [internalValue, dateState]);
+  }, [disabled, internalValue, dateState]);
 
   return (
     <BaseInputPicker
@@ -225,6 +231,8 @@ const DateRangeInput = ({
       disabled={disabled}
       isError={isError}
       readOnly={readonly}
+      placeholder={placeholder}
+      isCompact={isCompact}
     />
   );
 };

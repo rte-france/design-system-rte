@@ -15,7 +15,9 @@ The `rte-daterangepicker` component (`DaterangepickerComponent`) is the public A
 | `assistiveTextAppearance` | `"description" \| "error"` | `"description"` | Assistive text appearance. Overridden by `"error"` when `error` is `true`. |
 | `showAssistiveIcon` | `boolean` | `false` | Shows an icon next to the assistive text. |
 | `fieldAriaLabelledby` | `string` | `""` | Custom `aria-labelledby` for the input group. When empty, falls back to the label id when `hasLabel` is `true`. |
-| `disabled` | `boolean` | `false` | Disables both inputs and the calendar trigger buttons. |
+| `disabled` | `boolean` | `false` | Disables both inputs and calendar trigger buttons. Clears any selected range and propagates `null` to the form and through `valueChange`. |
+| isCompact | boolean | false | Reduces the height of both fields. |
+| placeholder | string | "jj / mm / aaaa" | Shared placeholder for both empty, editable fields before they receive focus. |
 | `readOnly` | `boolean` | `false` | Prevents editing the segmented inputs and opening the calendar. |
 | `error` | `boolean` | `false` | Applies error styling to the inputs. |
 | `minDate` | `Date` | — | Earliest selectable date (inclusive). |
@@ -23,5 +25,5 @@ The `rte-daterangepicker` component (`DaterangepickerComponent`) is the public A
 | `disabledDates` | `readonly Date[]` | `[]` | Individual dates that cannot be selected. |
 | `locale` | `string` | `"fr-FR"` | Locale used for date formatting in the segmented fields. |
 | `hasActions` | `boolean` | `true` | When `true`, the calendar shows Confirm and Cancel buttons; the range is committed only on confirm. |
-| `valueChange` | `EventEmitter<[Date \| null, Date \| null]>` | — | Emits when the committed range changes. Also invoked through `ControlValueAccessor` when used with forms. |
+| valueChange | OutputEmitterRef\<[Date \| null, Date \| null] \| null\> | - | Emits the new range or `null` when disabling a populated picker. |
 | `openedChange` | `EventEmitter<boolean>` | — | Emits when the calendar dropdown opens or closes. |

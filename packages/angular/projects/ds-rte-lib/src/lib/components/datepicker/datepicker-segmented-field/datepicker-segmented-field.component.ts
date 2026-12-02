@@ -59,6 +59,9 @@ export class DatepickerSegmentedFieldComponent {
   readonly describedBy = input<string | null>(null);
 
   readonly value = input<string>("");
+  readonly placeholder = input<string>();
+  readonly compactSpacing = input(false);
+  readonly hideValueWhenDisabled = input(false);
   readonly locale = input<string>("fr-FR");
   readonly rightIconAriaLabel = input<string>("");
 
@@ -71,6 +74,14 @@ export class DatepickerSegmentedFieldComponent {
   readonly segmentedState = signal<SegmentedDateFieldState>(createEmptySegmentedDateFieldState());
 
   private readonly controlHasFocus = signal(false);
+  readonly showSegments = computed(() => {
+    if (this.disabled() && this.hideValueWhenDisabled()) return false;
+    return (
+      this.placeholder() === undefined ||
+      buildDigitsOnlyFromState(this.segmentedState()).length > 0 ||
+      (this.controlHasFocus() && !this.readOnly())
+    );
+  });
   private readonly segmentA11yInteractionStarted = signal(false);
 
   readonly controlRef = viewChild<ElementRef<HTMLElement>>("controlRef");

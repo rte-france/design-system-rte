@@ -54,6 +54,8 @@ const DateRangePicker = ({
   isError = false,
   readonly = false,
   width = DATERANGEPICKER_DEFAULT_WIDTH,
+  isCompact = false,
+  placeholder = "jj / mm / aaaa",
 }: DateRangePickerProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -378,6 +380,25 @@ const DateRangePicker = ({
   }, [internalRange]);
 
   useEffect(() => {
+    if (!disabled) return;
+
+    const hadRange = internalRangeRef.current.some((date) => date !== null);
+    const emptyRange: [null, null] = [null, null];
+    internalRangeRef.current = emptyRange;
+    setInternalRange(emptyRange);
+    setInitialValue(null);
+    setHasPendingChanges(false);
+    setIsDropdownOpen(false);
+    setIsFocused(false);
+    setSelectionMode("start");
+    updateFullDateStart(null);
+    updateFullDateEnd(null);
+    if (hadRange) onChangeRef.current?.(null);
+  }, [disabled, updateFullDateStart, updateFullDateEnd]);
+
+  useEffect(() => {
+    if (disabled || value === undefined) return;
+
     const nextRange: [Date | null, Date | null] = value
       ? [value[0] ? normalizeDate(value[0]) : null, value[1] ? normalizeDate(value[1]) : null]
       : [null, null];
@@ -388,7 +409,7 @@ const DateRangePicker = ({
 
     internalRangeRef.current = nextRange;
     setInternalRange(nextRange);
-  }, [value]);
+  }, [disabled, value]);
 
   useEffect(() => {
     selectActiveSegment(activeSegment);
@@ -441,6 +462,8 @@ const DateRangePicker = ({
               ref={inputsRef}
               role="group"
               aria-labelledby={groupLabelId}
+              data-is-disabled={disabled || undefined}
+              onMouseDownCapture={disabled ? (event) => event.preventDefault() : undefined}
             >
               <span id={startInputLabelId} className={styles["visually-hidden"]}>
                 Date de début
@@ -482,6 +505,8 @@ const DateRangePicker = ({
                   openButtonAriaLabel="Ouvrir le sélecteur de date de début"
                   isError={isError}
                   readonly={readonly}
+                  placeholder={placeholder}
+                  isCompact={isCompact}
                 />
               </div>
               <Icon className={styles["date-range-picker-separator"]} name="arrow-double-right" size={20} />
@@ -525,6 +550,8 @@ const DateRangePicker = ({
                   openButtonAriaLabel="Ouvrir le sélecteur de date de fin"
                   isError={isError}
                   readonly={readonly}
+                  placeholder={placeholder}
+                  isCompact={isCompact}
                 />
               </div>
             </div>

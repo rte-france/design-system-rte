@@ -79,6 +79,8 @@ export const Default: Story = {
     width: DATERANGEPICKER_DEFAULT_WIDTH,
     required: false,
     showLabelRequirement: false,
+    isCompact: false,
+    placeholder: "Choisir une date",
   },
 
   render: buildRender(defaultRange),
@@ -129,6 +131,37 @@ export const Disabled: Story = {
     disabled: true,
   },
   render: buildRender(defaultRange),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText("Date sélectionnée: aucune")).toBeInTheDocument();
+  },
+};
+
+export const ClearsRangeOnDisable: Story = {
+  args: Default.args,
+  tags: ["!autodocs"],
+  render: function Render(args) {
+    const [disabled, setDisabled] = useState(false);
+    const [value, setValue] = useState<DateRangeValue>(defaultRange);
+    return (
+      <>
+        <button onClick={() => setDisabled(!disabled)}>Basculer la désactivation</button>
+        <DateRangePicker {...args} disabled={disabled} value={value} onChange={setValue} />
+      </>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const toggle = canvas.getByRole("button", { name: "Basculer la désactivation" });
+    const fields = getRangeInputs(canvasElement);
+    await expect(fields[0]).not.toHaveValue("");
+    await userEvent.click(toggle);
+    await expect(fields[0]).toBeDisabled();
+    await userEvent.click(toggle);
+    for (const field of fields) {
+      await expect(field).toBeEnabled();
+      await expect(field).toHaveValue("");
+    }
+  },
 };
 
 export const Error: Story = {
@@ -156,6 +189,8 @@ export const EmptyValue: Story = {
 
   play: async ({ canvasElement }) => {
     const [startInput, endInput] = getRangeInputs(canvasElement);
+    await expect(startInput).toHaveAttribute("placeholder", "Choisir une date");
+    await expect(endInput).toHaveAttribute("placeholder", "Choisir une date");
     expect(startInput).toBeInTheDocument();
     expect(endInput).toBeInTheDocument();
 

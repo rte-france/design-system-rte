@@ -273,10 +273,7 @@
                         border-color: var(--border-primary);
                     }
 
-                    &:focus-within:not(.error),
-                    &:focus:not(.error),
-                    &:active:not(.error),
-                    &.highlighted:not(.error) {
+                    &:not(.input-field--disabled, .error):is(:focus-within, :focus, :active, .highlighted) {
                         outline: none;
                         border-color: var(--border-brand-default);
                         box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
@@ -289,10 +286,7 @@
                         box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
                             inset 0 0 0 1px var(--border-danger);
 
-                        &:focus-within,
-                        &:focus,
-                        &:active,
-                        &.highlighted {
+                        &:not(.input-field--disabled):is(:focus-within, :focus, :active, .highlighted) {
                             outline: none;
                             border-color: var(--border-danger);
                             box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),

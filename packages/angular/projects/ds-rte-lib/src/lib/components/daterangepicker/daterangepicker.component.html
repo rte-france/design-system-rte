@@ -25,6 +25,8 @@
       rteDropdownTrigger
       role="group"
       [attr.aria-labelledby]="groupAriaLabelledby()"
+      [attr.data-disabled]="isDisabled() || null"
+      (mousedown)="isDisabled() && $event.preventDefault()"
       (focusin)="onInputsGroupFocusIn($event)"
       (focusout)="onInputsGroupFocusOut($event)"
     >
@@ -38,6 +40,9 @@
         [ariaRequired]="required()"
         [locale]="locale()"
         [value]="textValueStart()"
+        [placeholder]="placeholder()"
+        [compactSpacing]="isCompact()"
+        [hideValueWhenDisabled]="true"
         [error]="isError()"
         [disabled]="isDisabled()"
         [readOnly]="readOnly()"
@@ -60,6 +65,9 @@
         [ariaRequired]="required()"
         [locale]="locale()"
         [value]="textValueEnd()"
+        [placeholder]="placeholder()"
+        [compactSpacing]="isCompact()"
+        [hideValueWhenDisabled]="true"
         [error]="isError()"
         [disabled]="isDisabled()"
         [readOnly]="readOnly()"
