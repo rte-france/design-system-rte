@@ -40,9 +40,9 @@ Le composant `rte-daterangepicker` (`DaterangepickerComponent`) constitue l'API 
 | `showAssistiveIcon`       | `boolean`                                                | `false`           | Affiche une icône à côté du texte d'aide.                                                                                                   |
 | `fieldAriaLabelledby`     | `string`                                                 | `""`              | `aria-labelledby` personnalisé pour le groupe de champs. Si vide, utilise l'id du libellé lorsque `hasLabel` est `true`.                    |
 | disabled                  | boolean                                                  | false             | Désactive les deux champs et efface la plage sélectionnée. Propage `null` au formulaire et via `valueChange` si une plage était renseignée. |
-| endPlaceholder            | string                                                   | "jj / mm / aaaa"  |                                                                                                                                             |
 | isCompact                 | boolean                                                  | false             | Réduit la hauteur des deux champs.                                                                                                          |
-| startPlaceholder          | string                                                   | "jj / mm / aaaa"  |                                                                                                                                             |
+| showResetIcon             | boolean                                                  | false             | Autorise l'affichage des boutons de réinitialisation de la période.                                                                         |
+| placeholder               | string                                                   | "jj / mm / aaaa"  | Texte indicatif commun aux deux champs vides et modifiables, avant la prise de focus.                                                       |
 | `readOnly`                | `boolean`                                                | `false`           | Empêche la modification des champs segmentés et l'ouverture du calendrier.                                                                  |
 | `error`                   | `boolean`                                                | `false`           | Applique le style d'erreur aux champs.                                                                                                      |
 | `errorMessage`            | `string`                                                 | `""`              | Message d'erreur affiché comme texte d'aide lorsque `error` est `true`. Il est prioritaire sur `assistiveTextLabel`.                        |
@@ -97,11 +97,13 @@ Désactivez la saisie et l'interaction avec le calendrier avec `disabled`.
 
 #### Placeholder
 
-Utilisez `startPlaceholder` et `endPlaceholder` pour personnaliser le texte affiché dans les champs vides et modifiables avant la prise de focus.
+Utilisez `placeholder` pour personnaliser le texte affiché dans les deux champs vides et modifiables avant la prise de focus.
 
 ```html
-<rte-daterangepicker id="date-range-picker" startPlaceholder="Date de début" endPlaceholder="Date de fin" />
+<rte-daterangepicker id="date-range-picker" placeholder="Choisir une date" />
 ```
+
+Le bouton de réinitialisation de l'un ou l'autre champ efface toute la période en une seule action. Utilisez `[showResetIcon]="false"` pour masquer les deux boutons.
 
 #### Error
 

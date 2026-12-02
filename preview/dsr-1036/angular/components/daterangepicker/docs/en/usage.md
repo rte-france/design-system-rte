@@ -39,10 +39,10 @@ Disable typing and calendar interaction with `disabled`.
 
 #### Placeholders
 
-Use `startPlaceholder` and `endPlaceholder` to customize the text shown in each empty, editable field before it receives focus.
+Use `placeholder` to customize the text shown in both empty, editable fields before they receive focus.
 
 ```html
-<rte-daterangepicker id="date-range-picker" startPlaceholder="Date de début" endPlaceholder="Date de fin" />
+<rte-daterangepicker id="date-range-picker" placeholder="Choisir une date" />
 ```
 
 #### Error

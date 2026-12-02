@@ -21,6 +21,7 @@ interface DateRangeInputProps extends Omit<BaseInputPickerProps, "value" | "onCh
     isError?: boolean;
     readonly?: boolean;
     isCompact?: boolean;
+    onClickReset?: () => void;
 }
-declare const DateRangeInput: ({ id, pickerInputRef, isFocused, onKeyDown, onMouseDown, onMouseUp, onFocus, onBlur, ariaLabelledBy, ariaDescribedBy, openButtonAriaLabel, value, onChange, activeSegment, moveToNextSegment, moveToPreviousSegment, onOpenPicker, disabled, dateState, internalValue, increaseActiveSegmentValue, decreaseActiveSegmentValue, resetActiveSegmentValue, updateDateSegment, displayValue, isError, readonly, placeholder, isCompact, }: DateRangeInputProps) => import("react").JSX.Element;
+declare const DateRangeInput: ({ id, pickerInputRef, isFocused, onKeyDown, onMouseDown, onMouseUp, onFocus, onBlur, ariaLabelledBy, ariaDescribedBy, openButtonAriaLabel, value, onChange, activeSegment, moveToNextSegment, moveToPreviousSegment, onOpenPicker, disabled, dateState, internalValue, increaseActiveSegmentValue, decreaseActiveSegmentValue, resetActiveSegmentValue, updateDateSegment, displayValue, isError, readonly, placeholder, isCompact, onClickReset, showResetIcon, }: DateRangeInputProps) => import("react").JSX.Element;
 export default DateRangeInput;

@@ -110,8 +110,8 @@ const typeRangeFieldDigits = async (field: HTMLElement, digits: string): Promise
       [locale]="locale()"
       [width]="width()"
       [isCompact]="isCompact()"
-      [startPlaceholder]="startPlaceholder()"
-      [endPlaceholder]="endPlaceholder()"
+      [showResetIcon]="showResetIcon()"
+      [placeholder]="placeholder()"
       [minDate]="minDate()"
       [maxDate]="maxDate()"
       [disabledDates]="disabledDates()"
@@ -141,8 +141,8 @@ class DaterangepickerStoryHostComponent {
   readonly locale = input("fr-FR");
   readonly width = input(DATERANGEPICKER_DEFAULT_WIDTH);
   readonly isCompact = input(false);
-  readonly startPlaceholder = input("jj / mm / aaaa");
-  readonly endPlaceholder = input("jj / mm / aaaa");
+  readonly showResetIcon = input(true);
+  readonly placeholder = input("jj / mm / aaaa");
   readonly minDate = input<Date | undefined>(undefined);
   readonly maxDate = input<Date | undefined>(undefined);
   readonly disabledDates = input<readonly Date[]>([]);
@@ -198,8 +198,8 @@ const storyBindings = `
     [locale]="locale"
     [width]="width"
     [isCompact]="isCompact"
-    [startPlaceholder]="startPlaceholder"
-    [endPlaceholder]="endPlaceholder"
+    [showResetIcon]="showResetIcon"
+    [placeholder]="placeholder"
     [minDate]="minDate"
     [maxDate]="maxDate"
     [disabledDates]="disabledDates"
@@ -246,8 +246,8 @@ const meta: Meta<DaterangepickerStoryHostComponent> = {
     hasActions: true,
     width: DATERANGEPICKER_DEFAULT_WIDTH,
     isCompact: false,
-    startPlaceholder: "jj / mm / aaaa",
-    endPlaceholder: "jj / mm / aaaa",
+    showResetIcon: true,
+    placeholder: "jj / mm / aaaa",
   },
 };
 
@@ -256,6 +256,27 @@ type Story = StoryObj<DaterangepickerStoryHostComponent>;
 
 export const Default: Story = {
   render: buildRender(defaultRange),
+};
+
+export const ResetDates: Story = {
+  render: buildRender(defaultRange),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const end = canvas.getByRole("button", { name: "Réinitialiser la période depuis la date de fin" });
+    end.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByText("Date sélectionnée: Choisir une date - Choisir une date")).toBeInTheDocument();
+  },
+};
+
+export const WithoutResetIcon: Story = {
+  args: { showResetIcon: false },
+  render: buildRender(defaultRange),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole("button", { name: /Réinitialiser la période/i })).not.toBeInTheDocument();
+    await expect(canvas.getAllByRole("button", { name: /Ouvrir le sélecteur/i })).toHaveLength(2);
+  },
 };
 
 export const MinWidth: Story = {
@@ -303,15 +324,15 @@ export const ClearsRangeOnDisable: Story = {
 
 export const CompactWithPlaceholders: Story = {
   render: buildRender([null, null]),
-  args: { isCompact: true, startPlaceholder: "Date de début", endPlaceholder: "Date de fin" },
+  args: { isCompact: true, placeholder: "Choisir une date" },
   play: async ({ canvasElement }) => {
     const picker = getPicker(canvasElement);
     const start = within(getRangeField(picker, 0)).getByRole("group");
     const end = within(getRangeField(picker, 1)).getByRole("group");
-    await expect(start).toHaveTextContent("Date de début");
-    await expect(end).toHaveTextContent("Date de fin");
+    await expect(start).toHaveTextContent("Choisir une date");
+    await expect(end).toHaveTextContent("Choisir une date");
     await typeRangeFieldDigits(getRangeField(picker, 0), "15062026");
-    await expect(start).not.toHaveTextContent("Date de début");
+    await expect(start).not.toHaveTextContent("Choisir une date");
   },
 };
 

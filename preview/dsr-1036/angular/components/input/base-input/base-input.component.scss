@@ -23,6 +23,7 @@
 
             .input {
                 .input-bar {
+
                     input.input-field,
                     .input-field--projected:not(:has([data-increment-position])) {
                         height: 24px;
@@ -137,6 +138,7 @@
                 flex: 1;
 
                 &.with-left-icon {
+
                     input.input-field,
                     .input-field--projected:not(:has([data-increment-position])) {
                         padding-left: $positive-spacing-400;
@@ -144,9 +146,10 @@
                 }
 
                 &.with-right-icon {
+
                     input.input-field,
                     .input-field--projected:not(:has([data-increment-position])) {
-                        padding-right: $positive-spacing-400;
+                        padding-right: 36px;
                     }
                 }
 
@@ -158,7 +161,7 @@
 
                 .right-icon {
                     position: absolute;
-                    right: $positive-spacing-100;
+                    right: 9px;
                     color: var(--content-secondary);
 
                     ::ng-deep button.rte-icon-button:focus-visible {
@@ -173,6 +176,15 @@
                         justify-content: center;
                         align-items: center;
                         margin-right: -2px;
+                    }
+
+                    ::ng-deep button.rte-icon-button {
+                        rte-icon {
+                            .rte-icon-container {
+
+                                color: var(--content-tertiary);
+                            }
+                        }
                     }
                 }
 
@@ -278,6 +290,16 @@
                         border-color: var(--border-brand-default);
                         box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
                             inset 0 0 0 1px var(--border-brand-default);
+
+                        ~.right-icon {
+                            ::ng-deep button.rte-icon-button {
+                                rte-icon {
+                                    .rte-icon-container {
+                                        color: var(--content-brand-default);
+                                    }
+                                }
+                            }
+                        }
                     }
 
                     &.error {

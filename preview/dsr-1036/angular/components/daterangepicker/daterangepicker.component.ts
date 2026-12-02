@@ -85,8 +85,8 @@ export class DaterangepickerComponent implements ControlValueAccessor, AfterView
 
   readonly width = input<string>(DATERANGEPICKER_DEFAULT_WIDTH);
   readonly isCompact = input(false);
-  readonly startPlaceholder = input("jj / mm / aaaa");
-  readonly endPlaceholder = input("jj / mm / aaaa");
+  readonly showResetIcon = input<boolean>(false);
+  readonly placeholder = input("jj / mm / aaaa");
 
   readonly hasAssistiveText = input<boolean>(false);
   readonly assistiveTextLabel = input<string>("");
@@ -437,6 +437,16 @@ export class DaterangepickerComponent implements ControlValueAccessor, AfterView
 
   onEndInputValueChange(value: string): void {
     this.applyBoundTextInputChange("end", value);
+  }
+
+  resetRange(): void {
+    if (this.isDisabled() || this.readOnly()) return;
+
+    const emptyRange: DateRangeBound = [null, null];
+    this.writeValue(emptyRange);
+    this.hasPendingChanges.set(false);
+    this.onChange(emptyRange);
+    this.valueChange.emit(emptyRange);
   }
 
   private applyBoundTextInputChange(bound: DateRangeInputTarget, rawValue: string): void {
