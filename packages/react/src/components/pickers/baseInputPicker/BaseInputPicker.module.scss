@@ -10,7 +10,7 @@ $width: 176px;
   min-height: $height;
   max-height: $height;
   min-width: $width;
-  padding: $positive-spacing_050 $positive-spacing_100;
+  padding: $positive-spacing_050 ($positive-spacing_100 - $width-xs);
   justify-content: space-between;
   align-items: center;
   align-self: stretch;
@@ -23,7 +23,7 @@ $width: 176px;
   &[data-is-compact="true"] {
     min-height: $compact-height;
     max-height: $compact-height;
-    padding: 0 $positive-spacing_100;
+    padding: 0 ($positive-spacing_100 - $width-xs);
   }
 
 

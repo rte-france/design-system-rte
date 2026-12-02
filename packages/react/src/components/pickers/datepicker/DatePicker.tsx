@@ -72,6 +72,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
       todayText = "Aujourd'hui",
       isCompact = false,
       placeholder = DATEPICKER_DEFAULT_PLACEHOLDER,
+      showResetIcon = false,
     }: DatepickerProps,
     ref,
   ) => {
@@ -361,6 +362,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
               required={required}
               isCompact={isCompact}
               onClickReset={handleOnClickReset}
+              showResetIcon={showResetIcon}
             />
           }
           position="bottom"

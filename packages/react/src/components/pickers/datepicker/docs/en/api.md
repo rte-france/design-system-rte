@@ -22,6 +22,7 @@ The `DatePicker` component is the public API. Control the selected date through 
 | onValidate | () => void | - | Called when the user clicks Confirm in the calendar. |
 | placeholder | string | "jj / mm / aaaa" | Text shown while the field is empty, including on focus. Hidden when disabled or read-only. Does not change the input date format. |
 | readonly | boolean | false | Prevents editing the value and opening the calendar. |
+| showResetIcon | boolean | false | Shows a reset button in the populated, editable field. It clears the date and calls `onChange(null)`. |
 | required | boolean | false | Marks the field as required on the label. |
 | showAssistiveIcon | boolean | false | Shows an icon alongside assistive text. |
 | showLabelRequirement | boolean | false | Shows the required indicator on the label when `required` is `true`. |

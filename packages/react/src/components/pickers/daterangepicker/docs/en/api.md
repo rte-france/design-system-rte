@@ -26,6 +26,7 @@ The `DateRangePicker` component is the public API. Its props configure the start
 | required | boolean | false | Marks the field as required in the label. |
 | showAssistiveIcon | boolean | false | Shows an icon next to the assistive text. |
 | showLabelRequirement | boolean | false | Shows the required indicator next to the label when `required` is `true`. |
+| showResetIcon | boolean | false | Shows a reset button in each populated, editable field. The start field's button clears the entire range. The end field's button clears only the end date. |
 | todayText | string | "Aujourd'hui" | Label of the button shown when `hasTodayButton` is `true`. |
 | value | [Date \| null, Date \| null] \| null | - | Controlled range value as a tuple `[start, end]`. |
 | width | string | "490px" | CSS width of the picker container. |

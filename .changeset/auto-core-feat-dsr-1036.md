@@ -4,4 +4,5 @@
   
   ## Changes
 
-- (Date Range Picker) add compact + handle disabled + add placeholder
+- (Daterange Picker) add reset functionality
+- (Daterange Picker) add compact + handle disabled + add placeholder
