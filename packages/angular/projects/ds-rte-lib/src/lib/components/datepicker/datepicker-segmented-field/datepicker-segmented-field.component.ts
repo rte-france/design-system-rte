@@ -55,6 +55,7 @@ export class DatepickerSegmentedFieldComponent {
   readonly ariaLabelledby = input<string | null>(null);
   readonly ariaRequired = input<boolean>(false);
   readonly hasLabel = input<boolean>(true);
+  readonly showResetIcon = input<boolean>(true);
   readonly hasAssistiveText = input<boolean>(false);
   readonly width = input<string>("100%");
   readonly describedBy = input<string | null>(null);
@@ -85,7 +86,9 @@ export class DatepickerSegmentedFieldComponent {
   readonly showPlaceholder = computed(
     () => !!this.placeholder() && !this.disabled() && !this.readOnly() && this.isEmpty(),
   );
-  readonly showResetButton = computed(() => !this.isEmpty() && !this.disabled() && !this.readOnly());
+  readonly showResetButton = computed(
+    () => this.showResetIcon() && !this.isEmpty() && !this.disabled() && !this.readOnly(),
+  );
 
   readonly controlRef = viewChild<ElementRef<HTMLElement>>("controlRef");
   private readonly daySegmentRef = viewChild<ElementRef<HTMLElement>>("daySegment");
@@ -200,7 +203,7 @@ export class DatepickerSegmentedFieldComponent {
 
   onResetClick(event: MouseEvent | KeyboardEvent): void {
     event.stopPropagation();
-    if (this.disabled() || this.readOnly()) {
+    if (!this.showResetButton()) {
       return;
     }
     this.segmentedState.set(createEmptySegmentedDateFieldState());

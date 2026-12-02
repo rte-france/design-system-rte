@@ -184,7 +184,7 @@ export const Compact: Story = {
 };
 
 export const Placeholder: Story = {
-  args: { ...Default.args, placeholder: "Choisir une date" },
+  args: { ...Default.args, placeholder: "Choisir une date", showResetIcon: true },
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -700,7 +700,7 @@ export const WithMinMax: Story = {
       expect(calendarButton).toHaveFocus();
     });
 
-    canvas.getByRole("textbox").focus();
+    await userEvent.tab({ shift: true });
     await userEvent.keyboard(TESTING_BACKSPACE_KEY);
     await userEvent.keyboard(TESTING_ARROW_LEFT_KEY);
     await userEvent.keyboard(TESTING_BACKSPACE_KEY);

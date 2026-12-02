@@ -38,7 +38,7 @@
     [attr.aria-describedby]="describedBy() ?? assistiveTextId()"
     [attr.aria-description]="ariaDescriptionForSegmentedGroup()"
     [attr.aria-activedescendant]="ariaActiveDescendantForSegmentedGroup()"
-    [attr.tabindex]="disabled() ? null : 0"
+    [attr.tabindex]="disabled() ? -1 : 0"
     [attr.aria-disabled]="disabled() ? true : null"
     (keydown)="onControlKeydown($event)"
     (click)="onSegmentedControlClick()"

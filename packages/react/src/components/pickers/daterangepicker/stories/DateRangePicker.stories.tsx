@@ -82,6 +82,7 @@ export const Default: Story = {
     todayText: "Aujourd'hui",
     isCompact: false,
     placeholder: "Choisir une date",
+    showResetIcon: false,
   },
 
   render: buildRender(defaultRange),
@@ -115,6 +116,33 @@ export const ControlledPropUpdate: Story = {
         <DateRangePicker {...args} value={date} onChange={setDate} />
       </>
     );
+  },
+};
+
+export const ResetDates: Story = {
+  args: {
+    ...Default.args,
+    showResetIcon: true,
+  },
+  render: buildRender(defaultRange),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const [startInput, endInput] = getRangeInputs(canvasElement);
+    const getResetButtons = () => canvas.getAllByRole("button", { name: "Réinitialiser la valeur" });
+    const startValue = normalizedDateInputValue(startInput as HTMLInputElement);
+
+    await userEvent.click(getResetButtons()[1]);
+    await waitFor(() => expect(normalizedDateInputValue(endInput as HTMLInputElement)).toBe(""));
+    expect(normalizedDateInputValue(startInput as HTMLInputElement)).toBe(startValue);
+    expect(
+      canvas.getByText(`Date sélectionnée: ${formatDate(defaultRange?.[0] ?? null)} - Choisir une date fin`),
+    ).toBeVisible();
+    expect(getResetButtons()).toHaveLength(1);
+
+    await userEvent.click(getResetButtons()[0]);
+    await waitFor(() => expect(normalizedDateInputValue(startInput as HTMLInputElement)).toBe(""));
+    expect(canvas.getByText("Date sélectionnée: Choisir une date début - Choisir une date fin")).toBeVisible();
+    expect(canvas.queryByRole("button", { name: "Réinitialiser la valeur" })).not.toBeInTheDocument();
   },
 };
 

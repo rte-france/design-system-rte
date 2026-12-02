@@ -23,4 +23,5 @@ export interface InputProps<TValue = string> extends BaseInputProps<TValue> {
   label: string;
   labelPosition?: "top" | "side";
   required?: boolean;
+  showResetIcon?: boolean;
 }

@@ -58,6 +58,7 @@ const DateRangePicker = ({
   todayText = "Aujourd'hui",
   isCompact = false,
   placeholder = "jj / mm / aaaa",
+  showResetIcon = false,
 }: DateRangePickerProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -377,6 +378,20 @@ const DateRangePicker = ({
     updateFullDateEnd(nextRange[1]);
   };
 
+  const handleOnClickReset = (input: DateRangeInputType) => {
+    const [startDate] = internalRangeRef.current;
+    const nextRange: [Date | null, Date | null] = input === START_INPUT ? [null, null] : [startDate, null];
+    internalRangeRef.current = nextRange;
+    setInternalRange(nextRange);
+    onChangeRef.current?.(nextRange);
+    setHasPendingChanges(false);
+    setSelectionMode(input);
+    updateDisplayedDateStart(nextRange[0]);
+    updateDisplayedDateEnd(nextRange[1]);
+    updateFullDateStart(nextRange[0]);
+    updateFullDateEnd(nextRange[1]);
+  };
+
   useEffect(() => {
     internalRangeRef.current = internalRange;
   }, [internalRange]);
@@ -509,6 +524,8 @@ const DateRangePicker = ({
                   readonly={readonly}
                   placeholder={placeholder}
                   isCompact={isCompact}
+                  onClickReset={() => handleOnClickReset(START_INPUT)}
+                  showResetIcon={showResetIcon}
                 />
               </div>
               <Icon className={styles["date-range-picker-separator"]} name="arrow-double-right" size={20} />
@@ -554,6 +571,8 @@ const DateRangePicker = ({
                   readonly={readonly}
                   placeholder={placeholder}
                   isCompact={isCompact}
+                  onClickReset={() => handleOnClickReset(END_INPUT)}
+                  showResetIcon={showResetIcon}
                 />
               </div>
             </div>

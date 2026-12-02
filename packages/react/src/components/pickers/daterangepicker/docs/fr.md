@@ -46,6 +46,7 @@ Le composant `DateRangePicker` constitue l'API publique. Ses props configurent l
 | `disabledDates` | `Date[]` | — | Dates individuelles non sélectionnables. |
 | `disabled` | `boolean` | `false` | Désactive les deux champs et les boutons d'ouverture du calendrier. Si une plage était renseignée, l'efface et appelle `onChange(null)`. |
 | isCompact | boolean | false | Réduit la hauteur des deux champs. |
+| showResetIcon | boolean | false | Affiche un bouton de réinitialisation dans chaque champ renseigné et modifiable. Celui du champ de début efface toute la période. Celui du champ de fin n'efface que la date de fin. |
 | placeholder | string | "jj / mm / aaaa" | Texte indicatif commun aux deux champs vides et modifiables. |
 | `readonly` | `boolean` | `false` | Empêche la modification des champs segmentés et l'ouverture du calendrier. |
 | `isError` | `boolean` | `false` | Applique le style d'erreur aux champs. |
@@ -137,7 +138,19 @@ Mettez à jour ou effacez la plage depuis le composant parent en modifiant la pr
 />
 ```
 
-Désactivez la saisie et l'interaction avec le calendrier avec `disabled`.
+`disabled` bloque la saisie et l'ouverture du calendrier, et efface la plage sélectionnée. En mode contrôlé, affectez `null` à `value` en réponse à `onChange(null)` pour que les anciennes dates ne reviennent pas à la réactivation.
+
+#### Texte indicatif
+
+Utilisez `placeholder` pour personnaliser le texte affiché dans les deux champs vides et modifiables.
+
+```tsx
+<DateRangePicker id="date-range-picker" label="Période" placeholder="Choisir une date" />
+```
+
+#### Réinitialisation de la période
+
+Activez `showResetIcon` pour afficher un bouton de réinitialisation dans chaque champ renseigné et modifiable. Le bouton du champ de début efface les deux dates, appelle `onChange([null, null])` et reprend la sélection sur la date de début. Celui du champ de fin efface uniquement la date de fin, appelle `onChange([dateDébut, null])` et reprend la sélection sur ce champ. Les boutons restent masqués en lecture seule ou lorsque le composant est désactivé.
 
 #### Error
 

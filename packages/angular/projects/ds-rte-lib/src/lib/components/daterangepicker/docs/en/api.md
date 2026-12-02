@@ -28,6 +28,7 @@ The calendar includes a button that selects today's date. It is disabled when to
 | required | boolean | false | Marks the field as required in the label. |
 | showAssistiveIcon | boolean | false | Shows an icon next to the assistive text. |
 | showLabelRequirement | boolean | false | Shows the required indicator next to the label when `required` is `true`. |
+| showResetIcon | boolean | false | Enables reset buttons. The start field's button clears the entire range. The end field's button clears only the end date. |
 | todayText | string | "Aujourd'hui" | Label of the button shown when `hasTodayButton` is `true`. |
 | valueChange | OutputEmitterRef\<[Date \| null, Date \| null] \| null\> | - | Emits range updates from the segmented fields. For calendar selections, emits on confirmation with `hasActions` or as soon as the range changes without actions. |
 | width | string | "490px" | CSS width of the picker container. |

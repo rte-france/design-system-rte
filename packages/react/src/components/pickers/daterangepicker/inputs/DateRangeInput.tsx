@@ -34,7 +34,6 @@ interface DateRangeInputProps extends Omit<BaseInputPickerProps, "value" | "onCh
   displayValue: string;
   isError?: boolean;
   readonly?: boolean;
-  isCompact?: boolean;
 }
 
 const numberRegex = /^\d*$/;
@@ -73,12 +72,16 @@ const DateRangeInput = ({
   readonly,
   placeholder,
   isCompact,
+  onClickReset,
+  showResetIcon,
 }: DateRangeInputProps) => {
   const activeModifiedSegmentRef = useRef<DateSegmentEnum | null>(null);
   const onChangeRef = useRef(onChange);
   const lastEmittedValueRef = useRef<Date | null>(value ?? null);
 
   const localDisplayValue = useMemo(() => displayValue, [displayValue]);
+  const isEmpty = isDateStateEmpty(dateState) && !/\d/.test(localDisplayValue);
+  const shouldDisplayPlaceholder = !!placeholder && !disabled && !readonly && isEmpty;
 
   const setCurrentModifiedSegment = (segment: DateSegmentEnum | null) => {
     activeModifiedSegmentRef.current = segment;
@@ -220,7 +223,7 @@ const DateRangeInput = ({
       onMouseUp={onMouseUp}
       onFocus={onFocus}
       onBlur={onBlur}
-      value={localDisplayValue}
+      value={isEmpty || disabled ? "" : localDisplayValue}
       icon="calendar-month"
       onOpenPicker={onOpenPicker}
       fixedWidth={false}
@@ -231,8 +234,10 @@ const DateRangeInput = ({
       disabled={disabled}
       isError={isError}
       readOnly={readonly}
-      placeholder={placeholder}
+      placeholder={shouldDisplayPlaceholder ? placeholder : undefined}
       isCompact={isCompact}
+      onClickReset={onClickReset}
+      showResetIcon={showResetIcon}
     />
   );
 };
