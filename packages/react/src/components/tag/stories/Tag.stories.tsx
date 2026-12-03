@@ -3,8 +3,11 @@ import { Meta, StoryObj } from "@storybook/react";
 import { expect } from "@storybook/test";
 
 import { acceptLogError } from "../../../../.storybook/testing/testing.utils";
+import type { RegularIconIdKey, TogglableIconIdKey } from "../../icon/Icon";
 import { RegularIcons, TogglableIcons } from "../../icon/IconMap";
 import Tag from "../Tag";
+
+import { tagThemingDecorativeRows, tagThemingStatusColumns } from "./tag-theming.constants";
 
 const RegularIconIds = Object.keys(RegularIcons);
 const TogglableIconIds = Object.keys(TogglableIcons);
@@ -146,6 +149,58 @@ export const Compact: Story = {
   render: (args) => (
     <div style={{ display: "flex", gap: 8 }}>
       <Tag {...args} />
+    </div>
+  ),
+};
+
+export const Theming: Story = {
+  args: {
+    ...Default.args,
+  },
+  tags: ["!autodocs"],
+  parameters: {
+    layout: "fullscreen",
+    docs: {
+      description: {
+        story:
+          "Aligné sur la planche Figma « Examples ». Utilisez le sélecteur de thème et de mode Storybook : les tags héritent du `data-theme` et `data-mode` du document.",
+      },
+    },
+  },
+  render: () => (
+    <div className="tag-theming">
+      <section className="tag-theming__status" aria-label="Status tags">
+        {tagThemingStatusColumns.map((column) => (
+          <div key={column.key} className="tag-theming__status-column">
+            {column.examples.map((example) => (
+              <Tag
+                key={`${column.key}-${example.label}`}
+                tagType="status"
+                status={example.status}
+                label={example.label}
+                compactSpacing={example.compactSpacing}
+              />
+            ))}
+          </div>
+        ))}
+      </section>
+      {tagThemingDecorativeRows.map((row, rowIndex) => (
+        <section
+          key={`decorative-row-${rowIndex}`}
+          className="tag-theming__decorative"
+          aria-label={`Decorative tags row ${rowIndex + 1}`}
+        >
+          {row.map((example) => (
+            <Tag
+              key={`${rowIndex}-${example.label}-${example.color}`}
+              tagType="decorative"
+              color={example.color}
+              label={example.label}
+              iconName={example.iconName as RegularIconIdKey | TogglableIconIdKey}
+            />
+          ))}
+        </section>
+      ))}
     </div>
   ),
 };

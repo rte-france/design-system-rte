@@ -33,6 +33,10 @@
             color: var(--content-primary-inverse);
         }
 
+        &[data-status="warning"] {
+            color: var(--content-static);
+        }
+
         $status-colors: (
             success: --background-success-default,
             information: --background-info-default,
@@ -48,6 +52,7 @@
 }
 
 &[data-tag-type="decorative"] {
+    color: var(--content-decorative);
 
     $decorative-colors: (
         brand: --background-brand-default,
