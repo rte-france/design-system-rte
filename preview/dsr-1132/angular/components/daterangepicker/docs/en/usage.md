@@ -34,9 +34,9 @@ When `hasActions` is `true`, calendar changes stay pending until the user clicks
 
 #### Select today's date
 
-The calendar shows a button labeled “Aujourd'hui” by default. Use `todayText` on `rte-daterangepicker` to change the label. The button selects today's date just like clicking that day in the calendar. With `hasActions`, the selection stays pending until the user clicks Confirm.
+Set `[hasTodayButton]="true"` to show the “Aujourd'hui” button. Use `todayText` on `rte-daterangepicker` to change the label. The button selects today's date just like clicking that day in the calendar. With `hasActions`, the selection stays pending until the user clicks Confirm.
 
-The button is disabled if today is before `minDate`, after `maxDate`, or listed in `disabledDates`. Set `[hasTodayButton]="false"` to hide it.
+The button is disabled if today is before `minDate`, after `maxDate`, or listed in `disabledDates`.
 
 #### Disabled
 

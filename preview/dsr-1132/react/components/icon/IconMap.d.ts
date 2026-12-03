@@ -43,6 +43,7 @@ export declare const RegularIcons: {
     block: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     bluetooth: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     "bluetooth-off": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
+    "cell-merge": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     "chart-bar": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     "chart-bar-stacked": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     check: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
@@ -56,8 +57,10 @@ export declare const RegularIcons: {
     close: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     company: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     compare: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
+    controller: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     "copy-all": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     "crisis-alert": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
+    customize: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     cut: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     download: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     "download-done": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
@@ -122,6 +125,7 @@ export declare const RegularIcons: {
     "support-agent": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     "swap-horiz": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     "swap-vert": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
+    sync: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     thermostat: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     timeline: ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
     "trending-down": ({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element;
@@ -154,6 +158,7 @@ export declare const TogglableIcons: {
     article: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "assignment-complete": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     assignment: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
+    auto: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "battery-alert": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "battery-charging-full": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "bolt-alt-circle": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
@@ -169,6 +174,8 @@ export declare const TogglableIcons: {
     "calendar-today": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     call: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     cancel: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
+    "card-add": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
+    card: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     category: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "chart-add": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "chart-area": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
@@ -233,9 +240,11 @@ export declare const TogglableIcons: {
     "folder-open": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "folder-shared": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     forum: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
+    gauge: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "group-add": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     group: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     groups: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
+    hand: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     handshake: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     headphones: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     heart: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
@@ -274,6 +283,7 @@ export declare const TogglableIcons: {
     "mic-off": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "mode-dark": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "mode-light": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
+    "notification-active": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "notification-add": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     notification: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "notification-important": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
@@ -306,7 +316,9 @@ export declare const TogglableIcons: {
     "sticky-note": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "stop-circle": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     stop: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
+    store: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     subtitles: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
+    task: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "text-snippet": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     "trash-restore": (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];
     unarchive: (({ width, height, fill, ...props }: import('./Icon').IconProps) => import("react").JSX.Element)[];

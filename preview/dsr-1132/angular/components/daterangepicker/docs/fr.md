@@ -48,7 +48,7 @@ Le composant `rte-daterangepicker` (`DaterangepickerComponent`) constitue l'API 
 | `disabledDates`           | `readonly Date[]`                                        | `[]`              | Dates individuelles non sélectionnables.                                                                                                                            |
 | `locale`                  | `string`                                                 | `"fr-FR"`         | Locale utilisée pour le formatage des dates dans les champs segmentés.                                                                                              |
 | `hasActions`              | `boolean`                                                | `true`            | Si `true`, le calendrier affiche les boutons Confirmer et Annuler ; la plage n'est validée qu'à la confirmation.                                                    |
-| `hasTodayButton`          | `boolean`                                                | `true`            | Affiche le bouton de sélection de la date du jour dans le calendrier.                                                                                               |
+| `hasTodayButton`          | `boolean`                                                | `false`           | Affiche le bouton de sélection de la date du jour dans le calendrier.                                                                                               |
 | `todayText`               | `string`                                                 | `"Aujourd'hui"`   | Libellé du bouton affiché lorsque `hasTodayButton` vaut `true`.                                                                                                     |
 | `valueChange`             | `OutputEmitterRef<[Date \| null, Date \| null] \| null>` | —                 | Émet les changements issus des champs de saisie. Dans le calendrier, émet à la confirmation avec `hasActions` ou dès que la plage change sans les boutons d'action. |
 | `openedChange`            | `OutputEmitterRef<boolean>`                              | —                 | Émet l'état d'ouverture initial du calendrier puis ses changements.                                                                                                 |
@@ -88,9 +88,9 @@ Lorsque `hasActions` est `true`, les modifications du calendrier restent en atte
 
 #### Sélectionner la date du jour
 
-Le calendrier affiche par défaut le bouton « Aujourd'hui ». Utilisez `todayText` sur `rte-daterangepicker` pour modifier son libellé. Le bouton sélectionne la date du jour comme un clic sur une cellule du calendrier. Avec `hasActions`, la sélection reste en attente jusqu'au clic sur Confirmer.
+Utilisez `[hasTodayButton]="true"` pour afficher le bouton « Aujourd'hui » et `todayText` sur `rte-daterangepicker` pour modifier son libellé. Le bouton sélectionne la date du jour comme un clic sur une cellule du calendrier. Avec `hasActions`, la sélection reste en attente jusqu'au clic sur Confirmer.
 
-Le bouton est désactivé si la date du jour est antérieure à `minDate`, postérieure à `maxDate` ou figure dans `disabledDates`. Utilisez `[hasTodayButton]="false"` pour le masquer.
+Le bouton est désactivé si la date du jour est antérieure à `minDate`, postérieure à `maxDate` ou figure dans `disabledDates`.
 
 #### Disabled
 

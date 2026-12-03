@@ -76,7 +76,7 @@ export class DaterangepickerMenuComponent {
   readonly initialActiveDate = input<Date | null>(null);
   readonly hasActions = input(true);
 
-  readonly hasTodayButton = input(true);
+  readonly hasTodayButton = input(false);
   readonly todayText = input<string>("Aujourd'hui");
 
   readonly navigateViewFromHeaderControls = output<Date>();

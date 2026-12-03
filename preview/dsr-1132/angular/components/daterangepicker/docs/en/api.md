@@ -14,7 +14,7 @@ The calendar includes a button that selects today's date. It is disabled when to
 | hasActions | boolean | true | Shows Confirm and Cancel buttons. Selections made in the calendar, including with the “Aujourd'hui” button, remain pending until confirmation. |
 | hasAssistiveText | boolean | false | Enables assistive text below the field. |
 | hasLabel | boolean | true | Shows or hides the label block. |
-| hasTodayButton | boolean | true | Shows the button that selects today's date in the calendar. |
+| hasTodayButton | boolean | false | Shows the button that selects today's date in the calendar. |
 | id | string | - | Required unique identifier for the field group and its sub-elements. |
 | labelPosition | "top" \| "side" | "top" | Declared input. It does not change label placement in the current implementation. |
 | labelText | string | "Label" | Visible label displayed above the inputs. |
