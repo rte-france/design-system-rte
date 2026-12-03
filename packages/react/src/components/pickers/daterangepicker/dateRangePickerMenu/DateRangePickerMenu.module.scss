@@ -68,6 +68,17 @@
   }
 }
 
+.rte-datepicker-dropdown-content {
+  display: flex;
+  flex-direction: column;
+  gap: $positive-spacing_075;
+}
+
+.today-button-wrapper {
+  display: flex;
+  align-self: center;
+}
+
 .rte-datepicker-weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));

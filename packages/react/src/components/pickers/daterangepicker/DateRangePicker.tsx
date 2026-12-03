@@ -54,6 +54,8 @@ const DateRangePicker = ({
   isError = false,
   readonly = false,
   width = DATERANGEPICKER_DEFAULT_WIDTH,
+  hasTodayButton = false,
+  todayText = "Aujourd'hui",
 }: DateRangePickerProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -543,6 +545,8 @@ const DateRangePicker = ({
             hasAction={hasAction}
             selectionMode={selectionMode}
             setInitialValue={(date) => setInitialValue(date)}
+            hasTodayButton={hasTodayButton}
+            todayText={todayText}
           />
         </Dropdown>
       </div>

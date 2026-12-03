@@ -49,6 +49,7 @@ import styles from "./DateRangePickerMenu.module.scss";
 
 interface DateRangePickerMenuProps {
   isOpen: boolean;
+  todayText: string;
   currentValue: [Date | null, Date | null] | null;
   hasAction?: boolean;
   onValidate?: () => void;
@@ -59,6 +60,7 @@ interface DateRangePickerMenuProps {
   onChange?: (date: Date | null) => void;
   selectionMode?: "start" | "end";
   setInitialValue?: (date: [Date | null, Date | null]) => void;
+  hasTodayButton?: boolean;
 }
 
 const DateRangePickerMenu = ({
@@ -73,6 +75,8 @@ const DateRangePickerMenu = ({
   onChange,
   selectionMode = "start",
   setInitialValue,
+  hasTodayButton,
+  todayText,
 }: DateRangePickerMenuProps) => {
   const [calendarType, setCalendarType] = useState<DateSegmentEnum>(DateSegmentEnum.DAY);
   const datePickerMenuRef = useRef<HTMLDivElement>(null);
@@ -99,6 +103,8 @@ const DateRangePickerMenu = ({
 
   const [hasPendingRange, setHasPendingRange] = useState<boolean>(false);
   const [activeDate, setActiveDate] = useState<Date>(startDate ? (startDate ?? viewDate) : viewDate);
+
+  const isTodayButtonDisabled = isDateDisabled({ date: new Date(), minDate, maxDate, disabledDates });
 
   const pickerConstraints: DatepickerDisabledConstraints = useMemo(
     () => ({
@@ -356,6 +362,13 @@ const DateRangePickerMenu = ({
     moveActiveYearByArrowKey(event.key);
   };
 
+  const handleTodayButtonClick = () => {
+    const today = new Date();
+    handleOnClickDayCell(today);
+    setCalendarType(DateSegmentEnum.DAY);
+    queueFocusActiveDayCell({ skipIfFocusLeftMenu: true });
+  };
+
   const isEventTargetDayGridCell = (target: EventTarget | null): boolean => {
     if (!(target instanceof HTMLElement)) {
       return false;
@@ -600,9 +613,14 @@ const DateRangePickerMenu = ({
     return false;
   };
 
-  const queueFocusActiveDayCell = (): void => {
+  const queueFocusActiveDayCell = ({ skipIfFocusLeftMenu = false } = {}): void => {
     waitForNextFrame(() => {
       const root = datePickerMenuRef.current;
+      const focusedElement = document.activeElement;
+      // Selecting today can complete the range and close the menu, which hands focus back to the input
+      if (skipIfFocusLeftMenu && focusedElement !== document.body && !root?.contains(focusedElement)) {
+        return;
+      }
       const button = root?.querySelector(
         '.rte-datepicker-day-grid .day-cell[data-datepicker-active="true"]:not([disabled])',
       ) as HTMLElement | null;
@@ -760,259 +778,275 @@ const DateRangePickerMenu = ({
       aria-label="Choisir une date"
       onKeyDown={handleOnKeyDown}
     >
-      <div className={styles["rte-datepicker-dropdown-header"]}>
-        <div className={styles["nav-left"]}>
-          {calendarType === DateSegmentEnum.DAY ? (
-            <>
-              <IconButton
-                name="arrow-double-left"
-                appearance="neutral"
-                hierarchy="transparent"
-                size="s"
-                aria-label="Année précédente"
-                tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
-                data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevYear}
-                onClick={() => handleNavigateDay("prevYear")}
-              />
+      <div className={styles["rte-datepicker-dropdown-content"]}>
+        <div className={styles["rte-datepicker-dropdown-header"]}>
+          <div className={styles["nav-left"]}>
+            {calendarType === DateSegmentEnum.DAY ? (
+              <>
+                <IconButton
+                  name="arrow-double-left"
+                  appearance="neutral"
+                  hierarchy="transparent"
+                  size="s"
+                  aria-label="Année précédente"
+                  tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
+                  data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevYear}
+                  onClick={() => handleNavigateDay("prevYear")}
+                />
+                <IconButton
+                  name="arrow-chevron-left"
+                  appearance="neutral"
+                  hierarchy="transparent"
+                  size="s"
+                  aria-label="Mois précédent"
+                  tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
+                  data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevMonth}
+                  onClick={() => handleNavigateDay("prevMonth")}
+                />
+              </>
+            ) : calendarType === DateSegmentEnum.MONTH ? (
               <IconButton
                 name="arrow-chevron-left"
                 appearance="neutral"
                 hierarchy="transparent"
                 size="s"
-                aria-label="Mois précédent"
+                aria-label="Année précédente"
                 tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
-                data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevMonth}
-                onClick={() => handleNavigateDay("prevMonth")}
+                data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevCompact}
+                onClick={() => handleNavigateCompact("previous", "month")}
               />
-            </>
-          ) : calendarType === DateSegmentEnum.MONTH ? (
-            <IconButton
-              name="arrow-chevron-left"
-              appearance="neutral"
-              hierarchy="transparent"
-              size="s"
-              aria-label="Année précédente"
-              tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
-              data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevCompact}
-              onClick={() => handleNavigateCompact("previous", "month")}
-            />
+            ) : (
+              <IconButton
+                name="arrow-chevron-left"
+                appearance="neutral"
+                hierarchy="transparent"
+                size="s"
+                aria-label="Décennie précédente"
+                tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
+                data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevCompact}
+                onClick={() => handleNavigateCompact("previous", "year")}
+              />
+            )}
+          </div>
+          {calendarType === DateSegmentEnum.YEAR ? (
+            <span className={concatClassNames(styles["month-label"], "month-label-static")}>{headerTitle}</span>
           ) : (
-            <IconButton
-              name="arrow-chevron-left"
-              appearance="neutral"
-              hierarchy="transparent"
-              size="s"
-              aria-label="Décennie précédente"
+            <button
+              className={styles["month-label"]}
+              onClick={handleOnClickHeaderLabel}
+              aria-label={`Changer de vue, ${headerTitle} , appuyer pour voir les ${calendarType === DateSegmentEnum.DAY ? "mois" : "années"}`}
               tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
-              data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevCompact}
-              onClick={() => handleNavigateCompact("previous", "year")}
-            />
+              data-datepicker-tab={DATEPICKER_TAB_DATA.monthLabel}
+            >
+              {headerTitle}
+            </button>
           )}
-        </div>
-
-        {calendarType === DateSegmentEnum.YEAR ? (
-          <span className={concatClassNames(styles["month-label"], "month-label-static")}>{headerTitle}</span>
-        ) : (
-          <button
-            className={styles["month-label"]}
-            onClick={handleOnClickHeaderLabel}
-            aria-label={`Changer de vue, ${headerTitle} , appuyer pour voir les ${calendarType === DateSegmentEnum.DAY ? "mois" : "années"}`}
-            tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
-            data-datepicker-tab={DATEPICKER_TAB_DATA.monthLabel}
-          >
-            {headerTitle}
-          </button>
-        )}
-
-        <div className={styles["nav-right"]}>
-          {calendarType === DateSegmentEnum.DAY ? (
-            <>
+          <div className={styles["nav-right"]}>
+            {calendarType === DateSegmentEnum.DAY ? (
+              <>
+                <IconButton
+                  name="arrow-chevron-right"
+                  appearance="neutral"
+                  hierarchy="transparent"
+                  size="s"
+                  aria-label="Mois suivant"
+                  tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
+                  data-datepicker-tab={DATEPICKER_TAB_DATA.navNextMonth}
+                  onClick={() => handleNavigateDay("nextMonth")}
+                />
+                <IconButton
+                  name="arrow-double-right"
+                  appearance="neutral"
+                  hierarchy="transparent"
+                  size="s"
+                  aria-label="Année suivante"
+                  tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
+                  data-datepicker-tab={DATEPICKER_TAB_DATA.navNextYear}
+                  onClick={() => handleNavigateDay("nextYear")}
+                />
+              </>
+            ) : calendarType === DateSegmentEnum.MONTH ? (
               <IconButton
                 name="arrow-chevron-right"
                 appearance="neutral"
                 hierarchy="transparent"
                 size="s"
-                aria-label="Mois suivant"
+                aria-label="Année suivante"
                 tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
-                data-datepicker-tab={DATEPICKER_TAB_DATA.navNextMonth}
-                onClick={() => handleNavigateDay("nextMonth")}
+                data-datepicker-tab={DATEPICKER_TAB_DATA.navNextCompact}
+                onClick={() => handleNavigateCompact("next", "month")}
               />
+            ) : (
               <IconButton
-                name="arrow-double-right"
+                name="arrow-chevron-right"
                 appearance="neutral"
                 hierarchy="transparent"
                 size="s"
-                aria-label="Année suivante"
+                aria-label="Décennie suivante"
                 tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
-                data-datepicker-tab={DATEPICKER_TAB_DATA.navNextYear}
-                onClick={() => handleNavigateDay("nextYear")}
+                data-datepicker-tab={DATEPICKER_TAB_DATA.navNextCompact}
+                onClick={() => handleNavigateCompact("next", "year")}
               />
-            </>
-          ) : calendarType === DateSegmentEnum.MONTH ? (
-            <IconButton
-              name="arrow-chevron-right"
-              appearance="neutral"
-              hierarchy="transparent"
-              size="s"
-              aria-label="Année suivante"
-              tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
-              data-datepicker-tab={DATEPICKER_TAB_DATA.navNextCompact}
-              onClick={() => handleNavigateCompact("next", "month")}
-            />
-          ) : (
-            <IconButton
-              name="arrow-chevron-right"
-              appearance="neutral"
-              hierarchy="transparent"
-              size="s"
-              aria-label="Décennie suivante"
-              tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
-              data-datepicker-tab={DATEPICKER_TAB_DATA.navNextCompact}
-              onClick={() => handleNavigateCompact("next", "year")}
-            />
-          )}
-        </div>
-      </div>
-      {calendarType === DateSegmentEnum.DAY ? (
-        <>
-          <div className={styles["rte-datepicker-weekdays"]} aria-hidden="true">
-            {getWeekdayShortLabels().map((weekdayLabel, index) => (
-              <div key={index} className={styles["weekday"]}>
-                {weekdayLabel}
-              </div>
-            ))}
+            )}
           </div>
-
-          <Divider appearance="brand" />
-
-          <div
-            className={concatClassNames(styles["rte-datepicker-day-grid"], "rte-datepicker-day-grid")}
-            role="grid"
-            aria-label="Calendrier"
-          >
-            <div className={styles["rte-datepicker-day-grid__range-links"]} aria-hidden="true">
-              {dayCells.map((cell, index) => (
-                <div
-                  key={cell.date.toISOString()}
-                  className={styles["day-cell-range-links"]}
-                  data-cell-type={cell.cellType}
-                  data-in-range={isDateInRange(cell.date) || undefined}
-                  data-in-preview={isDateInPreviewRange(cell.date) || undefined}
-                  data-first-in-preview={isDateFirstInPreviewRange(cell.date) || undefined}
-                  data-last-in-preview={isDateLastInPreviewRange(cell.date) || undefined}
-                  data-first-in-range={isDateFirstInRange(cell.date) || undefined}
-                  data-last-in-range={isDateLastInRange(cell.date) || undefined}
-                  data-day-hovered={hoveredDate?.toDateString() === cell.date.toDateString() || undefined}
-                >
-                  {index % 7 === 0 && (
-                    <div className={styles["rte-date-rangepicker-link"]} data-position="start-line" />
-                  )}
-                  <div className={styles["rte-date-rangepicker-link"]} data-position="start-cell" />
-                  <div className={styles["rte-date-rangepicker-link"]} data-position="end-cell" />
-                  {index % 7 === 6 && <div className={styles["rte-date-rangepicker-link"]} data-position="end-line" />}
+        </div>
+        {hasTodayButton && (
+          <div className={styles["today-button-wrapper"]}>
+            <Button
+              appearance="brand"
+              hierarchy="transparent"
+              label={todayText}
+              size="s"
+              tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
+              data-datepicker-tab={DATEPICKER_TAB_DATA.today}
+              disabled={isTodayButtonDisabled}
+              onClick={handleTodayButtonClick}
+            />
+          </div>
+        )}
+        {calendarType === DateSegmentEnum.DAY ? (
+          <>
+            <div className={styles["rte-datepicker-weekdays"]} aria-hidden="true">
+              {getWeekdayShortLabels().map((weekdayLabel, index) => (
+                <div key={index} className={styles["weekday"]}>
+                  {weekdayLabel}
                 </div>
               ))}
             </div>
-            <div className={styles["rte-datepicker-day-grid__cells"]}>
-              {dayCells.map((cell, index) => (
+
+            <Divider appearance="brand" />
+
+            <div
+              className={concatClassNames(styles["rte-datepicker-day-grid"], "rte-datepicker-day-grid")}
+              role="grid"
+              aria-label="Calendrier"
+            >
+              <div className={styles["rte-datepicker-day-grid__range-links"]} aria-hidden="true">
+                {dayCells.map((cell, index) => (
+                  <div
+                    key={cell.date.toISOString()}
+                    className={styles["day-cell-range-links"]}
+                    data-cell-type={cell.cellType}
+                    data-in-range={isDateInRange(cell.date) || undefined}
+                    data-in-preview={isDateInPreviewRange(cell.date) || undefined}
+                    data-first-in-preview={isDateFirstInPreviewRange(cell.date) || undefined}
+                    data-last-in-preview={isDateLastInPreviewRange(cell.date) || undefined}
+                    data-first-in-range={isDateFirstInRange(cell.date) || undefined}
+                    data-last-in-range={isDateLastInRange(cell.date) || undefined}
+                    data-day-hovered={hoveredDate?.toDateString() === cell.date.toDateString() || undefined}
+                  >
+                    {index % 7 === 0 && (
+                      <div className={styles["rte-date-rangepicker-link"]} data-position="start-line" />
+                    )}
+                    <div className={styles["rte-date-rangepicker-link"]} data-position="start-cell" />
+                    <div className={styles["rte-date-rangepicker-link"]} data-position="end-cell" />
+                    {index % 7 === 6 && (
+                      <div className={styles["rte-date-rangepicker-link"]} data-position="end-line" />
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className={styles["rte-datepicker-day-grid__cells"]}>
+                {dayCells.map((cell, index) => (
+                  <button
+                    type="button"
+                    key={cell.date.toISOString()}
+                    className={concatClassNames(styles["day-cell"], "day-cell")}
+                    role="gridcell"
+                    onMouseEnter={() => handleOnMouseEnterDayCell(cell.date)}
+                    onMouseLeave={() => handleOnMouseLeaveDayCell()}
+                    onClick={() => handleOnClickDayCell(cell.date)}
+                    aria-selected={cell.cellType === "selected" || undefined}
+                    tabIndex={tabIndexForDayCell(cell.date, activeDate)}
+                    disabled={cell.isDisabled}
+                    data-cell-type={cell.cellType}
+                    data-datepicker-active={activeDate?.toDateString() === cell.date.toDateString() || undefined}
+                    data-index={index}
+                    data-in-range={isDateInRange(cell.date) || undefined}
+                    data-in-preview={isDateInPreviewRange(cell.date) || undefined}
+                    data-first-in-preview={isDateFirstInPreviewRange(cell.date) || undefined}
+                    data-last-in-preview={isDateLastInPreviewRange(cell.date) || undefined}
+                    data-first-in-range={isDateFirstInRange(cell.date) || undefined}
+                    data-last-in-range={isDateLastInRange(cell.date) || undefined}
+                  >
+                    <span className={styles["day-cell__surface"]} aria-hidden="true" />
+                    <span className={styles["day-cell__label"]}>{cell.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </>
+        ) : calendarType === DateSegmentEnum.MONTH ? (
+          <>
+            <Divider appearance="brand" />
+            <p className={styles["rte-datepicker-view-instruction"]} id="rte-datepicker-month-instruction">
+              Sélectionner un mois
+            </p>
+            <div
+              className={concatClassNames(styles["rte-datepicker-month-grid"], "rte-datepicker-month-grid")}
+              role="grid"
+              aria-label="Mois"
+            >
+              {monthCells.map((cell) => (
                 <button
                   type="button"
-                  key={cell.date.toISOString()}
-                  className={concatClassNames(styles["day-cell"], "day-cell")}
+                  key={cell.monthIndex}
+                  className={concatClassNames(styles["month-cell"], "month-cell")}
                   role="gridcell"
-                  onMouseEnter={() => handleOnMouseEnterDayCell(cell.date)}
-                  onMouseLeave={() => handleOnMouseLeaveDayCell()}
-                  onClick={() => handleOnClickDayCell(cell.date)}
-                  aria-selected={cell.cellType === "selected" || undefined}
-                  tabIndex={tabIndexForDayCell(cell.date, activeDate)}
+                  aria-selected={cell.isSelected}
+                  tabIndex={tabIndexForMonthCell(cell.monthIndex)}
+                  data-cell-month-index={cell.monthIndex}
+                  data-active-date-month={viewDate.getMonth()}
+                  data-active-date-year={activeDate.getFullYear()}
+                  data-active-view-year={viewDate.getFullYear()}
+                  data-datepicker-active={
+                    cell.monthIndex === activeDate.getMonth() && viewDate.getFullYear() === activeDate.getFullYear()
+                      ? true
+                      : undefined
+                  }
+                  data-current={cell.isCurrent}
                   disabled={cell.isDisabled}
-                  data-cell-type={cell.cellType}
-                  data-datepicker-active={activeDate?.toDateString() === cell.date.toDateString() || undefined}
-                  data-index={index}
-                  data-in-range={isDateInRange(cell.date) || undefined}
-                  data-in-preview={isDateInPreviewRange(cell.date) || undefined}
-                  data-first-in-preview={isDateFirstInPreviewRange(cell.date) || undefined}
-                  data-last-in-preview={isDateLastInPreviewRange(cell.date) || undefined}
-                  data-first-in-range={isDateFirstInRange(cell.date) || undefined}
-                  data-last-in-range={isDateLastInRange(cell.date) || undefined}
+                  data-selected={cell.isSelected}
+                  onClick={() => handleOnClickMonthCell(cell.monthIndex)}
                 >
-                  <span className={styles["day-cell__surface"]} aria-hidden="true" />
-                  <span className={styles["day-cell__label"]}>{cell.label}</span>
+                  <span className={styles["month-cell__label"]}>{cell.label}</span>
                 </button>
               ))}
             </div>
-          </div>
-        </>
-      ) : calendarType === DateSegmentEnum.MONTH ? (
-        <>
-          <Divider appearance="brand" />
-          <p className={styles["rte-datepicker-view-instruction"]} id="rte-datepicker-month-instruction">
-            Sélectionner un mois
-          </p>
-          <div
-            className={concatClassNames(styles["rte-datepicker-month-grid"], "rte-datepicker-month-grid")}
-            role="grid"
-            aria-label="Mois"
-          >
-            {monthCells.map((cell) => (
-              <button
-                type="button"
-                key={cell.monthIndex}
-                className={concatClassNames(styles["month-cell"], "month-cell")}
-                role="gridcell"
-                aria-selected={cell.isSelected}
-                tabIndex={tabIndexForMonthCell(cell.monthIndex)}
-                data-cell-month-index={cell.monthIndex}
-                data-active-date-month={viewDate.getMonth()}
-                data-active-date-year={activeDate.getFullYear()}
-                data-active-view-year={viewDate.getFullYear()}
-                data-datepicker-active={
-                  cell.monthIndex === activeDate.getMonth() && viewDate.getFullYear() === activeDate.getFullYear()
-                    ? true
-                    : undefined
-                }
-                data-current={cell.isCurrent}
-                disabled={cell.isDisabled}
-                data-selected={cell.isSelected}
-                onClick={() => handleOnClickMonthCell(cell.monthIndex)}
-              >
-                <span className={styles["month-cell__label"]}>{cell.label}</span>
-              </button>
-            ))}
-          </div>
-        </>
-      ) : (
-        <>
-          <Divider appearance="brand" />
-          <p className={styles["rte-datepicker-view-instruction"]} id="rte-datepicker-year-instruction">
-            Sélectionner une année
-          </p>
+          </>
+        ) : (
+          <>
+            <Divider appearance="brand" />
+            <p className={styles["rte-datepicker-view-instruction"]} id="rte-datepicker-year-instruction">
+              Sélectionner une année
+            </p>
 
-          <div
-            className={concatClassNames(styles["rte-datepicker-year-grid"], "rte-datepicker-year-grid")}
-            role="grid"
-            aria-label="Années"
-          >
-            {yearCells.map((cell) => (
-              <button
-                type="button"
-                key={cell.year}
-                className={concatClassNames(styles["year-cell"], "year-cell")}
-                role="gridcell"
-                data-datepicker-active={activeDate?.getFullYear() === cell.year || null}
-                data-current={cell.isCurrent}
-                tabIndex={tabIndexForYearCell(cell.year)}
-                data-selected={cell.isSelected}
-                aria-selected={cell.isSelected}
-                disabled={cell.isDisabled}
-                onClick={() => handleOnClickYearCell(cell.year)}
-              >
-                {cell.label}
-              </button>
-            ))}
-          </div>
-        </>
-      )}
+            <div
+              className={concatClassNames(styles["rte-datepicker-year-grid"], "rte-datepicker-year-grid")}
+              role="grid"
+              aria-label="Années"
+            >
+              {yearCells.map((cell) => (
+                <button
+                  type="button"
+                  key={cell.year}
+                  className={concatClassNames(styles["year-cell"], "year-cell")}
+                  role="gridcell"
+                  data-datepicker-active={activeDate?.getFullYear() === cell.year || null}
+                  data-current={cell.isCurrent}
+                  tabIndex={tabIndexForYearCell(cell.year)}
+                  data-selected={cell.isSelected}
+                  aria-selected={cell.isSelected}
+                  disabled={cell.isDisabled}
+                  onClick={() => handleOnClickYearCell(cell.year)}
+                >
+                  {cell.label}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
       {hasAction && (
         <div className={styles["rte-datepicker-dropdown-actions"]}>
           <Button

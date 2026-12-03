@@ -35,9 +35,11 @@ Le composant `DateRangePicker` constitue l'API publique. Ses props configurent l
 | `showLabelRequirement` | `boolean` | `false` | Affiche l'indicateur de champ requis à côté du libellé lorsque `required` est `true`. |
 | `value` | `[Date \| null, Date \| null] \| null` | — | Valeur contrôlée de la plage sous forme de tuple `[début, fin]`. |
 | `defaultValue` | `[Date \| null, Date \| null] \| null` | — | Plage initiale en mode non contrôlé. |
-| `onChange` | `(value: [Date \| null, Date \| null] \| null) => void` | — | Appelé lorsque la plage change (saisie ou sélection dans le calendrier). |
-| `hasAction` | `boolean` | `false` | Si `true`, le calendrier affiche les boutons Confirmer et Annuler ; la plage n'est validée qu'à la confirmation. |
-| `onValidate` | `() => void` | — | Appelé lorsque l'utilisateur confirme la sélection (`hasAction` doit être `true`). |
+| `onChange` | `(value: [Date \| null, Date \| null] \| null) => void` | — | Appelé lors d'un changement par saisie ou sélection dans le calendrier, y compris avant confirmation. Également appelé lorsque l'annulation restaure la plage précédente. |
+| `hasAction` | `boolean` | `false` | Affiche les boutons Confirmer et Annuler. `onChange` signale aussi les changements avant confirmation. |
+| `hasTodayButton` | `boolean` | `false` | Affiche le bouton qui sélectionne la date du jour dans le calendrier. |
+| `todayText` | `string` | `"Aujourd'hui"` | Libellé du bouton affiché lorsque `hasTodayButton` vaut `true`. |
+| `onValidate` | `() => void` | — | Appelé à la confirmation avec `hasAction` ou lorsqu'une sélection dans le calendrier complète la plage sans boutons d'action. |
 | `onCancel` | `() => void` | — | Appelé lorsque l'utilisateur annule une sélection en attente (`hasAction` doit être `true`). |
 | `minDate` | `Date` | — | Date sélectionnable la plus ancienne (inclusive). |
 | `maxDate` | `Date` | — | Date sélectionnable la plus récente (inclusive). |
@@ -81,6 +83,12 @@ function PeriodField() {
 ```
 
 Lorsque `hasAction` est `true`, les modifications du calendrier restent en attente jusqu'au clic sur Confirmer. Annuler, un clic à l'extérieur ou la perte de focus sur les champs restaure la dernière plage validée et appelle `onCancel` le cas échéant.
+
+#### Sélectionner la date du jour
+
+Utilisez `hasTodayButton={true}` pour afficher le bouton « Aujourd'hui » et `todayText` pour modifier son libellé. Le bouton sélectionne la date du jour comme un clic sur une cellule du calendrier. Il ne valide pas à lui seul une plage lorsque `hasAction` vaut `true`.
+
+Le bouton est désactivé si la date du jour est hors des bornes `minDate` et `maxDate` ou figure dans `disabledDates`.
 
 #### Uncontrolled default value
 
