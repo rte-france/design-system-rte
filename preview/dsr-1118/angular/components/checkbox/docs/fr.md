@@ -107,7 +107,3 @@ L'état indéterminé est contrôlé programmatiquement via l'input `indetermina
 ### Mode lecture seule
 
 En mode lecture seule, les interactions clic et touche Espace ne modifient pas l'état coché. L'input natif reçoit également `pointer-events: none`, seule la case reçoit le focus — pas le libellé, la description ni le message d'erreur.
-
-### État contrôlé
-
-Liez `checked` et écoutez `(checkedChange)` pour synchroniser l'état parent. Le composant reflète l'input `checked` via un signal interne ; mettez à jour la propriété liée dans le parent lors du traitement de `checkedChange`.
