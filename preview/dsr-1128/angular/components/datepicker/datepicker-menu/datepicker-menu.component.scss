@@ -84,6 +84,10 @@
   }
 }
 
+.today-button-wrapper {
+  display: flex;
+  align-self: center;
+}
 
 .rte-datepicker-weekdays {
   display: grid;

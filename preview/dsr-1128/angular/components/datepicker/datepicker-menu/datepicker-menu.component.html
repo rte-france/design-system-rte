@@ -122,14 +122,13 @@
   </div>
 
   @if (hasTodayButton()) {
-    <div style="margin: auto">
+    <div class="today-button-wrapper">
       <button
         type="button"
         rteButton
         rteButtonAppearance="brand"
         rteButtonHierarchy="transparent"
         rteButtonSize="s"
-        class="today-button"
         [attr.tabindex]="tabIndexForKeyboardOrder()"
         [attr.data-datepicker-tab]="datepickerTabData.today"
         [disabled]="isTodayButtonDisabled()"

@@ -199,19 +199,35 @@ export const TodayButton: Story = {
 
     await userEvent.click(menu.getByRole("button", { name: "Mois précédent" }));
     await userEvent.click(menu.getByRole("button", { name: /afficher les mois/i }));
-    await waitFor(() => expect(menu.getByRole("grid", { name: "Mois" })).toBeInTheDocument());
     await waitFor(() => expect(overlay.querySelector(".month-cell[data-datepicker-active='true']")).toHaveFocus());
-    const cancel = menu.getByRole("button", { name: "Annuler" });
-    cancel.focus();
-    await userEvent.tab();
-    expect(menu.getByRole("button", { name: "Confirmer" })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(menu.getByRole("button", { name: "Année suivante" })).toHaveFocus();
+
+    await userEvent.click(menu.getByRole("button", { name: /afficher les années/i }));
+    await waitFor(() => expect(overlay.querySelector(".year-cell[data-datepicker-active='true']")).toHaveFocus());
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(menu.getByRole("button", { name: "Décennie suivante" })).toHaveFocus();
     await userEvent.tab();
     expect(todayButton).toHaveFocus();
+
+    const expectTodayFocused = () =>
+      waitFor(() => expect(menu.getByRole("gridcell", { current: "date", selected: true })).toHaveFocus());
+
     await userEvent.keyboard("{Enter}");
-    await waitFor(() => {
-      expect(menu.getByRole("grid", { name: "Calendrier" })).toBeInTheDocument();
-      expect(menu.getByRole("gridcell", { current: "date", selected: true })).toBeInTheDocument();
-    });
+    await expectTodayFocused();
+
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.keyboard(" ");
+    await expectTodayFocused();
+
+    await userEvent.click(todayButton);
+    await expectTodayFocused();
+
     await userEvent.click(menu.getByRole("button", { name: "Confirmer" }));
     await waitFor(() => expect(normalizedSegmentedDateText(canvasElement)).toContain(formatDate(new Date())));
   },

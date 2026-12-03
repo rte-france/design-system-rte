@@ -291,14 +291,15 @@ export class DatepickerMenuComponent {
 
   onTodayClick(): void {
     const today = new Date();
-    const isDisabled = isDateDisabled({
-      date: today,
-      minDate: this.minDate(),
-      maxDate: this.maxDate(),
-      disabledDates: this.disabledDates(),
-    });
-    this.onClickDay(today, isDisabled);
+    if (this.isDayDisabledInCalendar(today)) {
+      return;
+    }
+
+    this.onClickDay(today, false);
     this.setCalendarType("day");
+    if (this.hasActions()) {
+      this.queueFocusActiveDayCell();
+    }
   }
 
   setActiveDate(date: Date): void {
