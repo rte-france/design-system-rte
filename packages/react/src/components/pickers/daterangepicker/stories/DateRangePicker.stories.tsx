@@ -79,6 +79,7 @@ export const Default: Story = {
     width: DATERANGEPICKER_DEFAULT_WIDTH,
     required: false,
     showLabelRequirement: false,
+    todayText: "Aujourd'hui",
   },
 
   render: buildRender(defaultRange),
@@ -192,6 +193,7 @@ export const WithAction: Story = {
     const dropdown = await getDropdown();
     const datePickerDialog = dropdown.querySelector("[role='dialog']");
     expect(datePickerDialog).toBeInTheDocument();
+    expect(within(dropdown).queryByRole("button", { name: "Aujourd'hui" })).not.toBeInTheDocument();
 
     const dayButtons = dropdown.querySelectorAll(".day-cell:not([disabled])");
     expect(dayButtons.length).toBeGreaterThan(1);
@@ -203,6 +205,81 @@ export const WithAction: Story = {
     await waitFor(() => {
       expect(datePickerDialog).not.toBeInTheDocument();
     });
+  },
+};
+
+export const TodayButton: Story = {
+  tags: ["!autodocs"],
+  args: { ...Default.args, value: null, hasTodayButton: true, todayText: "Date du jour" },
+  render: buildRender([null, null]),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getAllByRole("button", { name: /Ouvrir le sélecteur de date de début/i })[0]);
+
+    const dropdown = await getDropdown();
+    const menu = within(dropdown);
+    const todayButton = menu.getByRole("button", { name: "Date du jour" });
+    expect(todayButton).toBeEnabled();
+
+    await userEvent.click(menu.getByRole("button", { name: "Mois précédent" }));
+    await userEvent.click(menu.getByRole("button", { name: /appuyer pour voir les mois/i }));
+    await waitFor(() => expect(dropdown.querySelector(".month-cell[data-datepicker-active='true']")).toHaveFocus());
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(menu.getByRole("button", { name: "Année suivante" })).toHaveFocus();
+
+    await userEvent.click(menu.getByRole("button", { name: /appuyer pour voir les années/i }));
+    await waitFor(() => expect(dropdown.querySelector(".year-cell[data-datepicker-active='true']")).toHaveFocus());
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(menu.getByRole("button", { name: "Décennie suivante" })).toHaveFocus();
+    await userEvent.tab();
+    expect(todayButton).toHaveFocus();
+
+    const expectTodayCellFocused = () =>
+      waitFor(() => {
+        const activeCell = dropdown.querySelector(".day-cell[data-datepicker-active='true']");
+        expect(activeCell).toHaveFocus();
+        expect(activeCell).toHaveAttribute("aria-selected", "true");
+        expect(activeCell).toHaveTextContent(String(new Date().getDate()));
+      });
+
+    await userEvent.keyboard("{Enter}");
+    await expectTodayCellFocused();
+
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.keyboard(" ");
+    await expectTodayCellFocused();
+
+    await userEvent.click(menu.getByRole("button", { name: "Mois précédent" }));
+    await userEvent.click(todayButton);
+    await expectTodayCellFocused();
+  },
+};
+
+export const TodayButtonDisabled: Story = {
+  tags: ["!autodocs"],
+  args: { ...Default.args, value: null, hasTodayButton: true, disabledDates: [new Date()] },
+  render: buildRender([
+    new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1),
+    new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1),
+  ]),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getAllByRole("button", { name: /Ouvrir le sélecteur de date de début/i })[0]);
+
+    const dropdown = await getDropdown();
+    expect(within(dropdown).getByRole("button", { name: "Aujourd'hui" })).toBeDisabled();
+
+    const activeCell = dropdown.querySelector<HTMLElement>(".day-cell[data-datepicker-active='true']:not([disabled])");
+    await waitFor(() => expect(activeCell).toHaveFocus());
+    await userEvent.tab({ shift: true });
+    expect(within(dropdown).getByRole("button", { name: "Année suivante" })).toHaveFocus();
+    await userEvent.tab();
+    expect(activeCell).toHaveFocus();
   },
 };
 
