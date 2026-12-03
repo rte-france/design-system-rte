@@ -32,6 +32,12 @@ Do not use internal selectors such as `rte-daterangepicker-menu` or `rte-datepic
 
 When `hasActions` is `true`, calendar changes stay pending until the user clicks Confirm. Cancel, clicking outside, or blurring the inputs reverts to the last committed range.
 
+#### Select today's date
+
+Set `[hasTodayButton]="true"` to show the “Aujourd'hui” button. Use `todayText` on `rte-daterangepicker` to change the label. The button selects today's date just like clicking that day in the calendar. With `hasActions`, the selection stays pending until the user clicks Confirm.
+
+The button is disabled if today is before `minDate`, after `maxDate`, or listed in `disabledDates`.
+
 #### Disabled
 
 ```html

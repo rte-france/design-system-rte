@@ -87,6 +87,8 @@
           [hasActions]="hasActions()"
           [focusSessionId]="menuFocusSessionId()"
           [initialActiveDate]="menuInitialActiveDate()"
+          [hasTodayButton]="hasTodayButton()"
+          [todayText]="todayText()"
           (dismiss)="onDismiss()"
           (dateSelected)="onMenuDateSelected($event)"
           (navigateViewFromHeaderControls)="onMenuNavigateViewFromHeaderControls($event)"

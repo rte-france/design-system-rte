@@ -101,6 +101,8 @@ export class DaterangepickerComponent implements ControlValueAccessor, AfterView
   readonly disabledDates = input<readonly Date[]>([]);
   readonly locale = input<string>(DATEPICKER_DEFAULT_LOCALE);
   readonly hasActions = input(true);
+  readonly todayText = input<string>("Aujourd'hui");
+  readonly hasTodayButton = input<boolean>(false);
 
   readonly valueChange = output<DateRangePickerValue>();
   readonly openedChange = output<boolean>();

@@ -275,6 +275,7 @@ export const WithAction: Story = {
     const dropdown = await openDaterangepickerOverlay(canvasElement);
     const dialog = dropdown.querySelector("[role='dialog']");
     expect(dialog).toBeInTheDocument();
+    expect(within(dropdown).queryByRole("button", { name: "Aujourd'hui" })).not.toBeInTheDocument();
 
     const dayButtons = dropdown.querySelectorAll(".day-cell:not([disabled])");
     expect(dayButtons.length).toBeGreaterThan(1);

@@ -27,4 +27,6 @@ export interface DateRangePickerProps extends InputProps<DateRangePickerValue> {
   maxDate?: Date;
   disabledDates?: Date[];
   width?: string;
+  hasTodayButton?: boolean;
+  todayText?: string;
 }

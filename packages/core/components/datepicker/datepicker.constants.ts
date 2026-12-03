@@ -22,6 +22,7 @@ export const DATEPICKER_TAB_DATA = {
   navNextYear: "nav-next-year",
   navPrevCompact: "nav-prev-compact",
   navNextCompact: "nav-next-compact",
+  today: "today",
 } as const;
 
 export type DatepickerTabDataKey = keyof typeof DATEPICKER_TAB_DATA;
@@ -40,6 +41,7 @@ export const DATEPICKER_MENU_REST_TAB_KEYS_DAY = [
   "monthLabel",
   "navNextMonth",
   "navNextYear",
+  "today",
 ] as const satisfies readonly DatepickerTabDataKey[];
 
 export const DATEPICKER_MENU_HEADER_TAB_KEYS_COMPACT = [

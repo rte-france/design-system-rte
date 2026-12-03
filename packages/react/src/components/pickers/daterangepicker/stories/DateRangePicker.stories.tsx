@@ -79,6 +79,7 @@ export const Default: Story = {
     width: DATERANGEPICKER_DEFAULT_WIDTH,
     required: false,
     showLabelRequirement: false,
+    todayText: "Aujourd'hui",
   },
 
   render: buildRender(defaultRange),
@@ -192,6 +193,7 @@ export const WithAction: Story = {
     const dropdown = await getDropdown();
     const datePickerDialog = dropdown.querySelector("[role='dialog']");
     expect(datePickerDialog).toBeInTheDocument();
+    expect(within(dropdown).queryByRole("button", { name: "Aujourd'hui" })).not.toBeInTheDocument();
 
     const dayButtons = dropdown.querySelectorAll(".day-cell:not([disabled])");
     expect(dayButtons.length).toBeGreaterThan(1);
