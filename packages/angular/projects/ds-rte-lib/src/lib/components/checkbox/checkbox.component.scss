@@ -8,9 +8,12 @@
 .rte-checkbox-container {
   display: flex;
   align-items: flex-start;
-  gap: $positive-spacing-150;
   position: relative;
   cursor: pointer;
+
+  &[data-show-label='true'] {
+    gap: $positive-spacing-150;
+  }
 
   &.read-only {
     cursor: default;

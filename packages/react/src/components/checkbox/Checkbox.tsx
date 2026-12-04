@@ -83,11 +83,15 @@ const Checkbox = ({
           <Icon name="check-indeterminate" size={16} />
         </div>
       </div>
-      <div className={styles["rte-checkbox-text-container"]} data-disabled={effectiveIsDisabled}>
-        {showVisibleLabel && <label htmlFor={id}>{effectiveLabelText}</label>}
-        {effectiveDescriptionText && <p className={styles["rte-checkbox-description"]}>{effectiveDescriptionText}</p>}
-        {effectiveIsError && effectiveErrorText && <p className={styles["rte-checkbox-error"]}>{effectiveErrorText}</p>}
-      </div>
+      {showVisibleLabel && (
+        <div className={styles["rte-checkbox-text-container"]} data-disabled={effectiveIsDisabled}>
+          <label htmlFor={id}>{effectiveLabelText}</label>
+          {effectiveDescriptionText && <p className={styles["rte-checkbox-description"]}>{effectiveDescriptionText}</p>}
+          {effectiveIsError && effectiveErrorText && (
+            <p className={styles["rte-checkbox-error"]}>{effectiveErrorText}</p>
+          )}
+        </div>
+      )}
     </div>
   );
 };
