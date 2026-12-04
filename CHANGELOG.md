@@ -2,6 +2,71 @@
 
 # Angular
 
+## 5.0.0
+
+### Icons
+
+#### Minor Changes
+
+- add 12 icons auto hand notification_active sync cell_merge task card card_add customize gauge store controller
+
+### Switch
+
+#### Minor Changes
+
+- correct attribute binding for label element
+- reduce label font size
+
+### Datepicker
+
+#### Minor Changes
+
+- add "Aujourd'hui" button to quickly select today's date
+
+### Checkbox
+
+#### Minor Changes
+
+- correct hover styles from brand and error
+- hide description when label is not provided
+- add new properties naming and deprecate old ones
+- priorise use of label instead of hasLabel
+- change label size from L to M and tag deprecated properties in favor of isError and hasLabel
+
+### Checkbox & Radio Groups
+
+#### Minor Changes
+
+- reduce font-size default sizing and correct gaps
+
+### Overlay
+
+#### Patch Changes
+
+- migrate overlay component creation from viewContainer to environmentInjector to avoid issues when toastService is called without a view reference
+
+### Tag
+
+#### Patch Changes
+
+- correct tokens used for status-warning and decorative tags
+
+### Tokens
+
+#### Patch Changes
+
+- delete legacy content-status token
+
+### Other
+
+#### Patch Changes
+
+- Updated dependencies [603f25c]
+- Updated dependencies [8587d3c]
+- Updated dependencies [66b91bf]
+- Updated dependencies [5937833]
+- @design-system-rte/core@1.27.0
+
 ## 4.8.0
 
 ### Modal
@@ -89,58 +154,65 @@
 - Updated dependencies [347484f]
 - Updated dependencies [9f53034]
 - @design-system-rte/core@1.25.0
+# React
 
-## 4.6.0
+## 2.9.0
 
-### Base Input
-
-#### Minor Changes
-
-- angular - remove value when in disabled state
-- set valid text content color + use right border color token for readonly state
-
-### Text Input
+### Icons
 
 #### Minor Changes
 
-- add support for placeholder + add compact spacing
+- add 12 icons auto hand notification_active sync cell_merge task card card_add customize gauge store controller
 
-### Timepicker
+### Switch
 
 #### Minor Changes
 
-- remove value for disabled + fix various style and appearance
-- add support for placeholder + add compactSpacing + allow hiding seconds
+- reduce label font size
 
-### Toast
+### Datepicker
+
+#### Minor Changes
+
+- add "Aujourd'hui" button to quickly select today's date
+
+### Checkbox
+
+#### Minor Changes
+
+- correct hover styles from brand and error
+- hide description when label is not provided
+- add new properties naming and deprecate old ones
+- priorise use of label instead of hasLabel
+- change label size from L to M and tag deprecated properties in favor of isError and hasLabel
+
+### Checkbox & Radio Groups
+
+#### Minor Changes
+
+- reduce font-size default sizing and correct gaps
+
+### Tag
 
 #### Patch Changes
 
-- add live announcements for toast messages with correct status
-- replace deprecated variant props with appropriate props
-- prevent event propagation when closing toast with Escape key
-- implement keyboard interaction for closing toasts with Escape key
-- restore focus on previous element when the toast is closed
-- force closing button with action button
-- update toast priority calculation to consider action button label
-- hide accessibility live annoucement zone
-- update ToastConfig properties and default values for better consistency
+- correct tokens used for status-warning and decorative tags
 
-### Card
+### Tokens
 
 #### Patch Changes
 
-- remove box-shadow on active state for clickable cards
+- delete legacy content-status token
 
 ### Other
 
 #### Patch Changes
 
-- Updated dependencies [ea1d4c0]
-- Updated dependencies [4f74bda]
-- Updated dependencies [c2ffdc1]
-- @design-system-rte/core@1.24.0
-# React
+- Updated dependencies [603f25c]
+- Updated dependencies [8587d3c]
+- Updated dependencies [66b91bf]
+- Updated dependencies [5937833]
+- @design-system-rte/core@1.27.0
 
 ## 2.8.0
 
@@ -243,55 +315,38 @@
 - Updated dependencies [347484f]
 - Updated dependencies [9f53034]
 - @design-system-rte/core@1.25.0
+# Core
 
-## 2.6.0
+## 1.27.0
 
-### Base Input
-
-#### Minor Changes
-
-- set valid text content color + use right border color token for readonly state
-
-### Text Input
+### Icons
 
 #### Minor Changes
 
-- add support for placeholder + add compact spacing
+- add 12 icons auto hand notification_active sync cell_merge task card card_add customize gauge store controller
 
-### Timepicker
+### Datepicker
 
 #### Minor Changes
 
-- remove value for disabled + fix various style and appearance
-- add support for placeholder + add compactSpacing + allow hiding seconds
+- add "Aujourd'hui" button to quickly select today's date
 
-### Toast
+### Checkbox
+
+#### Minor Changes
+
+- add new properties naming and deprecate old ones
+- priorise use of label instead of hasLabel
+- change label size from L to M and tag deprecated properties in favor of isError and hasLabel
+
+### Tokens
 
 #### Patch Changes
 
-- add live announcements for toast messages with correct status
-- replace deprecated variant props with appropriate props
-- prevent event propagation when closing toast with Escape key
-- implement keyboard interaction for closing toasts with Escape key
-- restore focus on previous element when the toast is closed
-- force closing button with action button
-- update ToastConfig properties and default values for better consistency
-
-### Card
-
-#### Patch Changes
-
-- remove box-shadow on active state for clickable cards
+- delete legacy content-status token
 
 ### Other
 
-#### Patch Changes
-
-- Updated dependencies [ea1d4c0]
-- Updated dependencies [4f74bda]
-- Updated dependencies [c2ffdc1]
-- @design-system-rte/core@1.24.0
-# Core
 
 ## 1.26.0
 
@@ -343,27 +398,3 @@
 #### Minor Changes
 
 - use types from core package
-
-## 1.24.0
-
-### Text Input
-
-#### Minor Changes
-
-- add support for placeholder + add compact spacing
-
-### Timepicker
-
-#### Minor Changes
-
-- remove value for disabled + fix various style and appearance
-- add support for placeholder + add compactSpacing + allow hiding seconds
-
-### Toast
-
-#### Patch Changes
-
-- add live announcements for toast messages with correct status
-
-### Other
-
