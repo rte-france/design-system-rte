@@ -7,7 +7,7 @@ import styles from "./BaseInputPicker.module.scss";
 
 export interface BaseInputPickerProps extends BaseInputProps<string> {
   onChange?: () => void;
-  onClickReset?: () => void;
+  onClickReset?: React.MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   isFocused?: boolean;
   pickerInputRef?: React.RefObject<HTMLInputElement> | ((element: HTMLInputElement) => void);
@@ -106,9 +106,9 @@ const BaseInputPicker = ({
             variant="neutral"
             size="s"
             compactSpacing
+            className={styles["rte-base-input-picker-reset"]}
             aria-label="Réinitialiser la valeur"
             onClick={onClickReset}
-            style={{ color: "var(--content-secondary)" }}
           />
         )}
         <button
