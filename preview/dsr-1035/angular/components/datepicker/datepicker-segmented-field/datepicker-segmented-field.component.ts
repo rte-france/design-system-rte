@@ -203,6 +203,7 @@ export class DatepickerSegmentedFieldComponent {
     this.segmentedState.set(createEmptySegmentedDateFieldState());
     this.segmentA11yInteractionStarted.set(false);
     this.resetClick.emit();
+    this.controlRef()?.nativeElement.focus();
   }
 
   onControlKeydown(event: KeyboardEvent): void {

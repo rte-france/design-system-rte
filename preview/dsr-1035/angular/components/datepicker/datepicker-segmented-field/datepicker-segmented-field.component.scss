@@ -11,7 +11,7 @@
     align-items: center;
     flex: 1;
     flex-wrap: nowrap;
-    gap: $positive-spacing-0;
+    gap: $positive-spacing-100;
     min-width: 0;
     width: 100%;
     cursor: text;
@@ -27,6 +27,13 @@
     }
 }
 
+.date-text {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
 .segment {
     display: inline-flex;
     align-items: center;
@@ -35,8 +42,13 @@
     padding: $positive-spacing-025;
     border-radius: $radius-xs;
     white-space: nowrap;
-    color: var(--content-primary);
+    color: var(--content-secondary);
     user-select: none;
+
+    &:first-child {
+        padding-left: 0;
+        justify-content: flex-start;
+    }
 
     &--active {
         user-select: text;
@@ -58,6 +70,9 @@
 }
 
 .reset-button {
-    margin-left: auto;
     flex-shrink: 0;
+
+    ::ng-deep button.rte-icon-button[data-appearance="neutral"][data-hierarchy="transparent"] .rte-icon-container {
+        color: var(--content-secondary);
+    }
 }

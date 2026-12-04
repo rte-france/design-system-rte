@@ -21,6 +21,7 @@ import {
   buildRestoreCommittedDatepickerFieldState,
   DATEPICKER_DEFAULT_CALENDAR_TYPE,
   DATEPICKER_DEFAULT_LOCALE,
+  DATEPICKER_DEFAULT_PLACEHOLDER,
   DATEPICKER_DEFAULT_WIDTH,
   formatDate,
   getDatepickerCalendarButtonAriaLabel,
@@ -68,7 +69,7 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   readonly showLabelRequirement = input<boolean>(false);
 
   readonly width = input<string>(DATEPICKER_DEFAULT_WIDTH);
-  readonly placeholder = input<string | undefined>("JJ/MM/YYYY");
+  readonly placeholder = input<string | undefined>(DATEPICKER_DEFAULT_PLACEHOLDER);
 
   readonly hasAssistiveText = input<boolean>(false);
   readonly assistiveTextLabel = input<string>("");
@@ -331,7 +332,6 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
     this.onChange(null);
     this.valueChange.emit(null);
     this.focusTrapService.deactivate();
-    this.getInputBarElement()?.querySelector<HTMLButtonElement>(".right-icon button")?.focus();
   }
 
   onInputValueChange(value: string): void {

@@ -2,7 +2,7 @@ The `rte-datepicker` component is the public API. It implements `ControlValueAcc
 
 | Property                  | Type                         | Default         | Description                                                                                                                                                                   |
 | ------------------------- | ---------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `placeholder` | `string` \| `undefined` | `"JJ/MM/YYYY"` | Text shown while the field is empty, including on focus. Date segments appear only after date entry begins. Hidden when disabled or read-only. Does not change the input date format. |
+| placeholder | string \| undefined | "jj/mm/aaaa" | Text shown while the field is empty, including on focus. Date segments appear only after date entry begins. Hidden when disabled or read-only. Does not change the input date format. |
 | `id`                      | `string`                     | —               | Unique identifier for the field and associated label.                                                                                                                         |
 | isCompact                 | boolean                      | false           | Enables compact spacing for the date input. |
 | `labelText`               | `string`                     | `"Label"`       | Visible label text.                                                                                                                                                           |
