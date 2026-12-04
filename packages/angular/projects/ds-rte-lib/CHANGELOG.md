@@ -1,5 +1,51 @@
 # @design-system-rte/angular
 
+## 5.0.0
+
+### Minor Changes
+
+- 603f25c: ## Changes
+
+  - (Icons) add 12 icons auto hand notification_active sync cell_merge task card card_add customize gauge store controller
+
+- 65b826f: ## Changes
+
+  - (Switch) correct attribute binding for label element
+  - (Switch) reduce label font size
+
+- 8587d3c: ## Changes
+
+  - (Datepicker) add "Aujourd'hui" button to quickly select today's date
+
+- 66b91bf: ## Changes
+
+  - (Checkbox) correct hover styles from brand and error
+  - (Checkbox) hide description when label is not provided
+  - (Checkbox) add new properties naming and deprecate old ones
+  - (Checkbox) priorise use of label instead of hasLabel
+  - (Checkbox) change label size from L to M and tag deprecated properties in favor of isError and hasLabel
+
+- 2c68cd1: ## Changes
+
+  - (Checkbox & Radio Groups) reduce font-size default sizing and correct gaps
+
+### Patch Changes
+
+- 98ad81b: ## Changes
+
+  - (Overlay) migrate overlay component creation from viewContainer to environmentInjector to avoid issues when toastService is called without a view reference
+
+- 5937833: ## Changes
+
+  - (Tag) correct tokens used for status-warning and decorative tags
+  - (Tokens) delete legacy content-status token
+
+- Updated dependencies [603f25c]
+- Updated dependencies [8587d3c]
+- Updated dependencies [66b91bf]
+- Updated dependencies [5937833]
+  - @design-system-rte/core@1.27.0
+
 ## 4.8.0
 
 ### Minor Changes
