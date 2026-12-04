@@ -23,6 +23,7 @@ La directive `rteTooltip` constitue l'API publique. Ses inputs sont projetés su
 | `rteTooltipArrow` | `boolean` | `true` | Affiche ou masque la flèche du tooltip. |
 | `rteTooltipShouldFocusTrigger` | `boolean` | `true` | Si `true`, l'élément hôte reçoit `tabindex="0"` pour pouvoir recevoir le focus. Si `false`, les écouteurs de focus sont attachés au premier enfant focalisable. |
 | `rteTooltipGap` | `number` | `4` | Espacement en pixels entre l'élément hôte et le tooltip (ajusté lorsqu'une flèche est affichée). |
+| `rteTooltipPreventOpening` | `boolean` | `false` | Lorsque la valeur est `true`, le tooltip ne s'ouvre ni au survol ni au focus. |
 
 ## Usage
 
