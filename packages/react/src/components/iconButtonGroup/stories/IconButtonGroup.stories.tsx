@@ -853,3 +853,64 @@ export const SameIconDifferentIds: Story = {
     }
   },
 };
+
+const getTokenColor = (token: string) => {
+  const colorSample = document.createElement("span");
+  colorSample.style.color = `var(${token})`;
+  document.body.append(colorSample);
+  const { color } = getComputedStyle(colorSample);
+  colorSample.remove();
+  return color;
+};
+
+const expectVerticalBorderColor = async (canvasElement: HTMLElement, token: string) => {
+  const expectedColor = getTokenColor(token);
+  const buttonStyles = within(canvasElement)
+    .getAllByRole("button")
+    .map((button) => getComputedStyle(button));
+  for (const { borderLeftColor, borderRightColor } of buttonStyles) {
+    await expect(borderLeftColor).toBe(expectedColor);
+    await expect(borderRightColor).toBe(expectedColor);
+  }
+  await expect(buttonStyles[0].borderTopColor).toBe(expectedColor);
+  await expect(buttonStyles[buttonStyles.length - 1].borderBottomColor).toBe(expectedColor);
+};
+
+export const NeutralDisabledSelected: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    appearance: "neutral",
+    isDisabled: true,
+  },
+  play: async ({ canvasElement }) => {
+    const selectedButton = within(canvasElement).getByRole("button", { name: "Read only" });
+    const { backgroundColor, color } = getComputedStyle(selectedButton);
+    await expect(backgroundColor).toBe(getTokenColor("--background-disabled"));
+    await expect(color).toBe(getTokenColor("--content-disabled"));
+  },
+};
+
+export const VerticalNeutral: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    appearance: "neutral",
+    orientation: "vertical",
+  },
+  play: async ({ canvasElement }) => {
+    await expectVerticalBorderColor(canvasElement, "--border-divider");
+  },
+};
+
+export const VerticalDisabled: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    isDisabled: true,
+    orientation: "vertical",
+  },
+  play: async ({ canvasElement }) => {
+    await expectVerticalBorderColor(canvasElement, "--border-disabled");
+  },
+};
