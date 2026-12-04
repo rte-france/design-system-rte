@@ -63,7 +63,7 @@
         & + .rte-checkbox-background {
           .rte-checkbox-outer {
             transition: background 0.15s ease-in-out;
-            background: var(--background-hover-opacity-50);
+            background: var(--background-danger-hover-opacity-20);
           }
         }
 
@@ -72,6 +72,11 @@
           & + .rte-checkbox-background {
             .rte-checkbox-outer {
               background: var(--background-danger-hover-opacity-20);
+            }
+
+            .rte-checkbox-inner {
+              border: 1px solid var(--content-danger-hover);
+              background: var(--background-danger-hover);
             }
           }
         }
@@ -91,6 +96,11 @@
         & + .rte-checkbox-background {
           .rte-checkbox-outer {
             background: var(--background-brand-hover-opacity-20);
+          }
+
+          .rte-checkbox-inner {
+            border: 1px solid var(--content-brand-hover);
+            background: var(--background-brand-hover);
           }
         }
       }
@@ -245,6 +255,7 @@
     .rte-checkbox-error {
       @include typography-checkbox-error;
       margin: 0;
+      margin-top: $positive-spacing_050;
       color: var(--content-danger-default);
     }
   }
