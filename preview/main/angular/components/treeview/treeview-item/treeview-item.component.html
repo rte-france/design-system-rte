@@ -12,10 +12,10 @@
     >
       <rte-checkbox
         [id]="checkboxId()"
-        [label]="labelText()"
-        [showLabel]="false"
+        [labelText]="''"
+        [ariaLabel]="labelText()"
         [tabindex]="-1"
-        [disabled]="disabled()"
+        [isDisabled]="disabled()"
         [checked]="isChecked()"
         [indeterminate]="isIndeterminate()"
       />
