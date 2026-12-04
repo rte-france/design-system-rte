@@ -15,11 +15,19 @@ const meta = {
       control: "text",
       defaultValue: "Label",
     },
+    descriptionText: {
+      control: "text",
+      defaultValue: "Description",
+    },
     isError: {
       control: "boolean",
       defaultValue: false,
     },
     isDisabled: {
+      control: "boolean",
+      defaultValue: false,
+    },
+    indeterminate: {
       control: "boolean",
       defaultValue: false,
     },
