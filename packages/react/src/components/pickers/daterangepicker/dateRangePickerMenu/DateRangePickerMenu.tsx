@@ -49,6 +49,7 @@ import styles from "./DateRangePickerMenu.module.scss";
 
 interface DateRangePickerMenuProps {
   isOpen: boolean;
+  todayText: string;
   currentValue: [Date | null, Date | null] | null;
   hasAction?: boolean;
   onValidate?: () => void;
@@ -59,6 +60,7 @@ interface DateRangePickerMenuProps {
   onChange?: (date: Date | null) => void;
   selectionMode?: "start" | "end";
   setInitialValue?: (date: [Date | null, Date | null]) => void;
+  hasTodayButton?: boolean;
 }
 
 const DateRangePickerMenu = ({
@@ -73,6 +75,8 @@ const DateRangePickerMenu = ({
   onChange,
   selectionMode = "start",
   setInitialValue,
+  hasTodayButton,
+  todayText,
 }: DateRangePickerMenuProps) => {
   const [calendarType, setCalendarType] = useState<DateSegmentEnum>(DateSegmentEnum.DAY);
   const datePickerMenuRef = useRef<HTMLDivElement>(null);
@@ -99,6 +103,8 @@ const DateRangePickerMenu = ({
 
   const [hasPendingRange, setHasPendingRange] = useState<boolean>(false);
   const [activeDate, setActiveDate] = useState<Date>(startDate ? (startDate ?? viewDate) : viewDate);
+
+  const isTodayButtonDisabled = isDateDisabled({ date: new Date(), minDate, maxDate, disabledDates });
 
   const pickerConstraints: DatepickerDisabledConstraints = useMemo(
     () => ({
@@ -354,6 +360,12 @@ const DateRangePickerMenu = ({
 
     event.preventDefault();
     moveActiveYearByArrowKey(event.key);
+  };
+
+  const handleTodayButtonClick = () => {
+    const today = new Date();
+    handleOnClickDayCell(today);
+    setCalendarType(DateSegmentEnum.DAY);
   };
 
   const isEventTargetDayGridCell = (target: EventTarget | null): boolean => {
@@ -805,7 +817,6 @@ const DateRangePickerMenu = ({
             />
           )}
         </div>
-
         {calendarType === DateSegmentEnum.YEAR ? (
           <span className={concatClassNames(styles["month-label"], "month-label-static")}>{headerTitle}</span>
         ) : (
@@ -819,7 +830,6 @@ const DateRangePickerMenu = ({
             {headerTitle}
           </button>
         )}
-
         <div className={styles["nav-right"]}>
           {calendarType === DateSegmentEnum.DAY ? (
             <>
@@ -865,6 +875,20 @@ const DateRangePickerMenu = ({
           )}
         </div>
       </div>
+      {hasTodayButton && (
+        <div style={{ margin: "auto" }}>
+          <Button
+            appearance="brand"
+            hierarchy="transparent"
+            label={todayText}
+            size="s"
+            tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
+            data-datepicker-tab={DATEPICKER_TAB_DATA.today}
+            disabled={isTodayButtonDisabled}
+            onClick={handleTodayButtonClick}
+          />
+        </div>
+      )}
       {calendarType === DateSegmentEnum.DAY ? (
         <>
           <div className={styles["rte-datepicker-weekdays"]} aria-hidden="true">
