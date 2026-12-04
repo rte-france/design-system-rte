@@ -34,7 +34,7 @@ export function focusPreviousSegmentElement(currentSegmentIndex: number, allSegm
   allSegmentElements[previousIndex].focus();
 }
 
-export function isValidSegmentedControlOptions(options: SegmentOptions[]): boolean {
+export function isValidSegmentedControlOptions<T extends string = string>(options: SegmentOptions<T>[]): boolean {
   if (options.length <= 1 || options.length > 3) {
     console.warn("SegmentedControl: 'options' should have 2 or 3 items.");
     return false;
