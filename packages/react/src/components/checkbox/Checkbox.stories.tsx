@@ -63,6 +63,7 @@ export const WithAriaLabel: Story = {
   args: {
     ...Default.args,
     labelText: "",
+    descriptionText: "",
     "aria-label": "Accessible checkbox label",
   },
   play: async ({ canvasElement }) => {
