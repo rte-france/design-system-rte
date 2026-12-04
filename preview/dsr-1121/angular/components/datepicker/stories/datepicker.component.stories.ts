@@ -1,4 +1,4 @@
-import { DATEPICKER_DEFAULT_WIDTH } from "@design-system-rte/core/components/datepicker";
+import { DATEPICKER_DEFAULT_WIDTH, formatDate } from "@design-system-rte/core/components/datepicker";
 import type { Meta, StoryObj } from "@storybook/angular";
 import { expect, userEvent, waitFor, within } from "@storybook/test";
 
@@ -21,6 +21,7 @@ import {
   normalizedSegmentedDateText,
   openDayGridAfterTyping,
   openDayPickerOverlay,
+  openDayPickerOverlayIn,
   playMonthGridKeyboardScenario,
   playYearGridKeyboardScenario,
   typeJuneFifteen2024,
@@ -54,6 +55,8 @@ const meta: Meta<DatepickerComponent> = {
     locale: "fr-FR",
     disabledDates: [],
     hasActions: true,
+    hasTodayButton: false,
+    todayText: "Aujourd'hui",
     width: DATEPICKER_DEFAULT_WIDTH,
   },
 };
@@ -87,6 +90,8 @@ const datepickerStoryInnerTemplate = `
           [maxDate]="maxDate"
           [disabledDates]="disabledDates"
           [hasActions]="hasActions"
+          [hasTodayButton]="hasTodayButton"
+          [todayText]="todayText"
           [showLabelRequirement]="true"
         />`;
 
@@ -181,6 +186,92 @@ export const Default: Story = {
       </div>
     `,
   }),
+};
+
+export const TodayButton: Story = {
+  args: { hasTodayButton: true, todayText: "Date du jour" },
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    const overlay = await openDayPickerOverlay(canvasElement);
+    const menu = within(overlay);
+    const todayButton = menu.getByRole("button", { name: "Date du jour" });
+    expect(todayButton).toBeEnabled();
+
+    await userEvent.click(menu.getByRole("button", { name: "Mois précédent" }));
+    await userEvent.click(menu.getByRole("button", { name: /afficher les mois/i }));
+    await waitFor(() => expect(overlay.querySelector(".month-cell[data-datepicker-active='true']")).toHaveFocus());
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(menu.getByRole("button", { name: "Année suivante" })).toHaveFocus();
+
+    await userEvent.click(menu.getByRole("button", { name: /afficher les années/i }));
+    await waitFor(() => expect(overlay.querySelector(".year-cell[data-datepicker-active='true']")).toHaveFocus());
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(menu.getByRole("button", { name: "Décennie suivante" })).toHaveFocus();
+    await userEvent.tab();
+    expect(todayButton).toHaveFocus();
+
+    const expectTodayFocused = () =>
+      waitFor(() => expect(menu.getByRole("gridcell", { current: "date", selected: true })).toHaveFocus());
+
+    await userEvent.keyboard("{Enter}");
+    await expectTodayFocused();
+
+    await userEvent.tab({ shift: true });
+    expect(todayButton).toHaveFocus();
+    await userEvent.keyboard(" ");
+    await expectTodayFocused();
+
+    await userEvent.click(todayButton);
+    await expectTodayFocused();
+
+    await userEvent.click(menu.getByRole("button", { name: "Confirmer" }));
+    await waitFor(() => expect(normalizedSegmentedDateText(canvasElement)).toContain(formatDate(new Date())));
+  },
+};
+
+export const TodayButtonConstraints: Story = {
+  tags: ["!autodocs"],
+  render: (args) => {
+    const today = new Date();
+    const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    return {
+      props: { ...args, today, tomorrow, yesterday },
+      template: `
+        <div>
+          <section data-case="default"><rte-datepicker id="today-default" /></section>
+          <section data-case="min"><rte-datepicker id="today-min" [hasTodayButton]="true" [minDate]="tomorrow" /></section>
+          <section data-case="max"><rte-datepicker id="today-max" [hasTodayButton]="true" [maxDate]="yesterday" /></section>
+          <section data-case="disabled"><rte-datepicker id="today-disabled" [hasTodayButton]="true" [disabledDates]="[today]" /></section>
+        </div>
+      `,
+    };
+  },
+  play: async ({ canvasElement }) => {
+    for (const testCase of ["default", "min", "max", "disabled"]) {
+      const host = canvasElement.querySelector<HTMLElement>(`[data-case="${testCase}"]`)!;
+      const overlay = await openDayPickerOverlayIn(host);
+      const todayButton = within(overlay).queryByRole("button", { name: "Aujourd'hui" });
+      if (testCase === "default") {
+        expect(todayButton).not.toBeInTheDocument();
+      } else {
+        expect(todayButton).toBeDisabled();
+        const activeCell = overlay.querySelector<HTMLElement>(
+          ".day-cell[data-datepicker-active='true']:not([disabled])",
+        );
+        await waitFor(() => expect(activeCell).toHaveFocus());
+        await userEvent.tab({ shift: true });
+        expect(within(overlay).getByRole("button", { name: "Année suivante" })).toHaveFocus();
+        await userEvent.tab();
+        expect(activeCell).toHaveFocus();
+      }
+      await ensureDatepickerMenuClosed(host);
+    }
+  },
 };
 
 export const AccessibleDateAnnouncements: Story = {

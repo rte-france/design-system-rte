@@ -4,7 +4,6 @@ import { userEvent, within, expect, waitFor, fn } from "@storybook/test";
 
 import { ButtonComponent } from "../../button/button.component";
 import { ToastComponent } from "../toast.component";
-import { ToastService } from "../toast.service";
 
 import { ToastDefaultComponent } from "./toast-default.component";
 import { ToastDemoWrapperComponent } from "./toast-demo-wrapper.component";
@@ -31,7 +30,6 @@ const meta: Meta<ToastComponent> = {
   decorators: [
     moduleMetadata({
       imports: [ToastDemoWrapperComponent, ButtonComponent, ToastDefaultComponent],
-      providers: [ToastService],
     }),
   ],
 };
