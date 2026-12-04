@@ -64,8 +64,7 @@ $compact_height: 32px;
     padding: $positive-spacing_100;
     position: relative;
     border: $width-xs solid var(--border-brand-default);
-    border-left: none;
-    border-right: none;
+    border-width: $width-xs 0;
 
     &:hover {
       background-color: var(--background-brand-subtle-hover);
@@ -81,13 +80,13 @@ $compact_height: 32px;
     &[data-first="true"] {
       border-top-left-radius: $radius-s;
       border-bottom-left-radius: $radius-s;
-      border-left: $width-xs solid var(--border-brand-default);
+      border-left-width: $width-xs;
     }
 
     &[data-last="true"] {
       border-top-right-radius: $radius-s;
       border-bottom-right-radius: $radius-s;
-      border-right: $width-xs solid var(--border-brand-default);
+      border-right-width: $width-xs;
     }
 
     &[data-active="true"] {
@@ -109,7 +108,7 @@ $compact_height: 32px;
       }
     }
 
-    &:disabled {
+    &:disabled[data-appearance] {
       background-color: var(--background-disabled);
       color: var(--content-disabled);
 
@@ -137,12 +136,10 @@ $compact_height: 32px;
     }
 
     &[data-orientation="vertical"] {
-      border: $width-xs solid var(--border-brand-default);
-      border-top: none;
-      border-bottom: none;
+      border-width: 0 $width-xs;
 
       &[data-first="true"] {
-        border-top: $width-xs solid var(--border-brand-default);
+        border-top-width: $width-xs;
         border-bottom-left-radius: $radius-none;
         border-top-left-radius: $radius-s;
         border-top-right-radius: $radius-s;
@@ -153,7 +150,7 @@ $compact_height: 32px;
       }
 
       &[data-last="true"] {
-        border-bottom: $width-xs solid var(--border-brand-default);
+        border-bottom-width: $width-xs;
         border-top-right-radius: $radius-none;
         border-bottom-left-radius: $radius-s;
         border-bottom-right-radius: $radius-s;
