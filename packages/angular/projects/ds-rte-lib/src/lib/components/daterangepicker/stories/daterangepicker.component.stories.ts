@@ -7,7 +7,7 @@ import {
   type DateRangePickerValue,
 } from "@design-system-rte/core";
 import type { Meta, StoryObj } from "@storybook/angular";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fireEvent, userEvent, waitFor, within } from "@storybook/test";
 
 import {
   getStoryOverlayRoot,
@@ -70,8 +70,10 @@ const typeRangeFieldDigits = async (field: HTMLElement, digits: string): Promise
   const month = digits.slice(2, 4);
   const year = digits.slice(4);
 
-  await userEvent.click(group);
-  await userEvent.paste(digits);
+  const user = userEvent.setup({ document: field.ownerDocument });
+  group.focus();
+  await expect(group).toHaveFocus();
+  await user.paste(digits);
 
   await waitFor(() => {
     const compact = normalizedSegmentedDateText(field.querySelector(".segmented-date-field"));
@@ -86,6 +88,9 @@ const typeRangeFieldDigits = async (field: HTMLElement, digits: string): Promise
   imports: [FormsModule, DaterangepickerComponent],
   template: `
     <p>Date sélectionnée: {{ rangeSummary() }}</p>
+    @if (canToggleDisabled()) {
+      <button (click)="toggleDisabled.set(!toggleDisabled())">Basculer la désactivation</button>
+    }
     <rte-daterangepicker
       [id]="pickerId()"
       [ngModel]="range()"
@@ -93,7 +98,7 @@ const typeRangeFieldDigits = async (field: HTMLElement, digits: string): Promise
       [hasLabel]="hasLabel()"
       [labelText]="labelText()"
       [labelPosition]="labelPosition()"
-      [disabled]="disabled()"
+      [disabled]="disabled() || toggleDisabled()"
       [readOnly]="readOnly()"
       [error]="error()"
       [required]="required()"
@@ -104,6 +109,9 @@ const typeRangeFieldDigits = async (field: HTMLElement, digits: string): Promise
       [showAssistiveIcon]="showAssistiveIcon()"
       [locale]="locale()"
       [width]="width()"
+      [isCompact]="isCompact()"
+      [showResetIcon]="showResetIcon()"
+      [placeholder]="placeholder()"
       [minDate]="minDate()"
       [maxDate]="maxDate()"
       [disabledDates]="disabledDates()"
@@ -120,6 +128,8 @@ class DaterangepickerStoryHostComponent {
   readonly labelText = input("Période");
   readonly labelPosition = input<"top" | "side">("top");
   readonly disabled = input(false);
+  readonly canToggleDisabled = input(false);
+  readonly toggleDisabled = signal(false);
   readonly readOnly = input(false);
   readonly error = input(false);
   readonly required = input(false);
@@ -130,6 +140,9 @@ class DaterangepickerStoryHostComponent {
   readonly showAssistiveIcon = input(true);
   readonly locale = input("fr-FR");
   readonly width = input(DATERANGEPICKER_DEFAULT_WIDTH);
+  readonly isCompact = input(false);
+  readonly showResetIcon = input(true);
+  readonly placeholder = input("jj / mm / aaaa");
   readonly minDate = input<Date | undefined>(undefined);
   readonly maxDate = input<Date | undefined>(undefined);
   readonly disabledDates = input<readonly Date[]>([]);
@@ -173,6 +186,7 @@ const storyBindings = `
     [labelText]="labelText"
     [labelPosition]="labelPosition"
     [disabled]="disabled"
+    [canToggleDisabled]="canToggleDisabled"
     [readOnly]="readOnly"
     [error]="error"
     [required]="required"
@@ -183,6 +197,9 @@ const storyBindings = `
     [showAssistiveIcon]="showAssistiveIcon"
     [locale]="locale"
     [width]="width"
+    [isCompact]="isCompact"
+    [showResetIcon]="showResetIcon"
+    [placeholder]="placeholder"
     [minDate]="minDate"
     [maxDate]="maxDate"
     [disabledDates]="disabledDates"
@@ -215,6 +232,7 @@ const meta: Meta<DaterangepickerStoryHostComponent> = {
     labelText: "Période",
     labelPosition: "top",
     disabled: false,
+    canToggleDisabled: false,
     readOnly: false,
     error: false,
     required: false,
@@ -227,6 +245,9 @@ const meta: Meta<DaterangepickerStoryHostComponent> = {
     disabledDates: [],
     hasActions: true,
     width: DATERANGEPICKER_DEFAULT_WIDTH,
+    isCompact: false,
+    showResetIcon: true,
+    placeholder: "jj / mm / aaaa",
   },
 };
 
@@ -235,6 +256,27 @@ type Story = StoryObj<DaterangepickerStoryHostComponent>;
 
 export const Default: Story = {
   render: buildRender(defaultRange),
+};
+
+export const ResetDates: Story = {
+  render: buildRender(defaultRange),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const end = canvas.getByRole("button", { name: "Réinitialiser la période depuis la date de fin" });
+    end.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByText("Date sélectionnée: Choisir une date - Choisir une date")).toBeInTheDocument();
+  },
+};
+
+export const WithoutResetIcon: Story = {
+  args: { showResetIcon: false },
+  render: buildRender(defaultRange),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole("button", { name: /Réinitialiser la période/i })).not.toBeInTheDocument();
+    await expect(canvas.getAllByRole("button", { name: /Ouvrir le sélecteur/i })).toHaveLength(2);
+  },
 };
 
 export const MinWidth: Story = {
@@ -247,6 +289,51 @@ export const MinWidth: Story = {
 export const Disabled: Story = {
   render: buildRender(defaultRange),
   args: { disabled: true },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByText("Date sélectionnée: Choisir une date - Choisir une date"),
+    ).toBeInTheDocument();
+    const picker = getPicker(canvasElement);
+    for (const index of [0, 1]) {
+      const field = within(getRangeField(picker, index)).getByRole("group");
+      await expect(field).toBeEmptyDOMElement();
+      await expect(fireEvent.mouseDown(field)).toBe(false);
+      field.focus();
+      await expect(field).not.toHaveFocus();
+    }
+  },
+};
+
+export const ClearsRangeOnDisable: Story = {
+  tags: ["!autodocs"],
+  render: buildRender(defaultRange),
+  args: { canToggleDisabled: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const toggle = canvas.getByRole("button", { name: "Basculer la désactivation" });
+    const picker = getPicker(canvasElement);
+    await expect(within(getRangeField(picker, 0)).getByRole("group")).not.toHaveTextContent("jj / mm / aaaa");
+    await userEvent.click(toggle);
+    await expect(canvas.getByText("Date sélectionnée: Choisir une date - Choisir une date")).toBeInTheDocument();
+    await userEvent.click(toggle);
+    for (const index of [0, 1]) {
+      await expect(within(getRangeField(picker, index)).getByRole("group")).toHaveTextContent("jj / mm / aaaa");
+    }
+  },
+};
+
+export const CompactWithPlaceholders: Story = {
+  render: buildRender([null, null]),
+  args: { isCompact: true, placeholder: "Choisir une date" },
+  play: async ({ canvasElement }) => {
+    const picker = getPicker(canvasElement);
+    const start = within(getRangeField(picker, 0)).getByRole("group");
+    const end = within(getRangeField(picker, 1)).getByRole("group");
+    await expect(start).toHaveTextContent("Choisir une date");
+    await expect(end).toHaveTextContent("Choisir une date");
+    await typeRangeFieldDigits(getRangeField(picker, 0), "15062026");
+    await expect(start).not.toHaveTextContent("Choisir une date");
+  },
 };
 
 export const Error: Story = {

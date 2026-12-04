@@ -5,10 +5,7 @@ import { DateRangePicker } from "@design-system-rte/react";
 import { useState } from "react";
 
 function PeriodField() {
-  const [range, setRange] = useState<[Date | null, Date | null] | null>([
-    new Date(2026, 4, 1),
-    new Date(2026, 4, 10),
-  ]);
+  const [range, setRange] = useState<[Date | null, Date | null] | null>([new Date(2026, 4, 1), new Date(2026, 4, 10)]);
 
   return (
     <DateRangePicker
@@ -61,17 +58,18 @@ Update or clear the range from the parent by changing the `value` prop.
 #### Disabled
 
 ```tsx
-<DateRangePicker
-  id="date-range-picker"
-  label="Période"
-  value={range}
-  onChange={setRange}
-  disabled
-  hasAction
-/>
+<DateRangePicker id="date-range-picker" label="Période" value={range} onChange={setRange} disabled hasAction />
 ```
 
-Disable typing and calendar interaction with `disabled`.
+Disabling the picker blocks typing and calendar interaction and clears the selected range. In controlled mode, set `value` to `null` in response to `onChange(null)` so the previous dates do not return on re-enable.
+
+#### Placeholders
+
+Use `placeholder` to customize the text shown in both empty, editable fields.
+
+```tsx
+<DateRangePicker id="date-range-picker" label="Période" placeholder="Choisir une date" />
+```
 
 #### Error
 
@@ -93,14 +91,7 @@ Show error styling on the inputs and assistive text with `isError` and `assistiv
 #### Readonly
 
 ```tsx
-<DateRangePicker
-  id="date-range-picker"
-  label="Période"
-  value={range}
-  onChange={setRange}
-  readonly
-  hasAction
-/>
+<DateRangePicker id="date-range-picker" label="Période" value={range} onChange={setRange} readonly hasAction />
 ```
 
 Prevent editing while keeping the current range visible with `readonly`.
