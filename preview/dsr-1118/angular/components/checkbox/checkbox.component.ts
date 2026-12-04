@@ -12,41 +12,41 @@ import { IconComponent } from "../icon/icon.component";
 })
 export class CheckboxComponent {
   readonly id = input.required<string>();
-  readonly labelText = input("");
+  readonly labelText = input<string>();
   /** @deprecated Use `labelText` instead. */
-  readonly label = input("");
+  readonly label = input<string>();
   readonly value = input("");
   readonly indeterminate = input(false);
-  readonly descriptionText = input("");
+  readonly descriptionText = input<string>();
   /** @deprecated Use `descriptionText` instead. */
-  readonly description = input("");
+  readonly description = input<string>();
   /** @deprecated Element display should be controlled by `labelText` instead. */
   readonly showLabel = input(true);
-  readonly isDisabled = input(false);
+  readonly isDisabled = input<boolean>();
   /** @deprecated Use `isDisabled` instead. */
-  readonly disabled = input(false);
-  readonly isError = input(false);
+  readonly disabled = input<boolean>();
+  readonly isError = input<boolean>();
   /** @deprecated Use `isError` instead. */
-  readonly error = input(false);
-  readonly errorText = input("");
+  readonly error = input<boolean>();
+  readonly errorText = input<string>();
   /** @deprecated Use `errorText` instead. */
-  readonly errorMessage = input("");
-  readonly isReadOnly = input(false);
+  readonly errorMessage = input<string>();
+  readonly isReadOnly = input<boolean>();
   /** @deprecated Use `isReadOnly` instead. */
-  readonly readOnly = input(false);
+  readonly readOnly = input<boolean>();
   readonly checked = input(false);
-  readonly tabindex = input<string | number | undefined>(undefined);
-  readonly ariaLabel = input<string | undefined>(undefined);
+  readonly tabindex = input<string | number>();
+  readonly ariaLabel = input<string>();
 
   readonly checkedChange = output<boolean>();
 
-  readonly effectiveLabelText = computed(() => this.labelText() || this.label());
-  readonly effectiveDescriptionText = computed(() => this.descriptionText() || this.description());
-  readonly effectiveErrorText = computed(() => this.errorText() || this.errorMessage());
-  readonly effectiveIsDisabled = computed(() => this.isDisabled() || this.disabled());
-  readonly effectiveIsReadOnly = computed(() => this.isReadOnly() || this.readOnly());
-  readonly effectiveIsError = computed(() => this.isError() || this.error());
-  readonly showVisibleLabel = computed(() => Boolean(this.effectiveLabelText()) && this.showLabel());
+  readonly effectiveLabelText = computed(() => this.labelText() ?? this.label() ?? "");
+  readonly effectiveDescriptionText = computed(() => this.descriptionText() ?? this.description() ?? "");
+  readonly effectiveErrorText = computed(() => this.errorText() ?? this.errorMessage() ?? "");
+  readonly effectiveIsDisabled = computed(() => !!(this.isDisabled() ?? this.disabled()));
+  readonly effectiveIsReadOnly = computed(() => !!(this.isReadOnly() ?? this.readOnly()));
+  readonly effectiveIsError = computed(() => !!(this.isError() ?? this.error()));
+  readonly showVisibleLabel = computed(() => !!this.effectiveLabelText() && this.showLabel());
 
   readonly internalChecked = signal<boolean>(false);
 
