@@ -70,12 +70,14 @@ export class BaseInputComponent {
   readonly highlighted = input<boolean>(false);
   readonly inputType = input<"text" | "password">("text");
   readonly useLabelForAttribute = input<boolean>(true);
+  readonly showResetIcon = input<boolean>(false);
 
   readonly valueChange = output<string | number | null>();
   readonly enterKeyDown = output<string>();
   readonly inputBlur = output<void>();
   readonly rightIconClick = output<MouseEvent | KeyboardEvent>();
   readonly rightIconKeydown = output<KeyboardEvent>();
+  readonly resetIconClick = output<MouseEvent | KeyboardEvent>();
 
   readonly characterCount = signal<number>(this.internalValue().length);
   readonly displayedInputValue = computed(() => (this.disabled() ? "" : this.internalValue()));
@@ -108,6 +110,10 @@ export class BaseInputComponent {
   private readonly projectedControlLatch = signal(false);
 
   readonly showProjectedShell = computed(() => this.projectedControl() !== undefined || this.projectedControlLatch());
+
+  readonly handleResetClick = (event: MouseEvent | KeyboardEvent): void => {
+    this.resetIconClick.emit(event);
+  };
 
   readonly computedAriaLabelledby = computed(() => {
     const explicit = this.ariaLabelledby();

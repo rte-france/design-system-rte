@@ -590,7 +590,9 @@ export const Disabled: Story = {
     const canvas = within(canvasElement);
     const field = canvasElement.querySelector(".segmented-date-field") as HTMLElement | null;
     expect(field).toBeInTheDocument();
-    expect(field).toHaveAttribute("tabindex", "-1");
+    expect(field).toHaveAttribute("aria-disabled", "true");
+    field?.focus();
+    expect(field).not.toHaveFocus();
     focusElementBeforeComponent();
     await userEvent.tab();
     await userEvent.tab();

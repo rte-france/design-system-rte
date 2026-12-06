@@ -644,9 +644,7 @@ export const WithMinMax: Story = {
     const canvas = within(canvasElement);
 
     const calendarButton = canvas.getByRole("button", { name: calendarTriggerAccessibleName });
-    calendarButton.focus();
-    await userEvent.tab({ shift: true });
-    await userEvent.tab({ shift: true });
+    await userEvent.click(canvas.getByRole("textbox"));
     for (const digit of "03012020") {
       await userEvent.keyboard(digit);
     }
@@ -672,8 +670,7 @@ export const WithMinMax: Story = {
       expect(calendarButton).toHaveFocus();
     });
 
-    await userEvent.tab({ shift: true });
-    await userEvent.tab({ shift: true });
+    canvas.getByRole("textbox").focus();
     await userEvent.keyboard(TESTING_BACKSPACE_KEY);
     await userEvent.keyboard(TESTING_ARROW_LEFT_KEY);
     await userEvent.keyboard(TESTING_BACKSPACE_KEY);
@@ -737,9 +734,7 @@ export const DisabledDates: Story = {
     const canvas = within(canvasElement);
 
     const calendarButton = canvas.getByRole("button", { name: calendarTriggerAccessibleName });
-    calendarButton.focus();
-    await userEvent.tab({ shift: true });
-    await userEvent.tab({ shift: true });
+    await userEvent.click(canvas.getByRole("textbox"));
     for (const digit of "14062023") {
       await userEvent.keyboard(digit);
     }

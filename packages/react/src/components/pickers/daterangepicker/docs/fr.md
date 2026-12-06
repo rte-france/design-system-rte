@@ -6,10 +6,7 @@
 import { DateRangePicker } from "@design-system-rte/react";
 import { useState } from "react";
 
-const [range, setRange] = useState<[Date | null, Date | null] | null>([
-  new Date(2026, 4, 1),
-  new Date(2026, 4, 10),
-]);
+const [range, setRange] = useState<[Date | null, Date | null] | null>([new Date(2026, 4, 1), new Date(2026, 4, 10)]);
 
 <DateRangePicker
   id="date-range-picker"
@@ -19,38 +16,41 @@ const [range, setRange] = useState<[Date | null, Date | null] | null>([
   hasAction
   assistiveTextLabel="Assistive text"
   showAssistiveIcon
-/>
+/>;
 ```
 
 ## API
 
 Le composant `DateRangePicker` constitue l'API publique. Ses props configurent les champs segmentés de début et de fin, le calendrier déroulant et les actions optionnelles Confirmer / Annuler.
 
-| Nom | Type | Valeur par défaut | Description |
-| --- | --- | --- | --- |
-| `id` | `string` | — (requis) | Identifiant unique du groupe de champs et de ses sous-éléments. |
-| `label` | `string` | — (requis) | Libellé visible affiché au-dessus des champs. |
-| `labelId` | `string` | — | Identifiant personnalisé du libellé de groupe. Par défaut `{id}-label`. |
-| `required` | `boolean` | `false` | Marque le champ comme requis dans le libellé. |
-| `showLabelRequirement` | `boolean` | `false` | Affiche l'indicateur de champ requis à côté du libellé lorsque `required` est `true`. |
-| `value` | `[Date \| null, Date \| null] \| null` | — | Valeur contrôlée de la plage sous forme de tuple `[début, fin]`. |
-| `defaultValue` | `[Date \| null, Date \| null] \| null` | — | Plage initiale en mode non contrôlé. |
-| `onChange` | `(value: [Date \| null, Date \| null] \| null) => void` | — | Appelé lorsque la plage change (saisie ou sélection dans le calendrier). |
-| `hasAction` | `boolean` | `false` | Si `true`, le calendrier affiche les boutons Confirmer et Annuler ; la plage n'est validée qu'à la confirmation. |
-| `onValidate` | `() => void` | — | Appelé lorsque l'utilisateur confirme la sélection (`hasAction` doit être `true`). |
-| `onCancel` | `() => void` | — | Appelé lorsque l'utilisateur annule une sélection en attente (`hasAction` doit être `true`). |
-| `minDate` | `Date` | — | Date sélectionnable la plus ancienne (inclusive). |
-| `maxDate` | `Date` | — | Date sélectionnable la plus récente (inclusive). |
-| `disabledDates` | `Date[]` | — | Dates individuelles non sélectionnables. |
-| `disabled` | `boolean` | `false` | Désactive les deux champs et les boutons d'ouverture du calendrier. |
-| `readonly` | `boolean` | `false` | Empêche la modification des champs segmentés et l'ouverture du calendrier. |
-| `isError` | `boolean` | `false` | Applique le style d'erreur aux champs. |
-| `errorMessage` | `string` | — | Message d'erreur affiché comme texte d'aide lorsque `isError` est `true`. Il est prioritaire sur `assistiveTextLabel`. |
-| `assistiveTextLabel` | `string` | — | Texte d'aide affiché sous le champ. |
-| `assistiveAppearance` | `"description" \| "error"` | `"description"` | Apparence du texte d'aide. Remplacée par `"error"` lorsque `isError` est `true`. |
-| `showAssistiveIcon` | `boolean` | `false` | Affiche une icône à côté du texte d'aide. |
-| `assistiveTextLink` | `string` | — | URL optionnelle rendue dans le texte d'aide. |
-| `width` | `string` | `"490px"` | Largeur CSS du conteneur du sélecteur. |
+| Nom                    | Type                                                    | Valeur par défaut | Description                                                                                                            |
+| ---------------------- | ------------------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `id`                   | `string`                                                | — (requis)        | Identifiant unique du groupe de champs et de ses sous-éléments.                                                        |
+| `label`                | `string`                                                | — (requis)        | Libellé visible affiché au-dessus des champs.                                                                          |
+| `labelId`              | `string`                                                | —                 | Identifiant personnalisé du libellé de groupe. Par défaut `{id}-label`.                                                |
+| `required`             | `boolean`                                               | `false`           | Marque le champ comme requis dans le libellé.                                                                          |
+| `showLabelRequirement` | `boolean`                                               | `false`           | Affiche l'indicateur de champ requis à côté du libellé lorsque `required` est `true`.                                  |
+| `value`                | `[Date \| null, Date \| null] \| null`                  | —                 | Valeur contrôlée de la plage sous forme de tuple `[début, fin]`.                                                       |
+| `defaultValue`         | `[Date \| null, Date \| null] \| null`                  | —                 | Plage initiale en mode non contrôlé.                                                                                   |
+| `onChange`             | `(value: [Date \| null, Date \| null] \| null) => void` | —                 | Appelé lorsque la plage change (saisie ou sélection dans le calendrier).                                               |
+| `hasAction`            | `boolean`                                               | `false`           | Si `true`, le calendrier affiche les boutons Confirmer et Annuler ; la plage n'est validée qu'à la confirmation.       |
+| `onValidate`           | `() => void`                                            | —                 | Appelé lorsque l'utilisateur confirme la sélection (`hasAction` doit être `true`).                                     |
+| `onCancel`             | `() => void`                                            | —                 | Appelé lorsque l'utilisateur annule une sélection en attente (`hasAction` doit être `true`).                           |
+| `minDate`              | `Date`                                                  | —                 | Date sélectionnable la plus ancienne (inclusive).                                                                      |
+| `maxDate`              | `Date`                                                  | —                 | Date sélectionnable la plus récente (inclusive).                                                                       |
+| `disabledDates`        | `Date[]`                                                | —                 | Dates individuelles non sélectionnables.                                                                               |
+| disabled               | boolean                                                 | false             | Désactive les deux champs.                                                                                             |
+| isCompact              | boolean                                                 | false             | Réduit la hauteur des deux champs.                                                                                     |
+| placeholder | string | "jj / mm / aaaa" | Texte indicatif commun aux deux champs vides et modifiables. |
+| showResetIcon | boolean | false | Affiche un bouton de réinitialisation dans chaque champ renseigné et modifiable. Chaque bouton efface toute la période. |
+| `readonly`             | `boolean`                                               | `false`           | Empêche la modification des champs segmentés et l'ouverture du calendrier.                                             |
+| `isError`              | `boolean`                                               | `false`           | Applique le style d'erreur aux champs.                                                                                 |
+| `errorMessage`         | `string`                                                | —                 | Message d'erreur affiché comme texte d'aide lorsque `isError` est `true`. Il est prioritaire sur `assistiveTextLabel`. |
+| `assistiveTextLabel`   | `string`                                                | —                 | Texte d'aide affiché sous le champ.                                                                                    |
+| `assistiveAppearance`  | `"description" \| "error"`                              | `"description"`   | Apparence du texte d'aide. Remplacée par `"error"` lorsque `isError` est `true`.                                       |
+| `showAssistiveIcon`    | `boolean`                                               | `false`           | Affiche une icône à côté du texte d'aide.                                                                              |
+| `assistiveTextLink`    | `string`                                                | —                 | URL optionnelle rendue dans le texte d'aide.                                                                           |
+| `width`                | `string`                                                | `"490px"`         | Largeur CSS du conteneur du sélecteur.                                                                                 |
 
 ## Usage
 
@@ -61,10 +61,7 @@ import { DateRangePicker } from "@design-system-rte/react";
 import { useState } from "react";
 
 function PeriodField() {
-  const [range, setRange] = useState<[Date | null, Date | null] | null>([
-    new Date(2026, 4, 1),
-    new Date(2026, 4, 10),
-  ]);
+  const [range, setRange] = useState<[Date | null, Date | null] | null>([new Date(2026, 4, 1), new Date(2026, 4, 10)]);
 
   return (
     <DateRangePicker
@@ -117,17 +114,22 @@ Mettez à jour ou effacez la plage depuis le composant parent en modifiant la pr
 #### Disabled
 
 ```tsx
-<DateRangePicker
-  id="date-range-picker"
-  label="Période"
-  value={range}
-  onChange={setRange}
-  disabled
-  hasAction
-/>
+<DateRangePicker id="date-range-picker" label="Période" value={range} onChange={setRange} disabled hasAction />
 ```
 
-Désactivez la saisie et l'interaction avec le calendrier avec `disabled`.
+L'option `disabled` bloque la saisie et l'ouverture du calendrier et efface la plage sélectionnée. En mode contrôlé, affectez `null` à `value` en réponse à `onChange(null)` pour que les anciennes dates ne reviennent pas à la réactivation.
+
+#### Textes indicatifs
+
+Utilisez `placeholder` pour personnaliser le texte affiché dans les deux champs vides et modifiables.
+
+```tsx
+<DateRangePicker id="date-range-picker" label="Période" placeholder="Choisir une date" />
+```
+
+#### Réinitialisation de la période
+
+Activez `showResetIcon` pour afficher un bouton de réinitialisation dans chaque champ renseigné et modifiable. Chaque bouton efface les deux dates et appelle `onChange([null, null])`. Les boutons sont masqués par défaut et restent masqués en lecture seule ou lorsque le composant est désactivé.
 
 #### Error
 
@@ -149,14 +151,7 @@ Affichez le style d'erreur sur les champs et le texte d'aide avec `isError` et `
 #### Readonly
 
 ```tsx
-<DateRangePicker
-  id="date-range-picker"
-  label="Période"
-  value={range}
-  onChange={setRange}
-  readonly
-  hasAction
-/>
+<DateRangePicker id="date-range-picker" label="Période" value={range} onChange={setRange} readonly hasAction />
 ```
 
 Empêchez la modification tout en conservant la plage affichée avec `readonly`.

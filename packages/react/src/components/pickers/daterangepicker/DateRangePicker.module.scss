@@ -9,7 +9,7 @@
 .date-range-picker-dropdown {
   width: 100%;
 
-  > div:first-of-type {
+  >div:first-of-type {
     width: 100%;
   }
 }
@@ -20,13 +20,22 @@
   align-items: center;
   width: 100%;
   box-sizing: border-box;
+
+  &[data-is-disabled="true"] {
+    cursor: not-allowed;
+
+    input:disabled,
+    button:disabled {
+      pointer-events: none;
+    }
+  }
 }
 
 .date-range-picker-field {
   flex: 1 1 0;
   min-width: 0;
 
-  > div {
+  >div {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
