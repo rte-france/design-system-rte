@@ -117,6 +117,24 @@
       }
     </div>
   </div>
+  @if (hasTodayButton()) {
+    <div style="margin: auto">
+      <button
+        type="button"
+        rteButton
+        rteButtonAppearance="brand"
+        rteButtonHierarchy="transparent"
+        rteButtonSize="s"
+        class="today-button"
+        [attr.tabindex]="tabIndexForKeyboardOrder()"
+        [attr.data-datepicker-tab]="datepickerTabData.today"
+        [disabled]="isTodayButtonDisabled()"
+        (click)="onTodayClick()"
+      >
+        {{ todayText() }}
+      </button>
+    </div>
+  }
 
   @if (calendarType() === "day") {
     <div class="rte-datepicker-weekdays" aria-hidden="true">

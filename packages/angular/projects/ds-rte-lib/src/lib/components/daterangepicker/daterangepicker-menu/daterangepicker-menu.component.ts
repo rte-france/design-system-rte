@@ -76,6 +76,9 @@ export class DaterangepickerMenuComponent {
   readonly initialActiveDate = input<Date | null>(null);
   readonly hasActions = input(true);
 
+  readonly hasTodayButton = input(false);
+  readonly todayText = input<string>("Aujourd'hui");
+
   readonly navigateViewFromHeaderControls = output<Date>();
   readonly navigateViewFromStructurePick = output<Date>();
   readonly dateSelected = output<Date>();
@@ -146,6 +149,15 @@ export class DaterangepickerMenuComponent {
   readonly tabIndexForKeyboardOrder = computed(() => -1);
 
   readonly datepickerTabData = DATEPICKER_TAB_DATA;
+
+  readonly isTodayButtonDisabled = computed(() =>
+    isDateDisabled({
+      date: new Date(),
+      minDate: this.minDate(),
+      maxDate: this.maxDate(),
+      disabledDates: this.disabledDates(),
+    }),
+  );
 
   constructor() {
     effect(() => {
@@ -392,6 +404,18 @@ export class DaterangepickerMenuComponent {
     this.activeDate.set(nextDate);
     this.navigateViewFromStructurePick.emit(nextDate);
     this.setCalendarType("month");
+  }
+
+  onTodayClick(): void {
+    const today = new Date();
+    const isDisabled = isDateDisabled({
+      date: today,
+      minDate: this.minDate(),
+      maxDate: this.maxDate(),
+      disabledDates: this.disabledDates(),
+    });
+    this.onClickDay(today, isDisabled);
+    this.setCalendarType("day");
   }
 
   @HostListener("keydown", ["$event"])

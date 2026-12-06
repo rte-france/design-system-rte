@@ -26,6 +26,12 @@ function PeriodField() {
 
 When `hasAction` is `true`, calendar changes stay pending until the user clicks Confirm. Cancel, clicking outside, or blurring the inputs reverts to the last committed range and calls `onCancel` when applicable.
 
+#### Select today's date
+
+Set `hasTodayButton={true}` to show the “Aujourd'hui” button. Use `todayText` to change its label. The button selects today's date just like clicking that day in the calendar. It does not confirm the range when `hasAction` is `true`.
+
+The button is disabled if today is outside `minDate` and `maxDate` or is listed in `disabledDates`.
+
 #### Uncontrolled default value
 
 ```tsx

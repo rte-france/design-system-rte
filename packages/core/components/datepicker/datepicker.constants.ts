@@ -23,6 +23,7 @@ export const DATEPICKER_TAB_DATA = {
   today: "today",
   navPrevCompact: "nav-prev-compact",
   navNextCompact: "nav-next-compact",
+  today: "today",
 } as const;
 
 export type DatepickerTabDataKey = keyof typeof DATEPICKER_TAB_DATA;
