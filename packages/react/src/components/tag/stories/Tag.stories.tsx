@@ -1,6 +1,6 @@
 import { TAG_ERROR_NO_LABEL } from "@design-system-rte/core";
 import { Meta, StoryObj } from "@storybook/react";
-import { expect } from "@storybook/test";
+import { expect } from "storybook/test";
 
 import { acceptLogError } from "../../../../.storybook/testing/testing.utils";
 import type { RegularIconIdKey, TogglableIconIdKey } from "../../icon/Icon";

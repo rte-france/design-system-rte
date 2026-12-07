@@ -316,7 +316,6 @@ export class AppComponent {
   readonly headerAvatar: HeaderAvatarConfig = {
     initials: "DS",
     alt: "Design System",
-    isInteractive: true,
   };
 
   handleHeaderNavigationItemClick(itemId: string | undefined): void {

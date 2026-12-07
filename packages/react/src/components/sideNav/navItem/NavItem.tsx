@@ -1,4 +1,4 @@
-import { appendExternalLinkHint, EXTERNAL_LINK_HINT } from "@design-system-rte/core/components/link";
+import { appendExternalLinkHint, EXTERNAL_LINK_HINT } from "@design-system-rte/core/components/link/link.constants";
 import { NavItemProps as CoreNavItemProps } from "@design-system-rte/core/components/side-nav/nav-item/nav-item.interface";
 import { shouldDisplaySideNavBadge } from "@design-system-rte/core/components/side-nav/nav-item/nav-item.utils";
 import { ForwardedRef, forwardRef, HTMLAttributes, ReactNode, useRef } from "react";

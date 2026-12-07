@@ -1,8 +1,8 @@
 import { TESTING_ARROW_RIGHT_KEY, TESTING_ARROW_UP_KEY, TESTING_ENTER_KEY } from "@design-system-rte/core";
 import type { TimeFormat } from "@design-system-rte/core/components/timepicker/timepicker.interface";
 import type { Meta, StoryObj } from "@storybook/react";
-import { userEvent, expect, within } from "@storybook/test";
 import { useState } from "react";
+import { userEvent, expect, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../.storybook/testing/testing.utils";
 import TimePicker from "../TimePicker";

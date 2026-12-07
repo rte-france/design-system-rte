@@ -32,8 +32,8 @@ import { TreeviewSelectionService } from "./treeview-selection.service";
   imports: [CommonModule, TreeviewItemComponent],
   templateUrl: "./treeview.component.html",
   styleUrl: "./treeview.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [TreeviewSelectionService, TreeviewCheckService, TreeviewKeyboardService],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TreeviewComponent implements AfterViewInit {
   readonly treeRef = viewChild<ElementRef<HTMLElement>>("treeRef");

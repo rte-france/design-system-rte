@@ -1,4 +1,4 @@
-import { expect, waitFor, within } from "@storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 export function expectCalendarGridStructure(grid: HTMLElement, columnCount: 3 | 7): void {
   const rows = within(grid).getAllByRole("row");

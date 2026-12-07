@@ -5,7 +5,7 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj, moduleMetadata } from "@storybook/angular";
-import { userEvent, waitFor, within, expect, fn } from "@storybook/test";
+import { userEvent, waitFor, within, expect, fn } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { ButtonComponent } from "../../button/button.component";

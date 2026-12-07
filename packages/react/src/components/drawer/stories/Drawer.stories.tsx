@@ -5,8 +5,8 @@ import {
 } from "@design-system-rte/core";
 import { TESTING_ESCAPE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import type { Meta, StoryObj } from "@storybook/react";
-import { fn, userEvent, within, expect, waitFor } from "@storybook/test";
 import { useState, type ComponentProps } from "react";
+import { fn, userEvent, within, expect, waitFor } from "storybook/test";
 
 import { acceptLogError, expectConsoleErrorDuring } from "../../../../.storybook/testing/testing.utils";
 import Button from "../../button/Button";

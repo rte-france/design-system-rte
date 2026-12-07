@@ -1,4 +1,4 @@
-import { Title, Subtitle, Description, Primary, Controls, Stories } from "@storybook/blocks";
+import { Title, Subtitle, Description, Primary, Controls, Stories } from "@storybook/addon-docs/blocks";
 import type { Preview } from "@storybook/react";
 
 import ThemeSelector from "../.storybook/template/ThemeSelector/ThemeSelector";

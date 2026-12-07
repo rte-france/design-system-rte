@@ -1,7 +1,7 @@
 import { DATERANGEPICKER_DEFAULT_WIDTH, DATERANGEPICKER_MIN_WIDTH, TESTING_ESCAPE_KEY } from "@design-system-rte/core";
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
 import { useState } from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { getDropdown, normalizedDateInputValue } from "../../datepicker/stories/DatePicker.stories.util";
 import DateRangePicker from "../DateRangePicker";

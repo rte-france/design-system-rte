@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { userEvent, expect, fn, within, waitFor } from "@storybook/test";
 import { useCallback, useRef, useState } from "react";
+import { userEvent, expect, fn, within, waitFor } from "storybook/test";
 
 import Button from "../../button/Button";
 import Drawer from "../../drawer/Drawer";

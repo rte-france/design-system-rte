@@ -11,6 +11,9 @@ import { renderIcon } from "./icon-render";
   templateUrl: "./icon.component.html",
   styleUrl: "./icon.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    "[attr.data-icon-name]": "name()",
+  },
 })
 export class IconComponent {
   readonly name = input.required<string>();

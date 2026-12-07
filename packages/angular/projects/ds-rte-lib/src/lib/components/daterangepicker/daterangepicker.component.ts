@@ -64,7 +64,6 @@ type DateRangeSelectionMode = "start" | "end";
   ],
   templateUrl: "./daterangepicker.component.html",
   styleUrl: "./daterangepicker.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     DatepickerMenuService,
     {
@@ -73,6 +72,7 @@ type DateRangeSelectionMode = "start" | "end";
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DaterangepickerComponent implements ControlValueAccessor, AfterViewInit {
   readonly id = input.required<string>();

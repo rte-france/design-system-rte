@@ -1,6 +1,6 @@
 import { computed, signal } from "@angular/core";
 import { Meta, StoryObj } from "@storybook/angular";
-import { userEvent, within, expect } from "@storybook/test";
+import { userEvent, within, expect } from "storybook/test";
 
 import { RadioButtonGroupComponent } from "./radio-button-group.component";
 
