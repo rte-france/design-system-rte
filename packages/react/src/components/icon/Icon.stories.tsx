@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/react";
-import { expect } from "@storybook/test";
+import { expect } from "storybook/test";
 
 import Icon from "./Icon";
 import { RegularIcons as RegularIconsList, TogglableIcons as TogglableIconsList } from "./IconMap";

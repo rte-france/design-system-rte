@@ -4,7 +4,7 @@ import {
   HeaderIconButtonConfig,
   HeaderProps as CoreHeaderProps,
 } from "@design-system-rte/core";
-import { appendExternalLinkHint } from "@design-system-rte/core/components/link";
+import { appendExternalLinkHint } from "@design-system-rte/core/components/link/link.constants";
 import { forwardRef } from "react";
 
 import { useNavigationLinkComponent } from "../../provider/NavigationContext";

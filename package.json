@@ -62,7 +62,7 @@
     "packages/angular/projects/*"
   ],
   "devDependencies": {
-    "@angular/cli": "^19.2.27",
+    "@angular/cli": "^20.3.43",
     "@changesets/cli": "^2.28.1",
     "@eslint/js": "^9.21.0",
     "@figma/code-connect": "^1.4.5",

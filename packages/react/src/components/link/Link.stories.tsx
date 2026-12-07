@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from "@storybook/react";
-import { userEvent, within, expect } from "@storybook/test";
 import { BrowserRouter, Outlet, Route, Link as RouterLink, Routes } from "react-router";
+import { userEvent, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../.storybook/testing/testing.utils";
 import NavigationProvider from "../../provider/NavigationProvider";

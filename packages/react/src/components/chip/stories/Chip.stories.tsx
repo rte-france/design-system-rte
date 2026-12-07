@@ -4,8 +4,8 @@ import {
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { ENTER_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
 import type { Meta, StoryObj } from "@storybook/react";
-import { fn, userEvent, within, expect } from "@storybook/test";
 import { useState } from "react";
+import { fn, userEvent, within, expect } from "storybook/test";
 
 import Button from "../../button/Button";
 import TextInput from "../../textInput/TextInput";

@@ -3,8 +3,8 @@ import {
   TESTING_ENTER_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import type { Meta, StoryObj } from "@storybook/react";
-import { userEvent, within, expect } from "@storybook/test";
 import { useState } from "react";
+import { userEvent, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../.storybook/testing/testing.utils";
 import Select from "../Select";

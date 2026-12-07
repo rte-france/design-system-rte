@@ -8,7 +8,7 @@ import {
   disabledStoryArgs,
 } from "@design-system-rte/core/components/card/card.stories.shared";
 import type { Meta, StoryObj } from "@storybook/react";
-import { fn, userEvent, within, expect } from "@storybook/test";
+import { fn, userEvent, within, expect } from "storybook/test";
 
 import { acceptLogError } from "../../../../.storybook/testing/testing.utils";
 import Button from "../../button/Button";

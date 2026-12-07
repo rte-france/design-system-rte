@@ -5,8 +5,8 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import type { Meta, StoryObj } from "@storybook/react";
-import { fn, userEvent, within, expect, waitFor } from "@storybook/test";
 import { useState } from "react";
+import { fn, userEvent, within, expect, waitFor } from "storybook/test";
 
 import { RegularIcons as RegularIconsList, TogglableIcons as TogglableIconsList } from "../../icon/IconMap";
 import SegmentedControl from "../SegmentedControl";

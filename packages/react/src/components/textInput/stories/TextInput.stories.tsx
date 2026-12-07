@@ -1,8 +1,8 @@
 import { TextInputProps } from "@design-system-rte/core/components/text-input/text-input.interface";
 import { SPACE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
 import { Meta, StoryObj } from "@storybook/react";
-import { fn, within, userEvent, expect, waitFor } from "@storybook/test";
 import { useState } from "react";
+import { fn, within, userEvent, expect, waitFor } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../.storybook/testing/testing.utils";
 import Button from "../../button/Button";

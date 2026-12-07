@@ -8,12 +8,7 @@ function getAbsolutePath(value: string): string {
 
 const config: StorybookConfig = {
   stories: ["../projects/ds-rte-lib/src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
-  addons: [
-    getAbsolutePath("@storybook/addon-essentials"),
-    getAbsolutePath("@chromatic-com/storybook"),
-    getAbsolutePath("@storybook/addon-interactions"),
-    getAbsolutePath("@storybook/addon-a11y"),
-  ],
+  addons: [getAbsolutePath("@storybook/addon-docs"), getAbsolutePath("@storybook/addon-a11y")],
   staticDirs: ["../projects/ds-rte-lib/src/lib", { from: "../../core/assets", to: "/assets" }],
   framework: {
     name: getAbsolutePath("@storybook/angular"),

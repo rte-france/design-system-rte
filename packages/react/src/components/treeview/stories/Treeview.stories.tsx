@@ -18,7 +18,7 @@ import {
   largeExpansionScenarioData,
 } from "@design-system-rte/core/components/treeview/treeview-large-expansion.story-data";
 import type { Decorator, Meta, StoryObj } from "@storybook/react";
-import { userEvent, within, expect } from "@storybook/test";
+import { userEvent, within, expect } from "storybook/test";
 
 import Treeview from "../Treeview";
 

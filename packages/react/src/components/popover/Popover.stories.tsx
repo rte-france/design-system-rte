@@ -3,8 +3,8 @@ import {
   TESTING_ESCAPE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj } from "@storybook/react";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
 import { useState } from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../.storybook/testing/testing.utils";
 

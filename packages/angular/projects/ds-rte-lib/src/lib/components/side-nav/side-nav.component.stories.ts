@@ -9,8 +9,8 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { componentWrapperDecorator, Meta, moduleMetadata, StoryObj } from "@storybook/angular";
-import { expect, userEvent, within } from "@storybook/test";
 import { filter, map, startWith } from "rxjs";
+import { expect, userEvent, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../.storybook/testing/testing.utils";
 

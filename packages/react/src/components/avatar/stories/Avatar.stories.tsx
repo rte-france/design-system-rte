@@ -1,8 +1,8 @@
 import { TESTING_SPACE_KEY } from "@design-system-rte/core";
 import { AvatarSize } from "@design-system-rte/core/components/avatar/avatar.interface";
 import type { Meta, StoryObj } from "@storybook/react";
-import { userEvent, expect, within } from "@storybook/test";
 import { useState } from "react";
+import { userEvent, expect, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../.storybook/testing/testing.utils";
 import Toast from "../../toast/Toast";

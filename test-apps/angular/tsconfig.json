@@ -12,7 +12,7 @@
     "sourceMap": true,
     "declaration": false,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
@@ -20,15 +20,7 @@
     "lib": [
       "ES2022",
       "dom"
-    ],
-    "paths": {
-      "@design-system-rte/angular": [
-        "../../dist/packages/angular"
-      ],
-      "@design-system-rte/angular/*": [
-        "../../dist/packages/angular/*"
-      ]
-    }
+    ]
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

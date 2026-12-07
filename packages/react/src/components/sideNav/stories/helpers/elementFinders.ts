@@ -1,4 +1,4 @@
-import { within } from "@storybook/test";
+import { within } from "storybook/test";
 
 function getInteractiveElementFromListItem(listItem: HTMLElement | null): HTMLElement | null {
   if (!listItem) return null;

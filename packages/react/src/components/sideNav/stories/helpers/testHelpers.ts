@@ -1,4 +1,4 @@
-import { within } from "@storybook/test";
+import { within } from "storybook/test";
 
 function getCanvasAndSideNav(canvasElement: HTMLElement): { canvas: ReturnType<typeof within>; sideNav: HTMLElement } {
   const canvas = within(canvasElement);

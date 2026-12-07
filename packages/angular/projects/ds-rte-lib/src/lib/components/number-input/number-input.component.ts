@@ -63,11 +63,6 @@ import { RteBaseInputControlDirective } from "../input/rte-base-input-control.di
   imports: [CommonModule, BaseInputComponent, IconButtonComponent, RteBaseInputControlDirective],
   templateUrl: "./number-input.component.html",
   styleUrl: "./number-input.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    "[attr.id]": "null",
-    "[attr.data-compact-spacing]": "compactSpacing()",
-  },
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -75,6 +70,11 @@ import { RteBaseInputControlDirective } from "../input/rte-base-input-control.di
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    "[attr.id]": "null",
+    "[attr.data-compact-spacing]": "compactSpacing()",
+  },
 })
 export class NumberInputComponent extends BaseInputComponent implements ControlValueAccessor, AfterViewInit, OnInit {
   override readonly id = input.required<string>();

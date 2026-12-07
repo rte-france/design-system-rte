@@ -4,8 +4,8 @@ import {
   TESTING_ENTER_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import Dropdown from "../../dropdown/Dropdown";
 import DropdownItem from "../../dropdown/dropdownItem/DropdownItem";

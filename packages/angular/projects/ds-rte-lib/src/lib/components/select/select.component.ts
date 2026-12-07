@@ -50,7 +50,6 @@ import { SelectHeaderDirective } from "./select-header.directive";
   ],
   templateUrl: "./select.component.html",
   styleUrl: "./select.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -58,6 +57,7 @@ import { SelectHeaderDirective } from "./select-header.directive";
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectComponent<T extends string = string> extends BaseValueAccessor<T | T[]> implements AfterViewInit {
   readonly id = input<string>();

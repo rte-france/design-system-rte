@@ -6,9 +6,9 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj } from "@storybook/react";
-import { expect, userEvent, within } from "@storybook/test";
 import { useEffect } from "react";
 import { BrowserRouter, NavLink, Route, Routes, useNavigate } from "react-router";
+import { expect, userEvent, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../.storybook/testing/testing.utils";
 import NavigationProvider from "../../provider/NavigationProvider";

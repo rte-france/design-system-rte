@@ -2,8 +2,8 @@ import { BadgeContent, BadgeSize, BadgeType } from "@design-system-rte/core/comp
 import { DropdownProps } from "@design-system-rte/core/components/dropdown/dropdown.interface";
 import { TESTING_DOWN_KEY, TESTING_UP_KEY } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj } from "@storybook/react";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
 import { useState } from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { RegularIcons as RegularIconsList, TogglableIcons as TogglableIconsList } from "../../icon/IconMap";
 import Dropdown from "../Dropdown";

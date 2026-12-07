@@ -5,7 +5,7 @@ import {
   TESTING_ESCAPE_KEY,
 } from "@design-system-rte/core";
 import { Meta, StoryObj, moduleMetadata } from "@storybook/angular";
-import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import {
   acceptLogError,

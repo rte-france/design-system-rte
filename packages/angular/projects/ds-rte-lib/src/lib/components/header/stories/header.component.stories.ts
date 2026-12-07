@@ -1,7 +1,7 @@
 import { signal } from "@angular/core";
 import type { HeaderIconButtonConfig, HeaderNavigationItem } from "@design-system-rte/core/components/header";
 import { Meta, moduleMetadata, StoryObj } from "@storybook/angular";
-import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import headerStoryRteLogoUrl from "../../../../../../../../core/assets/img/rte.png";
 import type { DropdownItemConfig } from "../../dropdown/dropdown.types";
