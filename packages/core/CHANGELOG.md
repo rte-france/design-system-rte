@@ -1,5 +1,29 @@
 # @design-system-rte/core
 
+## 1.27.0
+
+### Minor Changes
+
+- 603f25c: ## Changes
+
+  - (Icons) add 12 icons auto hand notification_active sync cell_merge task card card_add customize gauge store controller
+
+- 8587d3c: ## Changes
+
+  - (Datepicker) add "Aujourd'hui" button to quickly select today's date
+
+- 66b91bf: ## Changes
+
+  - (Checkbox) add new properties naming and deprecate old ones
+  - (Checkbox) priorise use of label instead of hasLabel
+  - (Checkbox) change label size from L to M and tag deprecated properties in favor of isError and hasLabel
+
+### Patch Changes
+
+- 5937833: ## Changes
+
+  - (Tokens) delete legacy content-status token
+
 ## 1.26.0
 
 ### Minor Changes
