@@ -89,6 +89,8 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   readonly disabledDates = input<readonly Date[]>([]);
   readonly locale = input<string>(DATEPICKER_DEFAULT_LOCALE);
   readonly hasActions = input(true);
+  readonly hasTodayButton = input(false);
+  readonly todayText = input("Aujourd'hui");
   readonly isCompact = input<boolean>(false);
 
   readonly valueChange = output<Date | null>();
