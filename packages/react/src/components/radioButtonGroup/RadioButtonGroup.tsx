@@ -73,15 +73,15 @@ const RadioButtonGroup = forwardRef<HTMLDivElement, RadioButtonGroupProps>(
             {errorText && isError && <p className={styles["errorMessage"]}>{errorText}</p>}
           </div>
           <div className={styles["radioButtonGroup"]} data-direction={direction}>
-            {items.map(({ label, value, ariaLabel, ariaLabelledBy }, index) => (
+            {items.map(({ label, labelText, value, ariaLabel, ariaLabelledBy }, index) => (
               <RadioButton
                 key={value + index}
-                label={showItemsLabel ? label : undefined}
+                labelText={showItemsLabel ? labelText || label : undefined}
                 value={value}
                 groupName={groupName}
                 disabled={disabled}
-                error={isError}
-                readOnly={isReadOnly}
+                isError={isError}
+                isReadOnly={isReadOnly}
                 onChange={handleOnChangeRadioButton}
                 isChecked={internalSelectedValue === value}
                 aria-label={ariaLabel}

@@ -129,13 +129,13 @@
   font-style: normal;
 }
 
-@mixin typography-radio-button-l {
+@mixin typography-radio-button-m {
   @include typography-radio-button;
-  font-family: $text-l-regular-font-family;
-  font-size: $text-l-regular-font-size;
-  font-weight: $text-l-regular-font-weight;
-  line-height: $text-l-regular-line-height;
-  letter-spacing: $text-l-regular-letter-spacing;
+  font-family: $text-m-regular-font-family;
+  font-size: $text-m-regular-font-size;
+  font-weight: $text-m-regular-font-weight;
+  line-height: $text-m-regular-line-height;
+  letter-spacing: $text-m-regular-letter-spacing;
 }
 
 @mixin typography-heading {

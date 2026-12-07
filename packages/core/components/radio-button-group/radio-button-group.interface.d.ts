@@ -1,7 +1,9 @@
 export interface RadioButtonGroupProps {
   groupName: string;
   items: {
-    label: string;
+    /** @deprecated Use `labelText` instead */
+    label?: string;
+    labelText?: string;
     value: string;
     ariaLabel?: string;
     ariaLabelledBy?: string;

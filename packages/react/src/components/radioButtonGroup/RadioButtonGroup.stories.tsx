@@ -66,9 +66,9 @@ export const Default: Story = {
   args: {
     groupName: "radio-group",
     items: [
-      { label: "Option 1", value: "option1" },
-      { label: "Option 2", value: "option2" },
-      { label: "Option 3", value: "option3" },
+      { labelText: "Option 1", value: "option1" },
+      { labelText: "Option 2", value: "option2" },
+      { labelText: "Option 3", value: "option3" },
     ],
     direction: "horizontal",
     showItemsLabel: true,
@@ -82,6 +82,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const radioButton = canvas.getByRole("radio", { name: "Option 1" });
+    await expect(canvas.getByRole("radio", { name: "Option 2" })).toBeVisible();
     const fieldset = canvasElement.querySelector("fieldset");
     const legend = fieldset?.querySelector("legend");
 
@@ -159,7 +160,8 @@ export const InitialValueSelected: Story = {
 
   render: (args) => {
     const [selectedValue, setSelectedValue] = useState(args.selectedValue);
-    const selectedLabel = args.items.find((item) => item.value === selectedValue)?.label || "";
+    const selectedItem = args.items.find((item) => item.value === selectedValue);
+    const selectedLabel = selectedItem?.labelText || "";
 
     return (
       <>
@@ -187,9 +189,9 @@ export const VerticalLongLabel: Story = {
     ...Default.args,
     direction: "vertical",
     items: [
-      { label: "Option 1 with a very long label that should wrap to the next line", value: "option1" },
-      { label: "Option 2 with a very long label that should wrap to the next line", value: "option2" },
-      { label: "Option 3 with a very long label that should wrap to the next line", value: "option3" },
+      { labelText: "Option 1 with a very long label that should wrap to the next line", value: "option1" },
+      { labelText: "Option 2 with a very long label that should wrap to the next line", value: "option2" },
+      { labelText: "Option 3 with a very long label that should wrap to the next line", value: "option3" },
     ],
   },
 
