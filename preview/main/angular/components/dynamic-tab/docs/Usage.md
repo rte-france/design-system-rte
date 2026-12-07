@@ -65,7 +65,9 @@ const newTabConfig: DynamicTabItemOption = { id: "new-tab", title: "New Tab" };
 />
 ```
 
-La fermeture de l’onglet sélectionné sélectionne l’onglet suivant, ou le précédent si l’onglet fermé était le dernier. Lorsqu’il y a plus d’onglets que l’espace disponible, les onglets supplémentaires sont accessibles depuis un menu. `hiddenTabsLabel` permet de remplacer son libellé généré.
+La fermeture de l’onglet sélectionné sélectionne l’onglet suivant, ou le précédent si l’onglet fermé était le dernier.
+
+Quand des onglets dépassent l’espace disponible, les onglets masqués sont accessibles depuis un menu.
 
 ### Navigation au clavier
 
