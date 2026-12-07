@@ -2,9 +2,9 @@
 Il prend en charge les états désactivé, en erreur, en lecture seule et sélectionné.
 
 ```tsx
-import RadioButton from "@design-system-rte/react";
+import { RadioButton } from "@design-system-rte/react";
 
 const App = () => {
-  return <RadioButton label="Radio Button" value="radio-button" groupName="radio-group" />;
+  return <RadioButton labelText="Radio Button" value="radio-button" groupName="radio-group" />;
 };
 ```
