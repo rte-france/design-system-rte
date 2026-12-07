@@ -25,6 +25,10 @@
     @include typography-text-input-tertiary-regular;
     margin: $positive-spacing-0;
   }
+
+  &[data-compact="true"] {
+    padding: 0;
+  }
 }
 
 .assistive-icon-error,
