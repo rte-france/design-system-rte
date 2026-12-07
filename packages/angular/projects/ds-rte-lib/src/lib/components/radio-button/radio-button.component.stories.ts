@@ -1,4 +1,4 @@
-import { RADIO_BUTTON_MISSING_ACCESSIBLE_NAME_ERROR } from "@design-system-rte/core";
+import { RADIO_BUTTON_MISSING_ACCESSIBLE_NAME_ERROR, RADIO_BUTTON_READ_ONLY_AND_ERROR } from "@design-system-rte/core";
 import { Meta, StoryObj } from "@storybook/angular";
 import { userEvent, within, expect } from "@storybook/test";
 
@@ -11,9 +11,9 @@ const meta: Meta<RadioButtonComponent> = {
   component: RadioButtonComponent,
   tags: ["autodocs"],
   argTypes: {
-    label: {
+    labelText: {
       control: "text",
-      defaultValue: "Radio Button",
+      defaultValue: "",
     },
     value: {
       control: "text",
@@ -31,15 +31,16 @@ const meta: Meta<RadioButtonComponent> = {
       control: "boolean",
       defaultValue: false,
     },
-    error: {
+    descriptionText: { control: "text" },
+    errorText: { control: "text" },
+    isError: {
       control: "boolean",
       defaultValue: false,
     },
-    readOnly: {
+    isReadOnly: {
       control: "boolean",
       defaultValue: false,
     },
-
     isChecked: {
       control: "boolean",
       defaultValue: false,
@@ -51,12 +52,12 @@ type Story = StoryObj<RadioButtonComponent>;
 
 export const Default: Story = {
   args: {
-    label: "Radio Button",
+    labelText: "Radio Button",
     value: "radio-value",
     groupName: "radio-group",
     disabled: false,
-    error: false,
-    readOnly: false,
+    isError: false,
+    isReadOnly: false,
     isChecked: false,
   },
   play: async ({ canvasElement }) => {
@@ -64,6 +65,24 @@ export const Default: Story = {
     const radioButton = canvas.getByRole("radio", { name: /radio button/i });
     await userEvent.click(radioButton);
     expect(radioButton).toBeChecked();
+  },
+};
+
+export const WithAssistiveText: Story = {
+  args: {
+    ...Default.args,
+    labelText: "Livraison standard",
+    value: "standard-delivery",
+    groupName: "assistive-text-radio-group",
+    descriptionText: "Livraison sous 3 à 5 jours ouvrés.",
+    errorText: "",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("Livraison sous 3 à 5 jours ouvrés.")).toBeVisible();
+    await expect(canvas.getByRole("radio", { name: "Livraison standard" })).toHaveAccessibleDescription(
+      "Livraison sous 3 à 5 jours ouvrés.",
+    );
   },
 };
 
@@ -77,25 +96,25 @@ export const States: Story = {
     template: `
       <div style="display: flex; gap: 8px">
         <rte-radio-button
-          label="Disabled"
+          labelText="Disabled"
           value="disabled-radio-button"
           [groupName]="groupName"
           [disabled]="true"
         ></rte-radio-button>
         <rte-radio-button
-          label="Error"
+          labelText="Error"
           value="error-radio-button"
           [groupName]="groupName"
-          [error]="true"
+          [isError]="true"
         ></rte-radio-button>
         <rte-radio-button
-          label="Read Only"
+          labelText="Read Only"
           value="readonly-radio-button"
           [groupName]="groupName"
-          [readOnly]="true"
+          [isReadOnly]="true"
         ></rte-radio-button>
         <rte-radio-button
-          label="Initially Checked"
+          labelText="Initially Checked"
           value="initial-checked-radio-button"
           [groupName]="groupName"
           [isChecked]="true"
@@ -103,6 +122,12 @@ export const States: Story = {
       </div>
     `,
   }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("Error")).toBeVisible();
+    await expect(canvas.getByRole("radio", { name: "Error" })).toHaveClass("error");
+    await expect(canvas.getByRole("radio", { name: "Read Only" })).toHaveClass("read-only");
+  },
 };
 
 export const Disabled: Story = {
@@ -115,9 +140,32 @@ export const Disabled: Story = {
 
 export const Error: Story = {
   args: {
-    ...Default.args,
+    ...WithAssistiveText.args,
+    labelText: "Error",
+    value: "error-radio-button",
     groupName: "error-radio-group",
-    error: true,
+    isError: true,
+    errorText: "Sélectionnez une option valide.",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("Sélectionnez une option valide.")).toBeVisible();
+    await expect(canvas.getByRole("radio", { name: "Error" })).toHaveAccessibleDescription(
+      "Sélectionnez une option valide.",
+    );
+    await expect(canvas.queryByText("Livraison sous 3 à 5 jours ouvrés.")).not.toBeInTheDocument();
+  },
+};
+
+export const ReadOnlyAndError: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Error.args,
+    isReadOnly: true,
+  },
+  beforeEach: acceptLogError(RADIO_BUTTON_READ_ONLY_AND_ERROR),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).queryByRole("radio")).not.toBeInTheDocument();
   },
 };
 
@@ -125,7 +173,7 @@ export const ReadOnly: Story = {
   args: {
     ...Default.args,
     groupName: "readonly-radio-group",
-    readOnly: true,
+    isReadOnly: true,
   },
 };
 
@@ -147,7 +195,7 @@ export const HiddenLabel: Story = {
   tags: ["!autodocs"],
   args: {
     ...Default.args,
-    label: "",
+    labelText: "",
     groupName: "hidden-label-radio-group",
   },
   beforeEach: acceptLogError(RADIO_BUTTON_MISSING_ACCESSIBLE_NAME_ERROR),
@@ -162,13 +210,14 @@ export const HiddenLabelWithAriaLabelOnly: Story = {
   tags: ["!autodocs"],
   args: {
     ...Default.args,
-    label: "",
+    labelText: "",
     ariaLabel: "Radio Button",
+    descriptionText: "Livraison sous 3 à 5 jours ouvrés.",
     groupName: "hidden-label-aria-only-radio-group",
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const radioButton = await canvas.queryByRole("radio");
-    expect(radioButton).toBeInTheDocument();
+    const radioButton = canvas.getByRole("radio", { name: /radio button/i });
+    await expect(radioButton).toHaveAccessibleDescription("Livraison sous 3 à 5 jours ouvrés.");
   },
 };

@@ -8,4 +8,5 @@ export interface AssistiveTextProps {
   showIcon?: boolean;
   href?: string;
   width?: number;
+  isCompact?: boolean;
 }

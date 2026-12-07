@@ -29,4 +29,8 @@
     @include typography-text-input-tertiary-regular;
     margin: $positive-spacing-0;
   }
+
+  &[data-isCompact] {
+    padding: 0;
+  }
 }
