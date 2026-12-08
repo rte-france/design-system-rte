@@ -1,4 +1,13 @@
-import { Injectable, ComponentRef, Type, ViewContainerRef } from "@angular/core";
+import {
+  ApplicationRef,
+  ComponentRef,
+  EnvironmentInjector,
+  Injectable,
+  Type,
+  ViewContainerRef,
+  createComponent,
+  inject,
+} from "@angular/core";
 import { hideBelowElements, OVERLAY_ROOT_ID, restoreBelowElements } from "@design-system-rte/core";
 
 export type OverlayCreateOptions = {
@@ -13,6 +22,8 @@ type BackdropLifecycle = {
 
 @Injectable({ providedIn: "root" })
 export class OverlayService {
+  private applicationRef = inject(ApplicationRef);
+  private environmentInjector = inject(EnvironmentInjector);
   private overlayRoot?: HTMLElement;
   private overlayElements = new Set<HTMLElement>();
   private activeOverlays = new Set<ComponentRef<unknown>>();
@@ -84,11 +95,15 @@ export class OverlayService {
     lifecycle.applied = false;
   }
 
-  createWithoutAppend<T>(component: Type<T>, viewContainer: ViewContainerRef): ComponentRef<T> {
-    const componentRef = viewContainer.createComponent(component);
+  createWithoutAppend<T>(component: Type<T>): ComponentRef<T> {
+    const componentRef = createComponent(component, {
+      environmentInjector: this.environmentInjector,
+    });
+    this.applicationRef.attachView(componentRef.hostView);
     const originalDestroy = componentRef.destroy.bind(componentRef);
     componentRef.destroy = () => {
       this.activeOverlays.delete(componentRef);
+      this.applicationRef.detachView(componentRef.hostView);
       originalDestroy();
     };
     return componentRef;

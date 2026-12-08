@@ -8,9 +8,12 @@
 .rte-checkbox-container {
   display: flex;
   align-items: flex-start;
-  gap: $positive-spacing-150;
   position: relative;
   cursor: pointer;
+
+  &[data-show-label='true'] {
+    gap: $positive-spacing-150;
+  }
 
   &.read-only {
     cursor: default;
@@ -29,7 +32,7 @@
     height: 32px;
     padding: $positive-spacing_0;
     margin: 0;
-    top: -4px;
+    top: -6px;
     left: -8px;
     z-index: 1;
     flex: none;
@@ -60,7 +63,7 @@
         & + .rte-checkbox-background {
           .rte-checkbox-outer {
             transition: background 0.15s ease-in-out;
-            background: var(--background-hover-opacity-50);
+            background: var(--background-danger-hover-opacity-20);
           }
         }
 
@@ -69,6 +72,11 @@
           & + .rte-checkbox-background {
             .rte-checkbox-outer {
               background: var(--background-danger-hover-opacity-20);
+            }
+
+            .rte-checkbox-inner {
+              border: 1px solid var(--content-danger-hover);
+              background: var(--background-danger-hover);
             }
           }
         }
@@ -88,6 +96,11 @@
         & + .rte-checkbox-background {
           .rte-checkbox-outer {
             background: var(--background-brand-hover-opacity-20);
+          }
+
+          .rte-checkbox-inner {
+            border: 1px solid var(--content-brand-hover);
+            background: var(--background-brand-hover);
           }
         }
       }
@@ -187,7 +200,7 @@
     box-sizing: content-box;
     position: relative;
     flex: none;
-    margin: $positive-spacing_050 0;
+    margin: $positive-spacing_025 0;
 
     .rte-checkbox-outer,
     .rte-checkbox-inner {
@@ -229,7 +242,7 @@
 
   .rte-checkbox-text-container {
     label {
-      @include typography-text-l;
+      @include typography-text-m;
       color: var(--content-primary);
     }
 
@@ -242,6 +255,7 @@
     .rte-checkbox-error {
       @include typography-checkbox-error;
       margin: 0;
+      margin-top: $positive-spacing_050;
       color: var(--content-danger-default);
     }
   }

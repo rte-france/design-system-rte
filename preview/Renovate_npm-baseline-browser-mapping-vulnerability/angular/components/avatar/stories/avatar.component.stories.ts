@@ -5,7 +5,6 @@ import { moduleMetadata } from "@storybook/angular";
 import { userEvent, within, expect } from "@storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
-import { ToastService } from "../../toast/toast.service";
 import { AvatarComponent } from "../avatar.component";
 
 import { AvatarInteractionComponent } from "./avatar-interaction.component";
@@ -19,7 +18,6 @@ const meta: Meta<AvatarComponent> = {
   decorators: [
     moduleMetadata({
       imports: [AvatarInteractionComponent],
-      providers: [ToastService],
     }),
   ],
   argTypes: {
