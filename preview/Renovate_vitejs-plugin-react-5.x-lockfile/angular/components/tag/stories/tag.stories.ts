@@ -1,12 +1,56 @@
 import { TAG_ERROR_NO_LABEL } from "@design-system-rte/core";
-import { Meta, StoryObj } from "@storybook/angular";
+import { Meta, StoryObj, moduleMetadata } from "@storybook/angular";
 import { expect } from "@storybook/test";
 
 import { acceptLogError } from "../../../../../../../.storybook/testing/testing.utils";
 import { RegularIcons as RegularIconsList, TogglableIcons as TogglableIconsList } from "../../icon/icon-map";
 import { TagComponent } from "../tag.component";
 
+import { tagThemingDecorativeRows, tagThemingStatusColumns } from "./tag-theming.constants";
+
 const RegularIconIds = Object.keys(RegularIconsList);
+
+function buildTagThemingShowcaseTemplate(): string {
+  const statusColumns = tagThemingStatusColumns
+    .map(
+      (column) => `
+      <div class="tag-theming__status-column">
+        ${column.examples
+          .map((example) => {
+            const compactAttribute = example.compactSpacing ? ` [compactSpacing]="true"` : "";
+            return `<rte-tag tagType="status" status="${example.status}" label="${example.label}"${compactAttribute} />`;
+          })
+          .join("\n")}
+      </div>
+    `,
+    )
+    .join("");
+
+  const decorativeRows = tagThemingDecorativeRows
+    .map(
+      (row, rowIndex) => `
+      <section class="tag-theming__decorative" aria-label="Decorative tags row ${rowIndex + 1}">
+        ${row
+          .map(
+            (example) =>
+              `<rte-tag tagType="decorative" color="${example.color}" label="${example.label}" iconName="${example.iconName}" />`,
+          )
+          .join("\n")}
+      </section>
+    `,
+    )
+    .join("");
+
+  return `
+    <div class="tag-theming">
+      <section class="tag-theming__status" aria-label="Status tags">
+        ${statusColumns}
+      </section>
+      ${decorativeRows}
+    </div>
+  `;
+}
+
 const TogglableIconIds = Object.keys(TogglableIconsList);
 
 const meta: Meta<TagComponent> = {
@@ -149,4 +193,25 @@ export const Compact: Story = {
     compactSpacing: true,
     label: "Compact Tag",
   },
+};
+
+export const Theming: Story = {
+  tags: ["!autodocs"],
+  decorators: [
+    moduleMetadata({
+      imports: [TagComponent],
+    }),
+  ],
+  parameters: {
+    layout: "fullscreen",
+    docs: {
+      description: {
+        story:
+          "Aligné sur la planche Figma « Examples ». Utilisez le sélecteur de thème et de mode Storybook : les tags héritent du `data-theme` et `data-mode` du document.",
+      },
+    },
+  },
+  render: () => ({
+    template: buildTagThemingShowcaseTemplate(),
+  }),
 };
