@@ -12,6 +12,8 @@ import { useActiveKeyboard } from "../../hooks/useActiveKeyboard";
 import styles from "./Card.module.scss";
 
 interface CardProps extends CardPropsCore, Omit<HTMLAttributes<HTMLDivElement>, "onClick"> {
+  /** @deprecated Using the `onClick` prop already provides clickable behavior. */
+  clickable?: boolean;
   onClick?: () => void;
 }
 
@@ -35,22 +37,25 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     const cardRef = useRef<HTMLDivElement | null>(null);
     const [shouldRender, setShouldRender] = useState(true);
 
+    const isClickable = !!onClick || clickable;
+    const isDisabled = disabled && isClickable;
+
     useLayoutEffect(() => {
-      if (clickable && !ariaLabel && !ariaLabelledby && !cardRef.current?.textContent?.trim()) {
+      if (isClickable && !ariaLabel && !ariaLabelledby && !cardRef.current?.textContent?.trim()) {
         logError("Card", CARD_MISSING_ACCESSIBLE_NAME_ERROR);
         setShouldRender(false);
       }
-    }, [ariaLabel, ariaLabelledby, clickable]);
+    }, [ariaLabel, ariaLabelledby, isClickable]);
 
     const keyboardHandler = (event: KeyboardEvent<HTMLDivElement>) => {
-      if (!disabled && clickable && (event.key === SPACE_KEY || event.key === ENTER_KEY)) {
+      if (!isDisabled && (event.key === SPACE_KEY || event.key === ENTER_KEY)) {
         event.preventDefault();
         onClick?.();
       }
     };
 
     const handleOnClick = () => {
-      if (!disabled && clickable) {
+      if (!isDisabled) {
         onClick?.();
       }
     };
@@ -76,19 +81,19 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
             ref.current = element;
           }
         }}
-        className={styles.card}
+        className={styles["rte-card"]}
         style={{ width, height }}
         data-card-type={cardType}
-        data-clickable={clickable}
-        data-disabled={disabled}
-        aria-disabled={disabled}
-        tabIndex={clickable && !disabled ? 0 : -1}
-        role={role ?? (clickable ? "button" : undefined)}
+        data-clickable={isClickable}
+        data-disabled={isDisabled}
+        aria-disabled={isClickable ? disabled : undefined}
+        tabIndex={isClickable && !disabled ? 0 : -1}
+        role={role ?? (isClickable ? "button" : undefined)}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
         onClick={handleOnClick}
-        onKeyDown={onKeyDown}
-        onKeyUp={onKeyUp}
+        onKeyDown={isClickable ? onKeyDown : undefined}
+        onKeyUp={isClickable ? onKeyUp : undefined}
         onBlur={onBlur}
         {...props}
       >

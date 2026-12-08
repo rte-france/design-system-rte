@@ -1,7 +1,7 @@
 ### Disabled state blocks all pointer events
 
-When `disabled` is `true`, the card applies `pointer-events: none`. Nested interactive elements such as buttons or links cannot receive clicks while the card is disabled.
+When `onClick` is provided and `disabled` is `true`, the card applies `pointer-events: none`. By default, nested buttons and links do not receive clicks in this state.
 
 ### Clickable cards and nested interactives
 
-When `clickable` is `true`, click events on nested interactive elements bubble to the card and trigger `onClick`. Call `stopPropagation()` on nested handlers when the inner control should not activate the card.
+On an interactive card, clicks on nested controls can also trigger the card's `onClick`. Stopping click propagation does not cover keyboard events: Enter or Space can still bubble to the card. If nested controls need independent keyboard interaction, prefer a card without `onClick`.

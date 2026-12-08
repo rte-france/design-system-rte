@@ -17,7 +17,7 @@ function Example() {
 }
 ```
 
-Set `clickable={true}` and pass `onClick` when the entire card should act as a single interactive target. Provide `aria-label` or `aria-labelledby` for accessible naming.
+Pass `onClick` when the entire card should act as a single interactive target. Give the card an accessible name using its text content, `aria-label`, or `aria-labelledby`. Without `onClick`, the card remains non-interactive even if `disabled` is `true`.
 
 #### Widths
 
@@ -86,7 +86,7 @@ Place buttons or other components inside the card. Add internal padding in your 
 #### Clickable with content
 
 ```tsx
-<Card clickable onClick={() => console.log("Card clicked")}>
+<Card onClick={() => console.log("Card clicked")}>
   <div style={{ padding: "16px" }}>
     <h2>Clickable Card with Button</h2>
     <p>Click the card surface to trigger the card action.</p>
@@ -102,4 +102,4 @@ Place buttons or other components inside the card. Add internal padding in your 
 </Card>
 ```
 
-When the card is clickable, stop event propagation on nested interactive elements to avoid triggering `onClick`.
+In this example, `stopPropagation()` prevents a click on the button from also triggering the card's `onClick`.
