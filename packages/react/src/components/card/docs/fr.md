@@ -6,9 +6,7 @@
 <Card>
   <div style={{ padding: "16px" }}>
     <h2 style={{ margin: "0 0 12px 0", fontSize: "20px", fontWeight: "600" }}>Card Title</h2>
-    <p style={{ margin: "0", color: "#666", lineHeight: "1.5" }}>
-      This is a sample card with some content.
-    </p>
+    <p style={{ margin: "0", color: "#666", lineHeight: "1.5" }}>This is a sample card with some content.</p>
   </div>
 </Card>
 ```
@@ -17,15 +15,15 @@
 
 Le composant `Card` constitue l'API publique. Les consommateurs passent des props et rendent des enfants à l'intérieur du conteneur. Les attributs HTML standard de `div` (par exemple `aria-label`, `className`, `id`) sont transmis à l'élément racine.
 
-| Nom | Type | Valeur par défaut | Description |
-| --- | --- | --- | --- |
-| `width` | `string` | `480px` | Largeur de la card (toute valeur CSS valide, par exemple `480px` ou `50%`). |
-| `height` | `string` | `auto` | Hauteur de la card (toute valeur CSS valide). |
-| `cardType` | `"default" \| "outlined"` | `"default"` | Variante visuelle. `default` utilise une ombre d'élévation ; `outlined` utilise une bordure sans ombre. |
-| `clickable` | `boolean` | `false` | Rend la card interactive, focusable et activable au clavier. |
-| `disabled` | `boolean` | `false` | Désactive l'interaction et applique le style désactivé. |
-| `onClick` | `() => void` | — | Callback invoqué lorsque la card est cliquée ou activée via Entrée ou Espace, lorsque `clickable` vaut `true` et `disabled` vaut `false`. |
-| `children` | `ReactNode` | — | Contenu rendu à l'intérieur de la card. |
+| Nom         | Type                      | Valeur par défaut | Description                                                                                                                |
+| ----------- | ------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `width`     | `string`                  | `480px`           | Largeur de la card (toute valeur CSS valide, par exemple `480px` ou `50%`).                                                |
+| `height`    | `string`                  | `auto`            | Hauteur de la card (toute valeur CSS valide).                                                                              |
+| `cardType`  | `"default" \| "outlined"` | `"default"`       | Variante visuelle. `default` utilise une ombre d'élévation ; `outlined` utilise une bordure sans ombre.                    |
+| `clickable` | `boolean`                 | `false`           | Dépréciée. Utilisez `onClick` à la place.                                                                                  |
+| `disabled`  | `boolean`                 | `false`           | Désactive l'interaction et applique le style désactivé uniquement si onClick est fourni.                                   |
+| `onClick`   | `() => void`              | —                 | Rend la card interactive. Si `disabled` vaut `false`, un clic ou une activation avec Entrée ou Espace appelle ce callback. |
+| `children`  | `ReactNode`               | —                 | Contenu rendu à l'intérieur de la card.                                                                                    |
 
 Le composant prend en charge le forwarding de `ref` vers l'élément racine `div`.
 
@@ -41,16 +39,14 @@ function Example() {
     <Card>
       <div style={{ padding: "16px" }}>
         <h2 style={{ margin: "0 0 12px 0", fontSize: "20px", fontWeight: "600" }}>Card Title</h2>
-        <p style={{ margin: "0", color: "#666", lineHeight: "1.5" }}>
-          This is a sample card with some content.
-        </p>
+        <p style={{ margin: "0", color: "#666", lineHeight: "1.5" }}>This is a sample card with some content.</p>
       </div>
     </Card>
   );
 }
 ```
 
-Définissez `clickable={true}` et passez `onClick` lorsque l'ensemble de la card doit agir comme une cible interactive unique. Fournissez `aria-label` ou `aria-labelledby` pour le nom accessible.
+Passez `onClick` lorsque l'ensemble de la card doit agir comme une cible interactive unique. Donnez-lui un nom accessible avec son contenu textuel, `aria-label` ou `aria-labelledby`. Sans `onClick`, la card reste non interactive, même si `disabled` vaut `true`.
 
 #### Widths
 
@@ -111,7 +107,7 @@ import Button from "@design-system-rte/react/components/button/Button";
     <p>Card with primary button variant</p>
     <Button variant="primary" label="Primary Action" onClick={() => console.log("Primary clicked")} />
   </div>
-</Card>
+</Card>;
 ```
 
 Placez des boutons ou d'autres composants à l'intérieur de la card. Ajoutez le padding interne dans vos enfants.
@@ -119,7 +115,7 @@ Placez des boutons ou d'autres composants à l'intérieur de la card. Ajoutez le
 #### Clickable with content
 
 ```tsx
-<Card clickable onClick={() => console.log("Card clicked")}>
+<Card onClick={() => console.log("Card clicked")}>
   <div style={{ padding: "16px" }}>
     <h2>Clickable Card with Button</h2>
     <p>Click the card surface to trigger the card action.</p>
@@ -141,8 +137,8 @@ Lorsque la card est cliquable, arrêtez la propagation de l'événement sur les 
 
 ### L'état désactivé bloque tous les événements pointeur
 
-Lorsque `disabled` vaut `true`, la card applique `pointer-events: none`. Les éléments interactifs imbriqués tels que les boutons ou les liens ne peuvent pas recevoir de clics tant que la card est désactivée.
+Lorsque `onClick` est fourni et que `disabled` vaut `true`, la card applique `pointer-events: none`. Par défaut, les boutons et liens imbriqués ne reçoivent pas les clics dans cet état.
 
 ### Cards cliquables et éléments interactifs imbriqués
 
-Lorsque `clickable` vaut `true`, les clics sur les éléments interactifs imbriqués remontent à la card et déclenchent `onClick`. Appelez `stopPropagation()` sur les gestionnaires imbriqués lorsque le contrôle interne ne doit pas activer la card.
+Sur une card interactive, les clics sur les éléments interactifs imbriqués remontent à la card et déclenchent `onClick`. Appelez `stopPropagation()` sur les gestionnaires imbriqués lorsque le contrôle interne ne doit pas activer la card.

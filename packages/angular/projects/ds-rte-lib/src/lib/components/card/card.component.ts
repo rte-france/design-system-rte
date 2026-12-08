@@ -42,6 +42,8 @@ export class CardComponent implements AfterViewInit {
 
   readonly tabIndex = computed(() => (this.clickable() && !this.disabled() ? 0 : -1));
 
+  readonly isDisabled = computed(() => this.clickable() && this.disabled());
+
   ngAfterViewInit(): void {
     const hasAccessibleName =
       !!this.ariaLabel() || !!this.ariaLabelledby() || !!this.cardElement()?.nativeElement.textContent?.trim();
