@@ -17,6 +17,7 @@ $width: 176px;
   border-radius: $radius-s;
   border: $width-xs solid var(--border-secondary);
   background-color: var(--background-default);
+  transition: border 200ms, outline 200ms, box-shadow 200ms;
   @include neutral-inner-shadow;
   gap: $positive-spacing_100;
 
