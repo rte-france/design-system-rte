@@ -19,6 +19,8 @@ Le composant `<rte-datepicker>` constitue l'API publique. Il implémente `Contro
 | `required`                | `boolean`                    | `false`           | Marque le champ comme requis pour le libellé et le contrôle segmenté.                                                                                                                            |
 | `showLabelRequirement`    | `boolean`                    | `false`           | Affiche l'indicateur de champ requis lorsque `required` est `true`.                                                                                                                              |
 | `width`                   | `string`                     | `"248px"`         | Largeur du champ. Les valeurs sans unité sont interprétées en pixels.                                                                                                                            |
+| isCompact                 | boolean                      | false             | Active l'espacement compact du champ de date. |
+| placeholder               | string \| undefined          | "jj / mm / aaaa"  | Texte affiché tant que le champ est vide, y compris au focus. Les segments apparaissent uniquement à partir de la saisie. Masqué lorsque le champ est désactivé ou en lecture seule. Ne modifie pas le format de saisie. |
 | `hasAssistiveText`        | `boolean`                    | `false`           | Affiche le texte d'aide sous le champ.                                                                                                                                                           |
 | `assistiveTextLabel`      | `string`                     | `""`              | Contenu du texte d'aide. Affiché uniquement lorsque `hasAssistiveText` est `true`.                                                                                                               |
 | `assistiveTextAppearance` | `"description"` \| `"error"` | `"description"`   | Style du texte d'aide. Remplacé par `"error"` lorsque `error` est `true`.                                                                                                                        |
@@ -39,7 +41,7 @@ Le composant `<rte-datepicker>` constitue l'API publique. Il implémente `Contro
 
 | Sortie         | Type           | Description                                                                                                         |
 | -------------- | -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `valueChange`  | `Date \| null` | Émis lorsque la valeur validée change (saisie, Confirmer, ou sélection immédiate lorsque `hasActions` est `false`). |
+| `valueChange`  | `Date \| null` | Émis lorsque la valeur validée change (saisie, Confirmer, réinitialisation, désactivation ou sélection immédiate lorsque `hasActions` est `false`). |
 | `openedChange` | `boolean`      | Émis lorsque le calendrier s'ouvre ou se ferme.                                                                     |
 
 Le composant prend aussi en charge les formulaires Angular via `formControlName`, `formControl` ou `[(ngModel)]`. Le type de valeur du contrôle de formulaire est `Date | null`.

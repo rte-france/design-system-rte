@@ -72,7 +72,6 @@ export class DynamicTabComponent implements AfterViewInit, OnDestroy {
   readonly isEditable = input(true);
   readonly newTabConfig = input<DynamicTabItemOption | undefined>(undefined);
   readonly iconName = input<string | undefined>(undefined);
-  readonly hiddenTabsLabel = input<string | undefined>(undefined);
 
   readonly changeActiveTab = output<string>();
   readonly updateTabs = output<DynamicTabItemOption[]>();
@@ -101,7 +100,7 @@ export class DynamicTabComponent implements AfterViewInit, OnDestroy {
       .map(({ id, title }) => ({ id, label: title })),
   );
 
-  readonly hiddenTabsText = computed(() => this.hiddenTabsLabel() || formatHiddenTabsLabel(this.hiddenCount()));
+  readonly hiddenTabsText = computed(() => formatHiddenTabsLabel(this.hiddenCount()));
 
   readonly indicatorStyle = computed(() => ({
     visibility: this.isMoving() || !this.visibleOptions()?.length ? ("hidden" as const) : ("visible" as const),
