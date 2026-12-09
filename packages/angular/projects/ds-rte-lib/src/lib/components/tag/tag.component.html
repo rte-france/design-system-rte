@@ -10,7 +10,7 @@
     @if (isValidIconName()) {
       <rte-icon [name]="computedIconName()!" [size]="16" [attr.aria-hidden]="true"></rte-icon>
     }
-    @if (label) {
+    @if (label()) {
       <span class="tag-label">{{ label() }}</span>
     }
   </div>
