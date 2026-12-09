@@ -1,4 +1,8 @@
-import { DATEPICKER_DEFAULT_WIDTH, formatDate } from "@design-system-rte/core/components/datepicker";
+import {
+  DATEPICKER_DEFAULT_PLACEHOLDER,
+  DATEPICKER_DEFAULT_WIDTH,
+  formatDate,
+} from "@design-system-rte/core/components/datepicker";
 import type { Meta, StoryObj } from "@storybook/angular";
 import { expect, userEvent, waitFor, within } from "@storybook/test";
 
@@ -35,6 +39,8 @@ const meta: Meta<DatepickerComponent> = {
   tags: ["autodocs"],
   argTypes: {
     labelPosition: { control: "select", options: ["top", "side"] },
+    isCompact: { control: "boolean" },
+    placeholder: { control: "text" },
     valueChange: { action: "value changed" },
     openedChange: { action: "opened changed" },
   },
@@ -58,6 +64,8 @@ const meta: Meta<DatepickerComponent> = {
     hasTodayButton: false,
     todayText: "Aujourd'hui",
     width: DATEPICKER_DEFAULT_WIDTH,
+    isCompact: false,
+    placeholder: DATEPICKER_DEFAULT_PLACEHOLDER,
   },
 };
 
@@ -79,6 +87,8 @@ const datepickerStoryFieldBindings = `
           [showAssistiveIcon]="showAssistiveIcon"
           [locale]="locale"
           [width]="width"
+          [isCompact]="isCompact"
+          [placeholder]="placeholder"
           (valueChange)="valueChange($event)"
           (openedChange)="openedChange($event)"`;
 
@@ -274,6 +284,33 @@ export const TodayButtonConstraints: Story = {
   },
 };
 
+export const Compact: Story = {
+  args: { isCompact: true },
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    const field = within(canvasElement).getByRole("group", { name: "Label" });
+    expect(field.closest(".input-field--projected")?.getBoundingClientRect().height).toBe(24);
+  },
+};
+
+export const Placeholder: Story = {
+  args: { placeholder: "Choisir une date" },
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    const field = within(canvasElement).getByRole("group", { name: "Label" });
+    const canvas = within(field);
+    field.focus();
+    expect(canvas.getByText("Choisir une date")).toBeVisible();
+    await userEvent.keyboard("15");
+    expect(canvas.queryByText("Choisir une date")).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Réinitialiser la valeur" }));
+    await waitFor(() => {
+      expect(canvas.getByText("Choisir une date")).toBeVisible();
+      expect(field).toHaveFocus();
+    });
+  },
+};
+
 export const AccessibleDateAnnouncements: Story = {
   tags: ["!autodocs"],
   parameters: {
@@ -430,15 +467,12 @@ export const SegmentedField: Story = {
     };
 
     const phase1 = phaseRoot(1);
-    const field1 = within(phase1).getByRole("group") as HTMLElement;
+    const field1 = within(phase1).getByRole("group");
     field1.focus();
-    expect(field1.getAttribute("aria-description")).toBeNull();
-    expect(field1.getAttribute("aria-activedescendant")).toBeNull();
-    const segments1 = phase1.querySelectorAll(".segmented-date-field .segment");
-    expect(segments1.length).toBe(3);
-    for (const segment of Array.from(segments1)) {
-      expect(segment.getAttribute("aria-hidden")).toBe("true");
-    }
+    expect(within(field1).getByText(DATEPICKER_DEFAULT_PLACEHOLDER)).toBeVisible();
+    expect(field1.querySelectorAll(".segment")).toHaveLength(0);
+    expect(field1).not.toHaveAttribute("aria-description");
+    expect(field1).not.toHaveAttribute("aria-activedescendant");
 
     const phase2 = phaseRoot(2);
     const canvas2 = within(phase2);
@@ -466,7 +500,6 @@ export const SegmentedField: Story = {
     for (const segment of Array.from(segmentsBeforeArrow)) {
       expect(segment.getAttribute("aria-hidden")).toBe("true");
     }
-
     await userEvent.keyboard("{ArrowLeft}");
     await waitFor(() => {
       expect(field2.getAttribute("aria-description")).toBeNull();
@@ -474,7 +507,6 @@ export const SegmentedField: Story = {
     });
     const monthSegment = phase2.querySelector("#seg-sf-2-segment-month");
     expect(monthSegment?.getAttribute("aria-hidden")).toBeNull();
-
     const phase3 = phaseRoot(3);
     const canvas3 = within(phase3);
     const field3 = canvas3.getByRole("group");
@@ -487,7 +519,6 @@ export const SegmentedField: Story = {
       expect(compact.startsWith("13")).toBe(true);
     });
     expect(field3).toHaveFocus();
-
     const phase4 = phaseRoot(4);
     const canvas4 = within(phase4);
     const field4 = canvas4.getByRole("group");
@@ -516,15 +547,12 @@ export const SegmentedField: Story = {
       expect(segments[2]?.classList.contains("segment--active")).toBe(true);
     });
     expect(field4).toHaveFocus();
-
     const phase5 = phaseRoot(5);
     const canvas5 = within(phase5);
     const field5 = canvas5.getByRole("group");
     field5.focus();
     await userEvent.keyboard("{ArrowRight}{ArrowRight}");
-    await waitFor(() => {
-      expect(normalizedSegmentedDateText(phase5.querySelector(".segment--active"))).toMatch(/^a{4}$/);
-    });
+    expect(within(field5).getByText(DATEPICKER_DEFAULT_PLACEHOLDER)).toBeVisible();
     await userEvent.keyboard("1992");
     await waitFor(
       () => {
@@ -537,7 +565,6 @@ export const SegmentedField: Story = {
       { timeout: 5000 },
     );
     expect(field5).toHaveFocus();
-
     const phase6 = phaseRoot(6);
     const canvas6 = within(phase6);
     const field6 = canvas6.getByRole("group");
@@ -548,22 +575,24 @@ export const SegmentedField: Story = {
     });
     await userEvent.keyboard("{Backspace}");
     await waitFor(() => {
-      expect(phase6.querySelector(".segment--active")?.textContent?.trim()).toBe("jj");
+      expect(within(field6).getByText(DATEPICKER_DEFAULT_PLACEHOLDER)).toBeVisible();
+      expect(field6.querySelectorAll(".segment")).toHaveLength(0);
     });
     expect(field6).toHaveFocus();
 
     const phase7 = phaseRoot(7);
     const field7 = within(phase7).getByRole("group");
     field7.focus();
-    expect(phase7.querySelector(".segment--active")?.textContent?.trim()).toBe("jj");
+    await userEvent.keyboard("1");
+    const activeSegment = () => field7.querySelector(".segment--active");
+    await waitFor(() => expect(activeSegment()).toHaveTextContent(/^01$/));
     await userEvent.keyboard("{ArrowRight}");
-    await waitFor(() => {
-      expect(phase7.querySelector(".segment--active")?.textContent?.trim()).toBe("mm");
-    });
+    await waitFor(() => expect(activeSegment()).toHaveTextContent(/^mm$/));
     await userEvent.keyboard("{ArrowRight}");
-    await waitFor(() => {
-      expect(phase7.querySelector(".segment--active")?.textContent?.trim()).toBe("aaaa");
-    });
+    await waitFor(() => expect(activeSegment()).toHaveTextContent(/^aaaa$/));
+    await userEvent.keyboard("{ArrowLeft}");
+    await waitFor(() => expect(activeSegment()).toHaveTextContent(/^mm$/));
+    expect(field7).toHaveFocus();
   },
 };
 
