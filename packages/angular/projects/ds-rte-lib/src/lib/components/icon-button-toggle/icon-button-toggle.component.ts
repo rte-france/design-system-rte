@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from "@angular/core";
 import { ButtonType } from "@design-system-rte/core/components/button/button.interface";
 import { ButtonSize, ButtonVariant } from "@design-system-rte/core/components/button/common/common-button";
@@ -9,7 +8,7 @@ import { IconButtonComponent } from "../icon-button/icon-button.component";
 
 @Component({
   selector: "rte-icon-button-toggle",
-  imports: [CommonModule, IconButtonComponent],
+  imports: [IconButtonComponent],
   templateUrl: "./icon-button-toggle.component.html",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

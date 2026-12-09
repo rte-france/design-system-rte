@@ -16,7 +16,9 @@
   >
     <div class="rte-modal-header">
       <div class="rte-modal-header-text">
-        <rte-icon *ngIf="icon()" [name]="icon() ?? ''" [size]="iconSize()" [appearance]="iconAppearance()" />
+        @if (icon()) {
+          <rte-icon [name]="icon() ?? ''" [size]="iconSize()" [appearance]="iconAppearance()" />
+        }
         <h2 class="rte-modal-title" [id]="id() + '-modal-title'">
           {{ title() }}
         </h2>
@@ -32,12 +34,18 @@
       </div>
       <rte-divider />
     </div>
-    <div *ngIf="description() || customContent()" class="rte-modal-content">
-      <p *ngIf="description()" class="rte-modal-content-description" [id]="id() + '-modal-desc'">
-        {{ description() }}
-      </p>
-      <ng-container *ngIf="customContent()" [ngTemplateOutlet]="customContent()"></ng-container>
-    </div>
+    @if (description() || customContent()) {
+      <div class="rte-modal-content">
+        @if (description()) {
+          <p class="rte-modal-content-description" [id]="id() + '-modal-desc'">
+            {{ description() }}
+          </p>
+        }
+        @if (customContent()) {
+          <ng-container [ngTemplateOutlet]="customContent()"></ng-container>
+        }
+      </div>
+    }
     @if (useConfiguredFooter()) {
       <div class="rte-modal-footer">
         @if (secondaryActionLabel()) {

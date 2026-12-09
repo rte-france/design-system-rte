@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -54,7 +53,6 @@ type DateRangeSelectionMode = "start" | "end";
 @Component({
   selector: "rte-daterangepicker",
   imports: [
-    CommonModule,
     DropdownModule,
     DatepickerSegmentedFieldComponent,
     DaterangepickerMenuComponent,

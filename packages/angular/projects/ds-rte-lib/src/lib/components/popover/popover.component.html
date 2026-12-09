@@ -13,18 +13,17 @@
 >
   <div class="popoverInner">
     <div class="popoverContentContainer">
-      <div *ngIf="title()" class="popoverTitle">{{ title() }}</div>
+      @if (title()) {
+        <div class="popoverTitle">{{ title() }}</div>
+      }
       <div class="popoverContent">{{ content() }}</div>
     </div>
     <div class="popoverButtonContainer">
-      <button
-        *ngIf="secondaryButtonLabel()"
-        rteButton
-        rteButtonVariant="secondary"
-        (click)="handleClickSecondaryButton()"
-      >
-        {{ secondaryButtonLabel() }}
-      </button>
+      @if (secondaryButtonLabel()) {
+        <button rteButton rteButtonVariant="secondary" (click)="handleClickSecondaryButton()">
+          {{ secondaryButtonLabel() }}
+        </button>
+      }
       <button rteButton rteButtonVariant="primary" (click)="handleClickPrimaryButton()">
         {{ primaryButtonLabel() }}
       </button>

@@ -8,18 +8,19 @@
       'flex-direction': direction() === 'horizontal' ? 'row' : 'column',
     }"
   >
-    <rte-icon-button
-      *ngIf="isScrollable() && !shouldDisplayDropdown()"
-      variant="transparent"
-      [ariaLabel]="'Voir les onglets précédents'"
-      [tabIndex]="-1"
-      [name]="direction() === 'horizontal' ? 'arrow-chevron-left' : 'arrow-chevron-up'"
-      [ngStyle]="{
-        opacity: canScrollBackward() ? '1' : '0',
-        'pointer-events': canScrollBackward() ? 'auto' : 'none',
-      }"
-      (clickEvent)="scrollBackward()"
-    />
+    @if (isScrollable() && !shouldDisplayDropdown()) {
+      <rte-icon-button
+        variant="transparent"
+        [ariaLabel]="'Voir les onglets précédents'"
+        [tabIndex]="-1"
+        [name]="direction() === 'horizontal' ? 'arrow-chevron-left' : 'arrow-chevron-up'"
+        [ngStyle]="{
+          opacity: canScrollBackward() ? '1' : '0',
+          'pointer-events': canScrollBackward() ? 'auto' : 'none',
+        }"
+        (clickEvent)="scrollBackward()"
+      />
+    }
     <div
       #tabList
       class="rte-tab"
@@ -31,56 +32,62 @@
       [attr.data-overflow-type]="overflowType()"
     >
       <span class="rte-tab-selected-indicator" [ngStyle]="tabItemSelectedIndicatorStyle()"></span>
-      <div
-        *ngIf="shouldDisplayDropdown() && options().length"
-        rteDropdown
-        [rteDropdownOffset]="10"
-        [rteDropdownIsOpen]="isDropdownOpen()"
-        [rteDropdownAutoOpen]="false"
-        (closedDropdown)="onDropdownClosed()"
-        (menuEvent)="onClickTabItem($event.id)"
-      >
-        <div class="rte-tab-dropdown-layout">
-          <div
-            role="tablist"
-            class="rte-tab-dropdown-tablist"
-            [attr.aria-label]="ariaLabel()"
-            [attr.aria-orientation]="direction()"
-          >
+      @if (shouldDisplayDropdown() && options().length) {
+        <div
+          rteDropdown
+          [rteDropdownOffset]="10"
+          [rteDropdownIsOpen]="isDropdownOpen()"
+          [rteDropdownAutoOpen]="false"
+          (closedDropdown)="onDropdownClosed()"
+          (menuEvent)="onClickTabItem($event.id)"
+        >
+          <div class="rte-tab-dropdown-layout">
             <div
-              rteDropdownTrigger
-              class="rte-tab-dropdown-button"
-              role="tab"
-              aria-selected="true"
-              [attr.aria-label]="selectedTab()?.label"
-              [attr.data-inverted]="inverted()"
-              [attr.data-overflow-type]="overflowType()"
+              role="tablist"
+              class="rte-tab-dropdown-tablist"
+              [attr.aria-label]="ariaLabel()"
+              [attr.aria-orientation]="direction()"
             >
-              <rte-icon *ngIf="selectedTab()?.icon" appearance="filled" [name]="selectedTab()?.icon!"></rte-icon>
-              <span *ngIf="selectedTab()?.label">{{ selectedTab()?.label }}</span>
-              <rte-badge
-                *ngIf="selectedTab()?.badgeCount && selectedTab()?.badgeContent === 'number'"
-                [badgeType]="selectedTab()?.badgeType!"
-                [badgeContent]="selectedTab()?.badgeContent!"
-                [count]="selectedTab()?.badgeCount"
-                [simpleBadge]="true"
-              ></rte-badge>
+              <div
+                rteDropdownTrigger
+                class="rte-tab-dropdown-button"
+                role="tab"
+                aria-selected="true"
+                [attr.aria-label]="selectedTab()?.label"
+                [attr.data-inverted]="inverted()"
+                [attr.data-overflow-type]="overflowType()"
+              >
+                @if (selectedTab()?.icon) {
+                  <rte-icon appearance="filled" [name]="selectedTab()?.icon!"></rte-icon>
+                }
+                @if (selectedTab()?.label) {
+                  <span>{{ selectedTab()?.label }}</span>
+                }
+                @if (selectedTab()?.badgeCount && selectedTab()?.badgeContent === "number") {
+                  <rte-badge
+                    [badgeType]="selectedTab()?.badgeType!"
+                    [badgeContent]="selectedTab()?.badgeContent!"
+                    [count]="selectedTab()?.badgeCount"
+                    [simpleBadge]="true"
+                  ></rte-badge>
+                }
+              </div>
             </div>
+            <rte-icon-button
+              appearance="outlined"
+              ariaLabel="Afficher les autres onglets"
+              variant="neutral"
+              [ariaHaspopup]="'true'"
+              [ariaExpanded]="isDropdownOpen()"
+              [name]="isDropdownOpen() ? 'arrow-chevron-up' : 'arrow-chevron-down'"
+              [customStyle]="{ height: '24px', padding: '0', marginBottom: '0' }"
+              (clickEvent)="isDropdownOpen.set(!isDropdownOpen())"
+            ></rte-icon-button>
           </div>
-          <rte-icon-button
-            appearance="outlined"
-            ariaLabel="Afficher les autres onglets"
-            variant="neutral"
-            [ariaHaspopup]="'true'"
-            [ariaExpanded]="isDropdownOpen()"
-            [name]="isDropdownOpen() ? 'arrow-chevron-up' : 'arrow-chevron-down'"
-            [customStyle]="{ height: '24px', padding: '0', marginBottom: '0' }"
-            (clickEvent)="isDropdownOpen.set(!isDropdownOpen())"
-          ></rte-icon-button>
+          <rte-dropdown-menu [items]="dropdownFilteredOptions()" />
         </div>
-        <rte-dropdown-menu [items]="dropdownFilteredOptions()" />
-      </div>
-      <ng-container *ngFor="let option of options(); let idx = index">
+      }
+      @for (option of options(); track option; let idx = $index) {
         <rte-tab-item
           #tabItem
           [option]="option"
@@ -94,20 +101,21 @@
           (keydown)="onKeydownTabItem($event)"
           (click)="onClickTabItem(option.id)"
         ></rte-tab-item>
-      </ng-container>
+      }
     </div>
-    <rte-icon-button
-      *ngIf="isScrollable() && !shouldDisplayDropdown()"
-      variant="transparent"
-      [ariaLabel]="'Voir les onglets suivants'"
-      [tabIndex]="-1"
-      [name]="direction() === 'horizontal' ? 'arrow-chevron-right' : 'arrow-chevron-down'"
-      [ngStyle]="{
-        opacity: canScrollForward() ? '1' : '0',
-        'pointer-events': canScrollForward() ? 'auto' : 'none',
-      }"
-      (clickEvent)="scrollForward()"
-    />
+    @if (isScrollable() && !shouldDisplayDropdown()) {
+      <rte-icon-button
+        variant="transparent"
+        [ariaLabel]="'Voir les onglets suivants'"
+        [tabIndex]="-1"
+        [name]="direction() === 'horizontal' ? 'arrow-chevron-right' : 'arrow-chevron-down'"
+        [ngStyle]="{
+          opacity: canScrollForward() ? '1' : '0',
+          'pointer-events': canScrollForward() ? 'auto' : 'none',
+        }"
+        (clickEvent)="scrollForward()"
+      />
+    }
   </div>
   <div
     class="rte-tab-border-horizontal"

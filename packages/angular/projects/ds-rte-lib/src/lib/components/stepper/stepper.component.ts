@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, ElementRef, input, output, inject } from "@angular/core";
 import { Direction, Size } from "@design-system-rte/core/components/common/common-types";
 import { IconSize } from "@design-system-rte/core/components/icon/icon.constants";
@@ -28,7 +27,7 @@ const segmentClass = "rte-stepper-button";
 
 @Component({
   selector: "rte-stepper",
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: "./stepper.component.html",
   styleUrl: "./stepper.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

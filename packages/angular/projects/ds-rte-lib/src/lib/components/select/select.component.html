@@ -1,34 +1,32 @@
 <div class="rte-select-container" [attr.data-label-position]="labelPosition()" [style.width]="computedWidth()">
-  <div
-    *ngIf="label() && labelPosition() === 'side'"
-    #labelContainerRef
-    class="rte-select-label-container"
-    [attr.data-label-position]="labelPosition()"
-    [attr.data-show-label-requirement]="showLabelRequirement()"
-  >
-    <label class="rte-select-label" [attr.id]="labelId()" [attr.for]="id()">{{ label() }}</label>
-    <rte-required-indicator
-      *ngIf="label() && labelPosition() === 'side' && (required() || showLabelRequirement())"
-      [required]="required()"
-      [showLabelRequirement]="showLabelRequirement()"
-    />
-  </div>
+  @if (label() && labelPosition() === "side") {
+    <div
+      #labelContainerRef
+      class="rte-select-label-container"
+      [attr.data-label-position]="labelPosition()"
+      [attr.data-show-label-requirement]="showLabelRequirement()"
+    >
+      <label class="rte-select-label" [attr.id]="labelId()" [attr.for]="id()">{{ label() }}</label>
+      @if (label() && labelPosition() === "side" && (required() || showLabelRequirement())) {
+        <rte-required-indicator [required]="required()" [showLabelRequirement]="showLabelRequirement()" />
+      }
+    </div>
+  }
 
-  <div
-    *ngIf="label() && labelPosition() === 'top'"
-    class="rte-select-header"
-    [attr.data-label-position]="labelPosition()"
-    [attr.data-show-label-requirement]="showLabelRequirement()"
-  >
-    <label *ngIf="label() && labelPosition() === 'top'" class="rte-select-label" [attr.id]="labelId()" [attr.for]="id()"
-      >{{ label() }}
-    </label>
-    <rte-required-indicator
-      *ngIf="label() && labelPosition() === 'top' && (required() || showLabelRequirement())"
-      [required]="required()"
-      [showLabelRequirement]="showLabelRequirement()"
-    />
-  </div>
+  @if (label() && labelPosition() === "top") {
+    <div
+      class="rte-select-header"
+      [attr.data-label-position]="labelPosition()"
+      [attr.data-show-label-requirement]="showLabelRequirement()"
+    >
+      @if (label() && labelPosition() === "top") {
+        <label class="rte-select-label" [attr.id]="labelId()" [attr.for]="id()">{{ label() }} </label>
+      }
+      @if (label() && labelPosition() === "top" && (required() || showLabelRequirement())) {
+        <rte-required-indicator [required]="required()" [showLabelRequirement]="showLabelRequirement()" />
+      }
+    </div>
+  }
   <div
     rteDropdown
     class="rte-select-dropdown"
@@ -66,14 +64,12 @@
       (dropdownKeyDown)="handleOnKeyDownTrigger($event)"
     >
       <div class="rte-select-content">
-        <rte-icon *ngIf="shouldDisplayErrorIcon()" name="error" class="rte-error-icon" [size]="iconSize()" />
-        <rte-icon
-          *ngIf="shouldDisplaySelectedIcon()"
-          name="check-circle"
-          class="rte-selected-icon"
-          appearance="filled"
-          [size]="iconSize()"
-        />
+        @if (shouldDisplayErrorIcon()) {
+          <rte-icon name="error" class="rte-error-icon" [size]="iconSize()" />
+        }
+        @if (shouldDisplaySelectedIcon()) {
+          <rte-icon name="check-circle" class="rte-selected-icon" appearance="filled" [size]="iconSize()" />
+        }
 
         <div class="rte-select-value">
           @if (currentDisplayedOption()) {
@@ -84,15 +80,16 @@
                   [label]="currentDisplayedOption()!.label"
                   (close)="handleOnCloseChip($event, currentDisplayedOption()!.value)"
                 />
-                <rte-badge
-                  *ngIf="internalValue()!.length > 1"
-                  content="number"
-                  badgeType="brand"
-                  size="m"
-                  [count]="internalValue()!.length - 1"
-                  [withPlusSign]="true"
-                  [simpleBadge]="true"
-                />
+                @if (internalValue()!.length > 1) {
+                  <rte-badge
+                    content="number"
+                    badgeType="brand"
+                    size="m"
+                    [count]="internalValue()!.length - 1"
+                    [withPlusSign]="true"
+                    [simpleBadge]="true"
+                  />
+                }
               </div>
             } @else {
               <div class="rte-select-single-value-wrapper" [attr.data-variant]="variant()">
@@ -108,16 +105,17 @@
           }
         </div>
         <div #buttonsContainerRef class="rte-select-right-icons">
-          <rte-icon-button
-            *ngIf="shouldDisplayClearButton()"
-            name="cancel"
-            class="rte-select-icon-button clear-icon"
-            size="s"
-            [variant]="variant() === 'visibly-selected' ? (isActive() ? 'reverse' : 'transparent') : 'neutral'"
-            [disabled]="isDisabled()"
-            [attr.data-active]="isActive()"
-            (clickEvent)="handleOnClickClearButton($event)"
-          />
+          @if (shouldDisplayClearButton()) {
+            <rte-icon-button
+              name="cancel"
+              class="rte-select-icon-button clear-icon"
+              size="s"
+              [variant]="variant() === 'visibly-selected' ? (isActive() ? 'reverse' : 'transparent') : 'neutral'"
+              [disabled]="isDisabled()"
+              [attr.data-active]="isActive()"
+              (clickEvent)="handleOnClickClearButton($event)"
+            />
+          }
           <rte-icon
             class="rte-select-icon-button trigger-icon trigger-icon-{{ isActive() ? 'up' : 'down' }}"
             [name]="isActive() ? 'arrow-chevron-up' : 'arrow-chevron-down'"
@@ -158,13 +156,14 @@
         </ng-template>
       }
     </rte-dropdown-menu>
-    <rte-assistive-text
-      *ngIf="computedAssistiveTextLabel()"
-      [attr.id]="assistiveTextId()"
-      [label]="computedAssistiveTextLabel()"
-      [appearance]="isError() ? 'error' : assistiveTextAppearance()!"
-      [showIcon]="showAssistiveIcon()"
-      [href]="assistiveTextLink()"
-    />
+    @if (computedAssistiveTextLabel()) {
+      <rte-assistive-text
+        [attr.id]="assistiveTextId()"
+        [label]="computedAssistiveTextLabel()"
+        [appearance]="isError() ? 'error' : assistiveTextAppearance()!"
+        [showIcon]="showAssistiveIcon()"
+        [href]="assistiveTextLink()"
+      />
+    }
   </div>
 </div>
