@@ -267,7 +267,7 @@ export const LinearProgression: Story = {
             }}
           />
           <IconButton
-            variant="text"
+            hierarchy="text"
             name="reload"
             aria-label="Recommencer"
             onClick={() => {

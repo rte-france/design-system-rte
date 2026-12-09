@@ -5,7 +5,6 @@
 | hierarchy      | "primary" \| "secondary" \| "text" \| "transparent"                                   | "primary"         | Hiérarchie visuelle du bouton.                                                                                                                 |
 | isCritical     | boolean                                                                                   | false             | Active le style critique (destructif).                                                                                                          |
 | isReversed     | boolean                                                                                   | false             | Bouton sur surface inverse (fond sombre). Incompatible avec `isCritical`.                                                                      |
-| variant        | "primary" \| "secondary" \| "text" \| "transparent" \| "danger" \| "neutral" \| "reverse" | "primary"         | **Déprécié.** Variante visuelle du bouton. Préférer `appearance`, `hierarchy`, `isCritical` et `isReversed`.                                 |
 | label          | string                                                                                    | -                 | Libellé affiché dans le bouton.                                                                                                                |
 | size           | "s" \| "m" \| "l"                                                                         | "m"               | Taille du bouton.                                                                                                                              |
 | icon           | string                                                                                    | -                 | Icône du bouton. La valeur doit appartenir aux clés RegularIconIdKey ou TogglableIconIdKey.                                                   |
@@ -19,17 +18,14 @@
 | type           | "button" \| "submit" \| "reset"                                                           | "button"          | Type natif du bouton HTML.                                                                                                                     |
 | onClick        | (e: React.MouseEvent\<HTMLButtonElement\>) => void                                        | -                 | Callback exécuté lors du clic.                                                                                                                  |
 
+## Migration depuis `variant` (supprimé en v3.0.0)
 
-Correspondance indicative `variant` → props de style :
-
-
-| `variant`   | Équivalent                |
-| ----------- | ------------------------- |
-| primary     | `hierarchy="primary"`     |
-| secondary   | `hierarchy="secondary"`   |
-| text        | `hierarchy="text"`        |
+| `variant` | Remplacer par |
+| --- | --- |
+| primary | `hierarchy="primary"` |
+| secondary | `hierarchy="secondary"` |
+| text | `hierarchy="text"` |
 | transparent | `hierarchy="transparent"` |
-| danger      | `isCritical`              |
-| reverse     | `isReversed`              |
-| neutral     | `appearance="neutral"`    |
-
+| danger | `hierarchy="primary" isCritical` |
+| reverse | `hierarchy="transparent" isReversed` |
+| neutral | `appearance="neutral" hierarchy="transparent"` |

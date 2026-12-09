@@ -202,14 +202,14 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
                       className="popoverButton"
                       onClick={handleClickSecondaryButton}
                       label={secondaryButtonLabel}
-                      variant="secondary"
+                      hierarchy="secondary"
                     />
                   )}
                   <Button
                     className="popoverButton"
                     onClick={handleClickPrimaryButton}
                     label={primaryButtonLabel}
-                    variant="primary"
+                    hierarchy="primary"
                   />
                 </div>
               </div>

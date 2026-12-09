@@ -20,11 +20,11 @@
     </div>
     <div class="popoverButtonContainer">
       @if (secondaryButtonLabel()) {
-        <button rteButton rteButtonVariant="secondary" (click)="handleClickSecondaryButton()">
+        <button rteButton rteButtonHierarchy="secondary" (click)="handleClickSecondaryButton()">
           {{ secondaryButtonLabel() }}
         </button>
       }
-      <button rteButton rteButtonVariant="primary" (click)="handleClickPrimaryButton()">
+      <button rteButton rteButtonHierarchy="primary" (click)="handleClickPrimaryButton()">
         {{ primaryButtonLabel() }}
       </button>
     </div>

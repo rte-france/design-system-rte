@@ -132,11 +132,21 @@ export const Multiple: Story = {
     return (
       <>
         <div style={{ display: "flex", gap: "12px" }}>
-          <Button label="Toggle error toast" onClick={() => setIsErrorOpen(!isErrorOpen)} variant="danger" />
-          <Button label="Toggle warning toast" onClick={() => setIsWarningOpen(!isWarningOpen)} variant="secondary" />
-          <Button label="Toggle success toast" onClick={() => setIsSuccessOpen(!isSuccessOpen)} variant="primary" />
-          <Button label="Toggle info toast" onClick={() => setIsInfoOpen(!isInfoOpen)} variant="secondary" />
-          <Button label="Toggle neutral toast" onClick={() => setIsNeutralOpen(!isNeutralOpen)} variant="neutral" />
+          <Button
+            label="Toggle error toast"
+            onClick={() => setIsErrorOpen(!isErrorOpen)}
+            hierarchy="primary"
+            isCritical
+          />
+          <Button label="Toggle warning toast" onClick={() => setIsWarningOpen(!isWarningOpen)} hierarchy="secondary" />
+          <Button label="Toggle success toast" onClick={() => setIsSuccessOpen(!isSuccessOpen)} hierarchy="primary" />
+          <Button label="Toggle info toast" onClick={() => setIsInfoOpen(!isInfoOpen)} hierarchy="secondary" />
+          <Button
+            label="Toggle neutral toast"
+            onClick={() => setIsNeutralOpen(!isNeutralOpen)}
+            appearance="neutral"
+            hierarchy="transparent"
+          />
         </div>
         <ToastQueueProvider>
           <Toast

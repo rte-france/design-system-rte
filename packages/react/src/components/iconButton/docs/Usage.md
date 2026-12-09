@@ -68,34 +68,15 @@ Avec `compactSpacing`, les hauteurs vérifiées sont de `16 px`, `20 px` et `24 
 </div>
 ```
 
-## Variantes dépréciées (`variant`)
-
-Les valeurs `variant` restent supportées pour compatibilité. Voir le tableau **Migration depuis `variant`** dans l’API.
-
-```tsx
-<IconButton name="settings" variant="danger" aria-label="Danger" />
-// Équivalent
-<IconButton name="settings" appearance="brand" hierarchy="primary" isCritical aria-label="Danger" />
-```
-
 ## Apparence de l’icône
 
-Préférer `iconAppearance` pour les icônes togglables.
+Utiliser `iconAppearance` pour les icônes togglables.
 
 ```tsx
 <div style={{ display: "flex", gap: 8 }}>
   <IconButton name="settings" iconAppearance="outlined" aria-label="Paramètres" />
   <IconButton name="settings" iconAppearance="filled" aria-label="Paramètres" />
 </div>
-```
-
-Alias déprécié sur `appearance` (glyphe uniquement) :
-
-```tsx
-// Déprécié
-<IconButton name="settings" appearance="filled" aria-label="Paramètres" />
-// Équivalent
-<IconButton name="settings" iconAppearance="filled" aria-label="Paramètres" />
 ```
 
 ## Badge

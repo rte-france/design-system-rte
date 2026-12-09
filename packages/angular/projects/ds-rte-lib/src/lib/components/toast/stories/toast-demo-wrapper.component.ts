@@ -7,8 +7,12 @@ import { ToastConfig, ToastService } from "../toast.service";
   selector: "toast-demo-wrapper",
   imports: [ButtonComponent],
   template: `
-    <button rteButton rteButtonVariant="danger" (click)="toggleToast('error-toast')">Toggle Error Toast</button>
-    <button rteButton rteButtonVariant="secondary" (click)="toggleToast('warning-toast')">Toggle Warning Toast</button>
+    <button rteButton rteButtonHierarchy="primary" [rteButtonIsCritical]="true" (click)="toggleToast('error-toast')">
+      Toggle Error Toast
+    </button>
+    <button rteButton rteButtonHierarchy="secondary" (click)="toggleToast('warning-toast')">
+      Toggle Warning Toast
+    </button>
     <button rteButton (click)="toggleToast('success-toast')">Toggle Success Toast</button>
     <button rteButton (click)="toggleToast('info-toast')">Toggle Info Toast</button>
     <button rteButton (click)="toggleToast('neutral-toast')">Toggle Neutral Toast</button>

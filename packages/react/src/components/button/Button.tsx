@@ -22,7 +22,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     {
       size = "m",
       label,
-      variant,
       appearance,
       hierarchy,
       isCritical,
@@ -42,7 +41,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => {
     const resolvedStyle = resolveButtonStyle({
-      variant,
       appearance,
       hierarchy,
       isCritical,
@@ -55,7 +53,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       "data-hierarchy": resolvedStyle.hierarchy,
       "data-critical": String(resolvedStyle.isCritical),
       "data-reversed": String(resolvedStyle.isReversed),
-      ...(variant !== undefined ? { "data-variant": variant } : {}),
     };
 
     const shouldDisplayBadge =

@@ -44,7 +44,6 @@ export class ModalComponent implements OnDestroy {
   readonly closeOnClickOutside = input<boolean>(true);
   readonly restoreFocusTo = input<HTMLElement | null>(null);
 
-  readonly useConfiguredFooter = input<boolean>(false);
   readonly primaryActionLabel = input<string>();
   readonly secondaryActionLabel = input<string>();
   readonly primaryActionType = input<ModalPrimaryActionType>("button");
@@ -52,8 +51,6 @@ export class ModalComponent implements OnDestroy {
   readonly primarySplitButtonOptions = input<SplitButtonItemProps[]>([]);
   readonly primarySplitButtonAriaLabelRight = input<string>();
 
-  readonly primaryButton = input<TemplateRef<unknown> | null>(null);
-  readonly secondaryButton = input<TemplateRef<unknown> | null>(null);
   readonly customContent = input<TemplateRef<unknown> | null>(null);
 
   private readonly elementRef = viewChild<ElementRef<HTMLDivElement>>("modal");

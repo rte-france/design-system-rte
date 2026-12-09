@@ -26,7 +26,7 @@ import { ModalModule } from "@design-system-rte/angular";
   (rteModalPrimaryActionClick)="onContinue(); modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
 </div>
 ```
 
@@ -88,7 +88,7 @@ Use `@ViewChild` with the same template reference name as `#confirmModal="rteMod
   (rteModalPrimaryActionClick)="modalHostXs.close()"
   (rteModalSecondaryActionClick)="modalHostXs.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open modal xs</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open modal xs</button>
 </div>
 ```
 
@@ -112,7 +112,7 @@ Use `[rteModalSize]` to pick a width preset: `xs` (496px), `s` (656px), `m`
   (rteModalPrimaryActionClick)="modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
   <ng-template #customContent>
     <rte-textarea resizeable="true" />
     <rte-select [options]="selectOptions" />
@@ -141,7 +141,7 @@ Use `[rteModalPrimaryActionIsCritical]="true"` for destructive primary actions (
   (rteModalPrimaryActionClick)="onDelete(); modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
 </div>
 ```
 
@@ -165,40 +165,9 @@ Set `rteModalPrimaryActionType` to `split-button` and pass menu options plus `rt
   (rteModalPrimaryActionOptionClick)="onSaveOption($event); modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
 </div>
 ```
 
 Handle `(rteModalPrimaryActionOptionClick)` when the user picks an entry from the split-button menu. The emitted value is the matching option `id` from `rteModalPrimarySplitButtonOptions`.
 
-#### Input and legacy footer comparison
-
-Configured inputs (left) and deprecated `#primaryButton` / `#secondaryButton` templates (right) produce the same footer layout when labels match.
-
-```html
-<div style="display: flex; gap: 16px;">
-  <div
-    rteModal
-    #inputModalHost="rteModal"
-    [rteModalId]="'modal-input-footer'"
-    [rteModalTitle]="'Save changes'"
-    [rteModalPrimaryActionLabel]="'Save'"
-    [rteModalSecondaryActionLabel]="'Cancel'"
-    (rteModalPrimaryActionClick)="inputModalHost.close()"
-    (rteModalSecondaryActionClick)="inputModalHost.close()"
-  >
-    <button rteButton rteModalTrigger>Open (input footer)</button>
-  </div>
-  <div rteModal #legacyModalHost="rteModal" [rteModalId]="'modal-legacy-footer'" [rteModalTitle]="'Save changes'">
-    <button rteButton rteModalTrigger>Open (legacy templates)</button>
-    <ng-template #primaryButton>
-      <button rteButton (click)="legacyModalHost.close()">Save</button>
-    </ng-template>
-    <ng-template #secondaryButton>
-      <button rteButton (click)="legacyModalHost.close()">Cancel</button>
-    </ng-template>
-  </div>
-</div>
-```
-
-New integrations should use the input footer. Legacy templates remain for backward compatibility only.

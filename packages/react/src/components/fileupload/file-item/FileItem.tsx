@@ -161,7 +161,8 @@ const FileItem = ({ file, removeFile, isError, errorMessage, compact, isLoading,
           </span>
           <IconButton
             name="close"
-            variant="neutral"
+            appearance="neutral"
+            hierarchy="transparent"
             onClick={removeFile}
             size="m"
             aria-label={"Supprimer le fichier sélectionné : " + file.name}

@@ -18,7 +18,7 @@ import { DrawerDirective } from "@design-system-rte/angular";
   (rteDrawerOnPrimary)="drawerHost.close()"
   (rteDrawerOnSecondary)="drawerHost.close()"
 >
-  <button type="button" rteButton rteButtonVariant="primary" rteDrawerTrigger>Open</button>
+  <button type="button" rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open</button>
   <ng-template #drawerContent>
     <span style="font-family: arial; font-size: 14px; line-height: 20px"> Body content. </span>
   </ng-template>

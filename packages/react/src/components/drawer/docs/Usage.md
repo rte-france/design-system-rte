@@ -70,6 +70,6 @@ Définir `showHeader={false}` pour supprimer le header, ou `showFooter={false}` 
   {...props}
   ariaLabel="Custom drawer"
   header={<div>Custom Header</div>}
-  footer={<Button label="Custom Action" variant="primary" />}
+  footer={<Button label="Custom Action" hierarchy="primary" />}
 />
 ```

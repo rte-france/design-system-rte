@@ -874,7 +874,7 @@ export const CustomHeaderFooter: Story = {
                 width: "100%",
               }}
             >
-              <Button label="Custom Action" variant="primary" />
+              <Button label="Custom Action" hierarchy="primary" />
             </div>
           }
         />

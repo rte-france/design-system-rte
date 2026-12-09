@@ -15,6 +15,7 @@ import {
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR } from "@angular/forms";
 import { IconSize } from "@design-system-rte/core";
+import { ButtonAppearance } from "@design-system-rte/core/components/button/common/common-button";
 import {
   SELECT_DROPDOWN_OFFSET,
   THRESHOLD_BOTTOM_POSITION,
@@ -194,6 +195,10 @@ export class SelectComponent<T extends string = string> extends BaseValueAccesso
   });
 
   readonly isActive = signal(false);
+
+  readonly isVisiblySelected = computed(() => this.variant() === "visibly-selected");
+  readonly clearButtonAppearance = computed<ButtonAppearance>(() => (this.isVisiblySelected() ? "brand" : "neutral"));
+  readonly isClearButtonReversed = computed(() => this.isVisiblySelected() && this.isActive());
 
   readonly selectWidth = computed(() => {
     const nativeElement = this.selectRef()?.nativeElement;

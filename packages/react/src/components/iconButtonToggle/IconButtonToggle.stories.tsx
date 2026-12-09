@@ -32,9 +32,19 @@ const meta = {
       control: "boolean",
       description: "Indique si le bouton est sélectionné par défaut en mode non contrôlé",
     },
-    variant: {
+    appearance: {
       control: "select",
-      options: ["primary", "secondary", "text", "transparent", "danger"],
+      options: ["brand", "neutral"],
+    },
+    hierarchy: {
+      control: "select",
+      options: ["primary", "secondary", "text", "transparent"],
+    },
+    isCritical: {
+      control: "boolean",
+    },
+    isReversed: {
+      control: "boolean",
     },
     size: {
       control: "select",

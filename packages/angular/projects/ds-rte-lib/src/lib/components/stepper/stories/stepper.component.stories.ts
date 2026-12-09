@@ -321,14 +321,14 @@ export const LinearProgression: Story = {
       </div>
       <div style="margin-top: 16px; display: flex; gap: 8px;">
         <button rteButton
-          [rteButtonVariant]="'primary'"
+          rteButtonHierarchy="primary"
           (click)="validate()"
           [disabled]="activeStepId === null"
         >
         Valider et passer à l'étape suivante
         </button>
         <button rteButton
-          [rteButtonVariant]="'secondary'"
+          rteButtonHierarchy="secondary"
           (click)="validatePartially()"
           [disabled]="activeStepId === null"
         >
@@ -336,7 +336,7 @@ export const LinearProgression: Story = {
         </button>
         <rte-icon-button
           name="reload"
-          variant="text"
+          hierarchy="text"
           aria-label="Recommencer"
           (click)="reset()"
         >

@@ -691,7 +691,8 @@ const DatePickerMenu = ({
               <>
                 <IconButton
                   name="arrow-double-left"
-                  variant="neutral"
+                  appearance="neutral"
+                  hierarchy="transparent"
                   size="s"
                   aria-label="Année précédente"
                   data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevYear}
@@ -699,7 +700,8 @@ const DatePickerMenu = ({
                 />
                 <IconButton
                   name="arrow-chevron-left"
-                  variant="neutral"
+                  appearance="neutral"
+                  hierarchy="transparent"
                   size="s"
                   aria-label="Mois précédent"
                   data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevMonth}
@@ -709,7 +711,8 @@ const DatePickerMenu = ({
             ) : calendarType === DateSegmentEnum.MONTH ? (
               <IconButton
                 name="arrow-chevron-left"
-                variant="neutral"
+                appearance="neutral"
+                hierarchy="transparent"
                 size="s"
                 aria-label="Année précédente"
                 data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevCompact}
@@ -718,7 +721,8 @@ const DatePickerMenu = ({
             ) : (
               <IconButton
                 name="arrow-chevron-left"
-                variant="neutral"
+                appearance="neutral"
+                hierarchy="transparent"
                 size="s"
                 aria-label="Décennie précédente"
                 data-datepicker-tab={DATEPICKER_TAB_DATA.navPrevCompact}
@@ -748,7 +752,8 @@ const DatePickerMenu = ({
               <>
                 <IconButton
                   name="arrow-chevron-right"
-                  variant="neutral"
+                  appearance="neutral"
+                  hierarchy="transparent"
                   size="s"
                   aria-label="Mois suivant"
                   data-datepicker-tab={DATEPICKER_TAB_DATA.navNextMonth}
@@ -756,7 +761,8 @@ const DatePickerMenu = ({
                 />
                 <IconButton
                   name="arrow-double-right"
-                  variant="neutral"
+                  appearance="neutral"
+                  hierarchy="transparent"
                   size="s"
                   aria-label="Année suivante"
                   data-datepicker-tab={DATEPICKER_TAB_DATA.navNextYear}
@@ -766,7 +772,8 @@ const DatePickerMenu = ({
             ) : calendarType === DateSegmentEnum.MONTH ? (
               <IconButton
                 name="arrow-chevron-right"
-                variant="neutral"
+                appearance="neutral"
+                hierarchy="transparent"
                 size="s"
                 aria-label="Année suivante"
                 data-datepicker-tab={DATEPICKER_TAB_DATA.navNextCompact}
@@ -775,7 +782,8 @@ const DatePickerMenu = ({
             ) : (
               <IconButton
                 name="arrow-chevron-right"
-                variant="neutral"
+                appearance="neutral"
+                hierarchy="transparent"
                 size="s"
                 aria-label="Décennie suivante"
                 data-datepicker-tab={DATEPICKER_TAB_DATA.navNextCompact}
@@ -934,14 +942,14 @@ const DatePickerMenu = ({
             <Button
               label="Annuler"
               size="s"
-              variant="transparent"
+              hierarchy="transparent"
               onClick={onCancel}
               data-datepicker-tab={DATEPICKER_TAB_DATA.cancel}
             />
             <Button
               label="Confirmer"
               size="s"
-              variant="transparent"
+              hierarchy="transparent"
               onClick={handleOnClickValidate}
               data-datepicker-tab={DATEPICKER_TAB_DATA.confirm}
             />

@@ -103,7 +103,8 @@ const BaseInputPicker = ({
         {shouldDisplayResetIcon && (
           <IconButton
             name="cancel"
-            variant="neutral"
+            appearance="neutral"
+            hierarchy="transparent"
             size="s"
             compactSpacing
             className={styles["rte-base-input-picker-reset"]}

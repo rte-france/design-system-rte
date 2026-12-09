@@ -163,7 +163,7 @@ const Tab = forwardRef<HTMLDivElement, TabProps>(
             <IconButton
               name={direction === "horizontal" ? "arrow-chevron-left" : "arrow-chevron-up"}
               aria-label="Voir les onglets précédents"
-              variant="transparent"
+              hierarchy="transparent"
               tabIndex={-1}
               style={{
                 zIndex: 11,
@@ -236,7 +236,8 @@ const Tab = forwardRef<HTMLDivElement, TabProps>(
                     <IconButton
                       ref={dropdownButtonRef}
                       aria-label="Afficher les onglets"
-                      variant="neutral"
+                      appearance="neutral"
+                      hierarchy="transparent"
                       style={{ flexShrink: 0, marginBottom: 0, padding: 0, height: "24px" }}
                       aria-haspopup={true}
                       aria-expanded={isDropdownOpen}
@@ -284,7 +285,7 @@ const Tab = forwardRef<HTMLDivElement, TabProps>(
             <IconButton
               name={direction === "horizontal" ? "arrow-chevron-right" : "arrow-chevron-down"}
               aria-label="Voir les onglets suivants"
-              variant="transparent"
+              hierarchy="transparent"
               tabIndex={-1}
               style={{
                 zIndex: 11,

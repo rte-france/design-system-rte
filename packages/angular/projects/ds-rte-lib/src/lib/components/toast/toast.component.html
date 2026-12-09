@@ -31,8 +31,10 @@
   @if (computedClosable()) {
     <rte-icon-button
       name="close"
+      hierarchy="transparent"
       [attr.data-testid]="'toast-close-button'"
-      [variant]="type() === 'neutral' ? 'reverse' : 'neutral'"
+      [appearance]="type() === 'neutral' ? 'brand' : 'neutral'"
+      [isReversed]="type() === 'neutral'"
       [ariaLabel]="closeButtonAriaLabel"
       (clickEvent)="clickCloseButton()"
     />

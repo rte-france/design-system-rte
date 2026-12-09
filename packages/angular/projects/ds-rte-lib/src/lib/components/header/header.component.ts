@@ -14,7 +14,7 @@ import {
 import { RouterLink } from "@angular/router";
 import { HeaderAvatarConfig } from "@design-system-rte/core";
 import { BadgeSize } from "@design-system-rte/core/components/badge/badge.interface";
-import { ButtonSize, type ButtonVariant } from "@design-system-rte/core/components/button/common/common-button";
+import { ButtonSize, type ButtonHierarchy } from "@design-system-rte/core/components/button/common/common-button";
 import {
   HEADER_DEFAULT_BREADCRUMBS_ARIA_LABEL,
   HEADER_DEFAULT_NAV_ARIA_LABEL,
@@ -96,8 +96,6 @@ export class HeaderComponent {
   readonly applicationName = input<string>("");
   readonly versionNumber = input<string>();
   readonly logoSrc = input<string | undefined>(undefined);
-  /** @deprecated Use `homeRouterLink` instead. */
-  readonly homeLink = input<string>(DEFAULT_HOME_LINK);
   readonly homeRouterLink = input<RouterLinkValue>();
   readonly homeRouterLinkConfig = input<RouterLinkConfig>();
   readonly homeHref = input<string>();
@@ -158,7 +156,7 @@ export class HeaderComponent {
       homeAriaLabel: this.homeAriaLabel(),
       homeNavigation: resolveNavigation(
         {
-          routerLink: this.homeRouterLink() ?? this.homeLink(),
+          routerLink: this.homeRouterLink() ?? DEFAULT_HOME_LINK,
           routerLinkConfig: this.homeRouterLinkConfig(),
           href: this.homeHref(),
           externalLink: this.homeExternalLink(),
@@ -184,12 +182,12 @@ export class HeaderComponent {
     this.appearance() === "neutral" ? "secondary" : "primary",
   );
 
-  readonly actionButtonVariant = computed<ButtonVariant>(() =>
-    this.appearance() === "neutral" ? "neutral" : "primary",
+  readonly actionButtonHierarchy = computed<ButtonHierarchy>(() =>
+    this.appearance() === "neutral" ? "transparent" : "primary",
   );
 
-  readonly rightSectionIconButtonsVariant = computed<ButtonVariant>(() =>
-    this.appearance() === "neutral" ? "neutral" : "text",
+  readonly rightSectionIconButtonsHierarchy = computed<ButtonHierarchy>(() =>
+    this.appearance() === "neutral" ? "transparent" : "text",
   );
 
   private scrollState: ScrollDirectionState = { lastScrollY: 0, lastDirection: "up" };

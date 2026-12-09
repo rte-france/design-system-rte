@@ -169,8 +169,6 @@ export class NumberInputComponent extends BaseInputComponent implements ControlV
 
   readonly inputFieldAriaDescribedBy = computed(() => this.inputFieldA11y().ariaDescribedby);
 
-  readonly stepperVariant = computed(() => (this.appearance() === "brand" ? "primary" : "neutral"));
-
   readonly stepperSize = computed((): Exclude<ButtonSize, "l"> => (this.compactSpacing() ? "s" : "m"));
 
   readonly stepperFallbackValue = computed(() => getNumberInputStepperFallbackValue(this.defaultValue(), this.min()));
