@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -24,14 +23,7 @@ import { TooltipDirective } from "../../tooltip/tooltip.directive";
 
 @Component({
   selector: "rte-file-item",
-  imports: [
-    CommonModule,
-    AssistiveTextComponent,
-    IconComponent,
-    IconButtonComponent,
-    LoaderComponent,
-    TooltipDirective,
-  ],
+  imports: [AssistiveTextComponent, IconComponent, IconButtonComponent, LoaderComponent, TooltipDirective],
   templateUrl: "./file-item.component.html",
   styleUrl: "./file-item.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

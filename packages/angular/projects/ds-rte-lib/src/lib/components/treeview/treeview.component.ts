@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -29,7 +28,7 @@ import { TreeviewSelectionService } from "./treeview-selection.service";
 
 @Component({
   selector: "rte-treeview",
-  imports: [CommonModule, TreeviewItemComponent],
+  imports: [TreeviewItemComponent],
   templateUrl: "./treeview.component.html",
   styleUrl: "./treeview.component.scss",
   providers: [TreeviewSelectionService, TreeviewCheckService, TreeviewKeyboardService],

@@ -16,11 +16,9 @@
       <label class="rte-file-upload-label" [attr.id]="internalId() + '-label'" [attr.for]="internalId()">
         <span>{{ label() }}</span>
       </label>
-      <rte-required-indicator
-        *ngIf="required() || showLabelRequirement()"
-        [required]="required()"
-        [showLabelRequirement]="showLabelRequirement()"
-      />
+      @if (required() || showLabelRequirement()) {
+        <rte-required-indicator [required]="required()" [showLabelRequirement]="showLabelRequirement()" />
+      }
     </div>
   }
 

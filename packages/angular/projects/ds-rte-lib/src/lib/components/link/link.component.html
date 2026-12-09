@@ -40,11 +40,8 @@
     @if (externalLink()) {
       <span class="sr-only">, {{ externalLinkHint }}</span>
     }
-    <rte-icon
-      *ngIf="externalLink()"
-      name="external-link"
-      style="align-self: start; margin-left: 2px"
-      [size]="12"
-    ></rte-icon>
+    @if (externalLink()) {
+      <rte-icon name="external-link" style="align-self: start; margin-left: 2px" [size]="12"></rte-icon>
+    }
   </a>
 }

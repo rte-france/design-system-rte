@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -65,7 +64,6 @@ const [HOURS_SEGMENT, MINUTES_SEGMENT] = TIME_SEGMENT_ORDER;
 @Component({
   selector: "rte-time-picker",
   imports: [
-    CommonModule,
     IconComponent,
     AssistiveTextComponent,
     DropdownDirective,

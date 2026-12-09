@@ -1,11 +1,10 @@
-import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, input } from "@angular/core";
 import { Direction } from "@design-system-rte/core/components/common/common-types";
 import { DividerProps } from "@design-system-rte/core/components/divider/divider.interface";
 
 @Component({
   selector: "rte-divider",
-  imports: [CommonModule],
+  imports: [],
   templateUrl: "./divider.component.html",
   styleUrl: "./divider.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
