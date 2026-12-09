@@ -1,6 +1,6 @@
 {
   "name": "@design-system-rte/angular",
-  "version": "5.0.0-rc1",
+  "version": "5.0.0",
   "description": "Angular components for the Design System RTE",
   "keywords": [
     "design-system",
@@ -30,13 +30,13 @@
     "@angular/common": "^20.3.36",
     "@angular/core": "^20.3.36",
     "@angular/router": "^20.3.36",
-    "@design-system-rte/core": "~1.27.0"
+    "@design-system-rte/core": "~1.28.0-rc1"
   },
   "dependencies": {
     "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@design-system-rte/core": "~1.27.0"
+    "@design-system-rte/core": "~1.28.0-rc1"
   },
   "sideEffects": false,
   "private": false
