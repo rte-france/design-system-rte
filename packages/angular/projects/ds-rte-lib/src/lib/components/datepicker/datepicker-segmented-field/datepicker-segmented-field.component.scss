@@ -17,6 +17,7 @@
     cursor: text;
     @include typography-text-m-regular;
     outline: none;
+    padding-left: 8px;
 
     &:focus-visible {
         outline: none;
@@ -74,5 +75,28 @@
 
     ::ng-deep button.rte-icon-button[data-appearance="neutral"][data-hierarchy="transparent"] .rte-icon-container {
         color: var(--content-secondary);
+    }
+}
+
+.calendar-button {
+    flex-shrink: 0;
+
+    .segmented-date-field:focus-within &,
+    &.highlighted {
+        ::ng-deep button.rte-icon-button[data-appearance="neutral"][data-hierarchy="transparent"] .rte-icon-container {
+            color: var(--content-brand-default);
+        }
+    }
+
+    ::ng-deep button.rte-icon-button[data-appearance="neutral"][data-hierarchy="transparent"] {
+        padding: 0;
+
+        .rte-icon-container {
+            color: var(--content-tertiary);
+        }
+
+        &:focus-visible {
+            outline-offset: 2px;
+        }
     }
 }
