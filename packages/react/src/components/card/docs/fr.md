@@ -109,7 +109,7 @@ import Button from "@design-system-rte/react/components/button/Button";
   <div style={{ padding: "16px" }}>
     <h3>Primary Button</h3>
     <p>Card with primary button variant</p>
-    <Button variant="primary" label="Primary Action" onClick={() => console.log("Primary clicked")} />
+    <Button hierarchy="primary" label="Primary Action" onClick={() => console.log("Primary clicked")} />
   </div>
 </Card>
 ```
@@ -124,7 +124,7 @@ Placez des boutons ou d'autres composants à l'intérieur de la card. Ajoutez le
     <h2>Clickable Card with Button</h2>
     <p>Click the card surface to trigger the card action.</p>
     <Button
-      variant="primary"
+      hierarchy="primary"
       label="Action Button"
       onClick={(event) => {
         event.stopPropagation();

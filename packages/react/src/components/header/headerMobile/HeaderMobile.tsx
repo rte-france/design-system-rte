@@ -89,7 +89,8 @@ const HeaderMobile = ({
         name={mobileMenuIconProps?.iconName || "menu"}
         aria-expanded={isMobileMenuOpen}
         aria-label={mobileMenuIconProps?.ariaLabel || "Menu"}
-        variant="neutral"
+        appearance="neutral"
+        hierarchy="transparent"
         compactSpacing={compactSpacing}
         onClick={onMobileMenuClick}
       />
@@ -138,7 +139,7 @@ const HeaderMobile = ({
               <IconButton
                 role="button"
                 name="search"
-                variant="text"
+                hierarchy="text"
                 onClick={() => {
                   setIsSearchbarExpanded((prev) => {
                     const newState = !prev;

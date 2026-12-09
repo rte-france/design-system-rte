@@ -1,6 +1,6 @@
 ```tsx
 <>
-  <Button variant="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
+  <Button hierarchy="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
   <Modal
     id="modal-1"
     title="Connect to Wi-Fi"
@@ -11,8 +11,8 @@
     isOpen={isOpen}
     onClose={() => setIsOpen(false)}
     closeOnOverlayClick
-    primaryButton={<Button variant="primary" label="Continue" />}
-    secondaryButton={<Button variant="neutral" label="Cancel" />}
+    primaryButton={<Button hierarchy="primary" label="Continue" />}
+    secondaryButton={<Button appearance="neutral" hierarchy="transparent" label="Cancel" />}
   />
 </>
 ```

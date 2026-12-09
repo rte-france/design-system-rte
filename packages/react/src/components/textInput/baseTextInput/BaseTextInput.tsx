@@ -230,8 +230,9 @@ const BaseTextInput = forwardRef<HTMLInputElement, BaseTextInputProps>(
               {shouldShowRightIcon() && rightIconName && (
                 <IconButton
                   name={rightIconName}
-                  appearance="outlined"
-                  variant="neutral"
+                  iconAppearance="outlined"
+                  appearance="neutral"
+                  hierarchy="transparent"
                   size="s"
                   compactSpacing={true}
                   className={styles["rightIcon"]}

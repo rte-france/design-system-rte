@@ -73,7 +73,7 @@ figma.connect("https://www.figma.com/design/Wiy8uWsWjoagf95lOmPXNU/01.0-Design-S
       [hasLogo]="true"
       applicationName="${leftSection.applicationName}"
       versionNumber="${leftSection.versionNumber}"
-      homeLink="/"
+      homeRouterLink="/"
       [navigationItems]="[{ id: 'home', label: 'Accueil', href: '/' }, { id: 'dashboard', label: 'Tableau de bord', href: '/dashboard', active: true }, { id: 'docs', label: 'Documentation', href: '/docs' }]"
       [hasSearchbar]="true"
       [searchbarProps]="{ id: 'header-search', label: 'Rechercher' }"

@@ -206,8 +206,8 @@ const Searchbar = forwardRef<HTMLInputElement, SearchbarProps>(
                 <IconButton
                   name="search"
                   size="m"
-                  variant="primary"
-                  appearance="filled"
+                  hierarchy="primary"
+                  iconAppearance="filled"
                   onClick={handleClick}
                   disabled={disabled}
                   aria-label={label}

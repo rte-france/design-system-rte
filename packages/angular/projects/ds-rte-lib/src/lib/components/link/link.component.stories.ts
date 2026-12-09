@@ -38,11 +38,7 @@ const meta: Meta<LinkComponent> = {
   argTypes: {
     routerLink: {
       control: "text",
-      description: "Angular Router link for SPA navigation (preferred over deprecated `link`)",
-    },
-    link: {
-      control: "text",
-      description: "Deprecated alias of `routerLink`",
+      description: "Angular Router link for SPA navigation",
     },
     href: {
       control: "text",

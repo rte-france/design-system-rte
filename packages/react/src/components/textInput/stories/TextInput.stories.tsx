@@ -359,7 +359,7 @@ export const EnterKeyDown: Story = {
         {isEnterPressed && (
           <>
             <p data-testid="enter-pressed">Enter key was pressed!</p>
-            <Button label="Reset" variant="secondary" onClick={() => setIsEnterPressed(false)} />
+            <Button label="Reset" hierarchy="secondary" onClick={() => setIsEnterPressed(false)} />
           </>
         )}
       </>

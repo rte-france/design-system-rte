@@ -181,7 +181,7 @@ const FileUpload = ({
         <Button
           id={`${localId}-button`}
           disabled={disabled}
-          variant="primary"
+          hierarchy="primary"
           label={buttonLabel}
           onClick={handleOnClick}
           icon="upload"

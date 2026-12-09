@@ -235,7 +235,9 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(
               <IconButton
                 data-testid="toast-close-button"
                 name="close"
-                variant={type === "neutral" ? "reverse" : "neutral"}
+                appearance={type === "neutral" ? "brand" : "neutral"}
+                hierarchy="transparent"
+                isReversed={type === "neutral"}
                 onClick={handleOnClickCloseButton}
                 aria-label={ToastCloseButtonAriaLabel}
               />

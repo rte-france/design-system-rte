@@ -1,8 +1,8 @@
-@if (effectiveRouterLink()) {
+@if (routerLink()) {
   <a
     class="rte-link"
     role="link"
-    [routerLink]="effectiveRouterLink()!"
+    [routerLink]="routerLink()!"
     [queryParams]="routerLinkConfig()?.queryParams"
     [fragment]="routerLinkConfig()?.fragment"
     [queryParamsHandling]="routerLinkConfig()?.queryParamsHandling"

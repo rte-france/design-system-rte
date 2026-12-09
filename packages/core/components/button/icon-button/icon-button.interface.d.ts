@@ -1,14 +1,13 @@
 import { BadgeHolderProps } from "../../badge/badge.interface";
 import type { ButtonIconAppearance } from "../button.interface";
-import type { ButtonHierarchy, ButtonSize, ButtonVariant, IconButtonAppearanceInput } from "../common/common-button";
+import type { ButtonAppearance, ButtonHierarchy, ButtonSize } from "../common/common-button";
 
 export interface IconButtonProps extends BadgeHolderProps {
-  appearance?: IconButtonAppearanceInput;
+  appearance?: ButtonAppearance;
   hierarchy?: ButtonHierarchy;
   isCritical?: boolean;
   isReversed?: boolean;
   iconAppearance?: ButtonIconAppearance;
-  variant?: ButtonVariant;
   size?: ButtonSize;
   compactSpacing?: boolean;
   disabled?: boolean;

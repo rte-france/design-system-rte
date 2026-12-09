@@ -11,28 +11,15 @@ interface CheckboxProps
 const Checkbox = ({
   id,
   labelText,
-  label,
-  showLabel = true,
   descriptionText,
-  description,
-  isDisabled,
-  disabled,
-  isError,
-  error,
+  isDisabled = false,
+  isError = false,
   errorText,
-  errorMessage,
-  isReadOnly,
-  readOnly,
+  isReadOnly = false,
   indeterminate,
   ...props
 }: CheckboxProps) => {
-  const effectiveLabelText = labelText ?? label ?? "";
-  const effectiveDescriptionText = descriptionText ?? description ?? "";
-  const effectiveErrorText = errorText ?? errorMessage ?? "";
-  const effectiveIsDisabled = Boolean(isDisabled ?? disabled);
-  const effectiveIsReadOnly = Boolean(isReadOnly ?? readOnly);
-  const showVisibleLabel = Boolean(effectiveLabelText) && showLabel;
-  const effectiveIsError = Boolean(isError ?? error);
+  const showVisibleLabel = Boolean(labelText);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -43,7 +30,7 @@ const Checkbox = ({
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.code === "Space") {
-      if (effectiveIsReadOnly) {
+      if (isReadOnly) {
         event.preventDefault();
       }
     }
@@ -53,26 +40,26 @@ const Checkbox = ({
     <div
       className={styles["rte-checkbox-container"]}
       data-show-label={showVisibleLabel}
-      data-disabled={effectiveIsDisabled}
-      data-read-only={effectiveIsReadOnly}
-      data-error={effectiveIsError}
+      data-disabled={isDisabled}
+      data-read-only={isReadOnly}
+      data-error={isError}
     >
       <input
         type="checkbox"
         id={id}
         className={styles["rte-checkbox"]}
-        disabled={effectiveIsDisabled}
+        disabled={isDisabled}
         ref={inputRef}
-        data-read-only={effectiveIsReadOnly}
-        data-error={effectiveIsError}
+        data-read-only={isReadOnly}
+        data-error={isError}
         onKeyDown={handleKeyDown}
         {...props}
       />
       <div
         className={styles["rte-checkbox-background"]}
-        data-disabled={effectiveIsDisabled}
-        data-read-only={effectiveIsReadOnly}
-        data-error={effectiveIsError}
+        data-disabled={isDisabled}
+        data-read-only={isReadOnly}
+        data-error={isError}
       >
         <div className={styles["rte-checkbox-outer"]}></div>
         <div className={styles["rte-checkbox-inner"]}></div>
@@ -84,12 +71,10 @@ const Checkbox = ({
         </div>
       </div>
       {showVisibleLabel && (
-        <div className={styles["rte-checkbox-text-container"]} data-disabled={effectiveIsDisabled}>
-          <label htmlFor={id}>{effectiveLabelText}</label>
-          {effectiveDescriptionText && <p className={styles["rte-checkbox-description"]}>{effectiveDescriptionText}</p>}
-          {effectiveIsError && effectiveErrorText && (
-            <p className={styles["rte-checkbox-error"]}>{effectiveErrorText}</p>
-          )}
+        <div className={styles["rte-checkbox-text-container"]} data-disabled={isDisabled}>
+          <label htmlFor={id}>{labelText}</label>
+          {descriptionText && <p className={styles["rte-checkbox-description"]}>{descriptionText}</p>}
+          {isError && errorText && <p className={styles["rte-checkbox-error"]}>{errorText}</p>}
         </div>
       )}
     </div>

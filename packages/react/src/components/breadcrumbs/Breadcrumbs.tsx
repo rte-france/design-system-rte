@@ -68,7 +68,8 @@ const Breadcrumbs = forwardRef<HTMLDivElement, BreadcrumbsProps>(
                   <IconButton
                     name="more-horiz"
                     data-testid="show-more"
-                    variant="neutral"
+                    appearance="neutral"
+                    hierarchy="transparent"
                     compactSpacing
                     aria-label={BREADCRUMBS_MORE_ITEMS_ARIA_LABEL}
                     onClick={() => setIsTruncatedListOpened(!isTrucatedListOpened)}

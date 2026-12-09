@@ -35,11 +35,6 @@ const meta: Meta<ButtonComponent> = {
     rteButtonIsReversed: {
       control: "boolean",
     },
-    rteButtonVariant: {
-      control: "select",
-      options: ["primary", "secondary", "text", "transparent", "danger", "neutral", "reverse"],
-      description: "Deprecated flat visual alias.",
-    },
     rteButtonSize: {
       control: "select",
       options: ["s", "m", "l"],
@@ -81,7 +76,6 @@ const defaultButtonStoryTemplate = `
       [rteButtonIconAppearance]="rteButtonIconAppearance"
       [rteButtonIsCritical]="rteButtonIsCritical"
       [rteButtonIsReversed]="rteButtonIsReversed"
-      [rteButtonVariant]="rteButtonVariant"
       data-testid="button"
       (click)="click()"
     >
@@ -333,53 +327,6 @@ export const CriticalAndReversed: Story = {
           <button rteButton rteButtonAppearance="brand" rteButtonHierarchy="transparent" [rteButtonIsReversed]="true" rteButtonSize="m">Reversed M</button>
           <button rteButton rteButtonAppearance="brand" rteButtonHierarchy="transparent" [rteButtonIsReversed]="true" rteButtonSize="l">Reversed L</button>
           <button rteButton rteButtonAppearance="neutral" rteButtonHierarchy="primary" [rteButtonIsReversed]="true">Neutral reversed</button>
-        </div>
-    </div>
-    `,
-  }),
-};
-
-export const LegacyVariants: Story = {
-  render: (args) => ({
-    props: { ...args },
-    template: `
-    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-        <button rteButton 
-          rteButtonVariant="primary"
-          rteButtonSize="m"
-          data-testid="primary-button"
-        >Primary</button>
-        <button rteButton 
-          rteButtonVariant="secondary"
-          rteButtonSize="m"
-          data-testid="secondary-button"
-        >Secondary</button>
-        <button rteButton 
-          rteButtonVariant="text"
-          rteButtonSize="m"
-          data-testid="text-button"
-        >Text</button>
-        <button rteButton 
-          rteButtonVariant="transparent"
-          rteButtonSize="m"
-          data-testid="transparent-button"
-        >Transparent</button>
-        <button rteButton 
-          rteButtonVariant="danger"
-          rteButtonSize="m"
-          data-testid="danger-button"
-        >Danger</button>
-        <button rteButton 
-          rteButtonVariant="neutral"
-          rteButtonSize="m"
-          data-testid="neutral-button"
-        >Neutral</button>
-        <div style="background: var(--background-inverse); padding: 8px; border-radius: 8px;">
-          <button rteButton 
-            rteButtonVariant="reverse"
-            rteButtonSize="m"
-            data-testid="reverse-button"
-          >Reverse</button>
         </div>
     </div>
     `,

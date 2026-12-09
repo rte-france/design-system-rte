@@ -13,40 +13,20 @@ import { IconComponent } from "../icon/icon.component";
 export class CheckboxComponent {
   readonly id = input.required<string>();
   readonly labelText = input<string>();
-  /** @deprecated Use `labelText` instead. */
-  readonly label = input<string>();
   readonly value = input("");
   readonly indeterminate = input(false);
   readonly descriptionText = input<string>();
-  /** @deprecated Use `descriptionText` instead. */
-  readonly description = input<string>();
-  /** @deprecated Element display should be controlled by `labelText` instead. */
-  readonly showLabel = input(true);
-  readonly isDisabled = input<boolean>();
-  /** @deprecated Use `isDisabled` instead. */
-  readonly disabled = input<boolean>();
-  readonly isError = input<boolean>();
-  /** @deprecated Use `isError` instead. */
-  readonly error = input<boolean>();
+  readonly isDisabled = input<boolean>(false);
+  readonly isError = input<boolean>(false);
   readonly errorText = input<string>();
-  /** @deprecated Use `errorText` instead. */
-  readonly errorMessage = input<string>();
-  readonly isReadOnly = input<boolean>();
-  /** @deprecated Use `isReadOnly` instead. */
-  readonly readOnly = input<boolean>();
+  readonly isReadOnly = input<boolean>(false);
   readonly checked = input(false);
   readonly tabindex = input<string | number>();
   readonly ariaLabel = input<string>();
 
   readonly checkedChange = output<boolean>();
 
-  readonly effectiveLabelText = computed(() => this.labelText() ?? this.label() ?? "");
-  readonly effectiveDescriptionText = computed(() => this.descriptionText() ?? this.description() ?? "");
-  readonly effectiveErrorText = computed(() => this.errorText() ?? this.errorMessage() ?? "");
-  readonly effectiveIsDisabled = computed(() => !!(this.isDisabled() ?? this.disabled()));
-  readonly effectiveIsReadOnly = computed(() => !!(this.isReadOnly() ?? this.readOnly()));
-  readonly effectiveIsError = computed(() => !!(this.isError() ?? this.error()));
-  readonly showVisibleLabel = computed(() => !!this.effectiveLabelText() && this.showLabel());
+  readonly showVisibleLabel = computed(() => !!this.labelText());
 
   readonly internalChecked = signal<boolean>(false);
 
@@ -57,14 +37,14 @@ export class CheckboxComponent {
   }
 
   onClick(event: MouseEvent) {
-    if (this.effectiveIsReadOnly()) {
+    if (this.isReadOnly()) {
       event.preventDefault();
       event.stopPropagation();
     }
   }
 
   onChange(event: Event) {
-    if (this.effectiveIsReadOnly() || this.effectiveIsDisabled()) {
+    if (this.isReadOnly() || this.isDisabled()) {
       event.preventDefault();
       event.stopPropagation();
       return;
@@ -77,7 +57,7 @@ export class CheckboxComponent {
 
   onKeydown(event: KeyboardEvent) {
     if (event.code === "Space") {
-      if (this.effectiveIsReadOnly()) {
+      if (this.isReadOnly()) {
         event.preventDefault();
       }
     }

@@ -766,7 +766,8 @@ const DateRangePickerMenu = ({
             <>
               <IconButton
                 name="arrow-double-left"
-                variant="neutral"
+                appearance="neutral"
+                hierarchy="transparent"
                 size="s"
                 aria-label="Année précédente"
                 tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
@@ -775,7 +776,8 @@ const DateRangePickerMenu = ({
               />
               <IconButton
                 name="arrow-chevron-left"
-                variant="neutral"
+                appearance="neutral"
+                hierarchy="transparent"
                 size="s"
                 aria-label="Mois précédent"
                 tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
@@ -786,7 +788,8 @@ const DateRangePickerMenu = ({
           ) : calendarType === DateSegmentEnum.MONTH ? (
             <IconButton
               name="arrow-chevron-left"
-              variant="neutral"
+              appearance="neutral"
+              hierarchy="transparent"
               size="s"
               aria-label="Année précédente"
               tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
@@ -796,7 +799,8 @@ const DateRangePickerMenu = ({
           ) : (
             <IconButton
               name="arrow-chevron-left"
-              variant="neutral"
+              appearance="neutral"
+              hierarchy="transparent"
               size="s"
               aria-label="Décennie précédente"
               tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
@@ -825,7 +829,8 @@ const DateRangePickerMenu = ({
             <>
               <IconButton
                 name="arrow-chevron-right"
-                variant="neutral"
+                appearance="neutral"
+                hierarchy="transparent"
                 size="s"
                 aria-label="Mois suivant"
                 tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
@@ -834,7 +839,8 @@ const DateRangePickerMenu = ({
               />
               <IconButton
                 name="arrow-double-right"
-                variant="neutral"
+                appearance="neutral"
+                hierarchy="transparent"
                 size="s"
                 aria-label="Année suivante"
                 tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
@@ -845,7 +851,8 @@ const DateRangePickerMenu = ({
           ) : calendarType === DateSegmentEnum.MONTH ? (
             <IconButton
               name="arrow-chevron-right"
-              variant="neutral"
+              appearance="neutral"
+              hierarchy="transparent"
               size="s"
               aria-label="Année suivante"
               tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
@@ -855,7 +862,8 @@ const DateRangePickerMenu = ({
           ) : (
             <IconButton
               name="arrow-chevron-right"
-              variant="neutral"
+              appearance="neutral"
+              hierarchy="transparent"
               size="s"
               aria-label="Décennie suivante"
               tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
@@ -1010,7 +1018,7 @@ const DateRangePickerMenu = ({
           <Button
             label="Annuler"
             size="s"
-            variant="transparent"
+            hierarchy="transparent"
             tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
             data-datepicker-tab={DATEPICKER_TAB_DATA.cancel}
             onClick={handleOnCancel}
@@ -1018,7 +1026,7 @@ const DateRangePickerMenu = ({
           <Button
             label="Confirmer"
             size="s"
-            variant="transparent"
+            hierarchy="transparent"
             tabIndex={DATEPICKER_KEYBOARD_ORDER_TAB_INDEX}
             data-datepicker-tab={DATEPICKER_TAB_DATA.confirm}
             onClick={handleOnClickValidate}

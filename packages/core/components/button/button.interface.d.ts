@@ -6,8 +6,6 @@ export type ButtonIconAppearance = "filled" | "outlined";
 
 export interface ButtonProps extends BadgeHolderProps {
   label: string;
-  /** @deprecated Prefer `appearance`, `hierarchy`, `isCritical`, and `isReversed`. */
-  variant?: import("./common/common-button").ButtonVariant;
   appearance?: import("./common/common-button").ButtonAppearance;
   hierarchy?: import("./common/common-button").ButtonHierarchy;
   isCritical?: boolean;

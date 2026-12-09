@@ -1,9 +1,8 @@
-import { logError, logWarn } from "../../utils/log-handlers";
+import { logError } from "../../utils/log-handlers";
 
 import type { ModalPrimaryActionType } from "./modal.interface";
 
 export interface ModalFooterValidationInput {
-  hasLegacyPrimaryTemplate: boolean;
   hasPrimaryActionLabel: boolean;
   primaryActionType: ModalPrimaryActionType;
   splitButtonOptionsCount: number;
@@ -11,16 +10,12 @@ export interface ModalFooterValidationInput {
 }
 
 const CONFIGURATION_ISSUES = {
-  MISSING_PRIMARY:
-    "Modal: You must provide either rteModalPrimaryActionLabel or a #primaryButton template before opening.",
+  MISSING_PRIMARY: "Modal: You must provide rteModalPrimaryActionLabel before opening.",
   SPLIT_MISSING_ARIA:
     "Modal: rteModalPrimarySplitButtonAriaLabelRight is required when rteModalPrimaryActionType is split-button.",
   SPLIT_MISSING_OPTIONS:
     "Modal: rteModalPrimarySplitButtonOptions must contain at least one item when rteModalPrimaryActionType is split-button.",
 } as const;
-
-const LEGACY_AND_CONFIGURED_WARN =
-  "Modal: Both configured footer inputs and legacy #primaryButton / #secondaryButton templates are present. The configured footer inputs are used.";
 
 interface ValidationRule {
   condition: (input: ModalFooterValidationInput) => boolean;
@@ -29,7 +24,7 @@ interface ValidationRule {
 
 const VALIDATION_RULES: ValidationRule[] = [
   {
-    condition: (input) => !input.hasLegacyPrimaryTemplate && !input.hasPrimaryActionLabel,
+    condition: (input) => !input.hasPrimaryActionLabel,
     issue: CONFIGURATION_ISSUES.MISSING_PRIMARY,
   },
   {
@@ -60,19 +55,6 @@ export function validateModalBeforeOpen(input: ModalFooterValidationInput): bool
   }
   logError("Modal", issue);
   return false;
-}
-
-export function shouldUseModalConfiguredFooter(primaryActionLabel?: string): boolean {
-  return !!primaryActionLabel?.trim();
-}
-
-export function warnModalLegacyAndConfiguredFooter(
-  legacyPrimaryTemplate: unknown | null | undefined,
-  primaryActionLabel?: string,
-): void {
-  if (legacyPrimaryTemplate && primaryActionLabel?.trim()) {
-    logWarn("Modal", LEGACY_AND_CONFIGURED_WARN);
-  }
 }
 
 export function hasConfiguredSplitPrimary(

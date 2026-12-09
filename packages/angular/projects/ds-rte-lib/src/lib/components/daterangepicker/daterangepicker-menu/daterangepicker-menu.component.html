@@ -4,8 +4,9 @@
       @if (calendarType() === "day") {
         <rte-icon-button
           class="nav-button"
-          variant="neutral"
-          appearance="filled"
+          appearance="neutral"
+          hierarchy="transparent"
+          iconAppearance="filled"
           size="s"
           name="arrow-double-left"
           ariaLabel="Année précédente"
@@ -15,8 +16,9 @@
         />
         <rte-icon-button
           class="nav-button"
-          variant="neutral"
-          appearance="filled"
+          appearance="neutral"
+          hierarchy="transparent"
+          iconAppearance="filled"
           size="s"
           name="arrow-chevron-left"
           ariaLabel="Mois précédent"
@@ -27,8 +29,9 @@
       } @else if (calendarType() === "month") {
         <rte-icon-button
           class="nav-button"
-          variant="neutral"
-          appearance="filled"
+          appearance="neutral"
+          hierarchy="transparent"
+          iconAppearance="filled"
           size="s"
           name="arrow-chevron-left"
           ariaLabel="Année précédente"
@@ -39,8 +42,9 @@
       } @else {
         <rte-icon-button
           class="nav-button"
-          variant="neutral"
-          appearance="filled"
+          appearance="neutral"
+          hierarchy="transparent"
+          iconAppearance="filled"
           size="s"
           name="arrow-chevron-left"
           ariaLabel="Décennie précédente"
@@ -70,8 +74,9 @@
       @if (calendarType() === "day") {
         <rte-icon-button
           class="nav-button"
-          variant="neutral"
-          appearance="filled"
+          appearance="neutral"
+          hierarchy="transparent"
+          iconAppearance="filled"
           size="s"
           name="arrow-chevron-right"
           ariaLabel="Mois suivant"
@@ -81,8 +86,9 @@
         />
         <rte-icon-button
           class="nav-button"
-          variant="neutral"
-          appearance="filled"
+          appearance="neutral"
+          hierarchy="transparent"
+          iconAppearance="filled"
           size="s"
           name="arrow-double-right"
           ariaLabel="Année suivante"
@@ -93,8 +99,9 @@
       } @else if (calendarType() === "month") {
         <rte-icon-button
           class="nav-button"
-          variant="neutral"
-          appearance="filled"
+          appearance="neutral"
+          hierarchy="transparent"
+          iconAppearance="filled"
           size="s"
           name="arrow-chevron-right"
           ariaLabel="Année suivante"
@@ -105,8 +112,9 @@
       } @else {
         <rte-icon-button
           class="nav-button"
-          variant="neutral"
-          appearance="filled"
+          appearance="neutral"
+          hierarchy="transparent"
+          iconAppearance="filled"
           size="s"
           name="arrow-chevron-right"
           ariaLabel="Décennie suivante"
@@ -253,7 +261,7 @@
       <button
         type="button"
         rteButton
-        rteButtonVariant="transparent"
+        rteButtonHierarchy="transparent"
         rteButtonSize="s"
         [attr.tabindex]="tabIndexForKeyboardOrder()"
         [attr.data-datepicker-tab]="datepickerTabData.cancel"
@@ -264,7 +272,7 @@
       <button
         type="button"
         rteButton
-        rteButtonVariant="transparent"
+        rteButtonHierarchy="transparent"
         rteButtonSize="s"
         [attr.tabindex]="tabIndexForKeyboardOrder()"
         [attr.data-datepicker-tab]="datepickerTabData.confirm"

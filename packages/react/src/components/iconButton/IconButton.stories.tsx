@@ -41,10 +41,6 @@ const meta = {
       options: ["outlined", "filled"],
       description: "Apparence de l’icône (togglable)",
     },
-    variant: {
-      control: "select",
-      options: ["primary", "secondary", "text", "transparent", "danger", "neutral", "reverse"],
-    },
     size: {
       control: "select",
       options: ["s", "m", "l"],
@@ -117,14 +113,14 @@ export const Variants: Story = {
   render: (args) => {
     return (
       <div style={{ display: "flex", gap: 8 }}>
-        <IconButton {...args} variant="primary" data-testid="primary-icon-button" />
-        <IconButton {...args} variant="secondary" data-testid="secondary-icon-button" />
-        <IconButton {...args} variant="text" data-testid="text-icon-button" />
-        <IconButton {...args} variant="transparent" data-testid="transparent-icon-button" />
-        <IconButton {...args} variant="danger" data-testid="danger-icon-button" />
-        <IconButton {...args} variant="neutral" data-testid="neutral-icon-button" />
+        <IconButton {...args} hierarchy="primary" data-testid="primary-icon-button" />
+        <IconButton {...args} hierarchy="secondary" data-testid="secondary-icon-button" />
+        <IconButton {...args} hierarchy="text" data-testid="text-icon-button" />
+        <IconButton {...args} hierarchy="transparent" data-testid="transparent-icon-button" />
+        <IconButton {...args} hierarchy="primary" isCritical data-testid="danger-icon-button" />
+        <IconButton {...args} appearance="neutral" hierarchy="transparent" data-testid="neutral-icon-button" />
         <div style={{ backgroundColor: "var(--background-inverse)" }}>
-          <IconButton {...args} variant="reverse" data-testid="reverse-icon-button" />
+          <IconButton {...args} hierarchy="transparent" isReversed data-testid="reverse-icon-button" />
         </div>
       </div>
     );
