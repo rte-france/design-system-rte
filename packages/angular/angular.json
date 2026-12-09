@@ -11,7 +11,7 @@
       "prefix": "rte",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "builder": "@angular/build:ng-packagr",
           "options": {
             "project": "projects/ds-rte-lib/ng-package.json",
             "tsConfig": "projects/ds-rte-lib/tsconfig.lib.json"
@@ -42,21 +42,6 @@
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
             "buildTarget": "ds-rte-lib:build"
-          }
-        },
-        "test": {
-          "builder": "@angular-devkit/angular:karma",
-          "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
-            "tsConfig": "tsconfig.spec.json",
-            "assets": [
-              "src/assets"
-            ],
-            "styles": [],
-            "scripts": []
           }
         },
         "storybook": {
