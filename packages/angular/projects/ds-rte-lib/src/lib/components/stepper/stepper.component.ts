@@ -1,5 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, ElementRef, input, output, inject } from "@angular/core";
+import { Direction, Size } from "@design-system-rte/core/components/common/common-types";
 import { IconSize } from "@design-system-rte/core/components/icon/icon.constants";
 import {
   COMPLETION_STATES,
@@ -35,10 +36,10 @@ const segmentClass = "rte-stepper-button";
 export class StepperComponent {
   readonly steps = input<StepperProps["steps"]>([]);
   readonly activeStepId = input<string>();
-  readonly orientation = input<StepperProps["orientation"]>("horizontal");
+  readonly orientation = input<Direction>("horizontal");
   readonly ariaLabel = input<string>(STEPPER_DEFAULT_NAV_ARIA_LABEL);
 
-  readonly iconSize = IconSize;
+  readonly iconSize: Record<Size, number> = IconSize;
   readonly completionState = COMPLETION_STATES;
 
   private readonly stepperRef = inject(ElementRef);
