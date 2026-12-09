@@ -167,7 +167,10 @@ export class OverlayService {
 
   destroy() {
     if (this.activeOverlays.size === 0 && this.overlayElements.size === 0) {
-      this.overlayRoot?.remove();
+      const isRootSharedWithOtherOverlays = (this.overlayRoot?.childElementCount ?? 0) > 0;
+      if (!isRootSharedWithOtherOverlays) {
+        this.overlayRoot?.remove();
+      }
       this.overlayRoot = undefined;
     }
   }
