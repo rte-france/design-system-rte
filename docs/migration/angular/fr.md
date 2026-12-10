@@ -15,8 +15,7 @@ Toutes les entrées supprimées avaient un remplaçant documenté et publié en 
 
 1. Mettez à jour vers la dernière version 4.x et corrigez les usages dépréciés signalés par votre IDE.
 2. Mettez à jour Angular vers la version 20.
-3. Installez `@design-system-rte/angular@5` et la version de `@design-system-rte/core` associée.
-4. Compilez : les templates Angular en mode strict signalent toute entrée supprimée encore utilisée.
+3. Installez `@design-system-rte/angular` et la version de `@design-system-rte/core` associée.
 
 ## Usage
 
@@ -193,6 +192,30 @@ const items: BreadcrumbItem[] = [
 ];
 ```
 
+#### Header
+
+Le type `HeaderSubHeaderConfig` exporté par `@design-system-rte/angular` type désormais `items` en `BreadcrumbItem[]` : `link` n'est plus accepté dans `subHeaderConfig.items`. Importez ce type depuis `@design-system-rte/angular` plutôt que depuis `@design-system-rte/core`.
+
+```ts
+// v4
+subHeaderConfig = { items: [{ label: "Accueil", link: "/" }] };
+
+// v5
+subHeaderConfig: HeaderSubHeaderConfig = { items: [{ label: "Accueil", routerLink: "/" }] };
+```
+
+#### Dropdown
+
+Le type `DropdownItemConfig` n'accepte plus `link` : utilisez `routerLink` ou `href`.
+
+```ts
+// v4
+const items = [{ label: "Messages", leftIcon: "mail", link: "/messages" }];
+
+// v5
+const items: DropdownItemConfig[] = [{ label: "Messages", leftIcon: "mail", routerLink: "/messages" }];
+```
+
 ## FAQ
 
 Q : Ma compilation échoue avec « Can't bind to 'variant' since it isn't a known property ».
@@ -207,6 +230,6 @@ Q : Puis-je rester en Angular 19 avec la v5 ?
 
 R : Non. La v5 nécessite Angular 20. Restez sur la dernière v4 tant que votre application n'a pas migré.
 
-Q : Mes éléments de SideNav ou de Breadcrumbs s'affichent mais ne naviguent plus.
+Q : Mes éléments de SideNav, Breadcrumbs, Header ou Dropdown s'affichent mais ne naviguent plus.
 
 R : Ils utilisent encore `link`. Remplacez-le par `routerLink` (route interne) ou `href` (URL externe).

@@ -24,7 +24,6 @@ export interface DropdownItemConfig extends Omit<DropdownItemProps, "onClick">, 
   disabled?: boolean;
   hasSeparator?: boolean;
   hasIndent?: boolean;
-  link?: string;
   click?: EventEmitter<Event>;
   children?: DropdownItemConfig[];
 }

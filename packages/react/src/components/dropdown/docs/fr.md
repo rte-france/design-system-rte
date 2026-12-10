@@ -50,7 +50,8 @@ Les composants `Dropdown` et `DropdownItem` constituent l'API publique. Contrôl
 | label           | string                                                                                   | —       | Texte visible de l'item de menu.                                                                        |
 | leftIcon        | string                                                                                   | —       | Nom de l'icône affichée avant le libellé.                                                               |
 | trailingText    | string                                                                                   | —       | Texte secondaire aligné à droite (par exemple un raccourci clavier).                                    |
-| link            | string                                                                                   | —       | Affiche le libellé comme lien avec l'`href` fourni.                                                     |
+| href | string | — | Affiche le libellé comme lien vers l'URL fournie, via le composant de lien du `NavigationProvider`. |
+| externalLink | boolean | false | Ouvre le lien dans un nouvel onglet et ajoute l'indication de lien externe. |
 | disabled        | boolean                                                                                  | `false` | Désactive l'interaction et applique le style désactivé.                                                 |
 | hasSeparator    | boolean                                                                                  | `false` | Affiche un divider sous l'item.                                                                         |
 | hasIndent       | boolean                                                                                  | `false` | Ajoute une indentation à gauche. Ignoré lorsque `leftIcon` est défini.                                  |
@@ -114,7 +115,7 @@ Les sous-menus imbriqués se déclarent en imbriquant des `DropdownItem`. Les it
   trigger={<button onClick={() => setIsOpen(true)}>Menu</button>}
 >
   <DropdownItem label="Messages" leftIcon="mail" showBadge badgeCount={5} badgeContent="number" badgeType="indicator" />
-  <DropdownItem label="Username" leftIcon="user-circle" link="/username" />
+  <DropdownItem label="Username" leftIcon="user-circle" href="/username" />
 </Dropdown>
 ```
 

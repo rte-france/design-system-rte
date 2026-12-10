@@ -21,7 +21,8 @@ export interface DropdownItemProps extends BadgeHolderProps {
   disabled?: boolean;
   hasSeparator?: boolean;
   hasIndent?: boolean;
-  link?: string;
+  href?: string;
+  externalLink?: boolean;
   onClick?: () => void;
   isSelected?: boolean;
   isIndeterminate?: boolean;

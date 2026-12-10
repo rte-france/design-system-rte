@@ -84,7 +84,7 @@ figma.connect("https://www.figma.com/design/Wiy8uWsWjoagf95lOmPXNU/01.0-Design-S
       [hasAvatar]="true"
       [avatarProps]="{ alt: 'Profil', initials: 'GA', isInteractive: true }"
       [isSearchActive]="${isSearchActive}"
-      [subHeaderConfig]="{ ariaLabel: 'Fil d\\'Ariane', items: [{ label: 'Accueil', link: '/' }, { label: 'Section', link: '/section' }, { label: 'Page active', link: '/section/page-active' }] }"
+      [subHeaderConfig]="{ ariaLabel: 'Fil d\\'Ariane', items: [{ label: 'Accueil', routerLink: '/' }, { label: 'Section', routerLink: '/section' }, { label: 'Page active', routerLink: '/section/page-active' }] }"
     />`,
   imports: ['import { HeaderComponent } from "@design-system-rte/angular";'],
 });

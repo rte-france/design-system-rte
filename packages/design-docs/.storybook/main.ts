@@ -31,7 +31,7 @@ const PRODUCTION_DEPLOYMENT_CONFIG = {
 /** @type { import('@storybook/react-vite').StorybookConfig } */
 const config = {
   stories: ["../stories/**/*.mdx", "../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
-  addons: [getAbsolutePath("@storybook/addon-a11y")],
+  addons: [getAbsolutePath("@storybook/addon-docs"), getAbsolutePath("@storybook/addon-a11y")],
   framework: {
     name: getAbsolutePath("@storybook/react-vite"),
     options: {},

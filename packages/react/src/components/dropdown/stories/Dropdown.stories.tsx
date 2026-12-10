@@ -165,7 +165,7 @@ export const WithBadge: StoryObj<{
               badgeIcon={args.badgeIcon}
               badgeSize={args.badgeSize}
             />
-            <DropdownItem label="Username" leftIcon="user-circle" link="/username" />
+            <DropdownItem label="Username" leftIcon="user-circle" href="/username" />
           </Dropdown>
         </div>
       </>
@@ -245,8 +245,8 @@ export const KeyboardNavigationWithLink: Story = {
             style={{ width: "250px" }}
             isOpen={isOpen}
           >
-            <DropdownItem label="Messages" leftIcon="mail" link="/messages" onClick={() => console.log("click")} />
-            <DropdownItem label="Username" leftIcon="user-circle" link="/username" />
+            <DropdownItem label="Messages" leftIcon="mail" href="/messages" onClick={() => console.log("click")} />
+            <DropdownItem label="Username" leftIcon="user-circle" href="/username" />
           </Dropdown>
         </div>
       </>
