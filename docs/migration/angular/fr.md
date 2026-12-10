@@ -177,7 +177,7 @@ const items: NavItem[] = [
 
 #### Breadcrumbs
 
-L'entrée `items` n'accepte plus `link` : la compilation des templates signale les éléments à migrer.
+Le type `BreadcrumbItem` n'accepte plus `link` : TypeScript signale les entrées à migrer.
 
 ```ts
 // v4
@@ -187,7 +187,7 @@ const items = [
 ];
 
 // v5
-const items = [
+const items: BreadcrumbItem[] = [
   { label: "Accueil", routerLink: "/" },
   { label: "Produits", routerLink: "/products" },
 ];

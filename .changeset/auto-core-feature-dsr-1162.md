@@ -1,5 +1,5 @@
 ---
-  "@design-system-rte/core": minor
+  "@design-system-rte/core": major
   ---
   
   ## Changes

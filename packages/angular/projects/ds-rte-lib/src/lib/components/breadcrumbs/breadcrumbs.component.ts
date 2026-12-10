@@ -18,6 +18,8 @@ import { IconButtonComponent } from "../icon-button/icon-button.component";
 
 import { BreadcrumbItemComponent, BreadcrumbItem } from "./breadcrumb-item/breadcrumb-item.component";
 
+export type { BreadcrumbItem };
+
 @Component({
   selector: "rte-breadcrumbs",
   imports: [CommonModule, DropdownModule, IconButtonComponent, BreadcrumbItemComponent, BadgeComponent],
