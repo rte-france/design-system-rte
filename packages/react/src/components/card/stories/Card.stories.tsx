@@ -9,6 +9,7 @@ import {
 } from "@design-system-rte/core/components/card/card.stories.shared";
 import type { Meta, StoryObj } from "@storybook/react";
 import { fn, userEvent, within, expect } from "@storybook/test";
+import type { ComponentProps } from "react";
 
 import { acceptLogError } from "../../../../.storybook/testing/testing.utils";
 import Button from "../../button/Button";
@@ -22,7 +23,9 @@ const meta = {
     ...cardStoryArgTypes,
     onClick: { action: "clicked" },
   },
-  args: { onClick: fn() },
+  args: {
+    onClick: fn().mockImplementation(() => console.log("Card clicked")) as ComponentProps<typeof Card>["onClick"],
+  },
 } satisfies Meta<typeof Card>;
 
 export default meta;
@@ -41,6 +44,7 @@ const defaultContent = (
 export const Default: Story = {
   args: {
     ...defaultStoryArgs,
+    onClick: undefined,
     children: defaultContent,
   },
 };
@@ -116,7 +120,7 @@ export const Disabled: Story = {
   args: disabledStoryArgs,
   render: (args) => (
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-      <Card {...args} cardType="default" clickable>
+      <Card {...args} cardType="default">
         <div style={{ padding: "16px" }}>
           <h2 style={{ margin: "0 0 12px 0", fontSize: "20px", fontWeight: "600" }}>Disabled Default Card</h2>
           <p style={{ margin: "0", color: "#666", lineHeight: "1.5" }}>This card is disabled and cannot be clicked.</p>

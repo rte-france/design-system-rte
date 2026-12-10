@@ -1,6 +1,6 @@
 @use '@design-system-rte/core/design-tokens/main-internal.scss' as *;
 
-.card {
+.rte-card {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -8,25 +8,15 @@
     align-self: stretch;
     border-radius: $radius-s;
     @include elevation-neutral-shadow-1;
+    background-color: var(--background-default);
     transition: background-color 300ms, box-shadow 300ms;
 
     @media (prefers-reduced-motion: reduce) {
         transition: none;
     }
 
-    &:hover {
-        @include elevation-neutral-shadow-2;
-    }
-
-    &:active {
-        &[data-clickable='true'] {
-            box-shadow: none;
-        }
-    }
-
     &[data-disabled='true'] {
         background: var(--background-disabled);
-        opacity: $opacity-30;
         box-shadow: none;
         pointer-events: none;
 
@@ -43,13 +33,13 @@
         flex-shrink: 0;
         border: $width-xs solid var(--border-tertiary);
 
-        &:hover {
-            box-shadow: none;
-            background: var(--background-default);
-        }
+        &[data-clickable='true'] {
+            &:hover {
+                box-shadow: none;
+                background: var(--background-hover);
+            }
 
-        &:active {
-            &[data-clickable='true'] {
+            &:active {
                 border-color: var(--border-secondary);
             }
         }
@@ -57,6 +47,16 @@
 
     &[data-clickable='true'] {
         cursor: pointer;
+
+        &:hover {
+            @include elevation-neutral-shadow-2;
+            background-color: var(--background-default);
+        }
+
+        &:active {
+            box-shadow: none;
+            background: var(--background-default);
+        }
     }
 
     &:focus-visible {
