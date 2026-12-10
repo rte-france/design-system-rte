@@ -15,7 +15,7 @@ export interface SubmenuRequestEvent {
   onCreated: (result: SubmenuCreatedResult) => void;
 }
 
-export interface DropdownItemConfig extends Omit<DropdownItemProps, "onClick" | "link">, NavigationElement {
+export interface DropdownItemConfig extends Omit<DropdownItemProps, "onClick">, NavigationElement {
   id?: string;
   selected?: boolean;
   label: string;
