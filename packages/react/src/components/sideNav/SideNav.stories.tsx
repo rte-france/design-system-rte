@@ -291,14 +291,14 @@ const footerItems: NavItemProps[] = [
       console.log("Footer Settings clicked");
     },
   },
-  { ...baseNavItem, id: "footer-help", label: "Help & Support", icon: "help", link: "/help" },
+  { ...baseNavItem, id: "footer-help", label: "Help & Support", icon: "help", href: "/help" },
   {
     ...baseNavItem,
     id: "footer-account",
     label: "Account",
     icon: "user",
     items: [
-      { id: "footer-profile", label: "Profile", link: "/profile", icon: "user" },
+      { id: "footer-profile", label: "Profile", href: "/profile", icon: "user" },
       { id: "footer-preferences", label: "Preferences", icon: "preferences" },
       { id: "footer-logout", label: "Logout", onClick: () => console.log("Logout clicked"), icon: "logout" },
     ],

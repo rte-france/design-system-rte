@@ -27,7 +27,6 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
       onClick,
       label,
       isCollapsed,
-      link,
       href,
       externalLink,
       isNested,
@@ -43,8 +42,6 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
     const LinkComponent = useNavigationLinkComponent();
     const listItemRef = useRef<HTMLDivElement | null>(null);
     const linkItemRef = useRef<HTMLAnchorElement | null>(null);
-
-    const hasLink = !!(href || link);
 
     const { onKeyDown } = useNavKeyboard<HTMLSpanElement>({
       onEnterOrSpace: onClick,
@@ -86,7 +83,7 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
     const hrefLinkAriaLabel =
       isCollapsed && externalLink ? appendExternalLinkHint(label) : isCollapsed ? label : undefined;
 
-    const listItem = hasLink ? (
+    const listItem = href ? (
       <LinkComponent
         id={id}
         aria-label={hrefLinkAriaLabel}
@@ -95,8 +92,8 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
         data-appearance={appearance}
         data-nested={isNested}
         data-active={active}
-        href={href ?? link}
-        to={href ?? link}
+        href={href}
+        to={href}
         target={externalLink ? "_blank" : undefined}
         rel={externalLink ? "noopener noreferrer" : undefined}
         onClick={() => onActiveItemChange?.(id)}
