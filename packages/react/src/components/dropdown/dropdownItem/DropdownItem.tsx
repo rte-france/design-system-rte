@@ -30,7 +30,8 @@ interface DropdownItemProps extends Omit<CoreDropdownItemProps, "onClick">, Reac
 
 const DropdownItem = ({
   label,
-  link,
+  href,
+  externalLink,
   leftIcon,
   trailingText,
   disabled,
@@ -71,20 +72,19 @@ const DropdownItem = ({
     );
   }
 
+  const isInsideLink = (target: EventTarget) => target instanceof Element && target.closest("a") !== null;
+
   const handleOnClick = (event: React.MouseEvent<HTMLLIElement> | React.KeyboardEvent<HTMLLIElement>) => {
     event.stopPropagation();
-    if (disabled) return;
-    if (onClick) {
+    if (disabled || !href) {
       event.preventDefault();
-      onClick(event);
-    } else {
-      if (link) {
-        event.preventDefault();
-        if (!(event.target instanceof HTMLSpanElement)) {
-          handleOnClickLink(event);
-        }
-      }
     }
+    if (disabled) return;
+    if (href && !isInsideLink(event.target)) {
+      handleOnClickLink(event);
+      return;
+    }
+    onClick?.(event);
     if (autoClose && closeRoot) {
       closeRoot();
     }
@@ -109,7 +109,7 @@ const DropdownItem = ({
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLLIElement>) => {
     if ([SPACE_KEY, ENTER_KEY].includes(event.key)) {
-      if (link) {
+      if (href) {
         handleOnClickLink(event);
       } else {
         handleNonLinkKeyDown(event);
@@ -176,9 +176,10 @@ const DropdownItem = ({
                   appearance={isOpen ? "filled" : "outlined"}
                 />
               )}
-              {link ? (
+              {href ? (
                 <Link
-                  href={link}
+                  href={href}
+                  externalLink={externalLink}
                   label={label || ""}
                   className={styles["dropdown-item-link"]}
                   style={{ textDecoration: "none", color: "inherit" }}
@@ -228,9 +229,10 @@ const DropdownItem = ({
         )}
         {hasIndent && !leftIcon && <span style={{ width: "20px" }} />}
         {leftIcon && <Icon name={leftIcon} className={styles["dropdown-item-icon"]} />}
-        {link ? (
+        {href ? (
           <Link
-            href={link}
+            href={href}
+            externalLink={externalLink}
             label={label || ""}
             className={styles["dropdown-item-link"]}
             style={{ textDecoration: "none", color: "inherit" }}

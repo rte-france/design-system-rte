@@ -92,6 +92,21 @@ const items = [{ id: "help", label: "Aide", icon: "help", href: "/help" }];
 
 Un élément avec `href` est rendu avec le composant de lien fourni via `NavigationContext` (par exemple le `Link` de votre routeur), ou avec une balise `<a>` à défaut.
 
+### DropdownItem
+
+La prop `link` est supprimée. Utilisez `href`, avec `externalLink` si le lien ouvre un autre site. Le lien navigue désormais réellement au clic (souris ou clavier), même si `onClick` est fourni.
+
+```tsx
+// v2
+<DropdownItem label="Profil" link="/profile" />
+
+// v3
+<DropdownItem label="Profil" href="/profile" />
+<DropdownItem label="Documentation" href="https://react.dev" externalLink />
+```
+
+Concerne aussi `mobileMenuItems` du `Header`. TypeScript signale les usages restants de `link`.
+
 ## Limitations
 
 ### disabled et readOnly natifs ne sont pas transmis à la Checkbox
@@ -112,6 +127,6 @@ Q : Dois-je mettre à jour React ?
 
 R : Non. La v3 requiert toujours `react >= 18`.
 
-Q : Mes éléments de SideNav s'affichent mais ne naviguent plus.
+Q : Mes éléments de SideNav ou de Dropdown s'affichent mais ne naviguent plus.
 
 R : Ils utilisent encore `link`. Remplacez-le par `href`.

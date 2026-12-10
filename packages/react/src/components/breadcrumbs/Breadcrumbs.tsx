@@ -92,7 +92,7 @@ const Breadcrumbs = forwardRef<HTMLDivElement, BreadcrumbsProps>(
                 <DropdownItem
                   key={item.label + idx}
                   label={item.label}
-                  link={item.link}
+                  href={item.link}
                   badgeCount={item.badgeCount}
                   badgeContent={item.badgeContent}
                   badgeIcon={item.badgeIcon}

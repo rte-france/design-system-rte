@@ -43,7 +43,7 @@ Nested submenus are declared by nesting `DropdownItem` children. Leaf items with
   trigger={<button onClick={() => setIsOpen(true)}>Menu</button>}
 >
   <DropdownItem label="Messages" leftIcon="mail" showBadge badgeCount={5} badgeContent="number" badgeType="indicator" />
-  <DropdownItem label="Username" leftIcon="user-circle" link="/username" />
+  <DropdownItem label="Username" leftIcon="user-circle" href="/username" />
 </Dropdown>
 ```
 

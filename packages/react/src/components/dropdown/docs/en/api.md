@@ -30,7 +30,8 @@ The `Dropdown` and `DropdownItem` components are the public API. Control open st
 | label | string | — | Visible text of the menu item. |
 | leftIcon | string | — | Icon name displayed before the label. |
 | trailingText | string | — | Secondary text aligned to the right (for example a shortcut). |
-| link | string | — | Renders the label as a link with the given `href`. |
+| href | string | — | Renders the label as a link to the given URL, through the `NavigationProvider` link component. |
+| externalLink | boolean | false | Opens the link in a new tab and adds the external-link hint. |
 | disabled | boolean | `false` | Disables interaction and applies disabled styling. |
 | hasSeparator | boolean | `false` | Renders a divider below the item. |
 | hasIndent | boolean | `false` | Adds left indentation. Ignored when `leftIcon` is set. |

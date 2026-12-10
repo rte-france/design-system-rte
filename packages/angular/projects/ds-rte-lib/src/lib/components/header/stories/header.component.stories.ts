@@ -41,13 +41,13 @@ const iconButtons: HeaderIconButtonConfig[] = [
 const debugBreadcrumbsConfig = {
   ariaLabel: "Fil d'Ariane",
   items: [
-    { label: "Accueil", link: "/" },
-    { label: "Espace de travail", link: "/workspace" },
-    { label: "Équipe — Région Île-de-France", link: "/workspace/team/idf" },
-    { label: "Paramétrage avancé & configurations", link: "/workspace/team/idf/settings/advanced" },
+    { label: "Accueil", routerLink: "/" },
+    { label: "Espace de travail", routerLink: "/workspace" },
+    { label: "Équipe — Région Île-de-France", routerLink: "/workspace/team/idf" },
+    { label: "Paramétrage avancé & configurations", routerLink: "/workspace/team/idf/settings/advanced" },
     {
       label: "Page active avec un libellé très long pour tester les débordements",
-      link: "/workspace/team/idf/settings/advanced/active",
+      routerLink: "/workspace/team/idf/settings/advanced/active",
     },
   ],
 };
@@ -152,9 +152,9 @@ export const Default: Story = {
     subHeaderConfig: {
       ariaLabel: "Fil d'Ariane",
       items: [
-        { label: "Accueil", link: "/" },
-        { label: "Section", link: "/section" },
-        { label: "Page active", link: "/section/page-active" },
+        { label: "Accueil", routerLink: "/" },
+        { label: "Section", routerLink: "/section" },
+        { label: "Page active", routerLink: "/section/page-active" },
       ],
     },
   },

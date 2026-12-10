@@ -264,8 +264,8 @@ export const KeyboardNavigationWithLink: Story = {
     props: {
       ...args,
       items: [
-        { label: "Messages", leftIcon: "mail", link: "/messages" },
-        { label: "Username", leftIcon: "user-circle", link: "/username" },
+        { label: "Messages", leftIcon: "mail", routerLink: "/messages" },
+        { label: "Username", leftIcon: "user-circle", routerLink: "/username" },
       ],
       onItemClick: (event: { event: Event; id: string }) => {
         console.log("Item clicked:", event);

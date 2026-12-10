@@ -406,9 +406,9 @@ export const MobileMenuItems: Story = {
   args: {
     ...Default.args,
     mobileMenuItems: [
-      { label: "Profil", link: "/profile" },
-      { label: "Paramètres", link: "/settings" },
-      { label: "Déconnexion", link: "/logout" },
+      { label: "Profil", href: "/profile" },
+      { label: "Paramètres", href: "/settings" },
+      { label: "Déconnexion", href: "/logout" },
     ],
   },
 

@@ -19,7 +19,7 @@ import {
   HEADER_DEFAULT_BREADCRUMBS_ARIA_LABEL,
   HEADER_DEFAULT_NAV_ARIA_LABEL,
   HEADER_DESKTOP_BREAKPOINT_PX,
-  HeaderSubHeaderConfig,
+  type HeaderSubHeaderConfig as CoreHeaderSubHeaderConfig,
   resolveScrollDirection,
   type HeaderActionButtonConfig,
   type HeaderAppearance,
@@ -37,6 +37,7 @@ import {
 } from "../../utils/navigation/navigation-element";
 import { RouterLinkConfig, RouterLinkValue } from "../../utils/navigation/router-link-inputs";
 import { AvatarComponent } from "../avatar/avatar.component";
+import type { BreadcrumbItem } from "../breadcrumbs/breadcrumb-item/breadcrumb-item.component";
 import { BreadcrumbsComponent } from "../breadcrumbs/breadcrumbs.component";
 import { ButtonComponent } from "../button/button.component";
 import { DividerComponent } from "../divider/divider.component";
@@ -55,6 +56,10 @@ import { HeaderMobileMenuDirective } from "./header-mobile-menu.directive";
 import { HeaderRightDirective } from "./header-right.directive";
 
 const DEFAULT_HOME_LINK = "/";
+
+export interface HeaderSubHeaderConfig extends Omit<CoreHeaderSubHeaderConfig, "items"> {
+  items?: BreadcrumbItem[];
+}
 
 export type HeaderNavigationElement = HeaderNavigationItem & NavigationElement;
 
