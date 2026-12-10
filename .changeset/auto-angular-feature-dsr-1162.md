@@ -1,9 +1,10 @@
 ---
-  "@design-system-rte/angular": minor
+  "@design-system-rte/angular": major
   ---
   
   ## Changes
 
+- (Breadcrumbs) expose new BreadcrumbItem type
 - (Breadcrumbs) use RouterLink properly instead of delegating to deprecated link property
 - (Side Navigation) correct Navigation Item extra tabIndex due to legacy link property deletion
 - delete deprecated symbols

@@ -1,9 +1,9 @@
 ---
-  "@design-system-rte/react": minor
+  "@design-system-rte/react": major
   ---
   
   ## Changes
 
 - (Routing) fix navigation after link legacy property deletion
 - delete deprecated symbols
-- (Storybook) update to Storybook 9 to support Angular 20
+- (Storybook) update to Storybook 9
