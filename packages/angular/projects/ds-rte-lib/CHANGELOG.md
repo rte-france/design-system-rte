@@ -1,5 +1,23 @@
 # @design-system-rte/angular
 
+## 5.0.0
+
+### Minor Changes
+
+- 83825a4: ## Changes
+
+  - (Datepicker) add placeholder + compactSpacing + handle disabled state
+
+- ec04880: ## Changes
+
+  - (Select & SegmentedControl) add optional generic to narrow type of selections
+
+### Patch Changes
+
+- Updated dependencies [83825a4]
+- Updated dependencies [ec04880]
+  - @design-system-rte/core@1.28.0
+
 ## 4.9.0
 
 ### Minor Changes

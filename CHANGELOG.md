@@ -2,6 +2,28 @@
 
 # Angular
 
+## 5.0.0
+
+### Datepicker
+
+#### Minor Changes
+
+- add placeholder + compactSpacing + handle disabled state
+
+### Select & SegmentedControl
+
+#### Minor Changes
+
+- add optional generic to narrow type of selections
+
+### Other
+
+#### Patch Changes
+
+- Updated dependencies [83825a4]
+- Updated dependencies [ec04880]
+- @design-system-rte/core@1.28.0
+
 ## 4.9.0
 
 ### Icons
@@ -95,72 +117,29 @@
 
 - Updated dependencies [0512ad1]
 - @design-system-rte/core@1.26.0
+# React
 
-## 4.7.0
+## 2.10.0
 
-### Number Input
-
-#### Minor Changes
-
-- uplift common component logic to core
-- add Angular component
-
-### Tab
+### Datepicker
 
 #### Minor Changes
 
-- implement automatic first-tab selection and update documentation
+- add placeholder + compactSpacing + handle disabled state
 
-#### Patch Changes
+### Select & SegmentedControl
 
-- compute accessible aria-label when using badge
-- fix tab accesibility structure in dropdown mode
+#### Minor Changes
 
-### Stepper
-
-#### Patch Changes
-
-- explicit step information for accessibilty
-- add disabled state detection for keyboard navigation
-- remove unused lifecycle hooks and clean up imports
-
-### Modal
-
-#### Patch Changes
-
-- add valid close button aria label + set icon title color
-- harmonise header title and close button style
-
-### Dropdown-menu
-
-#### Patch Changes
-
-- align max-width
-
-### Breadcrumbs
-
-#### Patch Changes
-
-- add aria label for more items button
-
-### Toast
-
-#### Patch Changes
-
-- update padding with valid value
+- add optional generic to narrow type of selections
 
 ### Other
 
 #### Patch Changes
 
-- Updated dependencies [c7b5c64]
-- Updated dependencies [b36dac9]
-- Updated dependencies [61b37c2]
-- Updated dependencies [15e21d0]
-- Updated dependencies [347484f]
-- Updated dependencies [9f53034]
-- @design-system-rte/core@1.25.0
-# React
+- Updated dependencies [83825a4]
+- Updated dependencies [ec04880]
+- @design-system-rte/core@1.28.0
 
 ## 2.9.0
 
@@ -240,88 +219,24 @@
 
 - Updated dependencies [0512ad1]
 - @design-system-rte/core@1.26.0
+# Core
 
-## 2.7.0
+## 1.28.0
 
-### Icon Button Group Item
-
-#### Minor Changes
-
-- add filled appearance to active icon button
-
-### Icon Button Group
+### Datepicker
 
 #### Minor Changes
 
-- allow disabling individual icon button
-- react - add component
+- add placeholder + compactSpacing + handle disabled state
 
-#### Patch Changes
-
-- replace fragment with keyed Fragment for improved rendering
-
-### Number Input
+### Select & SegmentedControl
 
 #### Minor Changes
 
-- uplift common component logic to core
-- add React component
-
-### Tab
-
-#### Minor Changes
-
-- implement automatic first-tab selection and update documentation
-
-#### Patch Changes
-
-- compute accessible aria-label when using badge
-- fix tab accesibility structure in dropdown mode
-
-### Stepper
-
-#### Patch Changes
-
-- explicit step information for accessibilty
-- add disabled state detection for keyboard navigation
-
-### Modal
-
-#### Patch Changes
-
-- add valid close button aria label + set icon title color
-- harmonise header title and close button style
-
-### Breadcrumbs
-
-#### Patch Changes
-
-- update dropdown offset
-- add aria label for more items button
-- add missing use of aria-label prop
-
-### Toast
-
-#### Patch Changes
-
-- update padding with valid value
+- add optional generic to narrow type of selections
 
 ### Other
 
-#### Minor Changes
-
-- use types from core package
-
-#### Patch Changes
-
-- Updated dependencies [c7b5c64]
-- Updated dependencies [b36dac9]
-- Updated dependencies [61b37c2]
-- Updated dependencies [15e21d0]
-- Updated dependencies [347484f]
-- Updated dependencies [9f53034]
-- @design-system-rte/core@1.25.0
-# Core
 
 ## 1.27.0
 
@@ -364,43 +279,3 @@
 
 ### Other
 
-
-## 1.25.0
-
-### Icon Button Group
-
-#### Minor Changes
-
-- allow disabling individual icon button
-- react - add component
-
-### Number Input
-
-#### Minor Changes
-
-- uplift common component logic to core
-
-### Tab
-
-#### Patch Changes
-
-- compute accessible aria-label when using badge
-
-### Stepper
-
-#### Patch Changes
-
-- explicit step information for accessibilty
-- add disabled state detection for keyboard navigation
-
-### Breadcrumbs
-
-#### Patch Changes
-
-- add aria label for more items button
-
-### Other
-
-#### Minor Changes
-
-- use types from core package
