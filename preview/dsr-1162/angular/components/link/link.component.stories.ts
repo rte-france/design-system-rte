@@ -1,7 +1,7 @@
 import { Component, inject } from "@angular/core";
 import { Router } from "@angular/router";
 import { Meta, StoryObj } from "@storybook/angular";
-import { userEvent, within, expect } from "@storybook/test";
+import { userEvent, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../.storybook/testing/testing.utils";
 
@@ -38,11 +38,7 @@ const meta: Meta<LinkComponent> = {
   argTypes: {
     routerLink: {
       control: "text",
-      description: "Angular Router link for SPA navigation (preferred over deprecated `link`)",
-    },
-    link: {
-      control: "text",
-      description: "Deprecated alias of `routerLink`",
+      description: "Angular Router link for SPA navigation",
     },
     href: {
       control: "text",

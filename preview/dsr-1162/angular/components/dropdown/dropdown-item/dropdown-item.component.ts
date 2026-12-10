@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   ChangeDetectorRef,
   Component,
@@ -29,7 +28,7 @@ const SUB_MENU_CLOSE_DELAY_MS = 300;
 
 @Component({
   selector: "rte-dropdown-item",
-  imports: [CommonModule, IconComponent, DividerComponent, BadgeComponent, CheckboxComponent, RouterLink],
+  imports: [IconComponent, DividerComponent, BadgeComponent, CheckboxComponent, RouterLink],
   templateUrl: "./dropdown-item.component.html",
   styleUrl: "./dropdown-item.component.scss",
 })

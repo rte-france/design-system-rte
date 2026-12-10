@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -55,7 +54,7 @@ import { IconButtonComponent } from "../../icon-button/icon-button.component";
 
 @Component({
   selector: "rte-datepicker-menu",
-  imports: [CommonModule, IconButtonComponent, ButtonComponent, DividerComponent],
+  imports: [IconButtonComponent, ButtonComponent, DividerComponent],
   templateUrl: "./datepicker-menu.component.html",
   styleUrl: "./datepicker-menu.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

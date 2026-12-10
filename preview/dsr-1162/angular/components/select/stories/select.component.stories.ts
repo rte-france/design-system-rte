@@ -6,7 +6,7 @@ import {
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import type { Meta, StoryObj } from "@storybook/angular";
 import { moduleMetadata } from "@storybook/angular";
-import { fn, userEvent, waitFor, within, expect } from "@storybook/test";
+import { fn, userEvent, waitFor, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { SelectFooterDirective } from "../select-footer.directive";

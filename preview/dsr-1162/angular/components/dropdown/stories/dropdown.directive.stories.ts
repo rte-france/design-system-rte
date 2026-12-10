@@ -1,7 +1,7 @@
 import { BadgeContent, BadgeSize, BadgeType } from "@design-system-rte/core/components/badge/badge.interface";
 import { TESTING_DOWN_KEY, TESTING_UP_KEY } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, moduleMetadata, StoryObj } from "@storybook/angular";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { RegularIcons as RegularIconsList, TogglableIcons as TogglableIconsList } from "../../icon/icon-map";
 import { DropdownDirective } from "../dropdown.directive";
@@ -264,8 +264,8 @@ export const KeyboardNavigationWithLink: Story = {
     props: {
       ...args,
       items: [
-        { label: "Messages", leftIcon: "mail", link: "/messages" },
-        { label: "Username", leftIcon: "user-circle", link: "/username" },
+        { label: "Messages", leftIcon: "mail", routerLink: "/messages" },
+        { label: "Username", leftIcon: "user-circle", routerLink: "/username" },
       ],
       onItemClick: (event: { event: Event; id: string }) => {
         console.log("Item clicked:", event);

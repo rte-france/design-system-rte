@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -29,11 +28,11 @@ import { TreeviewSelectionService } from "./treeview-selection.service";
 
 @Component({
   selector: "rte-treeview",
-  imports: [CommonModule, TreeviewItemComponent],
+  imports: [TreeviewItemComponent],
   templateUrl: "./treeview.component.html",
   styleUrl: "./treeview.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [TreeviewSelectionService, TreeviewCheckService, TreeviewKeyboardService],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TreeviewComponent implements AfterViewInit {
   readonly treeRef = viewChild<ElementRef<HTMLElement>>("treeRef");

@@ -3,7 +3,7 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj } from "@storybook/angular";
-import { fn, userEvent, within, expect } from "@storybook/test";
+import { fn, userEvent, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../.storybook/testing/testing.utils";
 import { TogglableIcons as TogglableIconsList } from "../icon/icon-map";
@@ -24,10 +24,16 @@ const meta = {
       description: "Nom de l’icône à afficher",
       defaultValue: "check",
     },
-    variant: {
+    appearance: {
       control: "select",
-      options: ["primary", "secondary", "text", "transparent", "danger"],
+      options: ["brand", "neutral"],
     },
+    hierarchy: {
+      control: "select",
+      options: ["primary", "secondary", "text", "transparent"],
+    },
+    isCritical: { control: "boolean" },
+    isReversed: { control: "boolean" },
     size: {
       control: "select",
       options: ["s", "m", "l"],
@@ -62,7 +68,7 @@ export const Default: Story = {
     size: "m",
     disabled: false,
     compactSpacing: false,
-    variant: "primary",
+    hierarchy: "primary",
     ariaLabel: "icon button aria label",
     click: mockFn,
     selected: undefined,
@@ -77,7 +83,10 @@ export const Default: Story = {
         [disabled]="${args.disabled}"
         [selected]="${args.selected}"
         [type]="'${args.type}'"
-        [variant]="'${args.variant}'"
+        [appearance]="appearance"
+        [hierarchy]="hierarchy"
+        [isCritical]="isCritical"
+        [isReversed]="isReversed"
         [defaultSelected]="${args.defaultSelected}"
         [ariaLabel]="'${args.ariaLabel}'"
         (click)="click()"
@@ -112,7 +121,10 @@ export const Sizing: Story = {
         [defaultSelected]="${args.defaultSelected}"
         [ariaLabel]="'Small Icon Button'"
         [type]="'${args.type}'"
-        [variant]="'${args.variant}'"
+        [appearance]="appearance"
+        [hierarchy]="hierarchy"
+        [isCritical]="isCritical"
+        [isReversed]="isReversed"
       />
       <rte-icon-button-toggle
         name=${args.name} 
@@ -123,7 +135,10 @@ export const Sizing: Story = {
         [defaultSelected]="${args.defaultSelected}"
         [ariaLabel]="'Small Icon Button'"
         [type]="'${args.type}'"
-        [variant]="'${args.variant}'"
+        [appearance]="appearance"
+        [hierarchy]="hierarchy"
+        [isCritical]="isCritical"
+        [isReversed]="isReversed"
       />
       <rte-icon-button-toggle 
         size="l" 
@@ -135,7 +150,10 @@ export const Sizing: Story = {
         [defaultSelected]="${args.defaultSelected}"
         [ariaLabel]="'Small Icon Button'"
         [type]="'${args.type}'"
-        [variant]="'${args.variant}'"
+        [appearance]="appearance"
+        [hierarchy]="hierarchy"
+        [isCritical]="isCritical"
+        [isReversed]="isReversed"
       />
     </div>
     `,
@@ -171,7 +189,10 @@ export const CompactSizing: Story = {
         [defaultSelected]="${args.defaultSelected}"
         [ariaLabel]="'Small Icon Button'"
         [type]="'${args.type}'"
-        [variant]="'${args.variant}'"
+        [appearance]="appearance"
+        [hierarchy]="hierarchy"
+        [isCritical]="isCritical"
+        [isReversed]="isReversed"
       />
       <rte-icon-button-toggle 
         name=${args.name} 
@@ -181,7 +202,10 @@ export const CompactSizing: Story = {
         [selected]="${args.selected}"
         [ariaLabel]="'Small Icon Button'"
         [type]="'${args.type}'"
-        [variant]="'${args.variant}'"
+        [appearance]="appearance"
+        [hierarchy]="hierarchy"
+        [isCritical]="isCritical"
+        [isReversed]="isReversed"
       />
       <rte-icon-button-toggle 
         size="l" 
@@ -193,7 +217,10 @@ export const CompactSizing: Story = {
         [defaultSelected]="${args.defaultSelected}"
         [ariaLabel]="'Small Icon Button'"
         [type]="'${args.type}'"
-        [variant]="'${args.variant}'"
+        [appearance]="appearance"
+        [hierarchy]="hierarchy"
+        [isCritical]="isCritical"
+        [isReversed]="isReversed"
       />
     </div>
     `,

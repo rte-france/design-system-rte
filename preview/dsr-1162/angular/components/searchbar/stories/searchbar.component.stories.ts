@@ -6,7 +6,7 @@ import {
   TESTING_ENTER_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, moduleMetadata, StoryObj } from "@storybook/angular";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { DropdownModule } from "../../dropdown/dropdown.module";
 import { DropdownItemConfig } from "../../dropdown/dropdown.types";

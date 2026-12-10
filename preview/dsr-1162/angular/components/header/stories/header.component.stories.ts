@@ -1,7 +1,7 @@
 import { signal } from "@angular/core";
 import type { HeaderIconButtonConfig, HeaderNavigationItem } from "@design-system-rte/core/components/header";
 import { Meta, moduleMetadata, StoryObj } from "@storybook/angular";
-import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import headerStoryRteLogoUrl from "../../../../../../../../core/assets/img/rte.png";
 import type { DropdownItemConfig } from "../../dropdown/dropdown.types";
@@ -41,13 +41,13 @@ const iconButtons: HeaderIconButtonConfig[] = [
 const debugBreadcrumbsConfig = {
   ariaLabel: "Fil d'Ariane",
   items: [
-    { label: "Accueil", link: "/" },
-    { label: "Espace de travail", link: "/workspace" },
-    { label: "Équipe — Région Île-de-France", link: "/workspace/team/idf" },
-    { label: "Paramétrage avancé & configurations", link: "/workspace/team/idf/settings/advanced" },
+    { label: "Accueil", routerLink: "/" },
+    { label: "Espace de travail", routerLink: "/workspace" },
+    { label: "Équipe — Région Île-de-France", routerLink: "/workspace/team/idf" },
+    { label: "Paramétrage avancé & configurations", routerLink: "/workspace/team/idf/settings/advanced" },
     {
       label: "Page active avec un libellé très long pour tester les débordements",
-      link: "/workspace/team/idf/settings/advanced/active",
+      routerLink: "/workspace/team/idf/settings/advanced/active",
     },
   ],
 };
@@ -139,7 +139,7 @@ export const Default: Story = {
     hasLogo: true,
     applicationName: "Nom de l'application",
     logoSrc: headerStoryRteLogoUrl,
-    homeLink: "/",
+    homeRouterLink: "/",
     navigationItems,
     hasSearchbar: true,
     searchbarProps: { id: "header-search", label: "Rechercher" },
@@ -152,9 +152,9 @@ export const Default: Story = {
     subHeaderConfig: {
       ariaLabel: "Fil d'Ariane",
       items: [
-        { label: "Accueil", link: "/" },
-        { label: "Section", link: "/section" },
-        { label: "Page active", link: "/section/page-active" },
+        { label: "Accueil", routerLink: "/" },
+        { label: "Section", routerLink: "/section" },
+        { label: "Page active", routerLink: "/section/page-active" },
       ],
     },
   },
@@ -175,7 +175,7 @@ export const Default: Story = {
           [hasLogo]="hasLogo"
           [applicationName]="applicationName"
           [logoSrc]="logoSrc"
-          [homeLink]="homeLink"
+          [homeRouterLink]="homeRouterLink"
           [navigationItems]="navigationItems"
           [hasSearchbar]="hasSearchbar"
           [searchbarProps]="searchbarProps"
@@ -286,7 +286,7 @@ export const WithVersionNumber: Story = {
         [applicationName]="applicationName"
         [versionNumber]="versionNumber"
         [logoSrc]="logoSrc"
-        [homeLink]="homeLink"
+        [homeRouterLink]="homeRouterLink"
         [navigationItems]="navigationItems"
         [hasSearchbar]="hasSearchbar"
         [searchbarProps]="searchbarProps"
@@ -362,7 +362,7 @@ export const StickyDebug: Story = {
             [hasLogo]="hasLogo"
             [applicationName]="applicationName"
             [logoSrc]="logoSrc"
-            [homeLink]="homeLink"
+            [homeRouterLink]="homeRouterLink"
             [navigationItems]="navigationItems"
             [hasSearchbar]="hasSearchbar"
             [searchbarProps]="searchbarProps"
@@ -416,7 +416,7 @@ export const ShowAtScrollUpDebug: Story = {
             [hasLogo]="hasLogo"
             [applicationName]="applicationName"
             [logoSrc]="logoSrc"
-            [homeLink]="homeLink"
+            [homeRouterLink]="homeRouterLink"
             [navigationItems]="navigationItems"
             [hasSearchbar]="hasSearchbar"
             [searchbarProps]="searchbarProps"
@@ -459,7 +459,7 @@ export const WithRightSlot: Story = {
           [hasLogo]="hasLogo"
           [applicationName]="applicationName"
           [logoSrc]="logoSrc"
-          [homeLink]="homeLink"
+          [homeRouterLink]="homeRouterLink"
           [navigationItems]="navigationItems"
           [searchbarProps]="searchbarProps"
           [actionButton]="actionButton"
@@ -516,7 +516,7 @@ export const CustomHeader: Story = {
           [hasLogo]="hasLogo"
           [applicationName]="applicationName"
           [logoSrc]="logoSrc"
-          [homeLink]="homeLink"
+          [homeRouterLink]="homeRouterLink"
           [navigationItems]="navigationItems"
           [searchbarProps]="searchbarProps"
           [actionButton]="actionButton"
@@ -563,7 +563,7 @@ export const MobileSearch: Story = {
             [hasLogo]="hasLogo"
             [applicationName]="applicationName"
             [logoSrc]="logoSrc"
-            [homeLink]="homeLink"
+            [homeRouterLink]="homeRouterLink"
             [navigationItems]="navigationItems"
             [hasSearchbar]="true"
             [searchbarProps]="searchbarProps"
@@ -613,7 +613,7 @@ export const MobileSearchInteraction: Story = {
             [hasLogo]="hasLogo"
             [applicationName]="applicationName"
             [logoSrc]="logoSrc"
-            [homeLink]="homeLink"
+            [homeRouterLink]="homeRouterLink"
             [navigationItems]="navigationItems"
             [hasSearchbar]="true"
             [searchbarProps]="searchbarProps"
@@ -694,7 +694,7 @@ export const MobileSearchActiveDebug: Story = {
             [hasLogo]="hasLogo"
             [applicationName]="applicationName"
             [logoSrc]="logoSrc"
-            [homeLink]="homeLink"
+            [homeRouterLink]="homeRouterLink"
             [navigationItems]="navigationItems"
             [hasSearchbar]="true"
             [searchbarProps]="searchbarProps"
@@ -772,7 +772,7 @@ export const MobileLongApplicationName: Story = {
         [hasLogo]="hasLogo"
         [applicationName]="applicationName"
         [logoSrc]="logoSrc"
-        [homeLink]="homeLink"
+        [homeRouterLink]="homeRouterLink"
         [hasSearchbar]="hasSearchbar"
         [searchbarProps]="searchbarProps"
         [mobileMenuItems]="mobileMenuItems"
@@ -813,7 +813,7 @@ export const MobileMenuItemsDropdown: Story = {
             [hasLogo]="hasLogo"
             [applicationName]="applicationName"
             [logoSrc]="logoSrc"
-            [homeLink]="homeLink"
+            [homeRouterLink]="homeRouterLink"
             [navigationItems]="navigationItems"
             [hasSearchbar]="true"
             [searchbarProps]="searchbarProps"
@@ -892,7 +892,7 @@ export const MobileMenuInterceptSelectedItemId: Story = {
             [hasLogo]="hasLogo"
             [applicationName]="applicationName"
             [logoSrc]="logoSrc"
-            [homeLink]="homeLink"
+            [homeRouterLink]="homeRouterLink"
             [navigationItems]="navigationItems"
             [hasSearchbar]="true"
             [searchbarProps]="searchbarProps"
@@ -969,7 +969,7 @@ export const MobileMenuProjectionDropdown: Story = {
             [hasLogo]="hasLogo"
             [applicationName]="applicationName"
             [logoSrc]="logoSrc"
-            [homeLink]="homeLink"
+            [homeRouterLink]="homeRouterLink"
             [navigationItems]="navigationItems"
             [hasSearchbar]="true"
             [searchbarProps]="searchbarProps"
@@ -1035,7 +1035,7 @@ export const DesktopSearchEventInteraction: Story = {
         [hasLogo]="hasLogo"
         [applicationName]="applicationName"
         [logoSrc]="logoSrc"
-        [homeLink]="homeLink"
+        [homeRouterLink]="homeRouterLink"
         [navigationItems]="navigationItems"
         [hasSearchbar]="hasSearchbar"
         [searchbarProps]="searchbarProps"
@@ -1076,7 +1076,7 @@ export const DesktopActionButtonClickInteraction: Story = {
         [hasLogo]="hasLogo"
         [applicationName]="applicationName"
         [logoSrc]="logoSrc"
-        [homeLink]="homeLink"
+        [homeRouterLink]="homeRouterLink"
         [navigationItems]="navigationItems"
         [hasActionButton]="hasActionButton"
         [actionButton]="actionButton"
@@ -1117,7 +1117,7 @@ export const DesktopIconButtonClickInteraction: Story = {
         [hasLogo]="hasLogo"
         [applicationName]="applicationName"
         [logoSrc]="logoSrc"
-        [homeLink]="homeLink"
+        [homeRouterLink]="homeRouterLink"
         [navigationItems]="navigationItems"
         [hasIconButtons]="hasIconButtons"
         [iconButtons]="iconButtons"
@@ -1159,7 +1159,7 @@ export const DesktopAvatarClickInteraction: Story = {
         [hasLogo]="hasLogo"
         [applicationName]="applicationName"
         [logoSrc]="logoSrc"
-        [homeLink]="homeLink"
+        [homeRouterLink]="homeRouterLink"
         [navigationItems]="navigationItems"
         [hasAvatar]="hasAvatar"
         [avatarProps]="avatarProps"

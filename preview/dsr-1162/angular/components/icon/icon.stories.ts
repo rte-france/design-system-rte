@@ -1,6 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { moduleMetadata, type Meta, type StoryObj } from "@storybook/angular";
-import { expect } from "@storybook/test";
+import { expect } from "storybook/test";
 
 import { RegularIcons as RegularIconsList, TogglableIcons as TogglableIconsList } from "./icon-map";
 import { IconComponent } from "./icon.component";

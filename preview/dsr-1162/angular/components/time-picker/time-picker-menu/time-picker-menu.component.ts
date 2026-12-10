@@ -1,11 +1,10 @@
-import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, input, output } from "@angular/core";
 
 import { IconComponent } from "../../icon/icon.component";
 
 @Component({
   selector: "rte-time-picker-menu",
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: "./time-picker-menu.component.html",
   styleUrl: "./time-picker-menu.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

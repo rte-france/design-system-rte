@@ -1,4 +1,4 @@
-import { within } from '@storybook/test';
+import { within } from 'storybook/test';
 declare function isActiveItem(element: HTMLElement): boolean;
 declare function expectElementToHaveFocus(element: HTMLElement | null): void;
 declare function expectElementNotToHaveFocus(sideNav: HTMLElement, text: string): void;

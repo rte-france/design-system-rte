@@ -7,8 +7,8 @@ import {
   TESTING_UP_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj } from "@storybook/angular";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
 import { filter, map, startWith } from "rxjs";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { RegularIcons as RegularIconsList, TogglableIcons as TogglableIconsList } from "../../icon/icon-map";
@@ -58,17 +58,17 @@ export default {
 } satisfies Meta<BreadcrumbsComponent>;
 
 const mockItems = [
-  { label: "Home", link: "/" },
-  { label: "Products", link: "/products" },
-  { label: "Electronics", link: "/products/electronics" },
-  { label: "Smartphones", link: "/products/electronics/smartphones" },
+  { label: "Home", routerLink: "/" },
+  { label: "Products", routerLink: "/products" },
+  { label: "Electronics", routerLink: "/products/electronics" },
+  { label: "Smartphones", routerLink: "/products/electronics/smartphones" },
 ];
 
 const spaNavigationItems = [
-  { label: "Home", link: "/home" },
-  { label: "Products", link: "/products" },
-  { label: "Electronics", link: "/products/electronics" },
-  { label: "Smartphones", link: "/products/electronics/smartphones" },
+  { label: "Home", routerLink: "/home" },
+  { label: "Products", routerLink: "/products" },
+  { label: "Electronics", routerLink: "/products/electronics" },
+  { label: "Smartphones", routerLink: "/products/electronics/smartphones" },
 ];
 
 function getOverflowMenu() {
@@ -247,7 +247,7 @@ export const MultipleElements: StoryObj<BreadcrumbsComponent> = {
       oneItem: args.items.slice(0, 1),
       twoItems: args.items.slice(0, 2),
       threeItems: args.items.slice(0, 3),
-      fourItems: [...args.items, { label: "brand", link: "/products/electronics/smartphones/brand" }],
+      fourItems: [...args.items, { label: "brand", routerLink: "/products/electronics/smartphones/brand" }],
     },
     template: `
       <rte-breadcrumbs [items]="oneItem" [ariaLabel]="ariaLabel" data-testid="breadcrumbs-one-item" [breadcrumbItemMaxWidth]="breadcrumbItemMaxWidth"/>
@@ -261,20 +261,20 @@ export const MultipleElements: StoryObj<BreadcrumbsComponent> = {
 export const WithBadge: StoryObj<BreadcrumbsComponent> = {
   args: {
     items: [
-      { label: "Home", link: "/" },
+      { label: "Home", routerLink: "/" },
       {
         label: "Products",
-        link: "/products",
+        routerLink: "/products",
         showBadge: true,
         badgeContent: "number",
         badgeType: "indicator",
         badgeCount: 5,
         badgeSize: "m",
       },
-      { label: "Electronics", link: "/products/electronics" },
+      { label: "Electronics", routerLink: "/products/electronics" },
       {
         label: "Smartphones",
-        link: "/products/electronics/smartphones",
+        routerLink: "/products/electronics/smartphones",
       },
     ],
     badgeContent: "empty",
@@ -300,7 +300,7 @@ export const KeyboardNavigationWithDropdown: StoryObj<BreadcrumbsComponent> = {
       ...(Default.args?.items ?? []),
       {
         label: "FancyBrand Phone",
-        link: "/products/electronics/smartphones/fancybrand-phone",
+        routerLink: "/products/electronics/smartphones/fancybrand-phone",
       },
     ],
   },

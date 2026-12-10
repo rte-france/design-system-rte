@@ -29,7 +29,9 @@ Le composant `rte-checkbox` constitue l'API publique. Importez `CheckboxComponen
 | tabindex | string \| number | `undefined` | Surcharge de l'ordre de tabulation passée à l'input natif. |
 | ariaLabel | string | `undefined` | Nom accessible appliqué en `aria-label` lorsque le libellé visible est masqué. |
 
-| Alias déprécié | Remplacer par |
+Migration — ces inputs ont été supprimés en v5.0.0 :
+
+| Input supprimé | Remplacer par |
 |----------|------|
 | label | `labelText` |
 | showLabel | `labelText` (non vide affiche le libellé) |

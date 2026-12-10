@@ -7,7 +7,7 @@ import {
   type DateRangePickerValue,
 } from "@design-system-rte/core";
 import type { Meta, StoryObj } from "@storybook/angular";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import {
   getStoryOverlayRoot,

@@ -17,7 +17,7 @@
   (rteModalPrimaryActionClick)="modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
 </div>
 ```
 
@@ -57,15 +57,13 @@ L'API publique est la directive `[rteModal]` (avec `exportAs="rteModal"`), la di
 
 | Méthode | Description |
 |---------|-------------|
-| `showModal()` | Crée et ouvre l'overlay de la modale. Requiert `rteModalPrimaryActionLabel` ou un template legacy `#primaryButton`. |
+| `showModal()` | Crée et ouvre l'overlay de la modale. Requiert `rteModalPrimaryActionLabel`. |
 | `close()` | Ferme la modale avec l'animation de sortie, puis détruit l'overlay. |
 
 ### Projection de contenu ModalDirective
 
 | Template ref | Requis | Description |
 |--------------|--------|-------------|
-| `#primaryButton` | Non (legacy) | Déprécié. Markup personnalisé pour l'action principale. Préférez les entrées d'action lorsque c'est possible. Requis sur le chemin legacy si `rteModalPrimaryActionLabel` n'est pas défini. |
-| `#secondaryButton` | Non (legacy) | Déprécié. Markup personnalisé pour l'action secondaire. Préférez `rteModalSecondaryActionLabel` lorsque c'est possible. |
 | `#customContent` | Non | Contenu additionnel rendu sous la description dans le corps de la modale. |
 
 ### Sorties ModalTriggerDirective
@@ -105,7 +103,7 @@ import { ModalModule } from "@design-system-rte/angular";
   (rteModalPrimaryActionClick)="onContinue(); modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
 </div>
 ```
 
@@ -167,7 +165,7 @@ Utilisez `@ViewChild` avec le même nom de référence de template que `#confirm
   (rteModalPrimaryActionClick)="modalHostXs.close()"
   (rteModalSecondaryActionClick)="modalHostXs.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open modal xs</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open modal xs</button>
 </div>
 ```
 
@@ -190,7 +188,7 @@ Utilisez `[rteModalSize]` pour choisir un preset de largeur : `xs` (496 px), `s`
   (rteModalPrimaryActionClick)="modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
   <ng-template #customContent>
     <rte-textarea resizeable="true" />
     <rte-select [options]="selectOptions" />
@@ -219,7 +217,7 @@ Utilisez `[rteModalPrimaryActionIsCritical]="true"` pour les actions destructive
   (rteModalPrimaryActionClick)="onDelete(); modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
 </div>
 ```
 
@@ -243,43 +241,11 @@ Définissez `rteModalPrimaryActionType` sur `split-button` et passez les options
   (rteModalPrimaryActionOptionClick)="onSaveOption($event); modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
 </div>
 ```
 
 Gérez `(rteModalPrimaryActionOptionClick)` lorsque l'utilisateur choisit une entrée du menu split button. La valeur émise est l'`id` correspondant dans `rteModalPrimarySplitButtonOptions`.
-
-#### Comparaison pied de page par entrées et templates legacy
-
-Les entrées configurées (à gauche) et les templates dépréciés `#primaryButton` / `#secondaryButton` (à droite) produisent la même disposition du pied de page lorsque les libellés correspondent.
-
-```html
-<div style="display: flex; gap: 16px;">
-  <div
-    rteModal
-    #inputModalHost="rteModal"
-    [rteModalId]="'modal-input-footer'"
-    [rteModalTitle]="'Save changes'"
-    [rteModalPrimaryActionLabel]="'Save'"
-    [rteModalSecondaryActionLabel]="'Cancel'"
-    (rteModalPrimaryActionClick)="inputModalHost.close()"
-    (rteModalSecondaryActionClick)="inputModalHost.close()"
-  >
-    <button rteButton rteModalTrigger>Open (input footer)</button>
-  </div>
-  <div rteModal #legacyModalHost="rteModal" [rteModalId]="'modal-legacy-footer'" [rteModalTitle]="'Save changes'">
-    <button rteButton rteModalTrigger>Open (legacy templates)</button>
-    <ng-template #primaryButton>
-      <button rteButton (click)="legacyModalHost.close()">Save</button>
-    </ng-template>
-    <ng-template #secondaryButton>
-      <button rteButton (click)="legacyModalHost.close()">Cancel</button>
-    </ng-template>
-  </div>
-</div>
-```
-
-Les nouvelles intégrations doivent utiliser le pied de page par entrées. Les templates legacy restent réservés à la rétrocompatibilité.
 
 ## Limitations
 
@@ -287,11 +253,9 @@ Les nouvelles intégrations doivent utiliser le pied de page par entrées. Les t
 
 Le pied de page prend en charge une action principale et une action secondaire optionnelle, plus le bouton de fermeture dans l'en-tête. Un troisième bouton dans le pied de page n'est pas supporté. Lorsque davantage d'actions sont nécessaires, privilégiez l'ouverture du contenu en dehors de la modale, le regroupement d'actions dans un Split Button en action principale (voir DSR-838), ou le placement d'actions supplémentaires dans `#customContent`.
 
-### Pied de page configuré vs templates legacy
+### Pied de page configuré
 
-Préférez les entrées d'action de pied de page (`rteModalPrimaryActionLabel`, les sorties et les entrées associées). Les templates legacy `#primaryButton` et `#secondaryButton` restent supportés pour les applications existantes mais sont dépréciés dans la documentation publiée.
-
-Lorsque des entrées configurées et des templates legacy coexistent, le pied de page configuré est rendu et un avertissement est journalisé en console de développement.
+Le pied de page est défini via les entrées d'action (`rteModalPrimaryActionLabel`, les sorties et les entrées associées). Les templates `#primaryButton` et `#secondaryButton` ont été supprimés en v5.0.0.
 
 Sur le chemin configuré, l'action principale doit être un Button du design system (`rteModalPrimaryActionType` `"button"`) ou un Split Button (`"split-button"`). L'action secondaire est toujours un Button neutral lorsque `rteModalSecondaryActionLabel` est défini.
 
@@ -301,7 +265,7 @@ La taille de l'icône d'en-tête est fixe (`xl`) et sa couleur suit les design t
 
 ### Action principale requise
 
-La modale ne s'ouvre pas sans action principale au pied de page. Fournissez `rteModalPrimaryActionLabel` sur le chemin configuré, ou un template legacy `#primaryButton`. Si aucun des deux n'est présent, la directive journalise une erreur et ne crée pas l'overlay.
+La modale ne s'ouvre pas sans action principale au pied de page. Fournissez `rteModalPrimaryActionLabel`. S'il est absent, la directive journalise une erreur et ne crée pas l'overlay.
 
 ### Sélecteur de composant interne
 
@@ -359,7 +323,7 @@ R : Consultez la section Limitations / Taille et couleur de l'icône d'en-tête.
 
 Q : La modale ne s'ouvre pas — que manque-t-il ?
 
-R : Consultez la section Limitations / Action principale requise. Fournissez `rteModalPrimaryActionLabel` ou un template legacy `#primaryButton`. Sans l'un ou l'autre, la directive journalise une erreur et ne crée pas l'overlay.
+R : Consultez la section Limitations / Action principale requise. Fournissez `rteModalPrimaryActionLabel`. Sans cette entrée, la directive journalise une erreur et ne crée pas l'overlay.
 
 Q : `rteModalIsOpen` ouvre-t-il la modale à l'initialisation ?
 

@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -41,7 +40,6 @@ const MOBILE_SEARCH_TRIGGER_SIZE_PX = 32;
 @Component({
   selector: "rte-header-mobile",
   imports: [
-    CommonModule,
     IconButtonComponent,
     SearchbarComponent,
     DropdownDirective,

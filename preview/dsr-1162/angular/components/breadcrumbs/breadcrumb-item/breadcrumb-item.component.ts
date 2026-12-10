@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, input } from "@angular/core";
 import { shouldDisplayBadge as coreShouldDisplayBadge } from "@design-system-rte/core/components/badge/badge.utils";
 import { BreadcrumbItemProps } from "@design-system-rte/core/components/breadcrumbs/breadcrumbs.interface";
@@ -12,11 +11,11 @@ import { BadgeComponent } from "../../badge/badge.component";
 import { LinkComponent } from "../../link/link.component";
 import { TooltipDirective } from "../../tooltip/tooltip.directive";
 
-export type BreadcrumbItem = BreadcrumbItemProps & NavigationElement;
+export type BreadcrumbItem = Omit<BreadcrumbItemProps, "link"> & NavigationElement;
 
 @Component({
   selector: "rte-breadcrumb-item",
-  imports: [CommonModule, LinkComponent, TooltipDirective, BadgeComponent],
+  imports: [LinkComponent, TooltipDirective, BadgeComponent],
   templateUrl: "./breadcrumb-item.component.html",
   styleUrl: "./breadcrumb-item.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

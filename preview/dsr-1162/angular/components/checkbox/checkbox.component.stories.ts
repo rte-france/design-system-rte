@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/angular";
-import { expect, userEvent, within } from "@storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../.storybook/testing/testing.utils";
 

@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -32,7 +31,7 @@ import { IconComponent } from "../../icon/icon.component";
 
 @Component({
   selector: "rte-dynamic-tab-item",
-  imports: [CommonModule, IconComponent, BadgeComponent],
+  imports: [IconComponent, BadgeComponent],
   templateUrl: "./dynamic-tab-item.component.html",
   styleUrl: "./dynamic-tab-item.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

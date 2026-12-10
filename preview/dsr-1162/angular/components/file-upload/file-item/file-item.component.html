@@ -40,7 +40,8 @@
     <rte-icon-button
       ariaLabel="Supprimer le fichier sélectionné : {{ file().name }}"
       name="close"
-      variant="neutral"
+      appearance="neutral"
+      hierarchy="transparent"
       size="m"
       [ariaDescribedBy]="errorMessage() ? errorMessageId : undefined"
       (clickEvent)="onRemove()"

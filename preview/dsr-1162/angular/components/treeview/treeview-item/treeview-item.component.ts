@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -47,7 +46,6 @@ import { TreeviewItemBorderComponent } from "./treeview-item-border/treeview-ite
 @Component({
   selector: "li[rteTreeviewItem]",
   imports: [
-    CommonModule,
     CheckboxComponent,
     IconComponent,
     BadgeComponent,

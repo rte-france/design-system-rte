@@ -50,15 +50,6 @@ Dans Figma, **Reverse** correspond aux boutons **brand** posés sur une **surfac
 </div>
 ```
 
-## Variante `rteButtonVariant` (déprécié)
-
-`rteButtonVariant` est un alias plat **déprécié** qui regroupe l’apparence, la hiérarchie et les flags en une seule valeur : `primary`, `secondary`, `text`, `transparent`, `danger`, `neutral`, `reverse`. Il reste pris en charge pour la migration, mais les inputs `rteButtonAppearance`, `rteButtonHierarchy`, `rteButtonIsCritical` et `rteButtonIsReversed` doivent être utilisés pour les nouveaux développements. Lorsqu’ils sont renseignés, ils **priment** sur `rteButtonVariant`.
-
-```html
-<!-- Déprécié — équivalent : appearance brand, hierarchy primary -->
-<button rteButton rteButtonVariant="primary">Primary</button>
-```
-
 ## Icône
 
 Une icone peut être ajoutée à gauche ou à droite du label du bouton et son apparence peut être définie sur `filled` ou `outlined`.

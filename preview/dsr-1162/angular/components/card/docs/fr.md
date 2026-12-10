@@ -116,7 +116,7 @@ Basculez entre les deux variantes visuelles avec `cardType`.
   <div style="padding: 16px;">
     <h3>Primary Button</h3>
     <p>Card with primary button variant</p>
-    <button rteButton rteButtonVariant="primary" rteButtonSize="m" (click)="onPrimaryClick()">
+    <button rteButton rteButtonHierarchy="primary" rteButtonSize="m" (click)="onPrimaryClick()">
       Primary Action
     </button>
   </div>
@@ -132,7 +132,7 @@ Placez des boutons ou d'autres composants à l'intérieur de la card. Ajoutez le
   <div style="padding: 16px;">
     <h2>Clickable Card with Button</h2>
     <p>Click the card surface to trigger the card action.</p>
-    <button rteButton rteButtonVariant="primary" rteButtonSize="m" (click)="onButtonClick($event)">
+    <button rteButton rteButtonHierarchy="primary" rteButtonSize="m" (click)="onButtonClick($event)">
       Action Button
     </button>
   </div>
