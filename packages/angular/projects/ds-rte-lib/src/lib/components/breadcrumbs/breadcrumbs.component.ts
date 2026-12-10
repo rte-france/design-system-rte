@@ -38,7 +38,7 @@ export class BreadcrumbsComponent {
 
   readonly breadcrumbsMoreItemsAriaLabel = BREADCRUMBS_MORE_ITEMS_ARIA_LABEL;
 
-  readonly truncatedItems = computed<BreadcrumbsTruncatedItems | null>(() => {
+  readonly truncatedItems = computed<BreadcrumbsTruncatedItems<BreadcrumbItem> | null>(() => {
     if (shouldTruncateBreadcrumbs(this.items())) {
       return getBreadcrumbsTruncatedItems(this.items());
     }

@@ -144,20 +144,54 @@ Les templates projetés `#primaryButton` et `#secondaryButton` sont supprimés. 
 | Composant | Entrée supprimée | Remplacer par |
 |-----------|------------------|---------------|
 | `rte-link` | `link` | `routerLink` |
-| `rte-nav-item`, `rte-nav-menu` | `link` | `routerLink` |
 | `rte-header` | `homeLink` | `homeRouterLink` (défaut : `"/"`) |
 
 Voir la page **Navigation Angular (liens et routage)** pour le choix entre `routerLink` et `href`.
 
-## Limitations
+### Données de navigation (SideNav, Header, Breadcrumbs, Dropdown)
 
-### La propriété link des données de navigation reste disponible
+La propriété `link` des objets de données est supprimée. Elle n'est plus lue : un élément qui n'a que `link` s'affiche, mais ne navigue plus.
 
-Dans les objets de données (`items` de SideNav, `navigationItems` de Header, items de Breadcrumbs et de Dropdown), la propriété `link` fonctionne toujours en v5. Elle reste dépréciée et sera retirée dans une version majeure ultérieure : préférez `routerLink`.
+| Propriété v4 | Remplacer par |
+|--------------|---------------|
+| `link` (route interne) | `routerLink`, avec `routerLinkConfig` pour `queryParams`, `fragment`, etc. |
+| `link` (URL externe ou hors routeur) | `href`, avec `externalLink: true` si le lien ouvre un autre site |
 
-### Pas d'outil de migration automatique
+Si `href` et `routerLink` sont renseignés tous les deux, `href` est prioritaire.
 
-Aucun codemod n'est fourni. La compilation des templates en mode strict (`strictTemplates`) liste les entrées supprimées encore utilisées.
+#### SideNav
+
+Concerne `items`, `footerItems` et les `items` imbriqués des menus.
+
+```ts
+// v4
+const items = [
+  { id: "profile", label: "Profil", icon: "user", link: "/profile" },
+];
+
+// v5
+const items: NavItem[] = [
+  { id: "profile", label: "Profil", icon: "user", routerLink: "/profile" },
+];
+```
+
+#### Breadcrumbs
+
+L'entrée `items` n'accepte plus `link` : la compilation des templates signale les éléments à migrer.
+
+```ts
+// v4
+const items = [
+  { label: "Accueil", link: "/" },
+  { label: "Produits", link: "/products" },
+];
+
+// v5
+const items = [
+  { label: "Accueil", routerLink: "/" },
+  { label: "Produits", routerLink: "/products" },
+];
+```
 
 ## FAQ
 
@@ -172,3 +206,7 @@ R : Elle utilisait probablement `#primaryButton`. Remplacez les templates par `r
 Q : Puis-je rester en Angular 19 avec la v5 ?
 
 R : Non. La v5 nécessite Angular 20. Restez sur la dernière v4 tant que votre application n'a pas migré.
+
+Q : Mes éléments de SideNav ou de Breadcrumbs s'affichent mais ne naviguent plus.
+
+R : Ils utilisent encore `link`. Remplacez-le par `routerLink` (route interne) ou `href` (URL externe).

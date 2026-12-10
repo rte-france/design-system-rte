@@ -11,7 +11,7 @@ import { BadgeComponent } from "../../badge/badge.component";
 import { LinkComponent } from "../../link/link.component";
 import { TooltipDirective } from "../../tooltip/tooltip.directive";
 
-export type BreadcrumbItem = BreadcrumbItemProps & NavigationElement;
+export type BreadcrumbItem = Omit<BreadcrumbItemProps, "link"> & NavigationElement;
 
 @Component({
   selector: "rte-breadcrumb-item",

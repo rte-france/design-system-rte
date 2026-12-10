@@ -11,10 +11,10 @@ export interface BreadcrumbItemProps extends BadgeHolderProps {
   link: string;
 }
 
-export interface BreadcrumbsTruncatedItems {
-  root: BreadcrumbItemProps;
-  truncated: BreadcrumbItemProps[];
-  remaining: BreadcrumbItemProps[];
+export interface BreadcrumbsTruncatedItems<Item = BreadcrumbItemProps> {
+  root: Item;
+  truncated: Item[];
+  remaining: Item[];
 }
 
 export interface BreadcrumbProps extends BadgeHolderProps {

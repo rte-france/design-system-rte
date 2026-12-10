@@ -78,15 +78,25 @@ La prop `appearance` n'accepte plus `"outlined"` ni `"filled"`. Ces valeurs cont
 <Checkbox id="cgu" labelText="J'accepte les CGU" isError errorText="Champ requis" />
 ```
 
+### SideNav
+
+La propriété `link` des éléments de navigation (`items`, `footerItems` et `items` imbriqués) est supprimée. Utilisez `href`, avec `externalLink: true` si le lien ouvre un autre site.
+
+```tsx
+// v2
+const items = [{ id: "help", label: "Aide", icon: "help", link: "/help" }];
+
+// v3
+const items = [{ id: "help", label: "Aide", icon: "help", href: "/help" }];
+```
+
+Un élément avec `href` est rendu avec le composant de lien fourni via `NavigationContext` (par exemple le `Link` de votre routeur), ou avec une balise `<a>` à défaut.
+
 ## Limitations
 
 ### disabled et readOnly natifs ne sont pas transmis à la Checkbox
 
 Les attributs HTML natifs `disabled` et `readOnly` restent exclus des props de la Checkbox. Utilisez `isDisabled` et `isReadOnly` : ils appliquent à la fois le comportement et le style.
-
-### Pas d'outil de migration automatique
-
-Aucun codemod n'est fourni. Le compilateur TypeScript liste les props supprimées encore utilisées.
 
 ## FAQ
 
@@ -101,3 +111,7 @@ R : `appearance="filled"` n'est plus accepté. Utilisez `iconAppearance="filled"
 Q : Dois-je mettre à jour React ?
 
 R : Non. La v3 requiert toujours `react >= 18`.
+
+Q : Mes éléments de SideNav s'affichent mais ne naviguent plus.
+
+R : Ils utilisent encore `link`. Remplacez-le par `href`.
