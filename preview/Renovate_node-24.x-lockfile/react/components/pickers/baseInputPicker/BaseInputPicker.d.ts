@@ -1,7 +1,7 @@
 import { BaseInputProps } from '../../../../../core/components/common/input/input.interface';
 export interface BaseInputPickerProps extends BaseInputProps<string> {
     onChange?: () => void;
-    onClickReset?: () => void;
+    onClickReset?: React.MouseEventHandler<HTMLButtonElement>;
     icon?: string;
     isFocused?: boolean;
     pickerInputRef?: React.RefObject<HTMLInputElement> | ((element: HTMLInputElement) => void);
