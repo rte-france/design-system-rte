@@ -1,5 +1,17 @@
 # @design-system-rte/core
 
+## 1.28.0
+
+### Minor Changes
+
+- 83825a4: ## Changes
+
+  - (Datepicker) add placeholder + compactSpacing + handle disabled state
+
+- ec04880: ## Changes
+
+  - (Select & SegmentedControl) add optional generic to narrow type of selections
+
 ## 1.27.0
 
 ### Minor Changes
