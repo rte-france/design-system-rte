@@ -30,15 +30,15 @@
     >
       <ng-container *ngFor="let item of items()">
         <rte-radio-button
-          [label]="showItemsLabel() ? item.label : ''"
+          [labelText]="showItemsLabel() ? item.labelText || item.label || '' : ''"
           [groupName]="groupName()"
-          [disabled]="disabled()"
-          [error]="isError()"
-          [readOnly]="isReadOnly()"
+          [isError]="isError()"
+          [isReadOnly]="isReadOnly()"
           [value]="item.value"
           [isChecked]="item.value === internalSelectedValue()"
           [ariaLabel]="item.ariaLabel"
           [ariaLabelledBy]="item.ariaLabelledBy"
+          [disabled]="disabled()"
           (changeEvent)="onChange(item.value)"
         />
       </ng-container>

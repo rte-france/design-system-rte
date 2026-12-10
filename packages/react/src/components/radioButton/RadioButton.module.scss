@@ -1,6 +1,6 @@
 @use '@design-system-rte/core/design-tokens/main-internal.scss' as *;
 
-.radioButtonContainer {
+.rte-radioButtonContainer {
     display: flex;
     align-items: flex-start;
     position: relative;
@@ -23,7 +23,7 @@
         width: 24px;
         height: 24px;
         padding: $positive-spacing_0;
-        top: 0;
+        top: -2px;
         left: -4px;
         justify-content: center;
         border-radius: $radius-pill;
@@ -151,7 +151,7 @@
             outline: none;
 
             &::after {
-                border-radius: $radius-s;
+                border-radius: $radius-xs;
                 content: '';
                 position: absolute;
                 top: 0;
@@ -170,7 +170,7 @@
         box-sizing: content-box;
         position: relative;
         flex: none;
-        margin: 4px 0;
+        margin: 2px 0;
 
         .radioButtonOuter,
         .radioButtonInner {
@@ -196,7 +196,7 @@
     }
 
     .radioButtonLabel {
-        @include typography-radio-button-l;
+        @include typography-radio-button-m;
         color: var(--content-primary);
 
         &:hover {
