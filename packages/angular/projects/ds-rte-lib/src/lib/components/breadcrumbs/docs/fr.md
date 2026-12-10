@@ -12,10 +12,10 @@ import { BreadcrumbsComponent } from "@design-system-rte/angular";
 })
 export class MyPageComponent {
   items = [
-    { label: "Home", link: "/" },
-    { label: "Products", link: "/products" },
-    { label: "Electronics", link: "/products/electronics" },
-    { label: "Smartphones", link: "/products/electronics/smartphones" },
+    { label: "Home", routerLink: "/" },
+    { label: "Products", routerLink: "/products" },
+    { label: "Electronics", routerLink: "/products/electronics" },
+    { label: "Smartphones", routerLink: "/products/electronics/smartphones" },
   ];
 }
 ```
@@ -45,7 +45,10 @@ Chaque entrée de `items` accepte les champs ci-dessous. Les props de badge au n
 | Nom | Type | Valeur par défaut | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | — (requis) | Texte visible du fil d'Ariane. |
-| `link` | `string` | — (requis) | URL ou route de l'entrée du fil d'Ariane. |
+| `routerLink` | `string \| UrlTree \| any[]` | — | Route Angular Router pour la navigation SPA. |
+| `routerLinkConfig` | `RouterLinkConfig` | — | Options supplémentaires du routeur (`queryParams`, `fragment`, …). |
+| `href` | `string` | — | URL simple ; prioritaire sur `routerLink`. |
+| `externalLink` | `boolean` | — | Indique qu'un `href` est externe. |
 | `showBadge` | `boolean` | — | Affiche un badge à côté du libellé. |
 | `badgeContent` | `"number" \| "icon" \| "empty"` | — | Type de contenu du badge. |
 | `badgeCount` | `number` | — | Valeur numérique du badge lorsque `badgeContent` vaut `"number"`. |
@@ -55,14 +58,14 @@ Chaque entrée de `items` accepte les champs ci-dessous. Les props de badge au n
 
 ## Usage
 
-Importez `BreadcrumbsComponent` et liez un tableau `items` ordonné. Chaque entrée requiert un `label` et un `link`. La dernière entrée représente la page courante et est rendue sans navigation.
+Importez `BreadcrumbsComponent` et liez un tableau `items` ordonné. Chaque entrée requiert un `label` et un `routerLink` (ou un `href`). La dernière entrée représente la page courante et est rendue sans navigation.
 
 ```typescript
 items = [
-  { label: "Home", link: "/" },
-  { label: "Products", link: "/products" },
-  { label: "Electronics", link: "/products/electronics" },
-  { label: "Smartphones", link: "/products/electronics/smartphones" },
+  { label: "Home", routerLink: "/" },
+  { label: "Products", routerLink: "/products" },
+  { label: "Electronics", routerLink: "/products/electronics" },
+  { label: "Smartphones", routerLink: "/products/electronics/smartphones" },
 ];
 ```
 
@@ -111,18 +114,18 @@ Le composant s'adapte aux fils de une à quatre entrées ou plus. La troncature 
 
 ```typescript
 itemsWithBadges = [
-  { label: "Home", link: "/" },
+  { label: "Home", routerLink: "/" },
   {
     label: "Products",
-    link: "/products",
+    routerLink: "/products",
     showBadge: true,
     badgeContent: "number",
     badgeType: "indicator",
     badgeCount: 5,
     badgeSize: "m",
   },
-  { label: "Electronics", link: "/products/electronics" },
-  { label: "Smartphones", link: "/products/electronics/smartphones" },
+  { label: "Electronics", routerLink: "/products/electronics" },
+  { label: "Smartphones", routerLink: "/products/electronics/smartphones" },
 ];
 ```
 

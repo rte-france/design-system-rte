@@ -1,11 +1,11 @@
-Import `BreadcrumbsComponent` and bind an ordered `items` array. Each item needs a `label` and a `link`. The last item represents the current page and is rendered without navigation.
+Import `BreadcrumbsComponent` and bind an ordered `items` array. Each item needs a `label` and a `routerLink` (or an `href`). The last item represents the current page and is rendered without navigation.
 
 ```typescript
 items = [
-  { label: "Home", link: "/" },
-  { label: "Products", link: "/products" },
-  { label: "Electronics", link: "/products/electronics" },
-  { label: "Smartphones", link: "/products/electronics/smartphones" },
+  { label: "Home", routerLink: "/" },
+  { label: "Products", routerLink: "/products" },
+  { label: "Electronics", routerLink: "/products/electronics" },
+  { label: "Smartphones", routerLink: "/products/electronics/smartphones" },
 ];
 ```
 
@@ -54,18 +54,18 @@ The component adapts to trails of one to four or more items. Truncation with an 
 
 ```typescript
 itemsWithBadges = [
-  { label: "Home", link: "/" },
+  { label: "Home", routerLink: "/" },
   {
     label: "Products",
-    link: "/products",
+    routerLink: "/products",
     showBadge: true,
     badgeContent: "number",
     badgeType: "indicator",
     badgeCount: 5,
     badgeSize: "m",
   },
-  { label: "Electronics", link: "/products/electronics" },
-  { label: "Smartphones", link: "/products/electronics/smartphones" },
+  { label: "Electronics", routerLink: "/products/electronics" },
+  { label: "Smartphones", routerLink: "/products/electronics/smartphones" },
 ];
 ```
 

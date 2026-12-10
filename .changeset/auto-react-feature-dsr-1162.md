@@ -4,6 +4,6 @@
   
   ## Changes
 
+- (Routing) fix navigation after link legacy property deletion
 - delete deprecated symbols
-- (React) correct tests after Storybook update
 - (Storybook) update to Storybook 9 to support Angular 20

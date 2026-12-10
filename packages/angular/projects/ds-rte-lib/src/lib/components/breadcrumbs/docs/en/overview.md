@@ -8,10 +8,10 @@ import { BreadcrumbsComponent } from "@design-system-rte/angular";
 })
 export class MyPageComponent {
   items = [
-    { label: "Home", link: "/" },
-    { label: "Products", link: "/products" },
-    { label: "Electronics", link: "/products/electronics" },
-    { label: "Smartphones", link: "/products/electronics/smartphones" },
+    { label: "Home", routerLink: "/" },
+    { label: "Products", routerLink: "/products" },
+    { label: "Electronics", routerLink: "/products/electronics" },
+    { label: "Smartphones", routerLink: "/products/electronics/smartphones" },
   ];
 }
 ```
