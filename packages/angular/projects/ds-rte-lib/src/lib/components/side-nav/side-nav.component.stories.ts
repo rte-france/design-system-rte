@@ -98,7 +98,7 @@ const baseNavItems = [
   { ...baseNavItem, id: "dashboard", label: "Dashboard", icon: "dashboard" },
   { ...baseNavItem, id: "analytics", label: "Analytics", icon: "analytics" },
   { ...baseNavItem, id: "settings", label: "Settings", icon: "settings" },
-  { ...baseNavItem, id: "profile", label: "Profile", icon: "user", link: "/profile" },
+  { ...baseNavItem, id: "profile", label: "Profile", icon: "user", routerLink: "/profile" },
 ];
 
 const navigationItems = baseNavItems;
@@ -228,21 +228,21 @@ const navigationItemsWithNestedAndBadges: NavItemProps[] = [
   { ...baseNavItems[4], badge: { ...baseBadge, badgeType: "brand", count: 8 } },
 ];
 
-const footerItems: NavItemProps[] = [
+const footerItems: NavItem[] = [
   {
     ...baseNavItem,
     id: "footer-settings",
     label: "Settings",
     icon: "settings",
   },
-  { ...baseNavItem, id: "footer-help", label: "Help & Support", icon: "help", link: "/help" },
+  { ...baseNavItem, id: "footer-help", label: "Help & Support", icon: "help", routerLink: "/help" },
   {
     ...baseNavItem,
     id: "footer-account",
     label: "Account",
     icon: "user",
     items: [
-      { id: "footer-profile", label: "Profile", link: "/profile", icon: "user" },
+      { id: "footer-profile", label: "Profile", routerLink: "/profile", icon: "user" },
       { id: "footer-preferences", label: "Preferences" },
       { id: "footer-logout", label: "Logout", onClick: () => console.log("Logout clicked") },
     ],
@@ -1157,7 +1157,7 @@ export const ActiveItemState: Story = {
       return args.items.map((item: NavItemProps) => ({
         ...item,
         active: item.id === activeItemId(),
-        link: undefined,
+        routerLink: undefined,
       }));
     });
 

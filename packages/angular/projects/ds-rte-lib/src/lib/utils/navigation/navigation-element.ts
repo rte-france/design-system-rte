@@ -1,12 +1,10 @@
-import { effectiveRouterLink, RouterLinkConfig, RouterLinkValue } from "./router-link-inputs";
+import { RouterLinkConfig, RouterLinkValue } from "./router-link-inputs";
 
 export interface NavigationElement {
   routerLink?: RouterLinkValue;
   routerLinkConfig?: RouterLinkConfig;
   href?: string;
   externalLink?: boolean;
-  /** @deprecated Use `routerLink` instead. */
-  link?: RouterLinkValue;
 }
 
 export interface ResolvedNavigation {
@@ -22,7 +20,7 @@ export function resolveNavigationHref(element: NavigationElement): string | unde
 
 export function resolveNavigationRouterLink(element: NavigationElement): RouterLinkValue | undefined {
   if (!resolveNavigationHref(element)) {
-    return effectiveRouterLink(element.routerLink, element.link);
+    return element.routerLink;
   }
 }
 

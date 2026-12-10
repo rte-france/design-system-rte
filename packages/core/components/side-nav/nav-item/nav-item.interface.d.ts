@@ -8,7 +8,6 @@ export interface NavItemProps {
   icon?: string;
   hasLeadingIcon?: boolean;
   isCollapsed?: boolean;
-  link?: string; // Deprecated: use href instead
   href?: string;
   externalLink?: boolean;
   onClick?: () => void;
