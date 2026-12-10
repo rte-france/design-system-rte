@@ -17,7 +17,6 @@ const Treeview = ({
   items,
   isCompact,
   selectedId,
-  onChange,
   onSelectionChange,
   selectedPath,
   hasCheckbox,
@@ -67,7 +66,6 @@ const Treeview = ({
 
   const handleItemChange = (id: string) => {
     setInternalSelectedId(id);
-    onChange?.(id);
     onSelectionChange?.(id);
   };
 

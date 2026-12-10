@@ -35,7 +35,6 @@ const NavMenu = forwardRef<HTMLLIElement, NavMenuProps>(
       onClick,
       label,
       isCollapsed,
-      link,
       href,
       externalLink,
       items = [],
@@ -158,7 +157,7 @@ const NavMenu = forwardRef<HTMLLIElement, NavMenuProps>(
         {...props}
       >
         <NavContentWrapper
-          link={href ?? link}
+          link={href}
           externalLink={externalLink}
           isCollapsed={isCollapsed}
           label={label}
@@ -168,7 +167,7 @@ const NavMenu = forwardRef<HTMLLIElement, NavMenuProps>(
           styleType="menu"
           ariaExpanded={shouldShowMenu ? isOpen : undefined}
           ariaControls={shouldShowMenu ? nestedMenuId : undefined}
-          role={shouldShowMenu && !link ? "button" : undefined}
+          role={shouldShowMenu ? "button" : undefined}
         >
           {menuContent}
         </NavContentWrapper>
@@ -185,7 +184,6 @@ const NavMenu = forwardRef<HTMLLIElement, NavMenuProps>(
                     icon={item.icon}
                     hasLeadingIcon={item.hasLeadingIcon}
                     isCollapsed={isCollapsed}
-                    link={item.href ?? item.link}
                     href={item.href}
                     externalLink={item.externalLink}
                     onClick={item.onClick}
@@ -215,7 +213,6 @@ const NavMenu = forwardRef<HTMLLIElement, NavMenuProps>(
                       hasLeadingIcon={item.hasLeadingIcon}
                       isCollapsed={isCollapsed}
                       href={item.href}
-                      link={item.href ?? item.link}
                       externalLink={item.externalLink}
                       onClick={item.onClick}
                       isNested={true}
