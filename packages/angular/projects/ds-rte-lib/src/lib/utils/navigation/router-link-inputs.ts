@@ -12,13 +12,6 @@ export interface RouterLinkConfig {
   state?: { [k: string]: unknown };
 }
 
-export function effectiveRouterLink(
-  routerLink?: RouterLinkValue,
-  deprecatedLink?: RouterLinkValue,
-): RouterLinkValue | undefined {
-  return routerLink ?? deprecatedLink;
-}
-
-export function hasNavigation(routerLink?: RouterLinkValue, deprecatedLink?: RouterLinkValue, href?: string): boolean {
-  return !!(effectiveRouterLink(routerLink, deprecatedLink) || href);
+export function hasNavigation(routerLink?: RouterLinkValue, href?: string): boolean {
+  return !!(routerLink || href);
 }

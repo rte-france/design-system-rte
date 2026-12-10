@@ -62,7 +62,7 @@ export class NavMenuComponent {
   readonly hasLeadingIcon = input<boolean>(true);
   readonly label = input.required<string>();
   readonly isCollapsed = input<boolean>(false);
-  readonly routerLink = input<RouterLinkValue>();
+  readonly link = input<RouterLinkValue>();
   readonly routerLinkConfig = input<RouterLinkConfig>();
   readonly href = input<string>();
   readonly externalLink = input<boolean>();
@@ -84,7 +84,7 @@ export class NavMenuComponent {
   readonly effectiveRouterLink = computed(() =>
     resolveNavigationRouterLink({
       href: this.href(),
-      routerLink: this.routerLink(),
+      routerLink: this.link(),
     }),
   );
   readonly isNavigable = computed(() => !!(this.resolvedHref() || this.effectiveRouterLink()));
