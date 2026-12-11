@@ -1,4 +1,6 @@
 <rte-base-input
+  rightIcon="calendar-month"
+  rightIconSize="m"
   [id]="id() ?? ''"
   [useLabelForAttribute]="false"
   [label]="hasLabel() ? label() : ''"
@@ -17,6 +19,8 @@
   [width]="width()"
   [rightIconAriaLabel]="rightIconAriaLabel()"
   [compactSpacing]="isCompact()"
+  (rightIconClick)="onRightIconClickHandler($event)"
+  (rightIconKeydown)="onRightIconKeyDownHandler($event)"
 >
   <div
     #controlRef
@@ -95,17 +99,5 @@
         (keydown)="$event.stopPropagation()"
       />
     }
-    <rte-icon-button
-      name="calendar-month"
-      size="m"
-      iconAppearance="outlined"
-      appearance="neutral"
-      hierarchy="transparent"
-      [class]="'calendar-button' + (highlighted() ? ' highlighted' : '')"
-      [compactSpacing]="true"
-      [ariaLabel]="rightIconAriaLabel()"
-      (clickEvent)="onRightIconClickHandler($event)"
-      (keydown)="onRightIconKeyDownHandler($event)"
-    />
   </div>
 </rte-base-input>

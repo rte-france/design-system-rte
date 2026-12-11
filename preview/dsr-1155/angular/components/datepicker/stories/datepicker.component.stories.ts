@@ -4,7 +4,7 @@ import {
   formatDate,
 } from "@design-system-rte/core/components/datepicker";
 import type { Meta, StoryObj } from "@storybook/angular";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fireEvent, userEvent, waitFor, within } from "@storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { DatepickerComponent } from "../datepicker.component";
@@ -289,7 +289,7 @@ export const Compact: Story = {
   render: Default.render,
   play: async ({ canvasElement }) => {
     const field = within(canvasElement).getByRole("group", { name: "Label" });
-    expect(field.closest(".input-field--projected")?.getBoundingClientRect().height).toBe(24);
+    expect(field.closest(".input-bar")?.getBoundingClientRect().height).toBe(24);
   },
 };
 
@@ -720,7 +720,8 @@ export const SmokeOpenMenuFlows: Story = {
       expect(overlay.querySelector("rte-datepicker-menu")).not.toBeInTheDocument();
     });
 
-    await userEvent.click(calendarButton);
+    calendarButton.focus();
+    fireEvent.keyDown(calendarButton, { key: "Enter" });
     await waitFor(() => {
       expect(getStoryOverlayRoot(canvasElement)?.querySelector("rte-datepicker-menu")).toBeInTheDocument();
     });

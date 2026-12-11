@@ -83,14 +83,6 @@ export class BaseTextInputComponent extends BaseInputComponent {
   }
 
   protected override computeShouldShowRightIcon(): boolean {
-    console.log("computeShouldShowRightIcon called", {
-      readOnly: this.readOnly(),
-      disabled: this.disabled(),
-      rightIconAction: this.rightIconAction(),
-      internalValue: this.internalValue(),
-      visibilityIcons: this.visibilityIcons(),
-    });
-
     if (this.readOnly() || this.disabled()) {
       return false;
     }

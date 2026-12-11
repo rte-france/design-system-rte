@@ -4,6 +4,11 @@
   display: flex;
   flex-direction: column;
   width: fit-content;
+
+  &.primary {
+    --rte-input-frame-border-right-width: 0;
+    --rte-input-frame-radius: #{$radius-s} 0 0 #{$radius-s};
+  }
 }
 
 .text-input-wrapper {
