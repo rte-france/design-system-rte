@@ -1,5 +1,21 @@
 @use '@design-system-rte/core/design-tokens/main.scss' as *;
 
+
+@mixin focus-default {
+    outline: none;
+    border-color: var(--border-brand-default);
+    box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
+        inset 0 0 0 1px var(--border-brand-default);
+    cursor: default;
+}
+
+@mixin focus-error {
+    outline: none;
+    border-color: var(--border-danger);
+    box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
+        inset 0 0 0 1px var(--border-danger);
+}
+
 :host {
     width: 100%;
 }
@@ -15,33 +31,6 @@
 
     &[data-disabled="true"] {
         cursor: not-allowed;
-    }
-
-    &.compact-spacing {
-        .input-container {
-            min-height: 24px;
-
-            .input {
-                .input-bar {
-
-                    input.input-field,
-                    .input-field--projected:not(:has([data-increment-position])) {
-                        height: 24px;
-                        min-height: 24px;
-                    }
-                }
-            }
-        }
-
-        .rte-icon-button {
-            ::ng-deep {
-                button {
-                    height: 24px;
-                    width: 24px;
-                    padding: 0 $positive-spacing-025;
-                }
-            }
-        }
     }
 
     &.side {
@@ -92,26 +81,6 @@
                 color: var(--content-secondary);
                 @include typography-text-m-regular;
             }
-
-            .requirement-indicator {
-                margin-left: $positive-spacing_025;
-
-                @include typography-text-s;
-
-                &.show-label-requirement {
-                    color: var(--content-tertiary);
-
-                    &:not(.required) {
-                        font-style: italic;
-                    }
-                }
-
-                &:not(.show-label-requirement) {
-                    &.required {
-                        color: var(--content-danger-default);
-                    }
-                }
-            }
         }
     }
 
@@ -133,58 +102,64 @@
 
             .input-bar {
                 position: relative;
-                display: flex;
                 align-items: center;
                 flex: 1;
+                display: flex;
 
-                &.with-left-icon {
+                &:not(:has([data-increment-position])) {
+                    box-sizing: border-box;
+                    gap: $positive-spacing-100;
+                    width: 100%;
+                    height: 32px;
+                    min-width: 48px;
+                    max-height: 32px;
+                    border-radius: $radius-s;
+                    border: $width-xs solid var(--border-secondary);
+                    padding: $positive-spacing-050 $positive-spacing-100;
+                    background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-default);
+                    transition: border-color 200ms, box-shadow 200ms;
+                    color: var(--content-secondary);
+                    @include neutral-inner-shadow;
+                    white-space: nowrap;
+                    overflow: hidden;
 
-                    input.input-field,
-                    .input-field--projected:not(:has([data-increment-position])) {
-                        padding-left: $positive-spacing-400;
+                    &[data-compact-spacing="true"] {
+                        padding: 0 $positive-spacing-100;
+                        height: 24px;
+                        min-height: 24px;
                     }
-                }
 
-                &.with-right-icon {
-                    input.input-field {
-                        padding-right: 34px;
+                    &:hover {
+                        border-color: var(--border-primary);
+                        cursor: text;
                     }
 
-                    .input-field--projected:not(:has([data-increment-position])) {
-                        padding-right: $positive-spacing-400;
+                    &.highlighted,
+                    &:focus-within,
+                    &:active {
+                        @include focus-default;
+                    }
+
+                    &[data-disabled="true"] {
+                        border-color: var(--border-disabled);
+                        background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-disabled);
+                        pointer-events: none;
+                        color: var(--content-disabled);
+                    }
+
+                    &[data-read-only="true"] {
+                        border-color: var(--border-tertiary);
+                        background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-disabled);
+                        cursor: default;
+                    }
+
+                    &.error {
+                        @include focus-error;
                     }
                 }
 
                 .left-icon {
-                    position: absolute;
-                    left: $positive-spacing-100;
-                    color: var(--content-secondary);
-                }
-
-                .right-icon {
-                    position: absolute;
-                    right: $positive-spacing-100;
-                    color: var(--content-secondary);
-
-                    ::ng-deep button.rte-icon-button:focus-visible {
-                        outline: $width-xs solid var(--border-brand-focused);
-                        outline-offset: 2px;
-                        border-radius: $radius-s;
-                    }
-
-                    ::ng-deep button.rte-icon-button {
-                        width: 24px;
-                        height: 24px;
-                        justify-content: center;
-                        align-items: center;
-                        margin-right: -2px;
-                    }
-                }
-
-                &:has(.input-field--projected) .right-icon {
-                    ::ng-deep button.rte-icon-button[data-appearance="neutral"]:not(:disabled) .rte-icon-container {
-                        color: var(--content-tertiary);
-                    }
+                    color: var(--content-tertiary);
                 }
 
                 &:has(.input-field--projected.error) .right-icon {
@@ -194,123 +169,55 @@
                 }
 
                 input.input-field {
+                    border: none;
                     box-sizing: border-box;
-                    appearance: none;
+                    flex: 1;
+                    padding: 0 $positive-spacing_100 0 $positive-spacing_100;
                     width: 100%;
-                    height: 32px;
-                    min-width: 48px;
-                    max-height: 32px;
-                    border-radius: $radius-s;
-                    border: $width-xs solid var(--border-secondary);
-                    padding: $positive-spacing-050 $positive-spacing-200;
-                    background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-default);
-                    transition: border 200ms, outline 200ms, box-shadow 200ms;
+                    height: $text-m-regular-font-size;
                     color: var(--content-secondary);
-                    @include neutral-inner-shadow;
+                    @include typography-text-m;
 
-                    &[data-compact-spacing="true"] {
-                        padding: 0 $positive-spacing-200;
+                    &.with-left-icon {
+                        padding-left: 0;
                     }
 
-                    &:hover {
-                        border-color: var(--border-primary);
-                    }
-
-                    &:focus,
-                    &.highlighted {
-                        outline: 1px solid var(--border-brand-default);
-                        border-color: var(--border-brand-default);
+                    &.with-right-icon {
+                        padding-right: 0;
                     }
 
                     &:focus-within {
-                        outline: 1px solid var(--border-brand-default);
-                        border-color: var(--border-brand-default);
-                    }
-
-                    &:active {
-                        outline: 1px solid var(--border-brand-default);
-                        border-color: var(--border-brand-default);
+                        outline: none;
                     }
 
                     &:disabled {
-                        border-color: var(--border-disabled);
-                        background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-disabled);
-                        pointer-events: none;
-                        color: var(--content-disabled);
-                    }
-
-                    &.error {
-                        outline: 1px solid var(--border-danger);
-                        border-color: var(--border-danger);
+                        background: none;
                     }
 
                     &::placeholder {
                         color: var(--content-disabled);
                     }
+
+                    &[readonly] {
+                        background: none;
+                    }
                 }
 
                 .input-field--projected:not(:has([data-increment-position])) {
+                    border: none;
                     box-sizing: border-box;
-                    width: 100%;
-                    height: 32px;
-                    min-width: 48px;
-                    max-height: 32px;
-                    border-radius: $radius-s;
-                    border: $width-xs solid var(--border-secondary);
-                    padding: $positive-spacing-050 $positive-spacing-100;
-                    background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-default);
-                    transition: border 200ms, outline 200ms, box-shadow 200ms;
-                    color: var(--content-primary);
                     flex: 1;
-                    min-width: 0;
-                    display: flex;
-                    align-items: center;
-                    cursor: text;
-                    @include neutral-inner-shadow;
+                    padding: 0 $positive-spacing_100 0 $positive-spacing_100;
+                    width: 100%;
+                    height: $text-m-regular-font-size;
+                    @include typography-text-m;
 
-                    &:hover {
-                        border-color: var(--border-primary);
+                    &.with-left-icon {
+                        padding-left: 0;
                     }
 
-                    &:focus-within:not(.error),
-                    &:focus:not(.error),
-                    &:active:not(.error),
-                    &.highlighted:not(.error) {
-                        outline: none;
-                        border-color: var(--border-brand-default);
-                        box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
-                            inset 0 0 0 1px var(--border-brand-default);
-                    }
-
-                    &.error {
-                        outline: none;
-                        border-color: var(--border-danger);
-                        box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
-                            inset 0 0 0 1px var(--border-danger);
-
-                        &:focus-within,
-                        &:focus,
-                        &:active,
-                        &.highlighted {
-                            outline: none;
-                            border-color: var(--border-danger);
-                            box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
-                                inset 0 0 0 1px var(--border-danger);
-                        }
-                    }
-
-                    &.input-field--disabled {
-                        border-color: var(--border-disabled);
-                        background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-disabled);
-                        cursor: not-allowed;
-                        box-shadow: none;
-                    }
-
-                    &.input-field--read-only {
-                        border-color: var(--border-tertiary);
-                        background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-disabled);
-                        cursor: default;
-                        box-shadow: none;
+                    &.with-right-icon {
+                        padding-right: 0;
                     }
                 }
 
@@ -318,24 +225,6 @@
                     display: contents;
                 }
 
-                &:has([data-increment-position]) .right-slot:empty {
-                    display: none;
-                }
-
-                input.input-field[readonly] {
-                    border-color: var(--border-tertiary);
-                    background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-disabled);
-                    cursor: default;
-                    box-shadow: none;
-                }
-
-            }
-
-            &:not(.read-only) .input-bar:has(.input-field--projected:not(.error)):focus-within .right-icon,
-            &:not(.read-only) .input-bar:has(.input-field--projected.highlighted:not(.error)) .right-icon {
-                ::ng-deep button.rte-icon-button[data-appearance="neutral"]:not(:disabled) .rte-icon-container {
-                    color: var(--content-brand-default);
-                }
             }
 
             .right-slot {
@@ -344,7 +233,6 @@
                 flex-shrink: 0;
                 position: relative;
             }
-
         }
 
         .assistive-text {

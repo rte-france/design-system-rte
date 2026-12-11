@@ -18,7 +18,6 @@ import AssistiveText from "../../assistivetext/AssistiveText";
 import Icon from "../../icon/Icon";
 import IconButton from "../../iconButton/IconButton";
 import Label from "../../label/Label";
-import { concatClassNames } from "../../utils";
 
 import styles from "./BaseTextInput.module.scss";
 
@@ -135,12 +134,6 @@ const BaseTextInput = forwardRef<HTMLInputElement, BaseTextInputProps>(
 
     const computedLeftIcon = error ? "error" : leftIcon;
 
-    const computedInputBarClassName = concatClassNames(
-      styles["inputBar"],
-      computedLeftIcon ? styles["withLeftIcon"] : "",
-      rightIconAction ? styles["withRightIcon"] : "",
-    );
-
     const displayCounter = showCounter && typeof maxLength === "number";
     const rightIconName = rightIconAction ? getRightIconName(rightIconAction) : undefined;
     const rightIconAriaLabel = rightIconAction ? getRightIconAriaLabel(rightIconAction) : undefined;
@@ -164,6 +157,18 @@ const BaseTextInput = forwardRef<HTMLInputElement, BaseTextInputProps>(
       }
     };
 
+    const handleOnClickInputBar = (event: React.MouseEvent<HTMLDivElement>) => {
+      const { target, currentTarget } = event;
+      if (disabled || event.defaultPrevented || !(target instanceof Element)) {
+        return;
+      }
+
+      const interactiveTarget = target.closest("input, button");
+      if (!interactiveTarget || !currentTarget.contains(interactiveTarget)) {
+        inputRef.current?.focus();
+      }
+    };
+
     return (
       <div
         className={styles["container"]}
@@ -171,7 +176,6 @@ const BaseTextInput = forwardRef<HTMLInputElement, BaseTextInputProps>(
         data-disabled={disabled}
         data-error={error}
         style={{ width }}
-        data-compact-spacing={compactSpacing}
       >
         {label && (
           <div className={styles["text"]}>
@@ -191,7 +195,15 @@ const BaseTextInput = forwardRef<HTMLInputElement, BaseTextInputProps>(
             data-disabled={disabled}
             data-read-only={readOnly}
           >
-            <div className={computedInputBarClassName} data-compact-spacing={compactSpacing}>
+            <div
+              className={styles["inputBar"]}
+              data-compact-spacing={compactSpacing}
+              data-disabled={disabled}
+              data-read-only={readOnly}
+              data-error={error}
+              data-highlighted={highlighted}
+              onClick={handleOnClickInputBar}
+            >
               {computedLeftIcon && (
                 <Icon
                   name={computedLeftIcon}
@@ -212,10 +224,7 @@ const BaseTextInput = forwardRef<HTMLInputElement, BaseTextInputProps>(
                   }
                 }}
                 type={isHiddenInput ? "password" : "text"}
-                data-error={error}
-                data-highlighted={highlighted}
                 className={styles["inputField"]}
-                data-compact-spacing={compactSpacing}
                 maxLength={maxLength}
                 onChange={handleChange}
                 disabled={disabled}
@@ -224,6 +233,8 @@ const BaseTextInput = forwardRef<HTMLInputElement, BaseTextInputProps>(
                 placeholder={placeholder}
                 onKeyDown={handleOnKeyDown}
                 aria-describedby={describedBy}
+                data-with-right-icon={shouldShowRightIcon() && rightIconName ? true : undefined}
+                data-with-left-icon={computedLeftIcon ? true : undefined}
                 {...props}
               />
 

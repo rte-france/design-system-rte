@@ -71,7 +71,15 @@ const BaseInputPicker = ({
         ref={pickerRef}
         data-focused={canBeFocused ?? undefined}
         tabIndex={-1}
-        onClick={canInteractWithPicker ? onFocus : undefined}
+        onClick={
+          canInteractWithPicker
+            ? (event) => {
+                if (!event.defaultPrevented && event.target === event.currentTarget) {
+                  event.currentTarget.querySelector("input")?.focus();
+                }
+              }
+            : undefined
+        }
         data-is-error={isError || undefined}
         data-is-disabled={disabled || undefined}
         data-is-read-only={readOnly || undefined}

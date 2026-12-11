@@ -1,6 +1,6 @@
 <div
   class="container {{ labelPosition() }}"
-  [ngClass]="{ error: error(), 'compact-spacing': compactSpacing() }"
+  [ngClass]="{ error: error() }"
   [style.width]="width()"
   [attr.data-disabled]="disabled()"
 >
@@ -29,10 +29,17 @@
   </ng-container>
 
   <div class="input-container">
-    <div class="input {{ labelPosition() }}" [ngClass]="{ disabled: disabled(), 'read-only': readOnly() }">
+    <div class="input {{ labelPosition() }}">
       <div
         class="input-bar"
-        [ngClass]="{ 'with-left-icon': displayedLeftIcon(), 'with-right-icon': shouldShowRightIcon() }"
+        [ngClass]="{
+          error: error(),
+          highlighted: highlighted(),
+        }"
+        [attr.data-disabled]="disabled() || null"
+        [attr.data-read-only]="readOnly() || null"
+        [attr.data-compact-spacing]="compactSpacing()"
+        (click)="focusInputFromWrapper($event)"
       >
         <ng-container *ngIf="displayedLeftIcon()">
           <rte-icon appearance="outlined" class="left-icon" aria-hidden="true" [name]="displayedLeftIcon()!" />
@@ -43,9 +50,8 @@
             class="input-field--projected"
             [ngClass]="{
               error: error(),
-              highlighted: highlighted(),
-              'input-field--disabled': disabled(),
-              'input-field--read-only': readOnly(),
+              'with-left-icon': displayedLeftIcon(),
+              'with-right-icon': shouldShowRightIcon(),
             }"
           >
             <ng-content select="[rteBaseInputControl]" />
@@ -55,7 +61,10 @@
             #inputRef
             class="input-field"
             [id]="id()"
-            [ngClass]="{ error: error(), highlighted: highlighted() }"
+            [ngClass]="{
+              'with-left-icon': displayedLeftIcon(),
+              'with-right-icon': shouldShowRightIcon(),
+            }"
             [ngStyle]="customStyle()"
             [attr.aria-label]="ariaLabel()"
             [attr.aria-labelledby]="computedAriaLabelledby()"
@@ -68,7 +77,6 @@
             [value]="disabled() ? '' : displayedInputValue()"
             [attr.placeholder]="computedPlaceholder()"
             [attr.autocomplete]="autocomplete()"
-            [attr.data-compact-spacing]="compactSpacing()"
             (input)="handleChange($event)"
             (blur)="inputBlur.emit()"
             (keydown)="handleKeyDown($event)"
@@ -87,6 +95,7 @@
             [disabled]="disabled()"
             [name]="computedRightIconName()!"
             [ariaLabel]="computedRightIconAriaLabel()"
+            [tabIndex]="disabled() || readOnly() ? -1 : 0"
             (clickEvent)="onRightIconClickHandler($event)"
             (keydown)="onRightIconKeyDownHandler($event)"
           />

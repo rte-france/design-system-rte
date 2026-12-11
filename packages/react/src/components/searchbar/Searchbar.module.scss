@@ -4,6 +4,20 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+
+  &[role="search"][data-appearance="primary"] .textInputWrapper div:has(> input) {
+    border-right-width: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+
+    &:not([data-error="true"], [data-disabled="true"], [data-read-only="true"]):is([data-highlighted="true"], :focus-within, :active) {
+      box-shadow:
+        inset 0 1px 4px var(--elevation-shadow-key),
+        inset $width-xs 0 0 var(--border-brand-default),
+        inset 0 $width-xs 0 var(--border-brand-default),
+        inset 0 (-$width-xs) 0 var(--border-brand-default);
+    }
+  }
 }
 
 .textInputWrapper {
