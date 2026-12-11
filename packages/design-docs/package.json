@@ -14,19 +14,14 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "@storybook/addon-a11y": "^8.6.12",
-    "@storybook/addon-essentials": "^8.6.7",
-    "@storybook/addon-interactions": "^8.6.7",
-    "@storybook/blocks": "^8.6.7",
-    "@storybook/manager-api": "^8.6.11",
-    "@storybook/react": "^8.6.7",
-    "@storybook/react-vite": "^8.6.7",
-    "@storybook/test": "^8.6.7",
-    "@storybook/theming": "^8.6.11",
-    "storybook": "^8.6.7"
+    "@storybook/addon-a11y": "^9.1.21",
+    "@storybook/addon-docs": "^9.1.21",
+    "@storybook/react": "^9.1.21",
+    "@storybook/react-vite": "^9.1.21",
+    "storybook": "^9.1.21"
   },
   "dependencies": {
-    "@design-system-rte/react": "^2.4.0",
-    "@storybook/addon-themes": "^8.6.11"
+    "@design-system-rte/react": "^2.8.0",
+    "@storybook/addon-themes": "^9.1.21"
   }
 }

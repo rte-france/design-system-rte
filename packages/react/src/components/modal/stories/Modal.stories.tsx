@@ -4,8 +4,8 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import type { Meta, StoryObj } from "@storybook/react";
-import { userEvent, within, expect, fn, waitFor } from "@storybook/test";
 import { useState } from "react";
+import { userEvent, within, expect, fn, waitFor } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../.storybook/testing/testing.utils";
 import Button from "../../button/Button";
@@ -53,8 +53,8 @@ export const Default: Story = {
     icon: "wifi",
     iconAppearance: "outlined",
     description: "Please connect to wifi to synchronise your projects or go to Settings to change your preferences.",
-    primaryButton: <Button variant="primary" label="Continue" />,
-    secondaryButton: <Button variant="neutral" label="Cancel" />,
+    primaryButton: <Button hierarchy="primary" label="Continue" />,
+    secondaryButton: <Button appearance="neutral" hierarchy="transparent" label="Cancel" />,
     size: "xs",
     closeOnOverlayClick: true,
   },
@@ -63,7 +63,7 @@ export const Default: Story = {
     const [isOpen, setIsOpen] = useState(args.isOpen);
     return (
       <>
-        <Button variant="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
+        <Button hierarchy="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
         <Modal {...args} isOpen={args.isOpen || isOpen} onClose={() => setIsOpen(false)} />
       </>
     );
@@ -80,8 +80,8 @@ export const Sizes: Story = {
     icon: "settings",
     description:
       "La Modal (ou fenêtre modale) est un composant de superposition (overlay) qui interrompt le flux principal pour afficher un contenu ou solliciter une action de l’utilisateur. Elle nécessite une interaction explicite pour être fermée. Elle se superpose au contenu existant avec un fond atténué (overlay) et capte le focus tant qu’elle est ouverte.",
-    primaryButton: <Button variant="primary" label="Continue" />,
-    secondaryButton: <Button variant="neutral" label="Cancel" />,
+    primaryButton: <Button hierarchy="primary" label="Continue" />,
+    secondaryButton: <Button appearance="neutral" hierarchy="transparent" label="Cancel" />,
     size: "xs",
     closeOnOverlayClick: true,
   },
@@ -100,11 +100,11 @@ export const Sizes: Story = {
     return (
       <>
         <div style={{ display: "flex", gap: "12px", marginBottom: "16px" }}>
-          <Button variant="primary" label="Open modal xs" onClick={() => handleOpen("modal-1")} />
-          <Button variant="primary" label="Open modal s" onClick={() => handleOpen("modal-2")} />
-          <Button variant="primary" label="Open modal m" onClick={() => handleOpen("modal-3")} />
-          <Button variant="primary" label="Open modal l" onClick={() => handleOpen("modal-4")} />
-          <Button variant="primary" label="Open modal xl" onClick={() => handleOpen("modal-5")} />
+          <Button hierarchy="primary" label="Open modal xs" onClick={() => handleOpen("modal-1")} />
+          <Button hierarchy="primary" label="Open modal s" onClick={() => handleOpen("modal-2")} />
+          <Button hierarchy="primary" label="Open modal m" onClick={() => handleOpen("modal-3")} />
+          <Button hierarchy="primary" label="Open modal l" onClick={() => handleOpen("modal-4")} />
+          <Button hierarchy="primary" label="Open modal xl" onClick={() => handleOpen("modal-5")} />
         </div>
         <Modal
           {...args}
@@ -137,8 +137,8 @@ export const WithCustomContent: Story = {
     title: "Préciser le motif du refus",
     description:
       "En motivant votre refus, vous aidez votre collaborateur à mieux identifier comment corriger sa demande.",
-    primaryButton: <Button variant="primary" label="Envoyer" />,
-    secondaryButton: <Button variant="neutral" label="Annuler" />,
+    primaryButton: <Button hierarchy="primary" label="Envoyer" />,
+    secondaryButton: <Button appearance="neutral" hierarchy="transparent" label="Annuler" />,
     size: "m",
     closeOnOverlayClick: true,
   },
@@ -155,7 +155,7 @@ export const WithCustomContent: Story = {
     ];
     return (
       <>
-        <Button variant="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
+        <Button hierarchy="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
         <Modal {...args} isOpen={args.isOpen || isOpen} onClose={() => setIsOpen(false)}>
           <Textarea resizeable={true} />
           <Select
@@ -166,7 +166,7 @@ export const WithCustomContent: Story = {
             onChange={(option) => setSelectedOption(option)}
           />
           <Popover content="Contenu du popover" title="Titre du popover" primaryButtonLabel={"Accepter"}>
-            <Button variant="primary" label="Custom Action" />
+            <Button hierarchy="primary" label="Custom Action" />
           </Popover>
         </Modal>
       </>
@@ -190,21 +190,22 @@ export const PrimaryDanger: Story = {
     icon: "delete",
     iconAppearance: "filled",
     closeOnOverlayClick: true,
-    primaryButton: <Button variant="danger" label="Delete" onClick={() => {}} />,
-    secondaryButton: <Button variant="neutral" label="Cancel" onClick={() => {}} />,
+    primaryButton: <Button hierarchy="primary" isCritical label="Delete" onClick={() => {}} />,
+    secondaryButton: <Button appearance="neutral" hierarchy="transparent" label="Cancel" onClick={() => {}} />,
   },
   render: (args) => {
     const [isOpen, setIsOpen] = useState(args.isOpen);
     return (
       <>
-        <Button variant="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
+        <Button hierarchy="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
         <Modal
           {...args}
           isOpen={args.isOpen || isOpen}
           onClose={() => setIsOpen(false)}
           primaryButton={
             <Button
-              variant="danger"
+              hierarchy="primary"
+              isCritical
               label="Delete"
               onClick={() => {
                 console.log("Delete confirmed");
@@ -212,7 +213,9 @@ export const PrimaryDanger: Story = {
               }}
             />
           }
-          secondaryButton={<Button variant="neutral" label="Cancel" onClick={() => setIsOpen(false)} />}
+          secondaryButton={
+            <Button appearance="neutral" hierarchy="transparent" label="Cancel" onClick={() => setIsOpen(false)} />
+          }
         />
       </>
     );
@@ -231,13 +234,13 @@ export const PrimarySplitButton: Story = {
     primaryButton: (
       <SplitButton label="Save" ariaLabelRight="More save options" options={splitMenuOptions} onClick={() => {}} />
     ),
-    secondaryButton: <Button variant="neutral" label="Cancel" onClick={() => {}} />,
+    secondaryButton: <Button appearance="neutral" hierarchy="transparent" label="Cancel" onClick={() => {}} />,
   },
   render: (args) => {
     const [isOpen, setIsOpen] = useState(args.isOpen);
     return (
       <>
-        <Button variant="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
+        <Button hierarchy="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
         <Modal
           {...args}
           isOpen={args.isOpen || isOpen}
@@ -253,7 +256,9 @@ export const PrimarySplitButton: Story = {
               }}
             />
           }
-          secondaryButton={<Button variant="neutral" label="Cancel" onClick={() => setIsOpen(false)} />}
+          secondaryButton={
+            <Button appearance="neutral" hierarchy="transparent" label="Cancel" onClick={() => setIsOpen(false)} />
+          }
         />
       </>
     );
@@ -279,13 +284,15 @@ export const KeyboardInteraction: Story = {
     const [isOpen, setIsOpen] = useState(args.isOpen);
     return (
       <>
-        <Button variant="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
+        <Button hierarchy="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
         <Modal
           {...args}
           isOpen={args.isOpen || isOpen}
           onClose={() => setIsOpen(false)}
-          primaryButton={<Button variant="danger" label="Continue" onClick={mockFn} />}
-          secondaryButton={<Button variant="neutral" label="Cancel" onClick={() => setIsOpen(false)} />}
+          primaryButton={<Button hierarchy="primary" isCritical label="Continue" onClick={mockFn} />}
+          secondaryButton={
+            <Button appearance="neutral" hierarchy="transparent" label="Cancel" onClick={() => setIsOpen(false)} />
+          }
         />
       </>
     );

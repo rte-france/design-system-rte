@@ -13,7 +13,7 @@ function Example() {
 
   return (
     <>
-      <Button variant="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
+      <Button hierarchy="primary" label="Open Modal" onClick={() => setIsOpen(true)} />
       <Modal
         id="modal-1"
         title="Connect to Wi-Fi"
@@ -24,8 +24,8 @@ function Example() {
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         closeOnOverlayClick
-        primaryButton={<Button variant="primary" label="Continue" onClick={() => setIsOpen(false)} />}
-        secondaryButton={<Button variant="neutral" label="Cancel" onClick={() => setIsOpen(false)} />}
+        primaryButton={<Button hierarchy="primary" label="Continue" onClick={() => setIsOpen(false)} />}
+        secondaryButton={<Button appearance="neutral" hierarchy="transparent" label="Cancel" onClick={() => setIsOpen(false)} />}
       />
     </>
   );
@@ -54,7 +54,7 @@ function SaveForm() {
 
   return (
     <>
-      <Button variant="primary" label="Save" onClick={handleSave} />
+      <Button hierarchy="primary" label="Save" onClick={handleSave} />
       <Modal
         id="validation-error"
         title="Missing information"
@@ -62,7 +62,7 @@ function SaveForm() {
         size="xs"
         isOpen={isErrorModalOpen}
         onClose={() => setIsErrorModalOpen(false)}
-        primaryButton={<Button variant="primary" label="OK" onClick={() => setIsErrorModalOpen(false)} />}
+        primaryButton={<Button hierarchy="primary" label="OK" onClick={() => setIsErrorModalOpen(false)} />}
       />
     </>
   );
@@ -79,8 +79,8 @@ Because `isOpen`, `size`, and `children` are JSX props, Storybook snippets tend 
 const [openState, setOpenState] = useState<Record<string, boolean>>({});
 
 <>
-  <Button variant="primary" label="Open modal xs" onClick={() => setOpenState({ ...openState, "modal-1": true })} />
-  <Button variant="primary" label="Open modal s" onClick={() => setOpenState({ ...openState, "modal-2": true })} />
+  <Button hierarchy="primary" label="Open modal xs" onClick={() => setOpenState({ ...openState, "modal-1": true })} />
+  <Button hierarchy="primary" label="Open modal s" onClick={() => setOpenState({ ...openState, "modal-2": true })} />
   {/* Additional triggers for m, l, xl */}
 
   <Modal {...sharedProps} id="modal-1" size="xs" isOpen={openState["modal-1"]} onClose={() => setOpenState({ ...openState, "modal-1": false })} />
@@ -105,8 +105,8 @@ Use the `size` prop to pick a width preset: `xs` (496px), `s` (656px), `m` (936p
   size="m"
   isOpen={isOpen}
   onClose={() => setIsOpen(false)}
-  primaryButton={<Button variant="primary" label="Envoyer" onClick={() => setIsOpen(false)} />}
-  secondaryButton={<Button variant="neutral" label="Annuler" onClick={() => setIsOpen(false)} />}
+  primaryButton={<Button hierarchy="primary" label="Envoyer" onClick={() => setIsOpen(false)} />}
+  secondaryButton={<Button appearance="neutral" hierarchy="transparent" label="Annuler" onClick={() => setIsOpen(false)} />}
 >
   <Textarea resizeable />
   <Select id="select-1" label="Select an option" options={selectOptions} value={selectedOption} onChange={setSelectedOption} />

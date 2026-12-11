@@ -107,7 +107,7 @@ const Banner = forwardRef<HTMLElement, BannerProps>(
             <Button
               label={actionLabel}
               onClick={actionCallback}
-              variant="text"
+              hierarchy="text"
               aria-label={actionLabel}
               size={isCompact ? "s" : "m"}
             />

@@ -32,15 +32,13 @@ The public API is the `[rteModal]` directive (with `exportAs="rteModal"`), the `
 
 | Method | Description |
 |--------|-------------|
-| `showModal()` | Creates and opens the modal overlay. Requires `rteModalPrimaryActionLabel` or a legacy `#primaryButton` template. |
+| `showModal()` | Creates and opens the modal overlay. Requires `rteModalPrimaryActionLabel`. |
 | `close()` | Closes the modal with the exit animation, then destroys the overlay. |
 
 ### ModalDirective content projection
 
 | Template ref | Required | Description |
 |--------------|----------|-------------|
-| `#primaryButton` | No (legacy) | Deprecated. Custom primary footer markup. Use action inputs when possible. Required on the legacy path if no `rteModalPrimaryActionLabel` is set. |
-| `#secondaryButton` | No (legacy) | Deprecated. Custom secondary footer markup. Use `rteModalSecondaryActionLabel` when possible. |
 | `#customContent` | No | Additional content rendered below the description in the modal body. |
 
 ### ModalTriggerDirective outputs

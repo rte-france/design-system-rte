@@ -374,7 +374,8 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
                         <IconButton
                           name="cancel"
                           size="s"
-                          variant="neutral"
+                          appearance="neutral"
+                          hierarchy="transparent"
                           className={concatClassNames(styles["icon-button"], styles["clear-icon"])}
                           onClick={handleOnClear}
                           disabled={disabled}

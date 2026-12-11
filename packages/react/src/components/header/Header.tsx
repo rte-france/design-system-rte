@@ -4,7 +4,7 @@ import {
   HeaderIconButtonConfig,
   HeaderProps as CoreHeaderProps,
 } from "@design-system-rte/core";
-import { appendExternalLinkHint } from "@design-system-rte/core/components/link";
+import { appendExternalLinkHint } from "@design-system-rte/core/components/link/link.constants";
 import { forwardRef } from "react";
 
 import { useNavigationLinkComponent } from "../../provider/NavigationContext";
@@ -197,7 +197,8 @@ const Header = forwardRef<HTMLElement, HeaderProps>(
                       icon={actionButton.iconName}
                       disabled={actionButton.disabled}
                       size={compactSpacing ? "s" : "m"}
-                      variant={appearance === "brand" ? "primary" : "neutral"}
+                      appearance={appearance}
+                      hierarchy={appearance === "brand" ? "primary" : "transparent"}
                       onClick={onActionButtonClick}
                     />
                   )}
@@ -210,7 +211,8 @@ const Header = forwardRef<HTMLElement, HeaderProps>(
                             aria-label={iconButton.ariaLabel}
                             disabled={iconButton.disabled}
                             size={compactSpacing ? "m" : "l"}
-                            variant={appearance === "brand" ? "text" : "neutral"}
+                            appearance={appearance}
+                            hierarchy={appearance === "brand" ? "text" : "transparent"}
                             badgeCount={iconButton.badge?.count}
                             badgeContent={iconButton.badge?.content}
                             badgeIcon={iconButton.badge?.icon}

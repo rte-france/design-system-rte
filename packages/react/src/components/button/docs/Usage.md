@@ -43,15 +43,6 @@ Dans Figma, **Reverse** correspond aux boutons **brand** posés sur une **surfac
 </div>
 ```
 
-## Prop `variant` (déprécié)
-
-`variant` est un alias plat **déprécié** qui regroupe l’apparence, la hiérarchie et les flags en une seule valeur : `primary`, `secondary`, `text`, `transparent`, `danger`, `neutral`, `reverse`. Il reste pris en charge pour la migration, mais `appearance`, `hierarchy`, `isCritical` et `isReversed` doivent être utilisés pour les nouveaux développements. Lorsqu’ils sont renseignés, ils **priment** sur `variant`.
-
-```tsx
-// Déprécié — équivalent : appearance="brand" hierarchy="primary"
-<Button label="Primary" variant="primary" />
-```
-
 ## Icône
 
 Une icone peut être ajoutée à gauche ou à droite du label du bouton et son apparence peut être définie sur `filled` ou `outlined`.

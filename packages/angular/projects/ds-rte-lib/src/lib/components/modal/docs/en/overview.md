@@ -13,6 +13,6 @@
   (rteModalPrimaryActionClick)="modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
 </div>
 ```

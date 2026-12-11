@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, input, output } from "@angular/core";
 import { CHIP_TYPE_TO_ARIA_ROLE_MAP } from "@design-system-rte/core/components/chip/chip.constants";
 import { ChipAppearance } from "@design-system-rte/core/components/chip/chip.interface";
@@ -13,7 +12,7 @@ import { IconComponent } from "../icon/icon.component";
 
 @Component({
   selector: "rte-chip",
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: "./chip.component.html",
   styleUrl: "./chip.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

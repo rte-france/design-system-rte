@@ -3,7 +3,7 @@ import {
   TESTING_ESCAPE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj } from "@storybook/angular";
-import { userEvent, waitFor, within, expect } from "@storybook/test";
+import { userEvent, waitFor, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { PopoverDirective } from "../popover.directive";

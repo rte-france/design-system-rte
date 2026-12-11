@@ -82,37 +82,12 @@ L’apparence du bouton se configure avec `appearance`, `hierarchy`, `isCritical
 </div>
 ```
 
-## Variantes dépréciées (`variant`)
-
-Les valeurs `variant` restent supportées pour compatibilité. Voir le tableau **Migration depuis `variant`** dans l’API.
-
-```html
-<rte-icon-button name="settings" variant="danger" ariaLabel="Danger" />
-<!-- Équivalent -->
-<rte-icon-button
-  name="settings"
-  appearance="brand"
-  hierarchy="primary"
-  [isCritical]="true"
-  ariaLabel="Danger"
-/>
-```
-
 ## Apparence de l’icône
 
-Préférer `iconAppearance` pour les icônes togglables.
+Utiliser `iconAppearance` pour les icônes togglables.
 
 ```html
 <rte-icon-button name="settings" iconAppearance="outlined" ariaLabel="Paramètres" />
-<rte-icon-button name="settings" iconAppearance="filled" ariaLabel="Paramètres" />
-```
-
-Alias déprécié sur `appearance` (glyphe uniquement) :
-
-```html
-<!-- Déprécié -->
-<rte-icon-button name="settings" appearance="filled" ariaLabel="Paramètres" />
-<!-- Équivalent -->
 <rte-icon-button name="settings" iconAppearance="filled" ariaLabel="Paramètres" />
 ```
 

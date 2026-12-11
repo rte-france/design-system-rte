@@ -1,9 +1,9 @@
-import { GridProps } from "@design-system-rte/core/components/grid/grid.interface";
 import { Meta, StoryObj } from "@storybook/react";
+import { ComponentProps } from "react";
 
 import Grid from "./Grid";
 
-type GridStoriesArgs = GridProps;
+type GridStoriesArgs = ComponentProps<typeof Grid>;
 
 const COLUMN_NUMBER = 12;
 

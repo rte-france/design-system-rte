@@ -3,7 +3,7 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj } from "@storybook/react";
-import { fn, userEvent, within, expect } from "@storybook/test";
+import { fn, userEvent, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../.storybook/testing/testing.utils";
 import { TogglableIcons as TogglableIconsList } from "../icon/IconMap";
@@ -32,9 +32,19 @@ const meta = {
       control: "boolean",
       description: "Indique si le bouton est sélectionné par défaut en mode non contrôlé",
     },
-    variant: {
+    appearance: {
       control: "select",
-      options: ["primary", "secondary", "text", "transparent", "danger"],
+      options: ["brand", "neutral"],
+    },
+    hierarchy: {
+      control: "select",
+      options: ["primary", "secondary", "text", "transparent"],
+    },
+    isCritical: {
+      control: "boolean",
+    },
+    isReversed: {
+      control: "boolean",
     },
     size: {
       control: "select",

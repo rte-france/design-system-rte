@@ -230,10 +230,10 @@ export class AppComponent {
   }
 
   breadcrumbItems = [
-    { label: "Home", link: "/" },
-    { label: "Products", link: "/products" },
-    { label: "Electronics", link: "/products/electronics" },
-    { label: "Smartphones", link: "/products/electronics/smartphones" },
+    { label: "Home", routerLink: "/" },
+    { label: "Products", routerLink: "/products" },
+    { label: "Electronics", routerLink: "/products/electronics" },
+    { label: "Smartphones", routerLink: "/products/electronics/smartphones" },
   ];
 
   readonly treeItems: TreeviewItemProps[] = [
@@ -316,7 +316,6 @@ export class AppComponent {
   readonly headerAvatar: HeaderAvatarConfig = {
     initials: "DS",
     alt: "Design System",
-    isInteractive: true,
   };
 
   handleHeaderNavigationItemClick(itemId: string | undefined): void {
@@ -343,7 +342,7 @@ export class AppComponent {
     { id: "dashboard", label: "Dashboard", icon: "dashboard", hasLeadingIcon: true },
     { id: "analytics", label: "Analytics", icon: "analytics", hasLeadingIcon: true },
     { id: "settings", label: "Settings", icon: "settings", hasLeadingIcon: true },
-    { id: "profile", label: "Profile", icon: "user", hasLeadingIcon: true, link: "/profile" },
+    { id: "profile", label: "Profile", icon: "user", hasLeadingIcon: true, routerLink: "/profile" },
   ];
 
   readonly navigationItems = computed<NavItemProps[]>(() => {
@@ -368,7 +367,7 @@ export class AppComponent {
       label: "Help & Support",
       icon: "help",
       hasLeadingIcon: true,
-      link: "/help",
+      routerLink: "/help",
     },
     {
       id: "footer-account",
@@ -376,7 +375,7 @@ export class AppComponent {
       icon: "user",
       hasLeadingIcon: true,
       items: [
-        { id: "footer-profile", label: "Profile", link: "/profile" },
+        { id: "footer-profile", label: "Profile", routerLink: "/profile" },
         { id: "footer-preferences", label: "Preferences" },
         { id: "footer-logout", label: "Logout", onClick: () => console.log("Logout clicked") },
       ],

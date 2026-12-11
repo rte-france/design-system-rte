@@ -50,7 +50,8 @@ import { NavMenuComponent, NavMenuOpenChangeEvent } from "./nav-menu/nav-menu.co
 import { SideNavFooterDirective } from "./side-nav-footer.directive";
 import { SideNavHeaderDirective } from "./side-nav-header.directive";
 
-export type NavItem = (NavItemProps | NavMenuProps) & NavigationElement;
+export type NavItem = (NavItemProps | NavMenuProps) &
+  NavigationElement & { items?: Array<(NavItemProps | NavMenuProps) & NavigationElement> };
 
 const TRANSITION_DURATION = 300;
 

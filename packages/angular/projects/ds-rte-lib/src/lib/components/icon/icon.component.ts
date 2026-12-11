@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, effect, ElementRef, inject, input, viewChild } from "@angular/core";
 import { IconAppearance } from "@design-system-rte/core/components/icon/icon.interface";
 
@@ -7,10 +6,13 @@ import { renderIcon } from "./icon-render";
 
 @Component({
   selector: "rte-icon",
-  imports: [CommonModule],
+  imports: [],
   templateUrl: "./icon.component.html",
   styleUrl: "./icon.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    "[attr.data-icon-name]": "name()",
+  },
 })
 export class IconComponent {
   readonly name = input.required<string>();

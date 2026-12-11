@@ -24,7 +24,7 @@ A: See the Limitations / Header icon size and color section. Only `rteModalIcon`
 
 Q: The modal does not open — what am I missing?
 
-A: See the Limitations / Primary button required section. A `#primaryButton` template is mandatory. Without it, the directive logs a warning and does not create the overlay.
+A: See the Limitations / Primary button required section. `rteModalPrimaryActionLabel` is mandatory. Without it, the directive logs an error and does not create the overlay.
 
 Q: Does `rteModalIsOpen` open the modal on init?
 

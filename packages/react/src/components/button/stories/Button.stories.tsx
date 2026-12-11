@@ -3,7 +3,7 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import type { Meta, StoryObj } from "@storybook/react";
-import { fn, userEvent, within, expect } from "@storybook/test";
+import { fn, userEvent, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../.storybook/testing/testing.utils";
 import { RegularIcons as RegularIconsList, TogglableIcons as TogglableIconsList } from "../../icon/IconMap";
@@ -32,11 +32,6 @@ const meta = {
     },
     isReversed: {
       control: "boolean",
-    },
-    variant: {
-      control: "select",
-      options: ["primary", "secondary", "text", "transparent", "danger", "neutral", "reverse"],
-      description: "Deprecated flat visual alias.",
     },
     size: {
       control: "select",
@@ -263,28 +258,6 @@ export const CriticalAndReversed: Story = {
           <Button {...args} appearance="brand" hierarchy="transparent" isReversed label="Reversed M" />
           <Button {...args} appearance="brand" hierarchy="transparent" isReversed label="Reversed L" size="l" />
           <Button {...args} appearance="neutral" hierarchy="primary" isReversed label="Neutral reversed" />
-        </div>
-      </div>
-    );
-  },
-};
-
-export const LegacyVariants: Story = {
-  args: {
-    label: "Button",
-    onClick: mockFn,
-  },
-  render: (args) => {
-    return (
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <Button {...args} variant="primary" label="Primary" />
-        <Button {...args} variant="secondary" label="Secondary" />
-        <Button {...args} variant="text" label="Text" />
-        <Button {...args} variant="transparent" label="Transparent" />
-        <Button {...args} variant="danger" label="Danger" />
-        <Button {...args} variant="neutral" label="Neutral" />
-        <div style={{ background: "var(--background-inverse)", padding: 8, borderRadius: 8 }}>
-          <Button {...args} variant="reverse" label="Reverse" />
         </div>
       </div>
     );

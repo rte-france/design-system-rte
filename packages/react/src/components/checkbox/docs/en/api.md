@@ -11,7 +11,9 @@ The `Checkbox` component is the public API. It renders a styled native checkbox 
 | isReadOnly | boolean | `false` | Displays the current state without allowing changes. |
 | indeterminate | boolean | `undefined` | Sets the indeterminate visual state on the native input. |
 
-| Deprecated alias | Use instead |
+Migration — these props were removed in v3.0.0:
+
+| Removed prop | Use instead |
 |----------|------|
 | label | `labelText` |
 | showLabel | `labelText` (non-empty shows the label) |

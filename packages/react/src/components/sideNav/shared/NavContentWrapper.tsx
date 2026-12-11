@@ -1,4 +1,4 @@
-import { appendExternalLinkHint, EXTERNAL_LINK_HINT } from "@design-system-rte/core/components/link";
+import { appendExternalLinkHint, EXTERNAL_LINK_HINT } from "@design-system-rte/core/components/link/link.constants";
 import { KeyboardEvent, ReactNode } from "react";
 
 import { useNavigationLinkComponent } from "../../../provider/NavigationContext";

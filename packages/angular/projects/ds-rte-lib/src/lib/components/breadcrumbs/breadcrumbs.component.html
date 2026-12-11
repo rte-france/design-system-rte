@@ -11,24 +11,26 @@
       <rte-icon-button
         rteDropdownTrigger
         name="more-horiz"
-        variant="neutral"
+        appearance="neutral"
+        hierarchy="transparent"
         data-testid="show-more"
         [ariaLabel]="breadcrumbsMoreItemsAriaLabel"
         [compactSpacing]="true"
       />
-      <rte-badge
-        *ngIf="shouldDisplayBadge()"
-        [count]="badgeCount()"
-        [simpleBadge]="true"
-        [badgeContent]="badgeContent()!"
-        [icon]="badgeIcon()!"
-        [badgeType]="badgeType()!"
-        [badgeSize]="badgeSize()!"
-      />
+      @if (shouldDisplayBadge()) {
+        <rte-badge
+          [count]="badgeCount()"
+          [simpleBadge]="true"
+          [badgeContent]="badgeContent()!"
+          [icon]="badgeIcon()!"
+          [badgeType]="badgeType()!"
+          [badgeSize]="badgeSize()!"
+        />
+      }
       <rte-dropdown-menu [items]="truncatedItems()?.truncated ?? []" />
     </span>
     <span aria-hidden="true" class="separator">/</span>
-    @for (item of truncatedItems()!.remaining; track item.link; let i = $index) {
+    @for (item of truncatedItems()!.remaining; track $index; let i = $index) {
       <rte-breadcrumb-item
         [item]="item"
         [breadcrumbItemMaxWidth]="breadcrumbItemMaxWidth()"
@@ -39,7 +41,7 @@
       }
     }
   } @else {
-    @for (item of items(); track item.link; let i = $index) {
+    @for (item of items(); track $index; let i = $index) {
       <rte-breadcrumb-item
         [item]="item"
         [breadcrumbItemMaxWidth]="breadcrumbItemMaxWidth()"

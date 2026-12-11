@@ -4,10 +4,9 @@ import { BadgeContent, BadgeType } from "@design-system-rte/core/components/badg
 import { ButtonType } from "@design-system-rte/core/components/button/button.interface";
 import { resolveIconButtonStyle } from "@design-system-rte/core/components/button/common/button-style.utils";
 import {
+  ButtonAppearance,
   ButtonSize,
-  ButtonVariant,
   ButtonHierarchy,
-  IconButtonAppearanceInput,
 } from "@design-system-rte/core/components/button/common/common-button";
 import { ButtonIconSize } from "@design-system-rte/core/components/button/common/common-button.constants";
 import { IconAppearance } from "@design-system-rte/core/components/icon/icon.interface";
@@ -28,9 +27,8 @@ export class IconButtonComponent {
   readonly disabled = input<boolean>(false);
   readonly name = input.required<RegularIconIdKey | TogglableIconIdKey>();
   readonly size = input<ButtonSize>("m");
-  readonly variant = input<ButtonVariant>("primary");
   readonly type = input<ButtonType>("button");
-  readonly appearance = input<IconButtonAppearanceInput | undefined>(undefined);
+  readonly appearance = input<ButtonAppearance | undefined>(undefined);
   readonly hierarchy = input<ButtonHierarchy | undefined>(undefined);
   readonly isCritical = input<boolean | undefined>(undefined);
   readonly isReversed = input<boolean | undefined>(undefined);
@@ -56,7 +54,6 @@ export class IconButtonComponent {
 
   readonly resolvedVisual = computed(() =>
     resolveIconButtonStyle({
-      variant: this.variant(),
       appearance: this.appearance(),
       hierarchy: this.hierarchy(),
       isCritical: this.isCritical(),

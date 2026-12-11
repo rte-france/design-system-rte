@@ -1,4 +1,4 @@
-import { expect, userEvent } from "@storybook/test";
+import { expect, userEvent } from "storybook/test";
 
 export const focusElementBeforeComponent = async () => {
   await userEvent.tab();

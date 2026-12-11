@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 import { computed } from "@angular/core";
 import { generateId, loaderSize } from "@design-system-rte/core";
@@ -6,7 +5,7 @@ import { LoaderProps } from "@design-system-rte/core/components/loader/loader.in
 
 @Component({
   selector: "rte-loader",
-  imports: [CommonModule],
+  imports: [],
   templateUrl: "./loader.component.html",
   styleUrl: "./loader.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

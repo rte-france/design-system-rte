@@ -454,30 +454,9 @@ function App() {
             <hr />
             <div>
               <h3>Switch</h3>
-              <Switch
-                label="Switch Label"
-                appearance="brand"
-                showLabel={true}
-                showIcon={true}
-                disabled={false}
-                readOnly={false}
-              />
-              <Switch
-                label="Disabled Switch"
-                appearance="brand"
-                showLabel={true}
-                showIcon={true}
-                disabled={true}
-                readOnly={false}
-              />
-              <Switch
-                label="Read-Only Switch"
-                appearance="brand"
-                showLabel={true}
-                showIcon={true}
-                disabled={false}
-                readOnly={true}
-              />
+              <Switch label="Switch Label" appearance="brand" showIcon={true} disabled={false} readOnly={false} />
+              <Switch label="Disabled Switch" appearance="brand" showIcon={true} disabled={true} readOnly={false} />
+              <Switch label="Read-Only Switch" appearance="brand" showIcon={true} disabled={false} readOnly={true} />
             </div>
             <hr />
             <div>
@@ -640,30 +619,9 @@ function App() {
               <hr />
               <div>
                 <h3>Switch</h3>
-                <Switch
-                  label="Switch Label"
-                  appearance="brand"
-                  showLabel={true}
-                  showIcon={true}
-                  disabled={false}
-                  readOnly={false}
-                />
-                <Switch
-                  label="Disabled Switch"
-                  appearance="brand"
-                  showLabel={true}
-                  showIcon={true}
-                  disabled={true}
-                  readOnly={false}
-                />
-                <Switch
-                  label="Read-Only Switch"
-                  appearance="brand"
-                  showLabel={true}
-                  showIcon={true}
-                  disabled={false}
-                  readOnly={true}
-                />
+                <Switch label="Switch Label" appearance="brand" showIcon={true} disabled={false} readOnly={false} />
+                <Switch label="Disabled Switch" appearance="brand" showIcon={true} disabled={true} readOnly={false} />
+                <Switch label="Read-Only Switch" appearance="brand" showIcon={true} disabled={false} readOnly={true} />
               </div>
               <hr />
               <div>

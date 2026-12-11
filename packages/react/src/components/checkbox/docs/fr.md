@@ -25,7 +25,9 @@ Le composant `Checkbox` constitue l'API publique. Il rend un input checkbox nati
 | isReadOnly | boolean | `false` | Affiche l'état courant sans permettre de modification. |
 | indeterminate | boolean | `undefined` | Applique l'état visuel indéterminé sur l'input natif. |
 
-| Alias déprécié | Remplacer par |
+Migration — ces props ont été supprimées en v3.0.0 :
+
+| Prop supprimée | Remplacer par |
 |----------|------|
 | label | `labelText` |
 | showLabel | `labelText` (non vide affiche le libellé) |

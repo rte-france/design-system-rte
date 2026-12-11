@@ -1,7 +1,7 @@
 import { DynamicTabItemOption, TESTING_ARROW_LEFT_KEY, TESTING_ARROW_RIGHT_KEY } from "@design-system-rte/core";
 import type { Meta, StoryObj } from "@storybook/react";
-import { within, expect, userEvent, waitFor } from "@storybook/test";
 import { useState } from "react";
+import { within, expect, userEvent, waitFor } from "storybook/test";
 
 import DynamicTab from "../DynamicTab";
 

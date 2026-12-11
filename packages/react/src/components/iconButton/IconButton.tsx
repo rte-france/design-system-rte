@@ -22,7 +22,6 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
   (
     {
       size = "m",
-      variant = "primary",
       className = "",
       onClick,
       type = "button",
@@ -44,14 +43,13 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
     const resolvedVisual = useMemo(
       () =>
         resolveIconButtonStyle({
-          variant,
           appearance,
           hierarchy,
           isCritical,
           isReversed,
           iconAppearance,
         }),
-      [variant, appearance, hierarchy, isCritical, isReversed, iconAppearance],
+      [appearance, hierarchy, isCritical, isReversed, iconAppearance],
     );
 
     if (isValidIconName(name)) {

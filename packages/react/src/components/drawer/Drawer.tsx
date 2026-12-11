@@ -81,7 +81,7 @@ const Header = ({
         }}
         name={isOpen ? "right-panel-close" : "right-panel-open"}
         size="l"
-        variant="primary"
+        hierarchy="primary"
         onClick={handleOnClickToggle}
         aria-label={`Close drawer ${id}`}
       />
@@ -210,10 +210,10 @@ const Footer = ({
     <div className={styles["drawer-footer"]} data-fixed-header={fixedHeader}>
       {shouldDisplayDefaultFooter ? (
         <BaseFooter
-          primaryButton={<Button label={primaryButtonLabel!} variant="primary" onClick={onClickPrimaryButton} />}
+          primaryButton={<Button label={primaryButtonLabel!} hierarchy="primary" onClick={onClickPrimaryButton} />}
           secondaryButton={
             secondaryButtonLabel ? (
-              <Button label={secondaryButtonLabel} variant="secondary" onClick={onClickSecondaryButton} />
+              <Button label={secondaryButtonLabel} hierarchy="secondary" onClick={onClickSecondaryButton} />
             ) : undefined
           }
         />
@@ -373,7 +373,7 @@ const DrawerMounted = ({
                 }}
                 name="right-panel-open"
                 size="l"
-                variant="primary"
+                hierarchy="primary"
                 onClick={handleOnClickToggle}
                 aria-label={`Close drawer ${id}`}
               />
@@ -432,7 +432,7 @@ const DrawerMounted = ({
               }}
               name={"right-panel-open"}
               size="l"
-              variant="primary"
+              hierarchy="primary"
               onClick={handleOnClickToggle}
               aria-label={`Close drawer ${id}`}
             />

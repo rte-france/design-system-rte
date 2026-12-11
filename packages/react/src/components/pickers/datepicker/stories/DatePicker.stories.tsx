@@ -9,8 +9,8 @@ import {
   TESTING_ESCAPE_KEY,
 } from "@design-system-rte/core";
 import type { Meta, StoryObj } from "@storybook/react";
-import { userEvent, expect, within, waitFor } from "@storybook/test";
 import { useState } from "react";
+import { userEvent, expect, within, waitFor } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../.storybook/testing/testing.utils";
 import DatePicker from "../DatePicker";

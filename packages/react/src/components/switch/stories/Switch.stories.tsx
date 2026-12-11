@@ -1,7 +1,7 @@
 import { ENTER_KEY, SPACE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
 import { Meta, StoryObj } from "@storybook/react";
-import { expect, fn, within, userEvent } from "@storybook/test";
 import { useState } from "react";
+import { expect, fn, within, userEvent } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../.storybook/testing/testing.utils";
 import Switch from "../Switch";
