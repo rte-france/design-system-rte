@@ -49,7 +49,7 @@
     .textarea {
       @include elevation-neutral-inner-shadow;
       @include typography-text-m;
-      color: var(--content-primary);
+      color: var(--content-secondary);
       min-height: 70px;
       padding: $positive-spacing_100 $positive-spacing_200 $positive-spacing_100 $positive-spacing_200;
       width: 100%;
