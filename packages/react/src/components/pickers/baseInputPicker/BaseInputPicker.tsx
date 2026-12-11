@@ -64,6 +64,12 @@ const BaseInputPicker = ({
 
   const shouldDisplayResetIcon = showResetIcon && !!value && canInteractWithPicker;
 
+  const handlePickerClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!event.defaultPrevented && event.target === event.currentTarget) {
+      event.currentTarget.querySelector("input")?.focus();
+    }
+  };
+
   return (
     <>
       <div
@@ -71,7 +77,7 @@ const BaseInputPicker = ({
         ref={pickerRef}
         data-focused={canBeFocused ?? undefined}
         tabIndex={-1}
-        onClick={canInteractWithPicker ? onFocus : undefined}
+        onClick={canInteractWithPicker ? handlePickerClick : undefined}
         data-is-error={isError || undefined}
         data-is-disabled={disabled || undefined}
         data-is-read-only={readOnly || undefined}

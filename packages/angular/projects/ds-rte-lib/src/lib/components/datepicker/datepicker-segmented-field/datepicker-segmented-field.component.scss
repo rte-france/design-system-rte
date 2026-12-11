@@ -4,6 +4,37 @@
     display: block;
     box-sizing: border-box;
     width: 100%;
+
+    ::ng-deep rte-base-input .input-bar {
+        &[data-disabled="true"] {
+            .right-icon button.rte-icon-button[data-appearance="neutral"] {
+                .rte-icon-container {
+                    color: var(--content-disabled);
+                }
+            }
+        }
+
+        .right-icon button.rte-icon-button[data-appearance="neutral"] {
+
+            &:focus-within {
+                outline-offset: 2px;
+            }
+
+            .rte-icon-container {
+                color: var(--content-tertiary);
+            }
+        }
+
+        &:not([data-read-only="true"]):not([data-disabled="true"]):not(.error) {
+
+            &:focus-within,
+            &.highlighted {
+                .right-icon button.rte-icon-button[data-appearance="neutral"]:not(:disabled) .rte-icon-container {
+                    color: var(--content-brand-default);
+                }
+            }
+        }
+    }
 }
 
 .segmented-date-field {
@@ -16,12 +47,8 @@
     width: 100%;
     cursor: text;
     @include typography-text-m-regular;
+    height: $text-m-regular-font-size;
     outline: none;
-    padding-left: 8px;
-
-    &:focus-visible {
-        outline: none;
-    }
 
     &.segmented-date-field--read-only {
         cursor: default;
@@ -75,28 +102,5 @@
 
     ::ng-deep button.rte-icon-button[data-appearance="neutral"][data-hierarchy="transparent"] .rte-icon-container {
         color: var(--content-secondary);
-    }
-}
-
-.calendar-button {
-    flex-shrink: 0;
-
-    .segmented-date-field:focus-within &,
-    &.highlighted {
-        ::ng-deep button.rte-icon-button[data-appearance="neutral"][data-hierarchy="transparent"] .rte-icon-container {
-            color: var(--content-brand-default);
-        }
-    }
-
-    ::ng-deep button.rte-icon-button[data-appearance="neutral"][data-hierarchy="transparent"] {
-        padding: 0;
-
-        .rte-icon-container {
-            color: var(--content-tertiary);
-        }
-
-        &:focus-visible {
-            outline-offset: 2px;
-        }
     }
 }
