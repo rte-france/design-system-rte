@@ -47,10 +47,10 @@ const segmentSelector = `.${segmentClass}`;
   styleUrl: "./segmented-control.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SegmentedControlComponent implements OnChanges, AfterViewInit, OnDestroy {
-  readonly options = input<SegmentOptions[]>([]);
-  readonly change = output<string>();
-  readonly selectedSegment = input<string>();
+export class SegmentedControlComponent<T extends string = string> implements OnChanges, AfterViewInit, OnDestroy {
+  readonly options = input<SegmentOptions<T>[]>([]);
+  readonly change = output<T>();
+  readonly selectedSegment = input<T>();
   readonly ariaLabel = input<string>();
   readonly ariaLabelledBy = input<string>();
   readonly appearance = input<"brand" | "neutral">("brand");
@@ -64,7 +64,7 @@ export class SegmentedControlComponent implements OnChanges, AfterViewInit, OnDe
   readonly sliderWidth = signal(0);
   readonly sliderTop = signal(0);
 
-  readonly focusedSegmentId = signal<string | null>(null);
+  readonly focusedSegmentId = signal<T | null>(null);
 
   readonly segmentSelectedIndicatorStyle = computed(() => ({
     left: `${this.sliderLeft()}px`,
@@ -107,7 +107,7 @@ export class SegmentedControlComponent implements OnChanges, AfterViewInit, OnDe
     window.removeEventListener("resize", this.updateSelectedSegmentIndicator);
   }
 
-  shouldDisplayBadge(option: SegmentOptions): boolean {
+  shouldDisplayBadge(option: SegmentOptions<T>): boolean {
     return CoreShouldDisplayBadge({
       showBadge: !!option.showBadge,
       badgeContent: option.badgeContent,
@@ -116,11 +116,11 @@ export class SegmentedControlComponent implements OnChanges, AfterViewInit, OnDe
     });
   }
 
-  getSegmentAriaLabel(option: SegmentOptions): string {
+  getSegmentAriaLabel(option: SegmentOptions<T>): string {
     return getCoreSegmentAriaLabel(option);
   }
 
-  onSegmentFocus(optionId: string) {
+  onSegmentFocus(optionId: T) {
     this.focusedSegmentId.set(optionId);
   }
 
@@ -132,14 +132,14 @@ export class SegmentedControlComponent implements OnChanges, AfterViewInit, OnDe
     }
   }
 
-  selectSegment(id: string) {
+  selectSegment(id: T) {
     if (id === this.selectedSegment()) {
       return;
     }
     this.change.emit(id);
   }
 
-  isSegmentSelected(id: string): boolean {
+  isSegmentSelected(id: T): boolean {
     return this.selectedSegment() === id;
   }
 
@@ -165,7 +165,10 @@ export class SegmentedControlComponent implements OnChanges, AfterViewInit, OnDe
     } else if (event.key === SPACE_KEY || event.key === ENTER_KEY) {
       const target = event.target as HTMLElement;
       const dataId = target.getAttribute("data-id");
-      this.selectSegment(dataId || "");
+      const option = this.options().find((entry) => entry.id === dataId);
+      if (option) {
+        this.selectSegment(option.id);
+      }
     }
   }
 

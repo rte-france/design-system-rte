@@ -1,6 +1,4 @@
 import { SegmentedControlProps as CoreSegmentedControlProps } from '../../../../core/components/segmented-control/segmented-control.interface';
-interface SegmentedControlProps extends CoreSegmentedControlProps, Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
-    onChange: (id: string) => void;
-}
-declare const SegmentedControl: import('../../../../../node_modules/react').ForwardRefExoticComponent<SegmentedControlProps & import('../../../../../node_modules/react').RefAttributes<HTMLDivElement>>;
+export type SegmentedControlProps<T extends string = string> = CoreSegmentedControlProps<T> & Omit<React.HTMLAttributes<HTMLDivElement>, "onChange">;
+declare const SegmentedControl: import('../../../../../node_modules/react').ForwardRefExoticComponent<CoreSegmentedControlProps<string> & Omit<import('../../../../../node_modules/react').HTMLAttributes<HTMLDivElement>, "onChange"> & import('../../../../../node_modules/react').RefAttributes<HTMLDivElement>>;
 export default SegmentedControl;

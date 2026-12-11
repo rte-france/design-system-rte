@@ -1,5 +1,6 @@
 import { Component, signal } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
+import type { SelectOption } from "@design-system-rte/core/components/select/select.interface";
 import {
   TESTING_DOWN_KEY,
   TESTING_ENTER_KEY,
@@ -12,6 +13,71 @@ import { focusElementBeforeComponent } from "../../../../../../../.storybook/tes
 import { SelectFooterDirective } from "../select-footer.directive";
 import { SelectHeaderDirective } from "../select-header.directive";
 import { SelectComponent } from "../select.component";
+
+type CurveFamily = "load" | "generation" | "price";
+
+const CURVE_FAMILY_OPTIONS = [
+  { value: "load", label: "Charge" },
+  { value: "generation", label: "Génération" },
+  { value: "price", label: "Prix" },
+] as const satisfies readonly SelectOption<CurveFamily>[];
+
+@Component({
+  selector: "select-typed-values-host",
+  imports: [SelectComponent],
+  standalone: true,
+  template: `
+    <div data-testid="typed-select-host" style="display: flex; flex-direction: column; gap: 24px;">
+      <section>
+        <rte-select
+          id="typed-select-single"
+          [label]="'Famille de courbe (simple)'"
+          [options]="curveOptions"
+          [value]="selectedCurve()"
+          (valueChange)="onSingleChange($event)"
+        />
+        <p style="margin: 8px 0 0; font-family: Arial;" data-testid="typed-single-value">
+          Valeur typée : <strong>{{ selectedCurve() }}</strong>
+        </p>
+      </section>
+      <section>
+        <rte-select
+          id="typed-select-multiple"
+          [label]="'Familles de courbe (multiple)'"
+          [options]="curveOptions"
+          [multiple]="true"
+          [withSelectAll]="true"
+          [value]="selectedCurves()"
+          (valueChange)="onMultipleChange($event)"
+        />
+        <p style="margin: 8px 0 0; font-family: Arial;" data-testid="typed-multiple-value">
+          Valeurs typées : <strong>{{ selectedCurvesLabel() }}</strong>
+        </p>
+      </section>
+    </div>
+  `,
+})
+class SelectTypedValuesHostComponent {
+  readonly curveOptions: SelectOption<CurveFamily>[] = [...CURVE_FAMILY_OPTIONS];
+  readonly selectedCurve = signal<CurveFamily>("load");
+  readonly selectedCurves = signal<CurveFamily[]>(["load", "generation"]);
+
+  readonly selectedCurvesLabel = () => this.selectedCurves().join(", ");
+
+  onSingleChange(value: CurveFamily | CurveFamily[]): void {
+    if (Array.isArray(value)) {
+      return;
+    }
+    this.selectedCurve.set(value);
+  }
+
+  onMultipleChange(value: CurveFamily | CurveFamily[]): void {
+    if (!Array.isArray(value)) {
+      return;
+    }
+    this.selectedCurves.set(value);
+  }
+}
 
 const meta: Meta<SelectComponent> = {
   title: "Composants/Select/Select",
@@ -683,6 +749,54 @@ class SelectMultipleReactiveFormHostComponent {
   readonly options = REACTIVE_FORM_OPTIONS;
   readonly control = new FormControl<string[]>([]);
 }
+
+export const TypedOptionValues: Story = {
+  tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Uses `SelectOption<CurveFamily>` and `(valueChange)` with union handlers; consumer narrows with `Array.isArray`.",
+      },
+    },
+  },
+  render: () => ({
+    moduleMetadata: { imports: [SelectTypedValuesHostComponent] },
+    template: `<select-typed-values-host />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const host = within(canvas.getByTestId("typed-select-host"));
+    const singleDisplay = canvas.getByTestId("typed-single-value");
+    const multipleDisplay = canvas.getByTestId("typed-multiple-value");
+
+    expect(singleDisplay).toHaveTextContent("load");
+    expect(multipleDisplay).toHaveTextContent("load, generation");
+
+    const [singleSelect, multipleSelect] = host.getAllByRole("combobox");
+
+    const getSingleItems = () =>
+      document
+        .querySelector("[data-menu-id='dropdown_select_typed-select-single']")
+        ?.querySelectorAll<HTMLElement>("li[role='menuitem']");
+
+    focusElementBeforeComponent();
+    await userEvent.click(singleSelect);
+    await waitFor(() => expect(getSingleItems()?.length).toBe(3));
+    await userEvent.click(getSingleItems()![2]);
+    await waitFor(() => expect(singleDisplay).toHaveTextContent("price"));
+
+    const getMultipleItems = () =>
+      document
+        .querySelector("[data-menu-id='dropdown_select_typed-select-multiple']")
+        ?.querySelectorAll<HTMLElement>("li[role='menuitem']");
+
+    await userEvent.click(multipleSelect);
+    await waitFor(() => expect(getMultipleItems()?.length).toBe(4));
+    await userEvent.click(getMultipleItems()![3]);
+    await waitFor(() => expect(multipleDisplay).toHaveTextContent("load, generation, price"));
+  },
+};
 
 export const ReactiveFormMultiple: Story = {
   render: () => ({
