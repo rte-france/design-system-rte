@@ -37,27 +37,14 @@ interface SearchbarProps
 }
 
 function getTextInputStyles(appearance: SearchBarAppearance, hasLeftIcon: boolean): CSSProperties {
-  const baseStyles: CSSProperties = {};
-
-  if (appearance === "primary") {
-    baseStyles.borderRight = "none";
-    baseStyles.borderRadius = `${SEARCHBAR_BORDER_RADIUS} 0 0 ${SEARCHBAR_BORDER_RADIUS}`;
-    if (!hasLeftIcon) {
-      baseStyles.paddingLeft = SEARCHBAR_PADDING_LEFT;
-    }
-  } else if (appearance === "secondary") {
-    baseStyles.borderRadius = SEARCHBAR_BORDER_RADIUS;
-  }
-
-  return baseStyles;
+  return appearance === "primary" && !hasLeftIcon ? { paddingLeft: SEARCHBAR_PADDING_LEFT } : {};
 }
 
-function getSearchButtonStyles(hasCompactSpacing?: boolean, isFocused?: boolean): CSSProperties {
+function getSearchButtonStyles(hasCompactSpacing?: boolean): CSSProperties {
   return {
     width: SEARCHBAR_BUTTON_WIDTH,
     borderRadius: `0 ${SEARCHBAR_BORDER_RADIUS} ${SEARCHBAR_BORDER_RADIUS} 0`,
     height: hasCompactSpacing ? SEARCHBAR_BUTTON_HEIGHT_COMPACT : undefined,
-    outline: isFocused ? "1px solid var(--border-brand-default)" : undefined,
   };
 }
 
@@ -176,10 +163,7 @@ const Searchbar = forwardRef<HTMLInputElement, SearchbarProps>(
       [appearance, appearanceConfig.showLeftIcon, customInputStyle],
     );
 
-    const searchButtonStyles = useMemo(
-      () => getSearchButtonStyles(compactSpacing, hasFocusWithin),
-      [compactSpacing, hasFocusWithin],
-    );
+    const searchButtonStyles = useMemo(() => getSearchButtonStyles(compactSpacing), [compactSpacing]);
 
     return (
       <div

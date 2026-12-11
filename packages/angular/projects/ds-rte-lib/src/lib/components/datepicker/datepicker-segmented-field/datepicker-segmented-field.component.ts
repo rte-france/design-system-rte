@@ -287,10 +287,12 @@ export class DatepickerSegmentedFieldComponent {
   }
 
   onRightIconClickHandler(event: MouseEvent | KeyboardEvent): void {
+    event.stopPropagation();
     this.rightIconClick.emit(event);
   }
 
   onRightIconKeyDownHandler(event: KeyboardEvent): void {
+    event.stopPropagation();
     this.rightIconKeydown.emit(event);
   }
 

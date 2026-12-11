@@ -16,7 +16,8 @@ $width: 176px;
   align-self: stretch;
   border-radius: $radius-s;
   border: $width-xs solid var(--border-secondary);
-  background-color: var(--background-default);
+  background: linear-gradient(var(--elevation-surface-inner-shadow), var(--elevation-surface-inner-shadow)), var(--background-default);
+  transition: border-color 200ms, box-shadow 200ms;
   @include neutral-inner-shadow;
   gap: $positive-spacing_100;
 
@@ -38,14 +39,12 @@ $width: 176px;
 
   &[data-focused="true"] {
     border: $width-xs solid var(--border-brand-default);
-    box-shadow: inset 0 0 0 $width-xs var(--border-brand-default),
-      inset $inner-shadow-key-position-x $inner-shadow-key-position-y $inner-shadow-key-blur $inner-shadow-key-spread var(--elevation-shadow-key);
+    box-shadow: inset 0 1px 4px var(--elevation-shadow-key), inset 0 0 0 $width-xs var(--border-brand-default);
   }
 
   &[data-is-error="true"] {
     border: $width-xs solid var(--border-danger);
-    box-shadow: inset 0 0 0 $width-xs var(--border-danger),
-      inset $inner-shadow-key-position-x $inner-shadow-key-position-y $inner-shadow-key-blur $inner-shadow-key-spread var(--elevation-shadow-key);
+    box-shadow: inset 0 1px 4px var(--elevation-shadow-key), inset 0 0 0 $width-xs var(--border-danger);
   }
 
   &[data-is-disabled="true"] {

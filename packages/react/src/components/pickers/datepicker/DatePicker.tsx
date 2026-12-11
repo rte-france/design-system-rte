@@ -156,6 +156,13 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
       selectActiveSegment(activeDateSegment);
     };
 
+    const handleOnBlur = (event: React.FocusEvent<HTMLInputElement>) => {
+      if ((event.relatedTarget && pickerRef.current?.contains(event.relatedTarget as Node)) || isDropdownOpen) {
+        return;
+      }
+      setIsFocused(false);
+    };
+
     const handleOnClose = (restoreFocus = false) => {
       setIsFocused(restoreFocus);
       setIsDropdownOpen(false);
@@ -343,6 +350,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
               ariaDescribedBy={shouldDisplayAssistiveText ? assistiveTextId : undefined}
               icon="calendar-month"
               onFocus={handleOnFocus}
+              onBlur={handleOnBlur}
               isFocused={isFocused}
               pickerInputRef={dateInputRef}
               onOpenPicker={handleOpenDatePicker}

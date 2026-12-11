@@ -18,7 +18,7 @@ export interface BaseInputPickerProps extends BaseInputProps<string> {
   onMouseUp?: (event: React.MouseEvent<HTMLInputElement>) => void;
   onMouseDown?: () => void;
   onOpenPicker?: () => void;
-  onBlur?: () => void;
+  onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
   ariaLabelledBy?: string;
   ariaDescribedBy?: string;
   openButtonAriaLabel?: string;
@@ -71,12 +71,22 @@ const BaseInputPicker = ({
         ref={pickerRef}
         data-focused={canBeFocused ?? undefined}
         tabIndex={-1}
-        onClick={canInteractWithPicker ? onFocus : undefined}
+        onClick={
+          canInteractWithPicker
+            ? (event) => {
+                if (!event.defaultPrevented && event.target === event.currentTarget) {
+                  event.currentTarget.querySelector("input")?.focus();
+                }
+              }
+            : undefined
+        }
         data-is-error={isError || undefined}
         data-is-disabled={disabled || undefined}
         data-is-read-only={readOnly || undefined}
         data-fixed-width={fixedWidth || undefined}
         data-is-compact={isCompact || undefined}
+        onBlur={canInteractWithPicker ? onBlur : undefined}
+        onFocus={canInteractWithPicker ? onFocus : undefined}
       >
         <input
           id={id}
@@ -86,11 +96,11 @@ const BaseInputPicker = ({
           ref={pickerInputRef}
           className={styles["rte-base-input-picker-input"]}
           value={disabled ? "" : value}
-          onFocus={canInteractWithPicker ? onFocus : undefined}
+
           onKeyDown={canInteractWithPicker ? onKeyDown : undefined}
           onMouseUp={canInteractWithPicker ? onMouseUp : undefined}
           onMouseDown={canInteractWithPicker ? onMouseDown : undefined}
-          onBlur={canInteractWithPicker ? onBlur : undefined}
+
           onKeyUp={(e) => {
             e.preventDefault();
           }}
