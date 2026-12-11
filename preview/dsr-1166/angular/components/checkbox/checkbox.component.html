@@ -1,0 +1,55 @@
+<div
+  class="rte-checkbox-container"
+  [attr.data-show-label]="showVisibleLabel()"
+  [ngClass]="{ 'read-only': effectiveIsReadOnly(), disabled: effectiveIsDisabled() }"
+>
+  <input
+    type="checkbox"
+    class="rte-checkbox"
+    [id]="id()"
+    [value]="value()"
+    [attr.tabindex]="tabindex()"
+    [attr.aria-label]="ariaLabel()"
+    [ngClass]="{ error: effectiveIsError(), 'read-only': effectiveIsReadOnly() }"
+    [disabled]="effectiveIsDisabled()"
+    [indeterminate]="indeterminate()"
+    [checked]="internalChecked()"
+    (click)="onClick($event)"
+    (change)="onChange($event)"
+    (keydown)="onKeydown($event)"
+  />
+  <div
+    class="rte-checkbox-background"
+    [ngClass]="{
+      error: effectiveIsError(),
+      'read-only': effectiveIsReadOnly(),
+      disabled: effectiveIsDisabled(),
+    }"
+  >
+    <div class="rte-checkbox-outer"></div>
+    <div class="rte-checkbox-inner"></div>
+    <rte-icon class="rte-checkbox-icons rte-checkbox-icon-selected" name="check-small" [size]="16" />
+    <rte-icon class="rte-checkbox-icons rte-checkbox-icon-indeterminated" name="check-indeterminate" [size]="16" />
+  </div>
+  @if (showVisibleLabel()) {
+    <div class="rte-checkbox-text-container">
+      <label
+        class="rte-checkbox-label"
+        [for]="id()"
+        [ngClass]="{
+          error: effectiveIsError(),
+          'read-only': effectiveIsReadOnly(),
+          disabled: effectiveIsDisabled(),
+        }"
+      >
+        {{ effectiveLabelText() }}
+      </label>
+      @if (effectiveDescriptionText()) {
+        <p class="rte-checkbox-description">{{ effectiveDescriptionText() }}</p>
+      }
+      @if (effectiveIsError() && effectiveErrorText()) {
+        <p class="rte-checkbox-error">{{ effectiveErrorText() }}</p>
+      }
+    </div>
+  }
+</div>
