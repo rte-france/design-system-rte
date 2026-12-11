@@ -113,9 +113,8 @@
                     height: 32px;
                     min-width: 48px;
                     max-height: 32px;
-                    border-radius: var(--rte-input-frame-radius, $radius-s);
+                    border-radius: $radius-s;
                     border: $width-xs solid var(--border-secondary);
-                    border-right-width: var(--rte-input-frame-border-right-width, $width-xs);
                     padding: $positive-spacing-050 $positive-spacing-100;
                     background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-default);
                     transition: border-color 200ms, box-shadow 200ms;
@@ -228,15 +227,12 @@
 
             }
 
-
-
             .right-slot {
                 display: flex;
                 align-items: center;
                 flex-shrink: 0;
                 position: relative;
             }
-
         }
 
         .assistive-text {
