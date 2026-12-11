@@ -219,6 +219,17 @@
                     &.with-right-icon {
                         padding-right: 0;
                     }
+                    &.input-field--disabled {
+                        border-color: var(--border-disabled);
+                        background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-disabled);
+                        cursor: not-allowed;
+                    }
+
+                    &.input-field--read-only {
+                        border-color: var(--border-tertiary);
+                        background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-disabled);
+                        cursor: default;
+                    }
                 }
 
                 .input-field--projected:has([data-increment-position]) {
