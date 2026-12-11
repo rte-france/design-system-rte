@@ -9,20 +9,6 @@
     align-items: flex-start;
     gap: var(--positive-spacing_0);
 
-    &[data-compact-spacing="true"] {
-        .inputContainer {
-            min-height: 24px;
-
-            .input {
-                .inputBar {
-                    .inputField {
-                        height: 24px;
-                    }
-                }
-            }
-        }
-    }
-
     &[data-label-position="side"] {
         align-items: center;
         flex-direction: row;
@@ -34,18 +20,6 @@
 
         .inputCounter {
             padding: 0 $positive-spacing-100;
-        }
-    }
-
-    &[data-error="true"] {
-        .inputContainer {
-            .input {
-                .inputBar {
-                    .leftIcon {
-                        color: var(--content-danger-default);
-                    }
-                }
-            }
         }
     }
 
@@ -78,118 +52,125 @@
         height: auto;
         width: 100%;
         min-width: 48px;
-        min-height: 32px;
         align-self: stretch;
 
         .input {
             &[data-disabled="true"] {
                 cursor: not-allowed;
+
             }
 
             display: flex;
 
             .inputBar {
-                position: relative;
+                box-sizing: border-box;
                 display: flex;
+                flex: 1;
                 align-items: center;
-                width: 100%;
+                gap: $positive-spacing-100;
+                min-width: 48px;
+                height: 32px;
+                padding: $positive-spacing-050 $positive-spacing-100;
+                border: $width-xs solid var(--border-secondary);
+                border-radius: $radius-s;
+                background: linear-gradient(var(--elevation-surface-inner-shadow), var(--elevation-surface-inner-shadow)), var(--background-default);
+                transition: border-color 200ms, box-shadow 200ms;
+                @include neutral-inner-shadow;
 
                 &[data-compact-spacing="true"] {
                     height: 24px;
+                    padding-block: 0;
                 }
 
-                &.withLeftIcon {
-                    .inputField {
-                        padding-left: $positive-spacing-400;
-                    }
-                }
-
-                &.withRightIcon {
-                    .inputField {
-                        padding-right: $positive-spacing-400;
-                    }
-                }
-
-                .leftIcon {
-                    position: absolute;
-                    left: $positive-spacing-100;
-                    color: var(--content-secondary);
-                }
-
-                .rightIcon {
-                    position: absolute;
-                    right: $positive-spacing-100;
-                    color: var(--content-secondary);
-
-                    &:focus {
-                        outline: none;
-                    }
-
-                    &:focus-visible {
-                        outline: $width-xs solid var(--border-brand-focused);
-                        border-radius: $radius-m;
-
-                        &::after {
-                            display: none;
-                        }
-                    }
-                }
-
-                .inputField {
-                    box-sizing: border-box;
-                    appearance: none;
-                    width: 100%;
-                    height: 32px;
-                    min-width: 48px;
-                    max-height: 32px;
-                    border-radius: $radius-s;
-                    border: $width-xs solid var(--border-secondary);
-                    padding: $positive-spacing-050 $positive-spacing-200;
-                    background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-default);
-                    transition: border 200ms, outline 200ms;
-                    color: var(--content-secondary);
-                    @include neutral-inner-shadow;
-
-                    &[data-compact-spacing="true"] {
-                        padding: 0 $positive-spacing-200;
-                    }
-
+                &:not([data-disabled="true"], [data-read-only="true"]) {
                     &:hover {
-                        border: $width-xs solid var(--border-primary);
+                        border-color: var(--border-primary);
                     }
 
-                    &:focus,
-                    &[data-highlighted="true"] {
-                        outline: 1px solid var(--border-brand-default);
-                        border: $width-xs solid var(--border-brand-default);
-                    }
-
+                    &[data-highlighted="true"],
+                    &:focus-within,
                     &:active {
-                        outline: 1px solid var(--border-brand-default);
-                        border: $width-xs solid var(--border-brand-default)
-                    }
-
-                    &:disabled,
-                    &[readonly] {
-                        border: $width-xs solid var(--border-tertiary);
-                        background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-disabled);
-                        cursor: not-allowed;
-                    }
-
-                    &:disabled {
-                        border-color: var(--border-disabled);
-                        pointer-events: none;
-                    }
-
-                    &[data-error='true'] {
-                        outline: 1px solid var(--border-danger);
-                        border: $width-xs solid var(--border-danger)
-                    }
-
-                    &::placeholder {
-                        color: var(--content-disabled);
+                        border-color: var(--border-brand-default);
+                        box-shadow: inset 0 1px 4px var(--elevation-shadow-key), inset 0 0 0 $width-xs var(--border-brand-default);
                     }
                 }
+
+                &[data-read-only="true"],
+                &[data-disabled="true"] {
+                    background-color: var(--background-disabled);
+                }
+
+                &[data-read-only="true"] {
+                    border-color: var(--border-tertiary);
+
+                    &:focus-within {
+                        outline: $width-xs solid var(--border-brand-focused);
+                    }
+                }
+
+                &[data-disabled="true"] {
+                    border-color: var(--border-disabled);
+                }
+
+                &[data-error="true"]:not([data-disabled="true"], [data-read-only="true"]) {
+                    border-color: var(--border-danger);
+                    box-shadow: inset 0 1px 4px var(--elevation-shadow-key), inset 0 0 0 $width-xs var(--border-danger);
+                }
+
+                &[data-error="true"] .leftIcon {
+                    color: var(--content-danger-default);
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    transition: none;
+                }
+            }
+
+            .leftIcon {
+                flex-shrink: 0;
+                color: var(--content-tertiary);
+            }
+
+            .inputField {
+                box-sizing: border-box;
+                flex: 1;
+                min-width: 0;
+                height: 100%;
+                border: none;
+                padding: 0 $positive-spacing-100;
+                background: transparent;
+                color: var(--content-secondary);
+                @include typography-text-m;
+
+                &:focus {
+                    outline: none;
+                }
+
+                &:read-only {
+                    cursor: default;
+                }
+
+                &:disabled {
+                    color: var(--content-disabled);
+                    cursor: not-allowed;
+                    pointer-events: none;
+                }
+
+                &::placeholder {
+                    color: var(--content-disabled);
+                }
+
+                &[data-with-left-icon="true"] {
+                    padding-left: 0;
+                }
+
+                &[data-with-right-icon="true"] {
+                    padding-right: 0;
+                }
+            }
+
+            .rightIcon:focus-visible {
+                outline-offset: 2px;
             }
         }
 
