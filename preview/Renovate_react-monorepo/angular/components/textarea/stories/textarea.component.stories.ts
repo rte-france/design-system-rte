@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import type { Meta, StoryObj } from "@storybook/angular";
-import { fn, userEvent, waitFor, within, expect } from "@storybook/test";
+import { fn, userEvent, waitFor, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { TextareaComponent } from "../textarea.component";

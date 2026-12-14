@@ -5,7 +5,7 @@ import {
   TESTING_ARROW_UP_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj } from "@storybook/angular";
-import { userEvent, within, expect, fn, waitFor } from "@storybook/test";
+import { userEvent, within, expect, fn, waitFor } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { TabComponent } from "../tab.component";

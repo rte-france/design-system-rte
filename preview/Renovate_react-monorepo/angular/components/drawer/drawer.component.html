@@ -3,7 +3,7 @@
     <rte-icon-button
       class="drawer-toggle drawer-toggle--floating"
       size="l"
-      variant="primary"
+      hierarchy="primary"
       [ariaLabel]="collapsibleToggleAriaLabel()"
       [name]="collapsibleToggleIconName()"
       [customStyle]="{
@@ -22,7 +22,7 @@
         <rte-icon-button
           class="drawer-toggle drawer-toggle--responsive-floating"
           size="l"
-          variant="primary"
+          hierarchy="primary"
           [ariaLabel]="collapsibleToggleAriaLabel()"
           [name]="collapsibleToggleIconName()"
           [customStyle]="{
@@ -116,7 +116,7 @@
     <rte-icon-button
       class="drawer-toggle"
       size="l"
-      variant="primary"
+      hierarchy="primary"
       [ariaLabel]="collapsibleToggleAriaLabel()"
       [name]="collapsibleToggleIconName()"
       [customStyle]="{ transform: collapsibleToggleTransform() }"
@@ -140,7 +140,8 @@
               name="close"
               size="l"
               class="rte-drawer-close-icon"
-              variant="neutral"
+              appearance="neutral"
+              hierarchy="transparent"
               (clickEvent)="onClose()"
             />
           }
@@ -165,11 +166,16 @@
       @if (shouldDisplayDefaultFooter()) {
         <div class="rte-drawer-base-footer">
           @if (secondaryButtonLabel()) {
-            <button rteButton rteButtonVariant="neutral" (click)="handleClickSecondaryButton()">
+            <button
+              rteButton
+              rteButtonAppearance="neutral"
+              rteButtonHierarchy="transparent"
+              (click)="handleClickSecondaryButton()"
+            >
               {{ secondaryButtonLabel() }}
             </button>
           }
-          <button rteButton rteButtonVariant="primary" (click)="handleClickPrimaryButton()">
+          <button rteButton rteButtonHierarchy="primary" (click)="handleClickPrimaryButton()">
             {{ primaryButtonLabel() }}
           </button>
         </div>

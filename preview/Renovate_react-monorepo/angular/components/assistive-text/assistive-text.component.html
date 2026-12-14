@@ -1,10 +1,7 @@
 <div class="rte-assistive-text {{ appearance() }}" [ngStyle]="{ width: widthStyle() }">
-  <rte-icon
-    *ngIf="showIcon() && iconName()"
-    class="assistive-icon-{{ appearance() }}"
-    [name]="iconName()!"
-    [size]="assistiveTextIconSize"
-  ></rte-icon>
+  @if (showIcon() && iconName()) {
+    <rte-icon class="assistive-icon-{{ appearance() }}" [name]="iconName()!" [size]="assistiveTextIconSize"></rte-icon>
+  }
   @if (isLink()) {
     <rte-link
       class="assistive-text-link"

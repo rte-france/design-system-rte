@@ -49,9 +49,9 @@
           #mobileSearchButtonRef
           class="search-action__trigger"
           size="m"
-          appearance="outlined"
+          iconAppearance="outlined"
           name="search"
-          variant="text"
+          hierarchy="text"
           [ariaLabel]="mobileSearchButtonAriaLabel()"
           [attr.aria-hidden]="shouldRenderSearchbar() ? 'true' : null"
           [attr.tabindex]="shouldRenderSearchbar() ? -1 : null"
@@ -91,7 +91,8 @@
           <rte-icon-button
             rteDropdownTrigger
             size="l"
-            variant="neutral"
+            appearance="neutral"
+            hierarchy="transparent"
             ariaHaspopup="menu"
             [name]="mobileMenuButton()?.iconName ?? 'menu'"
             [ariaLabel]="mobileMenuButton()?.ariaLabel ?? 'Menu'"
@@ -115,7 +116,8 @@
       } @else {
         <rte-icon-button
           size="l"
-          variant="neutral"
+          appearance="neutral"
+          hierarchy="transparent"
           [name]="mobileMenuButton()?.iconName ?? 'menu'"
           [ariaLabel]="mobileMenuButton()?.ariaLabel ?? 'Menu'"
           [disabled]="mobileMenuButton()?.disabled ?? false"

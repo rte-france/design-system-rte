@@ -4,7 +4,7 @@ import {
   TESTING_ARROW_RIGHT_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj } from "@storybook/angular";
-import { expect, userEvent, waitFor, within } from "@storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { DynamicTabComponent } from "../dynamic-tab.component";
@@ -101,6 +101,14 @@ export const Default: Story = {
     isEditable: true,
     iconName: "star",
     options: defaultTabs,
+  },
+  render: renderDynamicTab,
+};
+
+export const AppearanceBrand: Story = {
+  args: {
+    ...Default.args,
+    appearance: "brand",
   },
   render: renderDynamicTab,
 };

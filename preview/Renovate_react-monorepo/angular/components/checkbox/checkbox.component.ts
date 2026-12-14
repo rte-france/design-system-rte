@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { ChangeDetectionStrategy, Component, effect, input, output, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from "@angular/core";
 
 import { IconComponent } from "../icon/icon.component";
 
@@ -12,20 +12,21 @@ import { IconComponent } from "../icon/icon.component";
 })
 export class CheckboxComponent {
   readonly id = input.required<string>();
-  readonly label = input.required<string>();
+  readonly labelText = input<string>();
   readonly value = input("");
   readonly indeterminate = input(false);
-  readonly description = input("");
-  readonly showLabel = input(true);
-  readonly disabled = input(false);
-  readonly error = input(false);
-  readonly errorMessage = input("");
-  readonly readOnly = input(false);
+  readonly descriptionText = input<string>();
+  readonly isDisabled = input<boolean>(false);
+  readonly isError = input<boolean>(false);
+  readonly errorText = input<string>();
+  readonly isReadOnly = input<boolean>(false);
   readonly checked = input(false);
-  readonly tabindex = input<string | number | undefined>(undefined);
-  readonly ariaLabel = input<string | undefined>(undefined);
+  readonly tabindex = input<string | number>();
+  readonly ariaLabel = input<string>();
 
   readonly checkedChange = output<boolean>();
+
+  readonly showVisibleLabel = computed(() => !!this.labelText());
 
   readonly internalChecked = signal<boolean>(false);
 
@@ -36,14 +37,14 @@ export class CheckboxComponent {
   }
 
   onClick(event: MouseEvent) {
-    if (this.readOnly()) {
+    if (this.isReadOnly()) {
       event.preventDefault();
       event.stopPropagation();
     }
   }
 
   onChange(event: Event) {
-    if (this.readOnly() || this.disabled()) {
+    if (this.isReadOnly() || this.isDisabled()) {
       event.preventDefault();
       event.stopPropagation();
       return;
@@ -56,7 +57,7 @@ export class CheckboxComponent {
 
   onKeydown(event: KeyboardEvent) {
     if (event.code === "Space") {
-      if (this.readOnly()) {
+      if (this.isReadOnly()) {
         event.preventDefault();
       }
     }

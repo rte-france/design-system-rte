@@ -7,7 +7,6 @@ import { BaseTextInputComponent } from "./base-text-input/base-text-input.compon
   selector: "rte-text-input",
   imports: [BaseTextInputComponent],
   templateUrl: "./text-input.component.html",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -15,6 +14,7 @@ import { BaseTextInputComponent } from "./base-text-input/base-text-input.compon
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextInputComponent extends BaseTextInputComponent implements ControlValueAccessor {
   private onChange: (value: string) => void = () => {};
