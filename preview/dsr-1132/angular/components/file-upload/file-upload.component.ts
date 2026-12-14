@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,7 +20,7 @@ import { FileItemComponent } from "./file-item/file-item.component";
 
 @Component({
   selector: "rte-file-upload",
-  imports: [CommonModule, ButtonComponent, AssistiveTextComponent, FileItemComponent, RequiredIndicatorComponent],
+  imports: [ButtonComponent, AssistiveTextComponent, FileItemComponent, RequiredIndicatorComponent],
   templateUrl: "./file-upload.component.html",
   styleUrl: "./file-upload.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

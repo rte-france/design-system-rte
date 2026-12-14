@@ -1,8 +1,8 @@
-@if (effectiveRouterLink()) {
+@if (routerLink()) {
   <a
     class="rte-link"
     role="link"
-    [routerLink]="effectiveRouterLink()!"
+    [routerLink]="routerLink()!"
     [queryParams]="routerLinkConfig()?.queryParams"
     [fragment]="routerLinkConfig()?.fragment"
     [queryParamsHandling]="routerLinkConfig()?.queryParamsHandling"
@@ -40,11 +40,8 @@
     @if (externalLink()) {
       <span class="sr-only">, {{ externalLinkHint }}</span>
     }
-    <rte-icon
-      *ngIf="externalLink()"
-      name="external-link"
-      style="align-self: start; margin-left: 2px"
-      [size]="12"
-    ></rte-icon>
+    @if (externalLink()) {
+      <rte-icon name="external-link" style="align-self: start; margin-left: 2px" [size]="12"></rte-icon>
+    }
   </a>
 }

@@ -14,11 +14,7 @@ import {
 import { waitForNextFrame } from "@design-system-rte/core";
 import { Size } from "@design-system-rte/core/components/common/common-types";
 import type { ModalPrimaryActionType } from "@design-system-rte/core/components/modal/modal.interface";
-import {
-  shouldUseModalConfiguredFooter,
-  validateModalBeforeOpen,
-  warnModalLegacyAndConfiguredFooter,
-} from "@design-system-rte/core/components/modal/modal.utils";
+import { validateModalBeforeOpen } from "@design-system-rte/core/components/modal/modal.utils";
 import type { SplitButtonItemProps } from "@design-system-rte/core/components/split-button/split-button.interface";
 import { ESCAPE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
 
@@ -68,12 +64,6 @@ export class ModalDirective implements AfterContentInit, OnDestroy {
   readonly rteModalPrimaryActionOptionClick = output<string>();
   readonly rteModalSecondaryActionClick = output<void>();
 
-  /** @deprecated Prefer `rteModalPrimaryActionLabel`, related primary action inputs, and `rteModalPrimaryActionClick`. */
-  readonly primaryButton = contentChild<TemplateRef<unknown>>("primaryButton");
-
-  /** @deprecated Prefer `rteModalSecondaryActionLabel` and `rteModalSecondaryActionClick`. */
-  readonly secondaryButton = contentChild<TemplateRef<unknown>>("secondaryButton");
-
   readonly customContent = contentChild<TemplateRef<unknown>>("customContent");
 
   private modalElement: HTMLElement | null = null;
@@ -109,11 +99,8 @@ export class ModalDirective implements AfterContentInit, OnDestroy {
       this.destroyModal();
     }
 
-    warnModalLegacyAndConfiguredFooter(this.primaryButton(), this.rteModalPrimaryActionLabel());
-
     if (
       !validateModalBeforeOpen({
-        hasLegacyPrimaryTemplate: !!this.primaryButton(),
         hasPrimaryActionLabel: !!this.rteModalPrimaryActionLabel()?.trim(),
         primaryActionType: this.rteModalPrimaryActionType(),
         splitButtonOptionsCount: this.rteModalPrimarySplitButtonOptions().length,
@@ -180,8 +167,6 @@ export class ModalDirective implements AfterContentInit, OnDestroy {
 
   private assignInputsValues(): void {
     if (this.modalCompRef) {
-      const useConfiguredFooter = shouldUseModalConfiguredFooter(this.rteModalPrimaryActionLabel());
-
       this.modalCompRef.setInput("id", this.rteModalId());
       this.modalCompRef.setInput("icon", this.rteModalIcon());
       this.modalCompRef.setInput("iconAppearance", this.rteModalIconAppearance());
@@ -189,15 +174,12 @@ export class ModalDirective implements AfterContentInit, OnDestroy {
       this.modalCompRef.setInput("description", this.rteModalDescription());
       this.modalCompRef.setInput("size", this.rteModalSize());
       this.modalCompRef.setInput("ariaDescribedby", this.rteModalAriaDescribedby());
-      this.modalCompRef.setInput("useConfiguredFooter", useConfiguredFooter);
       this.modalCompRef.setInput("primaryActionLabel", this.rteModalPrimaryActionLabel());
       this.modalCompRef.setInput("secondaryActionLabel", this.rteModalSecondaryActionLabel());
       this.modalCompRef.setInput("primaryActionType", this.rteModalPrimaryActionType());
       this.modalCompRef.setInput("primaryActionIsCritical", this.rteModalPrimaryActionIsCritical());
       this.modalCompRef.setInput("primarySplitButtonOptions", this.rteModalPrimarySplitButtonOptions());
       this.modalCompRef.setInput("primarySplitButtonAriaLabelRight", this.rteModalPrimarySplitButtonAriaLabelRight());
-      this.modalCompRef.setInput("primaryButton", useConfiguredFooter ? null : this.primaryButton());
-      this.modalCompRef.setInput("secondaryButton", useConfiguredFooter ? null : this.secondaryButton());
       this.modalCompRef.setInput("customContent", this.customContent());
       this.modalCompRef.setInput("closeOnClickOutside", this.rteModalCloseOnClickOutside());
       this.modalCompRef.setInput("restoreFocusTo", this.modalRestoreFocusTo);

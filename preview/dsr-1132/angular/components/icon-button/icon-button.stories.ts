@@ -3,7 +3,7 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj, moduleMetadata } from "@storybook/angular";
-import { fn, userEvent, within, expect } from "@storybook/test";
+import { fn, userEvent, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../.storybook/testing/testing.utils";
 import { RegularIcons as RegularIconsList, TogglableIcons as TogglableIconsList } from "../icon/icon-map";
@@ -40,10 +40,6 @@ const meta = {
       control: "select",
       options: ["outlined", "filled"],
       description: "Apparence de l’icône (togglable)",
-    },
-    variant: {
-      control: "select",
-      options: ["primary", "secondary", "text", "transparent", "danger", "neutral", "reverse"],
     },
     size: {
       control: "select",
@@ -114,14 +110,14 @@ export const Variants: Story = {
   render: () => ({
     template: `
       <div style="display: flex; gap: 8px">
-        <rte-icon-button name="settings" variant="primary" ariaLabel="Primary" />
-        <rte-icon-button name="settings" variant="secondary" ariaLabel="Secondary" />
-        <rte-icon-button name="settings" variant="text" ariaLabel="Text" />
-        <rte-icon-button name="settings" variant="transparent" ariaLabel="Transparent" />
-        <rte-icon-button name="settings" variant="danger" ariaLabel="Danger" />
-        <rte-icon-button name="settings" variant="neutral" ariaLabel="Neutral" />
+        <rte-icon-button name="settings" hierarchy="primary" ariaLabel="Primary" />
+        <rte-icon-button name="settings" hierarchy="secondary" ariaLabel="Secondary" />
+        <rte-icon-button name="settings" hierarchy="text" ariaLabel="Text" />
+        <rte-icon-button name="settings" hierarchy="transparent" ariaLabel="Transparent" />
+        <rte-icon-button name="settings" hierarchy="primary" [isCritical]="true" ariaLabel="Danger" />
+        <rte-icon-button name="settings" appearance="neutral" hierarchy="transparent" ariaLabel="Neutral" />
         <div style="background: var(--background-inverse)">
-          <rte-icon-button name="settings" variant="reverse" ariaLabel="Reverse" />
+          <rte-icon-button name="settings" hierarchy="transparent" [isReversed]="true" ariaLabel="Reverse" />
         </div>
       </div>
     `,
@@ -203,7 +199,10 @@ export const Sizing: Story = {
     [iconAppearance]="'${args.iconAppearance || "outlined"}'"
     [ariaLabel]="'Petit bouton'"
     [type]="'${args.type}'"
-    [variant]="'${args.variant}'"
+    [appearance]="appearance"
+    [hierarchy]="hierarchy"
+    [isCritical]="isCritical"
+    [isReversed]="isReversed"
     />
     <rte-icon-button 
     name=${args.name} 
@@ -213,7 +212,10 @@ export const Sizing: Story = {
     [iconAppearance]="'${args.iconAppearance || "outlined"}'"
     [ariaLabel]="'Bouton moyen'"
     [type]="'${args.type}'"
-    [variant]="'${args.variant}'"
+    [appearance]="appearance"
+    [hierarchy]="hierarchy"
+    [isCritical]="isCritical"
+    [isReversed]="isReversed"
     />
     <rte-icon-button 
     size="l" 
@@ -224,7 +226,10 @@ export const Sizing: Story = {
     [iconAppearance]="'${args.iconAppearance || "outlined"}'"
     [ariaLabel]="'Grand bouton'"
     [type]="'${args.type}'"
-    [variant]="'${args.variant}'"
+    [appearance]="appearance"
+    [hierarchy]="hierarchy"
+    [isCritical]="isCritical"
+    [isReversed]="isReversed"
     />
     </div>
     `,
@@ -259,7 +264,10 @@ export const CompactSizing: Story = {
     [iconAppearance]="'${args.iconAppearance || "outlined"}'"
     [ariaLabel]="'Petit bouton'"
     [type]="'${args.type}'"
-    [variant]="'${args.variant}'"
+    [appearance]="appearance"
+    [hierarchy]="hierarchy"
+    [isCritical]="isCritical"
+    [isReversed]="isReversed"
     />
     <rte-icon-button 
     name=${args.name} 
@@ -269,7 +277,10 @@ export const CompactSizing: Story = {
     [iconAppearance]="'${args.iconAppearance || "outlined"}'"
     [ariaLabel]="'Bouton moyen'"
     [type]="'${args.type}'"
-    [variant]="'${args.variant}'"
+    [appearance]="appearance"
+    [hierarchy]="hierarchy"
+    [isCritical]="isCritical"
+    [isReversed]="isReversed"
     />
     <rte-icon-button 
     size="l" 
@@ -280,7 +291,10 @@ export const CompactSizing: Story = {
     [iconAppearance]="'${args.iconAppearance || "outlined"}'"
     [ariaLabel]="'Grand bouton'"
     [type]="'${args.type}'"
-    [variant]="'${args.variant}'"
+    [appearance]="appearance"
+    [hierarchy]="hierarchy"
+    [isCritical]="isCritical"
+    [isReversed]="isReversed"
     />
     </div>
     `,
@@ -324,7 +338,10 @@ export const WithBadge: Story = {
     [iconAppearance]="'${args.iconAppearance || "outlined"}'"
     [ariaLabel]="'Small Icon Button'"
     [type]="'${args.type}'"
-    [variant]="'${args.variant}'"
+    [appearance]="appearance"
+    [hierarchy]="hierarchy"
+    [isCritical]="isCritical"
+    [isReversed]="isReversed"
     [badgeContent]="'${args.badgeContent}'"
     [badgeCount]="${args.badgeCount}"
     [badgeType]="'${args.badgeType}'"

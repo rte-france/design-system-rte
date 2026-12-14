@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -53,7 +52,7 @@ type DateRangeSelectionMode = "start" | "end";
 
 @Component({
   selector: "rte-daterangepicker-menu",
-  imports: [CommonModule, IconButtonComponent, ButtonComponent, DividerComponent],
+  imports: [IconButtonComponent, ButtonComponent, DividerComponent],
   templateUrl: "./daterangepicker-menu.component.html",
   styleUrl: "./daterangepicker-menu.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -416,6 +415,7 @@ export class DaterangepickerMenuComponent {
     });
     this.onClickDay(today, isDisabled);
     this.setCalendarType("day");
+    this.queueFocusActiveDayCell({ skipIfFocusLeftMenu: true });
   }
 
   @HostListener("keydown", ["$event"])
@@ -687,9 +687,13 @@ export class DaterangepickerMenuComponent {
     this.queueFocusActiveYearCell();
   }
 
-  private queueFocusActiveDayCell(): void {
+  private queueFocusActiveDayCell({ skipIfFocusLeftMenu = false } = {}): void {
     waitForNextFrame(() => {
       const root = this.elementRef.nativeElement;
+      const focusedElement = document.activeElement;
+      if (skipIfFocusLeftMenu && focusedElement !== document.body && !root.contains(focusedElement)) {
+        return;
+      }
       const button = root.querySelector(
         '.rte-datepicker-day-grid .day-cell[data-datepicker-active="true"]:not([disabled])',
       ) as HTMLElement | null;
