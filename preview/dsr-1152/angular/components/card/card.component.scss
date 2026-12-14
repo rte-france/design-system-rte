@@ -40,6 +40,7 @@
             }
 
             &:active {
+                background: var(--background-hover);
                 border-color: var(--border-secondary);
             }
         }
