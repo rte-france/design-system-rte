@@ -1,5 +1,32 @@
 # @design-system-rte/react
 
+## 3.0.0
+
+### Major Changes
+
+- 94cf1f8: ## Changes
+
+  - (Routing) fix navigation after link legacy property deletion
+  - delete deprecated symbols
+  - (Storybook) update to Storybook 9
+
+### Minor Changes
+
+- 83825a4: ## Changes
+
+  - (Datepicker) add placeholder + compactSpacing + handle disabled state
+
+- ec04880: ## Changes
+
+  - (Select & SegmentedControl) add optional generic to narrow type of selections
+
+### Patch Changes
+
+- Updated dependencies [83825a4]
+- Updated dependencies [ec04880]
+- Updated dependencies [94cf1f8]
+  - @design-system-rte/core@2.0.0
+
 ## 2.9.0
 
 ### Minor Changes

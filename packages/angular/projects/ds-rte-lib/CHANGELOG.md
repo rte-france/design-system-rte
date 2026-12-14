@@ -1,5 +1,39 @@
 # @design-system-rte/angular
 
+## 5.0.0
+
+### Major Changes
+
+- 94cf1f8: ## Changes
+
+  - (Header & Dropdown) replace link with routerLink/href in HeaderSubHeaderConfig items and DropdownItemConfig
+  - (Breadcrumbs) expose new BreadcrumbItem type
+  - (Breadcrumbs) use RouterLink properly instead of delegating to deprecated link property
+  - (Side Navigation) correct Navigation Item extra tabIndex due to legacy link property deletion
+  - delete deprecated symbols
+  - (Overlay) correct lingering overlayRoot reference
+  - (Angular) replace builder for the updated one
+  - (Angular) use new Angular 20 control flow instead of the deprecated one
+  - (Angular) correct common imports no longer compatible with Angular20 bundler
+  - (Storybook) update to Storybook 9 to support Angular 20
+
+### Minor Changes
+
+- 83825a4: ## Changes
+
+  - (Datepicker) add placeholder + compactSpacing + handle disabled state
+
+- ec04880: ## Changes
+
+  - (Select & SegmentedControl) add optional generic to narrow type of selections
+
+### Patch Changes
+
+- Updated dependencies [83825a4]
+- Updated dependencies [ec04880]
+- Updated dependencies [94cf1f8]
+  - @design-system-rte/core@2.0.0
+
 ## 4.9.0
 
 ### Minor Changes

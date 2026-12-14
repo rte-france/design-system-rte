@@ -1,5 +1,25 @@
 # @design-system-rte/core
 
+## 2.0.0
+
+### Major Changes
+
+- 94cf1f8: ## Changes
+
+  - (Breadcrumbs) use RouterLink properly instead of delegating to deprecated link property
+  - (Side Navigation) correct Navigation Item extra tabIndex due to legacy link property deletion
+  - delete deprecated symbols
+
+### Minor Changes
+
+- 83825a4: ## Changes
+
+  - (Datepicker) add placeholder + compactSpacing + handle disabled state
+
+- ec04880: ## Changes
+
+  - (Select & SegmentedControl) add optional generic to narrow type of selections
+
 ## 1.27.0
 
 ### Minor Changes
