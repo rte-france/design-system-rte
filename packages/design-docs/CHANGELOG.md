@@ -1,5 +1,14 @@
 # @design-system-rte/design-docs
 
+## 1.7.1
+
+### Patch Changes
+
+- Updated dependencies [83825a4]
+- Updated dependencies [ec04880]
+- Updated dependencies [94cf1f8]
+  - @design-system-rte/react@3.0.0
+
 ## 1.7.0
 
 ### Minor Changes
