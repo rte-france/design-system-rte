@@ -29,6 +29,7 @@ interface LatestPublishedVersions {
 
 interface CompatibilityMatrix {
   angularPeer: string;
+  currentAngularMajor: string;
   reactPeer: string;
   coreRangeAngular: string;
   coreRangeReact: string;
@@ -73,8 +74,11 @@ function buildCompatibilityMatrix(): CompatibilityMatrix {
   const angularManifest = readManifest(PACKAGE_MANIFESTS.angular);
   const reactManifest = readManifest(PACKAGE_MANIFESTS.react);
 
+  const angularPeer = readPeerDependency(angularManifest.peerDependencies, "@angular/core", PACKAGE_MANIFESTS.angular);
+
   return {
-    angularPeer: readPeerDependency(angularManifest.peerDependencies, "@angular/core", PACKAGE_MANIFESTS.angular),
+    angularPeer,
+    currentAngularMajor: extractMajorVersion(angularPeer),
     reactPeer: readPeerDependency(reactManifest.peerDependencies, "react", PACKAGE_MANIFESTS.react),
     coreRangeAngular: angularManifest.peerDependencies?.["@design-system-rte/core"] ?? "—",
     coreRangeReact: reactManifest.dependencies?.["@design-system-rte/core"] ?? "—",
@@ -83,7 +87,31 @@ function buildCompatibilityMatrix(): CompatibilityMatrix {
       angular: angularManifest.version,
       react: reactManifest.version,
     },
-    angularNpmLines: fetchAngularNpmLines(),
+    angularNpmLines: [buildCurrentAngularLine(angularManifest), ...fetchLegacyAngularNpmLines()],
+  };
+}
+
+function extractMajorVersion(range: string): string {
+  const major = range.match(/\d+/)?.[0];
+  if (!major) {
+    throw new Error(`Cannot extract a major version from range "${range}".`);
+  }
+  return major;
+}
+
+function buildCurrentAngularLine(angularManifest: PackageManifest): AngularNpmLine {
+  const distTag = "latest";
+  const metadata: NpmPackageMetadata = {
+    peerDependencies: angularManifest.peerDependencies,
+    dependencies: angularManifest.dependencies,
+  };
+
+  return {
+    distTag,
+    packageVersion: angularManifest.version,
+    angularPeer: metadata.peerDependencies?.["@angular/core"] ?? "—",
+    coreRelationship: formatCoreRelationship(metadata, distTag),
+    installCommand: buildAngularInstallCommand(distTag, metadata),
   };
 }
 
@@ -100,10 +128,6 @@ function readNpmPackageMetadata(packageName: string, version: string): NpmPackag
 
 function isLatestDistTag(distTag: string): boolean {
   return distTag === "latest";
-}
-
-function formatPackageVersionForDisplay(distTag: string, resolvedVersion: string): string {
-  return isLatestDistTag(distTag) ? "latest" : resolvedVersion;
 }
 
 function formatCoreRelationship(metadata: NpmPackageMetadata, distTag: string): string {
@@ -154,12 +178,12 @@ function buildAngularInstallCommand(distTag: string, metadata: NpmPackageMetadat
   return outputCommand;
 }
 
-function fetchAngularNpmLines(): AngularNpmLine[] {
+function fetchLegacyAngularNpmLines(): AngularNpmLine[] {
   const distTagsOutput = execSync("npm view @design-system-rte/angular dist-tags --json", { encoding: "utf-8" });
   const distTags = JSON.parse(distTagsOutput) as Record<string, string>;
-  const documentedTags = ["latest", "angular18", "angular17"];
+  const legacyTags = ["angular19", "angular18", "angular17"];
 
-  return documentedTags
+  return legacyTags
     .filter((distTag) => distTags[distTag])
     .map((distTag) => {
       const packageVersion = distTags[distTag];
@@ -168,7 +192,7 @@ function fetchAngularNpmLines(): AngularNpmLine[] {
 
       return {
         distTag,
-        packageVersion: formatPackageVersionForDisplay(distTag, packageVersion),
+        packageVersion,
         angularPeer,
         coreRelationship: formatCoreRelationship(metadata, distTag),
         installCommand: buildAngularInstallCommand(distTag, metadata),
@@ -176,13 +200,20 @@ function fetchAngularNpmLines(): AngularNpmLine[] {
     });
 }
 
-function formatAngularNpmLinesSection(lines: AngularNpmLine[]): string[] {
+function formatLegacyAngularMajors(lines: AngularNpmLine[]): string {
+  return lines
+    .filter((line) => !isLatestDistTag(line.distTag))
+    .map((line) => line.distTag.replace("angular", ""))
+    .join("/");
+}
+
+function formatAngularNpmLinesSection(lines: AngularNpmLine[], currentAngularMajor: string): string[] {
   const output: string[] = [
     "## Angular npm dist-tags",
     "",
-    "`@design-system-rte/angular` publishes **multiple release lines** on npm under dist-tags. There is **no `angular19` tag** — the current Angular 19 line is `@latest`.",
+    `\`@design-system-rte/angular\` publishes **multiple release lines** on npm under dist-tags. There is **no \`angular${currentAngularMajor}\` tag** — the current Angular ${currentAngularMajor} line is \`@latest\`.`,
     "",
-    "Do **not** run `npm install @design-system-rte/angular` on an Angular 17/18 app without a dist-tag — `@latest` targets Angular 19 only.",
+    `Do **not** run \`npm install @design-system-rte/angular\` on an Angular ${formatLegacyAngularMajors(lines)} app without a dist-tag — \`@latest\` targets Angular ${currentAngularMajor} only.`,
     "",
     "| npm dist-tag | Package version | Angular peer | `@design-system-rte/core` | Install |",
     "|--------------|-----------------|--------------|---------------------------|---------|",
@@ -203,21 +234,25 @@ function formatAngularNpmLinesSection(lines: AngularNpmLine[]): string[] {
   return output;
 }
 
-function formatAngularInstallSection(lines: AngularNpmLine[]): string[] {
+function formatAngularInstallLabel(line: AngularNpmLine, currentAngularMajor: string): string {
+  if (isLatestDistTag(line.distTag)) {
+    return `**Angular ${currentAngularMajor} (current line)** — use \`@latest\``;
+  }
+  const angularMajor = line.distTag.replace("angular", "");
+  return `**Angular ${angularMajor} (legacy line)** — use the \`${line.distTag}\` dist-tag`;
+}
+
+function formatAngularInstallSection(lines: AngularNpmLine[], currentAngularMajor: string): string[] {
   const output = ["## Installing a compatible set", ""];
 
   for (const line of lines) {
-    const angularMajor = line.distTag === "latest" ? "19 (current line)" : line.distTag.replace("angular", "");
-    const label =
-      line.distTag === "latest"
-        ? "**Angular 19 (current line)** — use `@latest`"
-        : `**Angular ${angularMajor} (legacy line)** — use the \`${line.distTag}\` dist-tag`;
+    const label = formatAngularInstallLabel(line, currentAngularMajor);
 
     output.push(`${label}:`, "", "```bash", line.installCommand, "```", "");
   }
 
   output.push(
-    "Ensure `@design-system-rte/core` matches the range for the dist-tag you chose (see tables above). **Angular 20+ is not supported** on any line.",
+    `Ensure \`@design-system-rte/core\` matches the range for the dist-tag you chose (see tables above). **Angular ${Number(currentAngularMajor) + 1}+ is not supported** on any line.`,
     "",
   );
 
@@ -240,11 +275,11 @@ function formatCompatibilityMarkdown(matrix: CompatibilityMatrix): string {
     "",
     "| Runtime | npm peer range | Officially supported |",
     "|---------|----------------|---------------------|",
-    `| **Angular** (\`@latest\`) | \`${matrix.angularPeer}\` | **19.2.x** (current line) |`,
+    `| **Angular** (\`@latest\`) | \`${matrix.angularPeer}\` | **${matrix.currentAngularMajor}.x** (current line) |`,
     `| **React** | \`${matrix.reactPeer}\` | **18.x** |`,
     "| **Node.js** | — | 20 LTS |",
     "",
-    ...formatAngularNpmLinesSection(matrix.angularNpmLines),
+    ...formatAngularNpmLinesSection(matrix.angularNpmLines, matrix.currentAngularMajor),
     "## Latest published versions",
     "",
     "| Package | Version | Core relationship |",
@@ -253,7 +288,7 @@ function formatCompatibilityMarkdown(matrix: CompatibilityMatrix): string {
     `| \`@design-system-rte/angular\` | ${matrix.latestPublishedVersions.angular} | peer \`@design-system-rte/core\` ${matrix.coreRangeAngular} |`,
     `| \`@design-system-rte/react\` | ${matrix.latestPublishedVersions.react} | dependency \`@design-system-rte/core\` ${matrix.coreRangeReact} |`,
     "",
-    ...formatAngularInstallSection(matrix.angularNpmLines),
+    ...formatAngularInstallSection(matrix.angularNpmLines, matrix.currentAngularMajor),
     "**React** — core is bundled as a dependency:",
     "",
     "```bash",
