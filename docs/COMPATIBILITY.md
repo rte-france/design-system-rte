@@ -12,19 +12,20 @@ npm `peerDependencies` describe what the package manager **allows at install tim
 
 | Runtime | npm peer range | Officially supported |
 |---------|----------------|---------------------|
-| **Angular** (`@latest`) | `^20.3.36` | **19.2.x** (current line) |
+| **Angular** (`@latest`) | `^20.3.36` | **20.x** (current line) |
 | **React** | `>=18.0.0` | **18.x** |
 | **Node.js** | — | 20 LTS |
 
 ## Angular npm dist-tags
 
-`@design-system-rte/angular` publishes **multiple release lines** on npm under dist-tags. There is **no `angular19` tag** — the current Angular 19 line is `@latest`.
+`@design-system-rte/angular` publishes **multiple release lines** on npm under dist-tags. There is **no `angular20` tag** — the current Angular 20 line is `@latest`.
 
-Do **not** run `npm install @design-system-rte/angular` on an Angular 17/18 app without a dist-tag — `@latest` targets Angular 19 only.
+Do **not** run `npm install @design-system-rte/angular` on an Angular 19/18/17 app without a dist-tag — `@latest` targets Angular 20 only.
 
 | npm dist-tag | Package version | Angular peer | `@design-system-rte/core` | Install |
 |--------------|-----------------|--------------|---------------------------|---------|
-| `latest` | latest | `^19.2.25` | peer `@design-system-rte/core` (latest) ~1.27.0 | `npm install @design-system-rte/angular @design-system-rte/core` |
+| `latest` | 5.0.0 | `^20.3.36` | peer `@design-system-rte/core` (latest) ~2.0.0 | `npm install @design-system-rte/angular @design-system-rte/core` |
+| `angular19` | 4.9.0 | `^19.2.25` | peer `@design-system-rte/core` ~1.27.0 | `npm install @design-system-rte/angular@angular19 @design-system-rte/core@1.27.0` |
 | `angular18` | 1.11.0 | `^18.2.14` | peer `@design-system-rte/core` ^1.11.0 | `npm install @design-system-rte/angular@angular18 @design-system-rte/core@1.11.0` |
 | `angular17` | 0.13.0 | `^17.3.12` | dependency `@design-system-rte/core` ^0.17.0 | `npm install @design-system-rte/angular@angular17 @design-system-rte/core@0.17.0` |
 
@@ -40,10 +41,16 @@ Other npm dist-tags (`rc`, `routerlink`, …) are internal or preview lines — 
 
 ## Installing a compatible set
 
-**Angular 19 (current line)** — use `@latest`:
+**Angular 20 (current line)** — use `@latest`:
 
 ```bash
 npm install @design-system-rte/angular @design-system-rte/core
+```
+
+**Angular 19 (legacy line)** — use the `angular19` dist-tag:
+
+```bash
+npm install @design-system-rte/angular@angular19 @design-system-rte/core@1.27.0
 ```
 
 **Angular 18 (legacy line)** — use the `angular18` dist-tag:
@@ -58,7 +65,7 @@ npm install @design-system-rte/angular@angular18 @design-system-rte/core@1.11.0
 npm install @design-system-rte/angular@angular17 @design-system-rte/core@0.17.0
 ```
 
-Ensure `@design-system-rte/core` matches the range for the dist-tag you chose (see tables above). **Angular 20+ is not supported** on any line.
+Ensure `@design-system-rte/core` matches the range for the dist-tag you chose (see tables above). **Angular 21+ is not supported** on any line.
 
 **React** — core is bundled as a dependency:
 
