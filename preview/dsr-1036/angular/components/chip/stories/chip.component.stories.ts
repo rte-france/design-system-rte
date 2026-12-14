@@ -5,7 +5,7 @@ import {
 import { ENTER_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
 import { moduleMetadata } from "@storybook/angular";
 import type { Meta, StoryObj } from "@storybook/angular";
-import { userEvent, within, expect } from "@storybook/test";
+import { userEvent, within, expect } from "storybook/test";
 
 import { ButtonComponent } from "../../button/button.component";
 import { TextInputComponent } from "../../text-input/text-input.component";

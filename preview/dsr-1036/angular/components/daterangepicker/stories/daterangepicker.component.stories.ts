@@ -7,7 +7,7 @@ import {
   type DateRangePickerValue,
 } from "@design-system-rte/core";
 import type { Meta, StoryObj } from "@storybook/angular";
-import { expect, fireEvent, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
 
 import {
   getStoryOverlayRoot,
@@ -262,10 +262,16 @@ export const ResetDates: Story = {
   render: buildRender(defaultRange),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const end = canvas.getByRole("button", { name: "Réinitialiser la période depuis la date de fin" });
-    end.focus();
-    await userEvent.keyboard("{Enter}");
+    const getResetButtons = () => canvas.getAllByRole("button", { name: "Réinitialiser la valeur" });
+    const startLabel = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(defaultRange[0]!);
+
+    await userEvent.click(getResetButtons()[1]);
+    await expect(canvas.getByText(`Date sélectionnée: ${startLabel} - Choisir une date`)).toBeInTheDocument();
+    await expect(getResetButtons()).toHaveLength(1);
+
+    await userEvent.click(getResetButtons()[0]);
     await expect(canvas.getByText("Date sélectionnée: Choisir une date - Choisir une date")).toBeInTheDocument();
+    await expect(canvas.queryByRole("button", { name: "Réinitialiser la valeur" })).not.toBeInTheDocument();
   },
 };
 
@@ -274,7 +280,7 @@ export const WithoutResetIcon: Story = {
   render: buildRender(defaultRange),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.queryByRole("button", { name: /Réinitialiser la période/i })).not.toBeInTheDocument();
+    await expect(canvas.queryByRole("button", { name: "Réinitialiser la valeur" })).not.toBeInTheDocument();
     await expect(canvas.getAllByRole("button", { name: /Ouvrir le sélecteur/i })).toHaveLength(2);
   },
 };
@@ -296,10 +302,9 @@ export const Disabled: Story = {
     const picker = getPicker(canvasElement);
     for (const index of [0, 1]) {
       const field = within(getRangeField(picker, index)).getByRole("group");
-      await expect(field).toBeEmptyDOMElement();
+      await expect(field).toHaveTextContent(/^$/);
+      await expect(field).toHaveAttribute("aria-disabled", "true");
       await expect(fireEvent.mouseDown(field)).toBe(false);
-      field.focus();
-      await expect(field).not.toHaveFocus();
     }
   },
 };

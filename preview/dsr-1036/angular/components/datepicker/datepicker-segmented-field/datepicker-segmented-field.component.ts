@@ -56,16 +56,14 @@ export class DatepickerSegmentedFieldComponent {
   readonly ariaRequired = input<boolean>(false);
   readonly hasLabel = input<boolean>(true);
   readonly showResetIcon = input<boolean>(true);
-  readonly resetIconAriaLabel = input("Réinitialiser la valeur");
-  readonly resetValueOnClick = input(true);
   readonly hasAssistiveText = input<boolean>(false);
   readonly width = input<string>("100%");
   readonly describedBy = input<string | null>(null);
+  readonly isCompact = input<boolean>(false);
+  readonly hideValueWhenDisabled = input(false);
 
   readonly value = input<string>("");
-  readonly placeholder = input<string>();
-  readonly compactSpacing = input(false);
-  readonly hideValueWhenDisabled = input(false);
+  readonly placeholder = input<string | undefined>("jj / mm / aaaa");
   readonly locale = input<string>("fr-FR");
   readonly rightIconAriaLabel = input<string>("");
 
@@ -74,31 +72,23 @@ export class DatepickerSegmentedFieldComponent {
   readonly rightIconClick = output<MouseEvent | KeyboardEvent>();
   readonly rightIconKeydown = output<KeyboardEvent>();
   readonly segmentedControlClick = output<void>();
-  readonly resetIconClick = output<MouseEvent | KeyboardEvent>();
-  readonly handleResetClick = (event: MouseEvent | KeyboardEvent): void => {
-    if (!this.canResetValue()) return;
-
-    event.stopPropagation();
-    this.segmentedState.set(createEmptySegmentedDateFieldState());
-    this.segmentA11yInteractionStarted.set(false);
-    if (this.resetValueOnClick()) this.valueChange.emit("");
-    this.resetIconClick.emit(event);
-    this.controlRef()?.nativeElement.focus();
-  };
+  readonly resetClick = output<void>();
 
   readonly segmentedState = signal<SegmentedDateFieldState>(createEmptySegmentedDateFieldState());
-  readonly canResetValue = computed(() => this.showResetIcon() && !this.disabled() && !this.readOnly());
 
   private readonly controlHasFocus = signal(false);
-  readonly showSegments = computed(() => {
-    if (this.disabled() && this.hideValueWhenDisabled()) return false;
-    return (
-      this.placeholder() === undefined ||
-      buildDigitsOnlyFromState(this.segmentedState()).length > 0 ||
-      (this.controlHasFocus() && !this.readOnly())
-    );
-  });
   private readonly segmentA11yInteractionStarted = signal(false);
+
+  readonly isEmpty = computed(() => buildDigitsOnlyFromState(this.segmentedState()).length === 0);
+
+  readonly showSegments = computed(() => !(this.disabled() && this.hideValueWhenDisabled()) && !this.isEmpty());
+
+  readonly showPlaceholder = computed(
+    () => !!this.placeholder() && !this.disabled() && !this.readOnly() && this.isEmpty(),
+  );
+  readonly showResetButton = computed(
+    () => this.showResetIcon() && !this.isEmpty() && !this.disabled() && !this.readOnly(),
+  );
 
   readonly controlRef = viewChild<ElementRef<HTMLElement>>("controlRef");
   private readonly daySegmentRef = viewChild<ElementRef<HTMLElement>>("daySegment");
@@ -193,10 +183,14 @@ export class DatepickerSegmentedFieldComponent {
     });
   }
 
-  onControlBlur(): void {
+  onControlBlur(event: FocusEvent): void {
     this.controlHasFocus.set(false);
     this.segmentA11yInteractionStarted.set(false);
     globalThis.getSelection()?.removeAllRanges();
+    if (event.relatedTarget instanceof Node && this.controlRef()?.nativeElement.contains(event.relatedTarget)) {
+      this.inputBlur.emit();
+      return;
+    }
     const beforeMask = buildMaskedDdMmYyyyFromState(this.segmentedState());
     const afterBlur = resetIncompleteSegmentsOnBlur(this.segmentedState());
     this.segmentedState.set(afterBlur);
@@ -205,6 +199,17 @@ export class DatepickerSegmentedFieldComponent {
       this.valueChange.emit(afterMask);
     }
     this.inputBlur.emit();
+  }
+
+  onResetClick(event: MouseEvent | KeyboardEvent): void {
+    event.stopPropagation();
+    if (!this.showResetButton()) {
+      return;
+    }
+    this.segmentedState.set(createEmptySegmentedDateFieldState());
+    this.segmentA11yInteractionStarted.set(false);
+    this.resetClick.emit();
+    this.controlRef()?.nativeElement.focus();
   }
 
   onControlKeydown(event: KeyboardEvent): void {

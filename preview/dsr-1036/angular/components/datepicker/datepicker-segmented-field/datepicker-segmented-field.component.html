@@ -17,8 +17,8 @@
   [readOnly]="readOnly()"
   [highlighted]="highlighted()"
   [width]="width()"
-  [compactSpacing]="compactSpacing()"
   [rightIconAriaLabel]="rightIconAriaLabel()"
+  [compactSpacing]="isCompact()"
   (rightIconClick)="onRightIconClickHandler($event)"
   (rightIconKeydown)="onRightIconKeyDownHandler($event)"
 >
@@ -38,68 +38,66 @@
     [attr.aria-describedby]="describedBy() ?? assistiveTextId()"
     [attr.aria-description]="ariaDescriptionForSegmentedGroup()"
     [attr.aria-activedescendant]="ariaActiveDescendantForSegmentedGroup()"
-    [attr.tabindex]="disabled() ? null : 0"
+    [attr.tabindex]="disabled() ? -1 : 0"
     [attr.aria-disabled]="disabled() ? true : null"
     (keydown)="onControlKeydown($event)"
     (click)="onSegmentedControlClick()"
     (focus)="onControlFocus()"
-    (blur)="onControlBlur()"
+    (blur)="onControlBlur($event)"
     (paste)="onPaste($event)"
   >
-    @if (showSegments()) {
-      <div style="display: flex; align-items: center; width: 100%">
-        <div style="display: flex; gap: 4px">
-          <span
-            #daySegment
-            class="segment"
-            [attr.id]="segmentElementId('day')"
-            [attr.aria-hidden]="segmentAriaHidden('day') ? true : null"
-            [class.segment--active]="isSegmentActive('day')"
-            (click)="selectSegment('day')"
-          >
-            {{ dayDisplay() }}
-          </span>
-          <span class="segment-separator" aria-hidden="true">/</span>
-          <span
-            #monthSegment
-            class="segment"
-            [attr.id]="segmentElementId('month')"
-            [attr.aria-hidden]="segmentAriaHidden('month') ? true : null"
-            [class.segment--active]="isSegmentActive('month')"
-            (click)="selectSegment('month')"
-          >
-            {{ monthDisplay() }}
-          </span>
-          <span class="segment-separator" aria-hidden="true">/</span>
-          <span
-            #yearSegment
-            class="segment"
-            [attr.id]="segmentElementId('year')"
-            [attr.aria-hidden]="segmentAriaHidden('year') ? true : null"
-            [class.segment--active]="isSegmentActive('year')"
-            (click)="selectSegment('year')"
-          >
-            {{ yearDisplay() }}
-          </span>
-        </div>
-      </div>
-      @if (canResetValue()) {
-        <rte-icon-button
-          appearance="outlined"
-          variant="neutral"
-          class="reset-icon"
-          data-testid="reset-icon"
-          [size]="'s'"
-          [compactSpacing]="true"
-          [name]="'cancel'"
-          [ariaLabel]="resetIconAriaLabel()"
-          (mousedown)="$event.preventDefault()"
-          (keydown)="$event.stopPropagation()"
-          (clickEvent)="handleResetClick($event)"
-        />
+    <div class="date-text">
+      @if (!showSegments()) {
+        @if (showPlaceholder()) {
+          <span class="placeholder">{{ placeholder() }}</span>
+        }
+      } @else {
+        <span
+          #daySegment
+          class="segment"
+          [attr.id]="segmentElementId('day')"
+          [attr.aria-hidden]="segmentAriaHidden('day') ? true : null"
+          [class.segment--active]="isSegmentActive('day')"
+          (click)="selectSegment('day')"
+        >
+          {{ dayDisplay() }}
+        </span>
+        <span class="segment-separator" aria-hidden="true">/</span>
+        <span
+          #monthSegment
+          class="segment"
+          [attr.id]="segmentElementId('month')"
+          [attr.aria-hidden]="segmentAriaHidden('month') ? true : null"
+          [class.segment--active]="isSegmentActive('month')"
+          (click)="selectSegment('month')"
+        >
+          {{ monthDisplay() }}
+        </span>
+        <span class="segment-separator" aria-hidden="true">/</span>
+        <span
+          #yearSegment
+          class="segment"
+          [attr.id]="segmentElementId('year')"
+          [attr.aria-hidden]="segmentAriaHidden('year') ? true : null"
+          [class.segment--active]="isSegmentActive('year')"
+          (click)="selectSegment('year')"
+        >
+          {{ yearDisplay() }}
+        </span>
       }
-    } @else if (!disabled() && !readOnly() && placeholder()) {
-      <span class="segment-placeholder" aria-hidden="true">{{ placeholder() }}</span>
+    </div>
+    @if (showResetButton()) {
+      <rte-icon-button
+        name="cancel"
+        size="s"
+        appearance="neutral"
+        hierarchy="transparent"
+        ariaLabel="Réinitialiser la valeur"
+        class="reset-button"
+        [compactSpacing]="true"
+        (clickEvent)="onResetClick($event)"
+        (keydown)="$event.stopPropagation()"
+      />
     }
   </div>
 </rte-base-input>

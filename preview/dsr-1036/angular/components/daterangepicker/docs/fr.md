@@ -41,7 +41,7 @@ Le composant `rte-daterangepicker` (`DaterangepickerComponent`) constitue l'API 
 | `fieldAriaLabelledby`     | `string`                                                 | `""`              | `aria-labelledby` personnalisé pour le groupe de champs. Si vide, utilise l'id du libellé lorsque `hasLabel` est `true`.                    |
 | disabled                  | boolean                                                  | false             | Désactive les deux champs et efface la plage sélectionnée. Propage `null` au formulaire et via `valueChange` si une plage était renseignée. |
 | isCompact                 | boolean                                                  | false             | Réduit la hauteur des deux champs.                                                                                                          |
-| showResetIcon             | boolean                                                  | false             | Autorise l'affichage des boutons de réinitialisation de la période.                                                                         |
+| showResetIcon             | boolean                                                  | false             | Autorise l'affichage des boutons de réinitialisation. Le bouton du champ de début efface la période, celui du champ de fin n'efface que la date de fin.                                                                   |
 | placeholder               | string                                                   | "jj / mm / aaaa"  | Texte indicatif commun aux deux champs vides et modifiables, avant la prise de focus.                                                       |
 | `readOnly`                | `boolean`                                                | `false`           | Empêche la modification des champs segmentés et l'ouverture du calendrier.                                                                  |
 | `error`                   | `boolean`                                                | `false`           | Applique le style d'erreur aux champs.                                                                                                      |
@@ -103,7 +103,7 @@ Utilisez `placeholder` pour personnaliser le texte affiché dans les deux champs
 <rte-daterangepicker id="date-range-picker" placeholder="Choisir une date" />
 ```
 
-Le bouton de réinitialisation de l'un ou l'autre champ efface toute la période en une seule action. Utilisez `[showResetIcon]="false"` pour masquer les deux boutons.
+Le bouton de réinitialisation du champ de début efface toute la période et la sélection repart sur la date de début. Celui du champ de fin n'efface que la date de fin, conserve la date de début et place la sélection sur la date de fin. Dans les deux cas, `valueChange` émet la période obtenue. Utilisez `[showResetIcon]="false"` pour masquer les deux boutons.
 
 #### Error
 

@@ -1,36 +1,42 @@
-<button
-  *ngIf="shouldRender()"
-  #tabItem
-  type="button"
-  class="rte-tabitem"
-  role="tab"
-  [id]="option()?.id"
-  [attr.aria-label]="accessibleName()"
-  [attr.aria-selected]="isSelected()"
-  [attr.aria-controls]="option()?.panelId"
-  [attr.aria-disabled]="option()?.disabled"
-  [tabIndex]="!option()?.disabled && (isSelected() || isFocusable()) ? 0 : -1"
-  [attr.data-selected]="isSelected()"
-  [attr.data-inverted]="inverted()"
-  [attr.data-compact-spacing]="compactSpacing()"
-  [attr.data-disabled]="option()?.disabled"
-  [attr.data-hidden]="isHidden()"
-  (click)="onClickTabItem($event, option()?.id || '')"
-  (mouseover)="handleMouseHover()"
-  (mouseout)="handleMouseOut()"
-  (keydown)="handleKeydown()"
->
-  <rte-icon *ngIf="option()?.icon" [name]="option()?.icon || ''" [appearance]="isSelected() ? 'filled' : 'outlined'" />
-  <span *ngIf="option()?.label">{{ option()?.label }}</span>
-  <rte-badge
-    *ngIf="displayBadge(option()!)"
-    [simpleBadge]="true"
-    [badgeContent]="option()?.badgeContent || 'empty'"
-    [badgeType]="option()?.badgeType || 'indicator'"
-    [icon]="option()?.badgeIcon || ''"
-    [count]="option()?.badgeCount"
-  />
-</button>
+@if (shouldRender()) {
+  <button
+    #tabItem
+    type="button"
+    class="rte-tabitem"
+    role="tab"
+    [id]="option()?.id"
+    [attr.aria-label]="accessibleName()"
+    [attr.aria-selected]="isSelected()"
+    [attr.aria-controls]="option()?.panelId"
+    [attr.aria-disabled]="option()?.disabled"
+    [tabIndex]="!option()?.disabled && (isSelected() || isFocusable()) ? 0 : -1"
+    [attr.data-selected]="isSelected()"
+    [attr.data-inverted]="inverted()"
+    [attr.data-compact-spacing]="compactSpacing()"
+    [attr.data-disabled]="option()?.disabled"
+    [attr.data-hidden]="isHidden()"
+    (click)="onClickTabItem($event, option()?.id || '')"
+    (mouseover)="handleMouseHover()"
+    (mouseout)="handleMouseOut()"
+    (keydown)="handleKeydown()"
+  >
+    @if (option()?.icon) {
+      <rte-icon [name]="option()?.icon || ''" [appearance]="isSelected() ? 'filled' : 'outlined'" />
+    }
+    @if (option()?.label) {
+      <span>{{ option()?.label }}</span>
+    }
+    @if (displayBadge(option()!)) {
+      <rte-badge
+        [simpleBadge]="true"
+        [badgeContent]="option()?.badgeContent || 'empty'"
+        [badgeType]="option()?.badgeType || 'indicator'"
+        [icon]="option()?.badgeIcon || ''"
+        [count]="option()?.badgeCount"
+      />
+    }
+  </button>
+}
 <span
   #hoverIndicator
   class="rte-tab-hover-indicator"

@@ -2,10 +2,9 @@ import { AvatarSize } from "@design-system-rte/core/components/avatar/avatar.int
 import { TESTING_SPACE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import type { Meta, StoryObj } from "@storybook/angular";
 import { moduleMetadata } from "@storybook/angular";
-import { userEvent, within, expect } from "@storybook/test";
+import { userEvent, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
-import { ToastService } from "../../toast/toast.service";
 import { AvatarComponent } from "../avatar.component";
 
 import { AvatarInteractionComponent } from "./avatar-interaction.component";
@@ -19,7 +18,6 @@ const meta: Meta<AvatarComponent> = {
   decorators: [
     moduleMetadata({
       imports: [AvatarInteractionComponent],
-      providers: [ToastService],
     }),
   ],
   argTypes: {

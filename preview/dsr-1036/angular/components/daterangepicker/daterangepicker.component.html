@@ -32,7 +32,6 @@
     >
       <span class="visually-hidden" [id]="startInputLabelId()">Date de début</span>
       <rte-datepicker-segmented-field
-        resetIconAriaLabel="Réinitialiser la période depuis la date de début"
         [id]="startFieldId()"
         [hasLabel]="false"
         [hasAssistiveText]="false"
@@ -42,9 +41,8 @@
         [locale]="locale()"
         [value]="textValueStart()"
         [placeholder]="placeholder()"
-        [compactSpacing]="isCompact()"
+        [isCompact]="isCompact()"
         [hideValueWhenDisabled]="true"
-        [resetValueOnClick]="false"
         [showResetIcon]="showResetIcon()"
         [error]="isError()"
         [disabled]="isDisabled()"
@@ -52,7 +50,7 @@
         [highlighted]="inputsHighlighted()"
         [rightIconAriaLabel]="startCalendarButtonAriaLabel()"
         (valueChange)="onStartInputValueChange($event)"
-        (resetIconClick)="resetRange()"
+        (resetClick)="resetRange('start')"
         (rightIconClick)="onStartCalendarIconTriggered($event)"
         (rightIconKeydown)="onStartCalendarIconTriggered($event)"
         (segmentedControlClick)="onSegmentedControlClicked()"
@@ -61,7 +59,6 @@
       <rte-icon class="rte-daterangepicker-separator" name="arrow-double-right" [size]="20" />
       <span class="visually-hidden" [id]="endInputLabelId()">Date de fin</span>
       <rte-datepicker-segmented-field
-        resetIconAriaLabel="Réinitialiser la période depuis la date de fin"
         [id]="endFieldId()"
         [hasLabel]="false"
         [hasAssistiveText]="false"
@@ -71,9 +68,8 @@
         [locale]="locale()"
         [value]="textValueEnd()"
         [placeholder]="placeholder()"
-        [compactSpacing]="isCompact()"
+        [isCompact]="isCompact()"
         [hideValueWhenDisabled]="true"
-        [resetValueOnClick]="false"
         [showResetIcon]="showResetIcon()"
         [error]="isError()"
         [disabled]="isDisabled()"
@@ -81,7 +77,7 @@
         [highlighted]="inputsHighlighted()"
         [rightIconAriaLabel]="endCalendarButtonAriaLabel()"
         (valueChange)="onEndInputValueChange($event)"
-        (resetIconClick)="resetRange()"
+        (resetClick)="resetRange('end')"
         (rightIconClick)="onEndCalendarIconTriggered($event)"
         (rightIconKeydown)="onEndCalendarIconTriggered($event)"
         (segmentedControlClick)="onSegmentedControlClicked()"

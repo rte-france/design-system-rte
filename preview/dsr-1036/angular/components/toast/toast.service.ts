@@ -1,13 +1,4 @@
-import {
-  afterNextRender,
-  Injectable,
-  ComponentRef,
-  OnDestroy,
-  ViewContainerRef,
-  inject,
-  signal,
-  effect,
-} from "@angular/core";
+import { afterNextRender, Injectable, ComponentRef, OnDestroy, inject, signal, effect } from "@angular/core";
 import { ToastStatusMessageMap } from "@design-system-rte/core/components/toast/toast.constants";
 import { ToastDuration, ToastPlacement, ToastType } from "@design-system-rte/core/components/toast/toast.interface";
 import { getToastPriority } from "@design-system-rte/core/components/toast/toast.utils";
@@ -33,7 +24,6 @@ export interface ToastConfig {
 
 @Injectable({ providedIn: "root" })
 export class ToastService implements OnDestroy {
-  private viewContainerRef = inject(ViewContainerRef);
   private overlayService: OverlayService;
   private currentOpenedToastRef: ComponentRef<ToastComponent> | null = null;
   private announcementElement?: HTMLElement;
@@ -180,7 +170,7 @@ export class ToastService implements OnDestroy {
   }
 
   private build(config: ToastConfig): ComponentRef<ToastComponent> {
-    const toast = this.overlayService.createWithoutAppend(ToastComponent, this.viewContainerRef);
+    const toast = this.overlayService.createWithoutAppend(ToastComponent);
     this.assignInputsValues(toast, config);
     return toast;
   }

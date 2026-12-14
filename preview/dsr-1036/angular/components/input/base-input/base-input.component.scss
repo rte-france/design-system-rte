@@ -146,10 +146,12 @@
                 }
 
                 &.with-right-icon {
+                    input.input-field {
+                        padding-right: 34px;
+                    }
 
-                    input.input-field,
                     .input-field--projected:not(:has([data-increment-position])) {
-                        padding-right: 36px;
+                        padding-right: $positive-spacing-400;
                     }
                 }
 
@@ -161,7 +163,7 @@
 
                 .right-icon {
                     position: absolute;
-                    right: 9px;
+                    right: $positive-spacing-100;
                     color: var(--content-secondary);
 
                     ::ng-deep button.rte-icon-button:focus-visible {
@@ -177,31 +179,16 @@
                         align-items: center;
                         margin-right: -2px;
                     }
-
-                    ::ng-deep button.rte-icon-button {
-                        rte-icon {
-                            .rte-icon-container {
-
-                                color: var(--content-tertiary);
-                            }
-                        }
-                    }
                 }
 
                 &:has(.input-field--projected) .right-icon {
-                    color: var(--content-tertiary);
-
-                    ::ng-deep button.rte-icon-button.neutral:not(:disabled) .rte-icon-container {
-                        color: var(--content-tertiary);
-                    }
-
-                    ::ng-deep button.rte-icon-button.neutral:not(:disabled):hover .rte-icon-container {
+                    ::ng-deep button.rte-icon-button[data-appearance="neutral"]:not(:disabled) .rte-icon-container {
                         color: var(--content-tertiary);
                     }
                 }
 
                 &:has(.input-field--projected.error) .right-icon {
-                    ::ng-deep button.rte-icon-button.neutral:not(:disabled) .rte-icon-container {
+                    ::ng-deep button.rte-icon-button[data-appearance="neutral"]:not(:disabled) .rte-icon-container {
                         color: var(--content-danger-default);
                     }
                 }
@@ -270,7 +257,7 @@
                     max-height: 32px;
                     border-radius: $radius-s;
                     border: $width-xs solid var(--border-secondary);
-                    padding: $positive-spacing-050 $positive-spacing-200;
+                    padding: $positive-spacing-050 ($positive-spacing-200 - $width-xs);
                     background: linear-gradient(0deg, var(--elevation-surface-inner-shadow) 0%, var(--elevation-surface-inner-shadow) 100%), var(--background-default);
                     transition: border 200ms, outline 200ms, box-shadow 200ms;
                     color: var(--content-primary);
@@ -285,21 +272,14 @@
                         border-color: var(--border-primary);
                     }
 
-                    &:not(.input-field--disabled, .error):is(:focus-within, :focus, :active, .highlighted) {
+                    &:focus-within:not(.error),
+                    &:focus:not(.error),
+                    &:active:not(.error),
+                    &.highlighted:not(.error) {
                         outline: none;
                         border-color: var(--border-brand-default);
                         box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
                             inset 0 0 0 1px var(--border-brand-default);
-
-                        ~.right-icon {
-                            ::ng-deep button.rte-icon-button {
-                                rte-icon {
-                                    .rte-icon-container {
-                                        color: var(--content-brand-default);
-                                    }
-                                }
-                            }
-                        }
                     }
 
                     &.error {
@@ -308,7 +288,10 @@
                         box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
                             inset 0 0 0 1px var(--border-danger);
 
-                        &:not(.input-field--disabled):is(:focus-within, :focus, :active, .highlighted) {
+                        &:focus-within,
+                        &:focus,
+                        &:active,
+                        &.highlighted {
                             outline: none;
                             border-color: var(--border-danger);
                             box-shadow: inset 0 1px 4px 0 var(--elevation-shadow-key),
@@ -348,27 +331,10 @@
 
             }
 
-            &:not(.read-only) .input-bar:has(.input-field--projected:not(.error)):focus-within .right-icon {
-                ::ng-deep button.rte-icon-button.neutral:not(:disabled) .rte-icon-container {
-                    color: var(--content-brand-default);
-                }
-            }
-
+            &:not(.read-only) .input-bar:has(.input-field--projected:not(.error)):focus-within .right-icon,
             &:not(.read-only) .input-bar:has(.input-field--projected.highlighted:not(.error)) .right-icon {
-                ::ng-deep button.rte-icon-button.neutral:not(:disabled) .rte-icon-container {
+                ::ng-deep button.rte-icon-button[data-appearance="neutral"]:not(:disabled) .rte-icon-container {
                     color: var(--content-brand-default);
-                }
-            }
-
-            &.read-only .input-bar:has(.input-field--projected) .right-icon {
-                color: var(--content-tertiary);
-
-                ::ng-deep button.rte-icon-button.neutral:not(:disabled) .rte-icon-container {
-                    color: var(--content-tertiary);
-                }
-
-                ::ng-deep button.rte-icon-button.neutral:not(:disabled):hover .rte-icon-container {
-                    color: var(--content-tertiary);
                 }
             }
 

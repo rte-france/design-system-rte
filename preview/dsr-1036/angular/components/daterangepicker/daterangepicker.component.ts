@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -55,7 +54,6 @@ type DateRangeSelectionMode = "start" | "end";
 @Component({
   selector: "rte-daterangepicker",
   imports: [
-    CommonModule,
     DropdownModule,
     DatepickerSegmentedFieldComponent,
     DaterangepickerMenuComponent,
@@ -65,7 +63,6 @@ type DateRangeSelectionMode = "start" | "end";
   ],
   templateUrl: "./daterangepicker.component.html",
   styleUrl: "./daterangepicker.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     DatepickerMenuService,
     {
@@ -74,6 +71,7 @@ type DateRangeSelectionMode = "start" | "end";
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DaterangepickerComponent implements ControlValueAccessor, AfterViewInit {
   readonly id = input.required<string>();
@@ -439,14 +437,16 @@ export class DaterangepickerComponent implements ControlValueAccessor, AfterView
     this.applyBoundTextInputChange("end", value);
   }
 
-  resetRange(): void {
+  resetRange(bound: DateRangeInputTarget): void {
     if (this.isDisabled() || this.readOnly()) return;
 
-    const emptyRange: DateRangeBound = [null, null];
-    this.writeValue(emptyRange);
+    const [start] = this.menuDisplayRange();
+    const nextRange: DateRangeBound = bound === "start" ? [null, null] : [start, null];
+    this.writeValue(nextRange);
     this.hasPendingChanges.set(false);
-    this.onChange(emptyRange);
-    this.valueChange.emit(emptyRange);
+    this.selectionMode.set(bound);
+    this.onChange(nextRange);
+    this.valueChange.emit(nextRange);
   }
 
   private applyBoundTextInputChange(bound: DateRangeInputTarget, rawValue: string): void {
