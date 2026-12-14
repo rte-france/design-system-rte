@@ -39,7 +39,10 @@ Le composant `rte-daterangepicker` (`DaterangepickerComponent`) constitue l'API 
 | `assistiveTextAppearance` | `"description" \| "error"`                               | `"description"`   | Apparence du texte d'aide. Remplacée par `"error"` lorsque `error` est `true`.                                                                                      |
 | `showAssistiveIcon`       | `boolean`                                                | `false`           | Affiche une icône à côté du texte d'aide.                                                                                                                           |
 | `fieldAriaLabelledby`     | `string`                                                 | `""`              | `aria-labelledby` personnalisé pour le groupe de champs. Si vide, utilise l'id du libellé lorsque `hasLabel` est `true`.                                            |
-| `disabled`                | `boolean`                                                | `false`           | Désactive les deux champs et les boutons d'ouverture du calendrier.                                                                                                 |
+| `disabled`                | `boolean`                                                | `false`           | Désactive les deux champs et les boutons d'ouverture du calendrier. Si une plage était renseignée, l'efface et propage `null` au formulaire et via `valueChange`. |
+| isCompact | boolean | false | Réduit la hauteur des deux champs. |
+| showResetIcon | boolean | false | Active les boutons de réinitialisation. Celui du champ de début efface toute la période. Celui du champ de fin n'efface que la date de fin. |
+| placeholder | string | "jj / mm / aaaa" | Texte indicatif commun aux deux champs vides et modifiables, avant la prise de focus. |
 | `readOnly`                | `boolean`                                                | `false`           | Empêche la modification des champs segmentés et l'ouverture du calendrier.                                                                                          |
 | `error`                   | `boolean`                                                | `false`           | Applique le style d'erreur aux champs.                                                                                                                              |
 | `errorMessage`            | `string`                                                 | `""`              | Message d'erreur affiché comme texte d'aide lorsque `error` est `true`. Il est prioritaire sur `assistiveTextLabel`.                                                |
@@ -98,7 +101,19 @@ Le bouton est désactivé si la date du jour est antérieure à `minDate`, post�
 <rte-daterangepicker id="date-range-picker" labelText="Période" [(ngModel)]="range" [disabled]="true" />
 ```
 
-Désactivez la saisie et l'interaction avec le calendrier avec `disabled`.
+`disabled` bloque la saisie et l'ouverture du calendrier, efface la plage sélectionnée et propage `null` au formulaire et via `valueChange` si une plage était renseignée.
+
+#### Texte indicatif
+
+Utilisez `placeholder` pour personnaliser le texte affiché dans les deux champs vides et modifiables avant la prise de focus.
+
+```html
+<rte-daterangepicker id="date-range-picker" placeholder="Choisir une date" />
+```
+
+#### Réinitialisation de la période
+
+Activez `[showResetIcon]="true"` pour afficher les boutons de réinitialisation. Celui du champ de début efface toute la période et reprend la sélection sur la date de début. Celui du champ de fin efface uniquement la date de fin et reprend la sélection sur ce champ. Dans les deux cas, `valueChange` émet la période obtenue.
 
 #### Error
 
