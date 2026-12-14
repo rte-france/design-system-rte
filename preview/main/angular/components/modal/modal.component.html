@@ -16,7 +16,9 @@
   >
     <div class="rte-modal-header">
       <div class="rte-modal-header-text">
-        <rte-icon *ngIf="icon()" [name]="icon() ?? ''" [size]="iconSize()" [appearance]="iconAppearance()" />
+        @if (icon()) {
+          <rte-icon [name]="icon() ?? ''" [size]="iconSize()" [appearance]="iconAppearance()" />
+        }
         <h2 class="rte-modal-title" [id]="id() + '-modal-title'">
           {{ title() }}
         </h2>
@@ -25,52 +27,58 @@
           name="close"
           size="l"
           class="close-icon"
-          variant="neutral"
+          appearance="neutral"
+          hierarchy="transparent"
           [ariaLabel]="'Fermer'"
           (clickEvent)="onClose()"
         />
       </div>
       <rte-divider />
     </div>
-    <div *ngIf="description() || customContent()" class="rte-modal-content">
-      <p *ngIf="description()" class="rte-modal-content-description" [id]="id() + '-modal-desc'">
-        {{ description() }}
-      </p>
-      <ng-container *ngIf="customContent()" [ngTemplateOutlet]="customContent()"></ng-container>
-    </div>
-    @if (useConfiguredFooter()) {
-      <div class="rte-modal-footer">
-        @if (secondaryActionLabel()) {
-          <button rteButton rteButtonVariant="neutral" type="button" (click)="secondaryActionClick.emit()">
-            {{ secondaryActionLabel() }}
-          </button>
+    @if (description() || customContent()) {
+      <div class="rte-modal-content">
+        @if (description()) {
+          <p class="rte-modal-content-description" [id]="id() + '-modal-desc'">
+            {{ description() }}
+          </p>
         }
-        @if (primaryActionType() === "split-button") {
-          <rte-split-button
-            [label]="primaryActionLabel() ?? ''"
-            [options]="primarySplitButtonOptions()"
-            [ariaLabelRight]="primarySplitButtonAriaLabelRight() ?? ''"
-            (clickLeftButton)="primaryActionClick.emit()"
-            (clickOption)="primaryActionOptionClick.emit($event)"
-          />
-        } @else {
-          <button
-            rteButton
-            rteButtonAppearance="brand"
-            rteButtonHierarchy="primary"
-            type="button"
-            [rteButtonIsCritical]="primaryActionIsCritical()"
-            (click)="primaryActionClick.emit()"
-          >
-            {{ primaryActionLabel() }}
-          </button>
+        @if (customContent()) {
+          <ng-container [ngTemplateOutlet]="customContent()"></ng-container>
         }
-      </div>
-    } @else {
-      <div class="rte-modal-footer">
-        <ng-container [ngTemplateOutlet]="secondaryButton()"></ng-container>
-        <ng-container [ngTemplateOutlet]="primaryButton()"></ng-container>
       </div>
     }
+    <div class="rte-modal-footer">
+      @if (secondaryActionLabel()) {
+        <button
+          rteButton
+          rteButtonAppearance="neutral"
+          rteButtonHierarchy="transparent"
+          type="button"
+          (click)="secondaryActionClick.emit()"
+        >
+          {{ secondaryActionLabel() }}
+        </button>
+      }
+      @if (primaryActionType() === "split-button") {
+        <rte-split-button
+          [label]="primaryActionLabel() ?? ''"
+          [options]="primarySplitButtonOptions()"
+          [ariaLabelRight]="primarySplitButtonAriaLabelRight() ?? ''"
+          (clickLeftButton)="primaryActionClick.emit()"
+          (clickOption)="primaryActionOptionClick.emit($event)"
+        />
+      } @else {
+        <button
+          rteButton
+          rteButtonAppearance="brand"
+          rteButtonHierarchy="primary"
+          type="button"
+          [rteButtonIsCritical]="primaryActionIsCritical()"
+          (click)="primaryActionClick.emit()"
+        >
+          {{ primaryActionLabel() }}
+        </button>
+      }
+    </div>
   </dialog>
 </div>

@@ -5,7 +5,6 @@ The `LinkComponent` (`<rte-link>`) is the public API. Consumers configure naviga
 | label | string | `""` | Visible link text. |
 | href | string | `"#"` | URL for native browser navigation. Used when `routerLink` is not set. |
 | routerLink | `RouterLinkValue` | — | Angular Router link for in-app SPA navigation. Takes precedence over `href` when set. |
-| link | `RouterLinkValue` | — | Deprecated alias of `routerLink`. Prefer `routerLink`. |
 | routerLinkConfig | `RouterLinkConfig` | — | Optional Angular Router options (`queryParams`, `fragment`, `queryParamsHandling`, `preserveFragment`, `replaceUrl`, `state`). |
 | subtle | boolean | `false` | Renders the link with subtle styling (no underline by default). |
 | externalLink | boolean | `false` | Opens the link in a new tab with `rel="noopener noreferrer"` and shows an external-link icon. Applies only to `href` links. |

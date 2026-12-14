@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -47,10 +46,9 @@ import { DatepickerSegmentedFieldComponent } from "./datepicker-segmented-field/
 
 @Component({
   selector: "rte-datepicker",
-  imports: [CommonModule, DropdownModule, DatepickerSegmentedFieldComponent, DatepickerMenuComponent],
+  imports: [DropdownModule, DatepickerSegmentedFieldComponent, DatepickerMenuComponent],
   templateUrl: "./datepicker.component.html",
   styleUrl: "./datepicker.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     DatepickerMenuService,
     {
@@ -59,6 +57,7 @@ import { DatepickerSegmentedFieldComponent } from "./datepicker-segmented-field/
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DatepickerComponent implements ControlValueAccessor, AfterViewInit {
   readonly id = input<string>();

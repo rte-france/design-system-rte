@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/angular";
 import { moduleMetadata } from "@storybook/angular";
-import { userEvent, within, expect, waitFor, fn } from "@storybook/test";
+import { userEvent, within, expect, waitFor, fn } from "storybook/test";
 
 import { ButtonComponent } from "../../button/button.component";
 import { ToastComponent } from "../toast.component";
