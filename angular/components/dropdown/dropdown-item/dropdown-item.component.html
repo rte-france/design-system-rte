@@ -15,17 +15,22 @@
     (mouseleave)="handleMouseLeave()"
     (focus)="handleFocus()"
   >
-    <rte-checkbox
-      *ngIf="item()?.hasCheckbox"
-      [labelText]="''"
-      [ariaLabel]="item()?.label ?? ''"
-      [id]="menuId() + ':' + item()?.id"
-      [checked]="item()?.selected ?? false"
-      [isDisabled]="item()?.disabled ?? false"
-      [indeterminate]="item()?.isIndeterminate ?? false"
-    ></rte-checkbox>
-    <span *ngIf="item()?.hasIndent && !item()?.leftIcon" style="width: 20px"></span>
-    <rte-icon *ngIf="item()?.leftIcon" [name]="item()?.leftIcon ?? ''" />
+    @if (item()?.hasCheckbox) {
+      <rte-checkbox
+        [labelText]="''"
+        [ariaLabel]="item()?.label ?? ''"
+        [id]="menuId() + ':' + item()?.id"
+        [checked]="item()?.selected ?? false"
+        [isDisabled]="item()?.disabled ?? false"
+        [indeterminate]="item()?.isIndeterminate ?? false"
+      ></rte-checkbox>
+    }
+    @if (item()?.hasIndent && !item()?.leftIcon) {
+      <span style="width: 20px"></span>
+    }
+    @if (item()?.leftIcon) {
+      <rte-icon [name]="item()?.leftIcon ?? ''" />
+    }
     @if (isNavigableLink()) {
       @if (navigationHref()) {
         <a
@@ -53,19 +58,26 @@
     } @else {
       <span style="flex: 2">{{ item()?.label }}</span>
     }
-    <rte-icon *ngIf="hasChildren()" name="arrow-chevron-right" />
-    <div *ngIf="item()?.trailingText">{{ item()?.trailingText }}</div>
-    <rte-badge
-      *ngIf="shouldDisplayBadge()"
-      [badgeType]="item()?.badgeType!"
-      [badgeContent]="item()?.badgeContent!"
-      [count]="item()?.badgeCount"
-      [simpleBadge]="true"
-      [icon]="item()?.badgeIcon ?? ''"
-      [badgeSize]="item()?.badgeSize!"
-    ></rte-badge>
+    @if (hasChildren()) {
+      <rte-icon name="arrow-chevron-right" />
+    }
+    @if (item()?.trailingText) {
+      <div>{{ item()?.trailingText }}</div>
+    }
+    @if (shouldDisplayBadge()) {
+      <rte-badge
+        [badgeType]="item()?.badgeType!"
+        [badgeContent]="item()?.badgeContent!"
+        [count]="item()?.badgeCount"
+        [simpleBadge]="true"
+        [icon]="item()?.badgeIcon ?? ''"
+        [badgeSize]="item()?.badgeSize!"
+      ></rte-badge>
+    }
   </li>
-  <div *ngIf="item()?.hasSeparator" class="dropdown-divider">
-    <rte-divider />
-  </div>
+  @if (item()?.hasSeparator) {
+    <div class="dropdown-divider">
+      <rte-divider />
+    </div>
+  }
 </ng-container>

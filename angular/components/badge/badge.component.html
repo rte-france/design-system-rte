@@ -4,8 +4,12 @@
   [attr.data-simple-badge]="simpleBadge()"
   [ngClass]="{ hidden: !showBadge(), 'count-overflow': countOverflow() }"
 >
-  <rte-icon *ngIf="showIcon()" class="badge-icon" [name]="icon()!" [size]="iconSize()!" />
-  <span *ngIf="showText()" class="badge-text">
-    {{ badgeText() }}
-  </span>
+  @if (showIcon()) {
+    <rte-icon class="badge-icon" [name]="icon()!" [size]="iconSize()!" />
+  }
+  @if (showText()) {
+    <span class="badge-text">
+      {{ badgeText() }}
+    </span>
+  }
 </div>

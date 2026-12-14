@@ -1,6 +1,6 @@
 <nav style="width: 100%; height: 100%" [attr.aria-label]="ariaLabel()">
   <ol class="rte-stepper" [attr.data-orientation]="orientation()">
-    <ng-container *ngFor="let step of steps(); let index = index">
+    @for (step of steps(); track step; let index = $index) {
       <li
         #step
         class="rte-stepper-item"
@@ -29,9 +29,9 @@
             </div>
           }
           <span class="rte-stepper-name">{{ step.name }}</span>
-          <span *ngIf="completionState[step.completionState]" class="sr-only"
-            >, {{ completionState[step.completionState] }}</span
-          >
+          @if (completionState[step.completionState]) {
+            <span class="sr-only">, {{ completionState[step.completionState] }}</span>
+          }
         </button>
         @if (index < steps().length - 1) {
           <div class="rte-step-separator-container" aria-hidden="true">
@@ -43,6 +43,6 @@
           </div>
         }
       </li>
-    </ng-container>
+    }
   </ol>
 </nav>
