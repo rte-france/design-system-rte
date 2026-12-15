@@ -85,7 +85,8 @@
               rteButton
               type="button"
               [rteButtonSize]="actionButtonSize()"
-              [rteButtonVariant]="actionButtonVariant()"
+              [rteButtonAppearance]="appearance()"
+              [rteButtonHierarchy]="actionButtonHierarchy()"
               [disabled]="actionButton()!.disabled ?? false"
               [rteButtonIcon]="actionButton()!.iconName!"
               (click)="handleActionButtonClick()"
@@ -99,9 +100,10 @@
               @for (button of iconButtons()!; track button.id || button.ariaLabel) {
                 <div class="rte-header-icon-button-wrapper">
                   <rte-icon-button
-                    appearance="outlined"
+                    iconAppearance="outlined"
                     [size]="iconButtonSize()"
-                    [variant]="rightSectionIconButtonsVariant()"
+                    [appearance]="appearance()"
+                    [hierarchy]="rightSectionIconButtonsHierarchy()"
                     [name]="button.iconName"
                     [ariaLabel]="button.ariaLabel"
                     [disabled]="button.disabled ?? false"

@@ -18,7 +18,7 @@ import {
   TESTING_UP_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { componentWrapperDecorator, Meta, StoryObj } from "@storybook/angular";
-import { expect, userEvent, within } from "@storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 
 import { TreeviewItemComponent } from "./treeview-item/treeview-item.component";
 import { TreeviewComponent } from "./treeview.component";

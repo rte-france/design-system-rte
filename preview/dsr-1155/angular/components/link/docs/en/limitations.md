@@ -8,4 +8,4 @@ When `routerLink` is set, the component renders an Angular Router link. The `ext
 
 ### routerLink takes precedence over href
 
-If `routerLink` (or the deprecated `link` input) is provided, `href` is not used for navigation. Set only the input that matches the intended navigation mode.
+If `routerLink` is provided, `href` is not used for navigation. Set only the input that matches the intended navigation mode.

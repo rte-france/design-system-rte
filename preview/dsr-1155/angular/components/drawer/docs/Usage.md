@@ -20,7 +20,7 @@ Le mode `modal` est la valeur par défaut. Le Drawer est affiché dans un dialog
   (rteDrawerOnPrimary)="drawerHost.close()"
   (rteDrawerOnSecondary)="drawerHost.close()"
 >
-  <button type="button" rteButton rteButtonVariant="primary" rteDrawerTrigger>Open</button>
+  <button type="button" rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open</button>
   <ng-template #drawerContent>
     <span style="font-family: arial; font-size: 14px; line-height: 20px"> Body content. </span>
   </ng-template>
@@ -48,7 +48,7 @@ Le mode `responsive` affiche le Drawer à côté de `#drawerContextContent`. Le 
   </ng-template>
   <ng-template #drawerContextContent>
     <div>
-      <button type="button" rteButton rteButtonVariant="primary" rteDrawerTrigger>Open</button>
+      <button type="button" rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open</button>
       <p>Main area next to the panel.</p>
     </div>
   </ng-template>
@@ -96,7 +96,7 @@ Définir `rteDrawerShowHeader="false"` pour supprimer le header, ou `rteDrawerSh
 ```html
 <div rteDrawer rteDrawerId="custom-drawer" rteDrawerAriaLabel="Custom drawer" rteDrawerPrimaryButtonLabel="Confirm">
   <ng-template #drawerHeader><div>Custom Header</div></ng-template>
-  <ng-template #drawerFooter><button rteButton rteButtonVariant="primary">Custom Action</button></ng-template>
+  <ng-template #drawerFooter><button rteButton rteButtonHierarchy="primary">Custom Action</button></ng-template>
   <ng-template #drawerContent><p>Body content.</p></ng-template>
 </div>
 ```

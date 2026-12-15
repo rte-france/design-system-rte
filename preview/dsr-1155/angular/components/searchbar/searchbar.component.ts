@@ -19,7 +19,6 @@ import { BaseTextInputComponent } from "../text-input/base-text-input/base-text-
   imports: [CommonModule, BaseTextInputComponent, IconButtonComponent],
   templateUrl: "./searchbar.component.html",
   styleUrl: "./searchbar.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -27,6 +26,7 @@ import { BaseTextInputComponent } from "../text-input/base-text-input/base-text-
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchbarComponent extends BaseValueAccessor<string> {
   readonly id = input<string>();

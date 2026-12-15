@@ -6,7 +6,6 @@ import {
   ButtonAppearance,
   ButtonHierarchy,
   ButtonSize,
-  ButtonVariant,
 } from "@design-system-rte/core/components/button/common/common-button";
 
 import { IconComponent } from "../icon/icon.component";
@@ -24,9 +23,6 @@ export class ButtonComponent {
   readonly rteButtonIsCritical = input<boolean>();
   readonly rteButtonIsReversed = input<boolean>();
 
-  /** @deprecated Prefer `rteButtonAppearance`, `rteButtonHierarchy`, `rteButtonIsCritical`, and `rteButtonIsReversed`. */
-  readonly rteButtonVariant = input<ButtonVariant>();
-
   readonly rteButtonSize = input<ButtonSize>("m");
   readonly rteBadgeCount = input<number>();
   readonly rteBadgeContent = input<BadgeContent>();
@@ -36,7 +32,6 @@ export class ButtonComponent {
 
   readonly resolvedStyle = computed(() =>
     resolveButtonStyle({
-      variant: this.rteButtonVariant(),
       appearance: this.rteButtonAppearance(),
       hierarchy: this.rteButtonHierarchy(),
       isCritical: this.rteButtonIsCritical(),
@@ -64,11 +59,6 @@ export class ButtonComponent {
 
   @HostBinding("attr.data-reversed") get dataReversed() {
     return String(this.resolvedStyle().isReversed);
-  }
-
-  @HostBinding("attr.data-variant") get dataVariant() {
-    const variant = this.rteButtonVariant();
-    return variant ?? null;
   }
 
   readonly shouldDisplayBadge = computed(() => {
