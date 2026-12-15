@@ -178,7 +178,14 @@ export const WithButtons: Story = {
         <div style={{ padding: "16px" }}>
           <h3 style={{ margin: "0 0 12px 0", fontSize: "18px", fontWeight: "600" }}>Primary Button</h3>
           <p style={{ margin: "0 0 16px 0", color: "#666", lineHeight: "1.5" }}>Card with primary button variant</p>
-          <Button hierarchy="primary" label="Primary Action" onClick={() => console.log("Primary clicked")} />
+          <Button
+            hierarchy="primary"
+            label="Primary Action"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+          />
         </div>
       </Card>
       <Card {...args}>
@@ -193,12 +200,20 @@ export const WithButtons: Story = {
           <h3 style={{ margin: "0 0 12px 0", fontSize: "18px", fontWeight: "600" }}>Multiple Buttons</h3>
           <p style={{ margin: "0 0 16px 0", color: "#666", lineHeight: "1.5" }}>Card with multiple button actions</p>
           <div style={{ display: "flex", gap: "8px" }}>
-            <Button hierarchy="primary" label="Save" onClick={() => console.log("Save clicked")} />
+            <Button
+              hierarchy="primary"
+              label="Save"
+              onClick={(e) => {
+                e.stopPropagation();
+              }}
+            />
             <Button
               appearance="neutral"
               hierarchy="transparent"
               label="Cancel"
-              onClick={() => console.log("Cancel clicked")}
+              onClick={(e) => {
+                e.stopPropagation();
+              }}
             />
           </div>
         </div>
@@ -222,7 +237,6 @@ export const ClickableWithContent: Story = {
           label="Action Button"
           onClick={(e) => {
             e.stopPropagation();
-            console.log("Button clicked inside card");
           }}
         />
       </div>

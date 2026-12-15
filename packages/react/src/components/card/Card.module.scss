@@ -54,7 +54,7 @@
             background-color: var(--background-default);
         }
 
-        &:active {
+        &:active:not(:has(button:active)) {
             box-shadow: none;
             background: var(--background-default);
         }
