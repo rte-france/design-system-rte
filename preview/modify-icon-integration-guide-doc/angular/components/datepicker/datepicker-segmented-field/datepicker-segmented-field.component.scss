@@ -1,0 +1,78 @@
+@use '@design-system-rte/core/design-tokens/main.scss' as *;
+
+:host {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.segmented-date-field {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    flex-wrap: nowrap;
+    gap: $positive-spacing-100;
+    min-width: 0;
+    width: 100%;
+    cursor: text;
+    @include typography-text-m-regular;
+    outline: none;
+
+    &:focus-visible {
+        outline: none;
+    }
+
+    &.segmented-date-field--read-only {
+        cursor: default;
+    }
+}
+
+.date-text {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.segment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: $positive-spacing-200;
+    padding: $positive-spacing-025;
+    border-radius: $radius-xs;
+    white-space: nowrap;
+    color: var(--content-secondary);
+    user-select: none;
+
+    &:first-child {
+        padding-left: 0;
+        justify-content: flex-start;
+    }
+
+    &--active {
+        user-select: text;
+    }
+}
+
+.segment-separator {
+    color: var(--content-secondary);
+    padding: 0 $positive-spacing-025;
+    flex-shrink: 0;
+}
+
+.placeholder {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--content-disabled);
+}
+
+.reset-button {
+    flex-shrink: 0;
+
+    ::ng-deep button.rte-icon-button[data-appearance="neutral"][data-hierarchy="transparent"] .rte-icon-container {
+        color: var(--content-secondary);
+    }
+}
