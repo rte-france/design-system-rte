@@ -5,7 +5,7 @@
   labelText="Disabled"
   value="radio-value"
   groupName="disabled-radio-group"
-  [disabled]="true"
+  [isDisabled]="true"
 ></rte-radio-button>
 <rte-radio-button
   labelText="Read Only"
@@ -23,7 +23,7 @@
 
 ### Texte d'aide
 
-Le texte est associé au bouton radio pour les technologies d'assistance. Un `errorText` non vide est prioritaire sur `descriptionText`.
+Les textes affichés sont associés au bouton radio pour les technologies d'assistance. Si `isError` est vrai et que `errorText` est renseigné, le message d'erreur s'affiche sous la description sans la remplacer. L'alias déprécié `error` conserve le même comportement.
 
 ```html
 <rte-radio-button
@@ -36,6 +36,7 @@ Le texte est associé au bouton radio pour les technologies d'assistance. Un `er
   labelText="Error"
   value="error-radio-button"
   groupName="error-radio-group"
+  descriptionText="Livraison sous 3 à 5 jours ouvrés."
   [isError]="true"
   errorText="Sélectionnez une option valide."
 ></rte-radio-button>

@@ -1,7 +1,7 @@
 ### États
 
 ```tsx
-<RadioButton labelText="Disabled" value="disabled-radio-button" groupName="disabled-radio-group" disabled />
+<RadioButton labelText="Disabled" value="disabled-radio-button" groupName="disabled-radio-group" isDisabled />
 <RadioButton labelText="Read Only" value="readonly-radio-button" groupName="readonly-radio-group" isReadOnly />
 <RadioButton
   labelText="Initially Checked"
@@ -13,7 +13,7 @@
 
 ### Texte d'aide
 
-Le texte est associé au bouton radio pour les technologies d'assistance. Un `errorText` non vide est prioritaire sur `descriptionText`.
+Les textes affichés sont associés au bouton radio pour les technologies d'assistance. Si `isError` est vrai et que `errorText` est renseigné, le message d'erreur s'affiche sous la description sans la remplacer. L'alias déprécié `error` conserve le même comportement.
 
 ```tsx
 <RadioButton
@@ -26,6 +26,7 @@ Le texte est associé au bouton radio pour les technologies d'assistance. Un `er
   labelText="Error"
   value="error-radio-button"
   groupName="error-radio-group"
+  descriptionText="Livraison sous 3 à 5 jours ouvrés."
   isError
   errorText="Sélectionnez une option valide."
 />

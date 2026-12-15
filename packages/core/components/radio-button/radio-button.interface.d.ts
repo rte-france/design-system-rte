@@ -5,7 +5,9 @@ export interface RadioButtonProps {
   ariaLabel?: string;
   value: string;
   groupName: string;
+  /** @deprecated Use `isDisabled` instead */
   disabled?: boolean;
+  isDisabled?: boolean;
   /** @deprecated Use `isError` instead */
   error?: boolean;
   isError?: boolean;

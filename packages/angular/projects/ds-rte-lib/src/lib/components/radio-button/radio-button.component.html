@@ -1,5 +1,8 @@
 @if (isDisplayed()) {
-  <div class="rte-radio-button-container" [ngClass]="{ 'read-only': computedIsReadOnly(), disabled: disabled() }">
+  <div
+    class="rte-radio-button-container"
+    [ngClass]="{ 'read-only': computedIsReadOnly(), disabled: computedIsDisabled() }"
+  >
     <input
       type="radio"
       class="rte-radio-button"
@@ -8,21 +11,21 @@
       [size]="labelSize"
       [name]="groupName()"
       [ngClass]="{ error: computedIsError(), 'read-only': computedIsReadOnly() }"
-      [disabled]="disabled()"
+      [disabled]="computedIsDisabled()"
       [checked]="isChecked()"
       [attr.aria-label]="accessibleLabel()"
       [attr.aria-labelledby]="ariaLabelledBy()"
-      [attr.aria-describedby]="computedAssistiveText() ? assistiveTextId : null"
+      [attr.aria-describedby]="ariaDescribedBy()"
       (change)="onChange()"
     />
     <div
       class="rte-radio-button-background"
-      [ngClass]="{ error: computedIsError(), 'read-only': computedIsReadOnly(), disabled: disabled() }"
+      [ngClass]="{ error: computedIsError(), 'read-only': computedIsReadOnly(), disabled: computedIsDisabled() }"
     >
       <div class="rte-radio-button-outer"></div>
       <div class="rte-radio-button-inner"></div>
     </div>
-    <div>
+    <div class="rte-radio-button-text">
       @if (computedLabelText()) {
         <label
           class="rte-radio-button-label"
@@ -30,17 +33,26 @@
           [ngClass]="{
             error: computedIsError(),
             'read-only': computedIsReadOnly(),
-            disabled: disabled(),
+            disabled: computedIsDisabled(),
           }"
         >
           {{ computedLabelText() }}
         </label>
       }
-      @if (computedAssistiveText()) {
+      @if (descriptionText()) {
         <rte-assistive-text
-          [id]="assistiveTextId"
-          [label]="computedAssistiveText()"
-          [appearance]="computedAssistiveAppearance()"
+          appearance="description"
+          [id]="descriptionTextId"
+          [label]="descriptionText()"
+          [isCompact]="true"
+          [isDisabled]="computedIsDisabled()"
+        ></rte-assistive-text>
+      }
+      @if (visibleErrorText()) {
+        <rte-assistive-text
+          appearance="error"
+          [id]="errorTextId"
+          [label]="visibleErrorText()"
           [isCompact]="true"
         ></rte-assistive-text>
       }
