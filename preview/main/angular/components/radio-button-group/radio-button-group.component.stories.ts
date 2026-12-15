@@ -16,9 +16,9 @@ const meta: Meta<RadioButtonGroupComponent> = {
     items: {
       control: "object",
       defaultValue: [
-        { label: "Option 1", value: "option1" },
-        { label: "Option 2", value: "option2" },
-        { label: "Option 3", value: "option3" },
+        { labelText: "Option 1", value: "option1" },
+        { labelText: "Option 2", value: "option2" },
+        { labelText: "Option 3", value: "option3" },
       ],
     },
     direction: {
@@ -71,9 +71,9 @@ export const Default: Story = {
   args: {
     groupName: "group1",
     items: [
-      { label: "Option 1", value: "option1" },
-      { label: "Option 2", value: "option2" },
-      { label: "Option 3", value: "option3" },
+      { labelText: "Option 1", value: "option1" },
+      { labelText: "Option 2", value: "option2" },
+      { labelText: "Option 3", value: "option3" },
     ],
     direction: "horizontal",
     showItemsLabel: true,
@@ -104,6 +104,17 @@ export const Disabled: Story = {
     ...Default.args,
     groupName: "disabled-radio-group",
     disabled: true,
+    items: [
+      { labelText: "Option 1", value: "option1" },
+      { label: "Ancien libellé", labelText: "Option 2", value: "option2" },
+      { label: "Option 3", value: "option3" },
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    for (const name of ["Option 1", "Option 2", "Option 3"]) {
+      await expect(canvas.getByRole("radio", { name })).toBeDisabled();
+    }
   },
 };
 
@@ -152,7 +163,10 @@ export const InitialValueSelected: Story = {
       selectedValue.set(value);
     };
 
-    const selectedLabel = computed(() => args.items.find((item) => item.value === selectedValue())?.label || "None");
+    const selectedLabel = computed(() => {
+      const item = args.items.find((item) => item.value === selectedValue());
+      return item?.labelText || item?.label || "None";
+    });
 
     return {
       props: {

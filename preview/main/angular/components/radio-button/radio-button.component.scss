@@ -15,6 +15,11 @@
         cursor: not-allowed;
     }
 
+    .rte-radio-button-text {
+        display: flex;
+        flex-direction: column;
+    }
+
     .rte-radio-button {
         cursor: pointer;
         appearance: none;
@@ -23,7 +28,7 @@
         width: 24px;
         height: 24px;
         padding: $positive-spacing_0;
-        top: 0;
+        top: -2px;
         left: -4px;
         justify-content: center;
         border-radius: $radius-pill;
@@ -170,7 +175,7 @@
         box-sizing: content-box;
         position: relative;
         flex: none;
-        margin: 4px 0;
+        margin: 2px 0;
 
         .rte-radio-button-outer,
         .rte-radio-button-inner {
@@ -196,7 +201,7 @@
     }
 
     .rte-radio-button-label {
-        @include typography-radio-button-l;
+        @include typography-radio-button-m;
         color: var(--content-primary);
 
         &:hover {
