@@ -11,6 +11,7 @@ interface DateRangeInputProps extends Omit<BaseInputPickerProps, "value" | "onCh
     disabledDates?: Date[];
     dateState: DdMmYyyyDigitParts;
     internalValue: Date | null;
+    placeholder: string;
     increaseActiveSegmentValue: (segment: DateSegmentEnum) => void;
     decreaseActiveSegmentValue: (segment: DateSegmentEnum) => void;
     resetActiveSegmentValue: (segment: DateSegmentEnum) => void;
@@ -20,5 +21,5 @@ interface DateRangeInputProps extends Omit<BaseInputPickerProps, "value" | "onCh
     isError?: boolean;
     readonly?: boolean;
 }
-declare const DateRangeInput: ({ id, pickerInputRef, isFocused, onKeyDown, onMouseDown, onMouseUp, onFocus, onBlur, ariaLabelledBy, ariaDescribedBy, openButtonAriaLabel, value, onChange, activeSegment, moveToNextSegment, moveToPreviousSegment, onOpenPicker, disabled, dateState, internalValue, increaseActiveSegmentValue, decreaseActiveSegmentValue, resetActiveSegmentValue, updateDateSegment, displayValue, isError, readonly, }: DateRangeInputProps) => import("react").JSX.Element;
+declare const DateRangeInput: ({ id, pickerInputRef, isFocused, onKeyDown, onMouseDown, onMouseUp, onFocus, onBlur, ariaLabelledBy, ariaDescribedBy, openButtonAriaLabel, value, onChange, activeSegment, moveToNextSegment, moveToPreviousSegment, onOpenPicker, disabled, dateState, internalValue, increaseActiveSegmentValue, decreaseActiveSegmentValue, resetActiveSegmentValue, updateDateSegment, displayValue, isError, readonly, placeholder, isCompact, onClickReset, showResetIcon, }: DateRangeInputProps) => import("react").JSX.Element;
 export default DateRangeInput;
