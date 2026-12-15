@@ -142,6 +142,10 @@
                 color: var(--content-secondary);
                 @include typography-text-m;
 
+                &::-ms-reveal {
+                    display: none;
+                }
+
                 &:focus {
                     outline: none;
                 }
