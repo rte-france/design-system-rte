@@ -1,4 +1,8 @@
-import { RADIO_BUTTON_MISSING_ACCESSIBLE_NAME_ERROR, RADIO_BUTTON_READ_ONLY_AND_ERROR } from "@design-system-rte/core";
+import {
+  RADIO_BUTTON_DISABLED_AND_ERROR,
+  RADIO_BUTTON_MISSING_ACCESSIBLE_NAME_ERROR,
+  RADIO_BUTTON_READ_ONLY_AND_ERROR,
+} from "@design-system-rte/core";
 import { Meta, StoryObj } from "@storybook/react";
 import { userEvent, within, expect } from "storybook/test";
 
@@ -20,6 +24,11 @@ const meta = {
       defaultValue: "radio-group",
     },
     disabled: {
+      control: "boolean",
+      description: "Déprécié. Utilisez isDisabled.",
+      defaultValue: false,
+    },
+    isDisabled: {
       control: "boolean",
       defaultValue: false,
     },
@@ -51,7 +60,7 @@ export const Default: Story = {
     labelText: "Radio Button",
     value: "radio-button",
     groupName: "radio-group",
-    disabled: false,
+    isDisabled: false,
     isError: false,
     isReadOnly: false,
   },
@@ -74,7 +83,8 @@ export const WithAssistiveText: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Livraison sous 3 à 5 jours ouvrés.")).toBeVisible();
+    const description = canvas.getByText("Livraison sous 3 à 5 jours ouvrés.");
+    await expect(description).toBeVisible();
     await expect(canvas.getByRole("radio", { name: "Livraison standard" })).toHaveAccessibleDescription(
       "Livraison sous 3 à 5 jours ouvrés.",
     );
@@ -88,7 +98,7 @@ export const States: Story = {
   },
   render: (args) => (
     <div style={{ display: "flex", gap: 8 }}>
-      <RadioButton {...args} labelText="Disabled" value="disabled-radio-button" disabled />
+      <RadioButton {...args} labelText="Disabled" value="disabled-radio-button" isDisabled />
       <RadioButton {...args} labelText="Error" value="error-radio-button" isError />
       <RadioButton {...args} labelText="Read Only" value="readonly-radio-button" isReadOnly />
       <RadioButton {...args} labelText="Initially Checked" value="initial-checked-radio-button" isChecked />
@@ -100,12 +110,27 @@ export const Disabled: Story = {
   args: {
     ...Default.args,
     groupName: "disabled-radio-group",
+    isDisabled: true,
   },
   render: (args) => {
     return (
       <div style={{ display: "flex", gap: 8 }}>
-        <RadioButton {...args} labelText="Disabled" value="disabled-radio-button" disabled={true} />
+        <RadioButton {...args} labelText="Disabled" value="disabled-radio-button" />
       </div>
+    );
+  },
+};
+
+export const DisabledWithAssistiveText: Story = {
+  args: {
+    ...WithAssistiveText.args,
+    isDisabled: true,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("radio", { name: "Livraison standard" })).toBeDisabled();
+    expect(canvas.getByText("Livraison sous 3 à 5 jours ouvrés.").parentElement?.getAttribute("data-disabled")).toBe(
+      "true",
     );
   },
 };
@@ -134,11 +159,65 @@ export const Error: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    await expect(canvas.getByText("Livraison sous 3 à 5 jours ouvrés.")).toBeVisible();
     await expect(canvas.getByText("Sélectionnez une option valide.")).toBeVisible();
     await expect(canvas.getByRole("radio", { name: "Error" })).toHaveAccessibleDescription(
-      "Sélectionnez une option valide.",
+      "Livraison sous 3 à 5 jours ouvrés. Sélectionnez une option valide.",
     );
-    await expect(canvas.queryByText("Livraison sous 3 à 5 jours ouvrés.")).not.toBeInTheDocument();
+  },
+};
+
+export const InactiveErrorText: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...WithAssistiveText.args,
+    errorText: "Sélectionnez une option valide.",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByText("Sélectionnez une option valide.")).not.toBeInTheDocument();
+    await expect(canvas.getByRole("radio", { name: "Livraison standard" })).toHaveAccessibleDescription(
+      "Livraison sous 3 à 5 jours ouvrés.",
+    );
+  },
+};
+
+export const DisabledAndError: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Error.args,
+    disabled: true,
+  },
+  beforeEach: () => acceptLogError(RADIO_BUTTON_DISABLED_AND_ERROR),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).queryByRole("radio")).not.toBeInTheDocument();
+  },
+};
+
+export const LegacyDisabled: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    disabled: true,
+  },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole("radio", { name: "Radio Button" })).toBeDisabled();
+  },
+};
+
+export const LegacyError: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...WithAssistiveText.args,
+    error: true,
+    errorText: "Sélectionnez une option valide.",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("Sélectionnez une option valide.")).toBeVisible();
+    await expect(canvas.getByRole("radio", { name: "Livraison standard" })).toHaveAccessibleDescription(
+      "Livraison sous 3 à 5 jours ouvrés. Sélectionnez une option valide.",
+    );
   },
 };
 

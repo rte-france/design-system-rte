@@ -9,4 +9,5 @@ export interface AssistiveTextProps {
   href?: string;
   width?: number;
   isCompact?: boolean;
+  isDisabled?: boolean;
 }

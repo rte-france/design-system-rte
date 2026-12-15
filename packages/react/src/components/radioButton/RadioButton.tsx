@@ -1,12 +1,13 @@
-import { logError } from "@design-system-rte/core";
+import { generateId, logError } from "@design-system-rte/core";
 import {
   labelSize,
+  RADIO_BUTTON_DISABLED_AND_ERROR,
   RADIO_BUTTON_MISSING_ACCESSIBLE_NAME_ERROR,
   RADIO_BUTTON_READ_ONLY_AND_ERROR,
 } from "@design-system-rte/core/components/radio-button/radio-button.constants";
 import { RadioButtonProps as CoreRadioButtonProps } from "@design-system-rte/core/components/radio-button/radio-button.interface";
 import { getRadioButtonAccessibleName } from "@design-system-rte/core/components/radio-button/radio-button.utils";
-import React, { forwardRef, useId } from "react";
+import React, { forwardRef, useState } from "react";
 
 import AssistiveText from "../assistivetext/AssistiveText";
 import { concatClassNames } from "../utils";
@@ -22,6 +23,7 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
       labelText,
       groupName,
       disabled = false,
+      isDisabled = false,
       error = false,
       isError = false,
       readOnly = false,
@@ -45,12 +47,17 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 
     const accessibleLabel = getRadioButtonAccessibleName({ label: computedLabelText, ariaLabel });
 
-    const computedAssistiveAppearance = errorText ? "error" : "description";
-    const computedAssistiveLabel = errorText || descriptionText;
-    const assistiveTextId = useId();
+    const [descriptionTextId] = useState(generateId);
+    const [errorTextId] = useState(generateId);
+    const visibleErrorText = isError || error ? errorText : undefined;
+    const describedBy = [ariaDescribedBy, descriptionText && descriptionTextId, visibleErrorText && errorTextId]
+      .filter(Boolean)
+      .join(" ");
 
-    if (disabled && computedIsError) {
-      console.warn("RadioButton cannot be both disabled and in an error state. Please choose one state or the other.");
+    const computedIsDisabled = isDisabled || disabled;
+
+    if (computedIsDisabled && computedIsError) {
+      logError("Radio button", RADIO_BUTTON_DISABLED_AND_ERROR);
       return null;
     }
 
@@ -65,7 +72,7 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
     }
 
     const handleOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-      if (disabled || computedIsReadOnly) {
+      if (computedIsDisabled || computedIsReadOnly) {
         return;
       }
 
@@ -78,7 +85,7 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
       <>
         <div
           className={style["rte-radioButtonContainer"]}
-          data-disabled={disabled}
+          data-disabled={computedIsDisabled}
           data-read-only={computedIsReadOnly}
           data-error={computedIsError}
         >
@@ -90,47 +97,49 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
             size={labelSize}
             name={groupName}
             className={concatClassNames(style["radioButton"], className)}
-            disabled={disabled}
+            disabled={computedIsDisabled}
             data-error={computedIsError}
             data-read-only={computedIsReadOnly}
             onChange={handleOnChange}
             checked={isChecked}
             aria-label={accessibleLabel ?? undefined}
             aria-labelledby={ariaLabelledBy}
-            aria-describedby={
-              computedAssistiveLabel ? [ariaDescribedBy, assistiveTextId].filter(Boolean).join(" ") : ariaDescribedBy
-            }
+            aria-describedby={describedBy || undefined}
             {...props}
           />
           <div
             className={style["radioButtonBackground"]}
-            data-disabled={disabled}
+            data-disabled={computedIsDisabled}
             data-error={computedIsError}
             data-read-only={computedIsReadOnly}
           >
             <div className={style["radioButtonOuter"]}></div>
             <div className={style["radioButtonInner"]}></div>
           </div>
-          {(computedLabelText || computedAssistiveLabel) && (
-            <div style={{ display: "flex", flexDirection: "column" }}>
+          {(computedLabelText || descriptionText || visibleErrorText) && (
+            <div className={style["radioButtonText"]}>
               {computedLabelText && (
                 <label
                   htmlFor={value}
                   className={concatClassNames(style["radioButtonLabel"], className)}
-                  data-disabled={disabled}
+                  data-disabled={computedIsDisabled}
                   data-error={computedIsError}
                   data-read-only={computedIsReadOnly}
                 >
                   {computedLabelText}
                 </label>
               )}
-              {computedAssistiveLabel && (
+              {descriptionText && (
                 <AssistiveText
-                  id={assistiveTextId}
-                  appearance={computedAssistiveAppearance}
-                  label={computedAssistiveLabel}
+                  id={descriptionTextId}
+                  appearance="description"
+                  label={descriptionText}
                   isCompact
+                  isDisabled={computedIsDisabled}
                 />
+              )}
+              {visibleErrorText && (
+                <AssistiveText id={errorTextId} appearance="error" label={visibleErrorText} isCompact />
               )}
             </div>
           )}

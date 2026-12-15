@@ -7,7 +7,16 @@ import Link from "../link/Link";
 
 import styles from "./AssistiveText.module.scss";
 
-const AssistiveText = ({ label, appearance, showIcon, href, width, id, isCompact }: AssistiveTextProps) => {
+const AssistiveText = ({
+  label,
+  appearance,
+  showIcon,
+  href,
+  width,
+  id,
+  isCompact,
+  isDisabled = false,
+}: AssistiveTextProps) => {
   const icon = getIconNameFromAppearance(appearance);
 
   return (
@@ -16,6 +25,7 @@ const AssistiveText = ({ label, appearance, showIcon, href, width, id, isCompact
       data-appearance={appearance}
       style={{ width: `${width}px` }}
       data-compact={isCompact}
+      data-disabled={isDisabled}
     >
       {showIcon && icon && (
         <Icon
