@@ -16,7 +16,6 @@ Le composant `LinkComponent` (`<rte-link>`) constitue l'API publique. Les consom
 | label            | string             | `""`              | Texte visible du lien.                                                                                                                         |
 | href             | string             | `"#"`             | URL pour la navigation native du navigateur. Utilisé lorsque `routerLink` n'est pas défini.                                                    |
 | routerLink       | `RouterLinkValue`  | —                 | Lien Angular Router pour la navigation SPA in-app. Prend le pas sur `href` lorsqu'il est défini.                                               |
-| link             | `RouterLinkValue`  | —                 | Alias déprécié de `routerLink`. Préférez `routerLink`.                                                                                         |
 | routerLinkConfig | `RouterLinkConfig` | —                 | Options Angular Router optionnelles (`queryParams`, `fragment`, `queryParamsHandling`, `preserveFragment`, `replaceUrl`, `state`).             |
 | subtle           | boolean            | `false`           | Affiche le lien avec un style discret (sans soulignement par défaut).                                                                          |
 | externalLink     | boolean            | `false`           | Ouvre le lien dans un nouvel onglet avec `rel="noopener noreferrer"` et affiche l'icône external-link. S'applique uniquement aux liens `href`. |
@@ -90,4 +89,4 @@ Lorsque `routerLink` est défini, le composant affiche un lien Angular Router. L
 
 ### `routerLink` prend le pas sur `href`
 
-Si `routerLink` (ou l'input déprécié `link`) est fourni, `href` n'est pas utilisé pour la navigation. Ne définissez que l'input correspondant au mode de navigation souhaité.
+Si `routerLink` est fourni, `href` n'est pas utilisé pour la navigation. Ne définissez que l'input correspondant au mode de navigation souhaité.

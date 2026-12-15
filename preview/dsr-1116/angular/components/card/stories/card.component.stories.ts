@@ -9,7 +9,7 @@ import {
 } from "@design-system-rte/core/components/card/card.stories.shared";
 import type { Meta, StoryObj } from "@storybook/angular";
 import { moduleMetadata } from "@storybook/angular";
-import { fn, userEvent, within, expect } from "@storybook/test";
+import { fn, userEvent, within, expect } from "storybook/test";
 
 import { acceptLogError } from "../../../../../../../.storybook/testing/testing.utils";
 import { ButtonComponent } from "../../button/button.component";
@@ -252,7 +252,7 @@ export const WithButtons: Story = {
             <p style="margin: 0 0 16px 0; color: #666; line-height: 1.5;">
               Card with primary button variant
             </p>
-            <button rteButton rteButtonVariant="primary" rteButtonSize="m" (click)="onPrimaryClick()">
+            <button rteButton rteButtonHierarchy="primary" rteButtonSize="m" (click)="onPrimaryClick()">
               Primary Action
             </button>
           </div>
@@ -263,7 +263,7 @@ export const WithButtons: Story = {
             <p style="margin: 0 0 16px 0; color: #666; line-height: 1.5;">
               Card with secondary button variant
             </p>
-            <button rteButton rteButtonVariant="secondary" rteButtonSize="m" (click)="onSecondaryClick()">
+            <button rteButton rteButtonHierarchy="secondary" rteButtonSize="m" (click)="onSecondaryClick()">
               Secondary Action
             </button>
           </div>
@@ -275,10 +275,10 @@ export const WithButtons: Story = {
               Card with multiple button actions
             </p>
             <div style="display: flex; gap: 8px;">
-              <button rteButton rteButtonVariant="primary" rteButtonSize="m" (click)="onPrimaryClick()">
+              <button rteButton rteButtonHierarchy="primary" rteButtonSize="m" (click)="onPrimaryClick()">
                 Save
               </button>
-              <button rteButton rteButtonVariant="neutral" rteButtonSize="m" (click)="onNeutralClick()">
+              <button rteButton rteButtonAppearance="neutral" rteButtonHierarchy="transparent" rteButtonSize="m" (click)="onNeutralClick()">
                 Cancel
               </button>
             </div>
@@ -323,7 +323,7 @@ export const ClickableWithContent: Story = {
             This card is clickable. Click anywhere on the card to trigger the card click event.
             The button inside will stop propagation, so clicking it won't trigger the card click.
           </p>
-          <button rteButton rteButtonVariant="primary" rteButtonSize="m" (click)="onButtonClick($event)">
+          <button rteButton rteButtonHierarchy="primary" rteButtonSize="m" (click)="onButtonClick($event)">
             Action Button
           </button>
         </div>

@@ -15,6 +15,11 @@
         cursor: not-allowed;
     }
 
+    .rte-radio-button-text {
+        display: flex;
+        flex-direction: column;
+    }
+
     .rte-radio-button {
         cursor: pointer;
         appearance: none;

@@ -29,7 +29,9 @@ export class RadioButtonComponent {
   readonly ariaLabelledBy = input<string | undefined>(undefined);
   readonly value = input("");
   readonly groupName = input("");
+  /** @deprecated Use `isDisabled` instead */
   readonly disabled = input(false);
+  readonly isDisabled = input(false);
   /** @deprecated Use `isError` instead */
   readonly error = input(false);
   readonly isError = input(false);
@@ -42,12 +44,19 @@ export class RadioButtonComponent {
   readonly errorText = input("");
 
   readonly computedLabelText = computed(() => this.labelText() || this.label());
+  readonly computedIsDisabled = computed(() => this.isDisabled() || this.disabled());
   readonly computedIsError = computed(() => this.isError() || this.error());
   readonly computedIsReadOnly = computed(() => this.isReadOnly() || this.readOnly());
 
-  readonly computedAssistiveText = computed(() => this.errorText() || this.descriptionText());
-  readonly computedAssistiveAppearance = computed(() => (this.errorText() ? "error" : "description"));
-  readonly assistiveTextId = generateId();
+  readonly descriptionTextId = generateId();
+  readonly errorTextId = generateId();
+  readonly visibleErrorText = computed(() => (this.computedIsError() ? this.errorText() : ""));
+  readonly ariaDescribedBy = computed(
+    () =>
+      [this.descriptionText() && this.descriptionTextId, this.visibleErrorText() && this.errorTextId]
+        .filter(Boolean)
+        .join(" ") || null,
+  );
 
   readonly accessibleLabel = computed(() =>
     getRadioButtonAccessibleName({
@@ -57,7 +66,7 @@ export class RadioButtonComponent {
   );
   private readonly hasAccessibleName = computed(() => this.accessibleLabel() !== null || !!this.ariaLabelledBy());
   private readonly isReadOnlyAndError = computed(() => this.computedIsError() && this.computedIsReadOnly());
-  private readonly isDisabledAndError = computed(() => this.computedIsError() && this.disabled());
+  private readonly isDisabledAndError = computed(() => this.computedIsError() && this.computedIsDisabled());
 
   readonly isDisplayed = computed(() => {
     return this.hasAccessibleName() && !this.isReadOnlyAndError() && !this.isDisabledAndError();
@@ -80,7 +89,7 @@ export class RadioButtonComponent {
   }
 
   onChange() {
-    if (this.disabled() || this.computedIsReadOnly()) {
+    if (this.computedIsDisabled() || this.computedIsReadOnly()) {
       return;
     }
     this.changeEvent.emit(this.value());

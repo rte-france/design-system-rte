@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import { Component, ElementRef, inject, input, output, AfterViewInit, OnDestroy, computed } from "@angular/core";
 import { PopoverAlignment, PopoverPosition } from "@design-system-rte/core/components/popover/popover.interface";
 
@@ -7,7 +6,7 @@ import { ButtonComponent } from "../button/button.component";
 
 @Component({
   selector: "rte-popover",
-  imports: [CommonModule, ButtonComponent],
+  imports: [ButtonComponent],
   templateUrl: "./popover.component.html",
   styleUrl: "./popover.component.scss",
 })
