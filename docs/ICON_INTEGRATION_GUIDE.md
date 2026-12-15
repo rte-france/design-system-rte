@@ -11,7 +11,7 @@ This guide describes the two ways to add new icons to the RTE Design System: **a
    - [Naming convention](#naming-convention)
    - [Component generation](#component-generation)
 2. [Process overview](#2-process-overview)
-   - [Preliminary step — Create a branch](#preliminary-step--create-a-branch)
+   - [Preliminary steps — Get up to date and create a branch](#preliminary-steps--get-up-to-date-and-create-a-branch)
    - [Case 1 — Automated addition via Figma MCP](#case-1--automated-addition-via-figma-mcp)
    - [Case 2 — Manual addition](#case-2--manual-addition)
 
@@ -61,7 +61,39 @@ No manual changes to the generated files are needed.
 
 ## 2. Process overview
 
-### Preliminary step — Create a branch
+### Preliminary steps — Get up to date and create a branch
+
+> All the commands in this guide are typed in a **terminal opened at the root of the project**. In VS Code, open one with **Terminal > New Terminal** (shortcut: `` Ctrl+` ``). Type each command, then press **Enter** and wait for it to finish before typing the next one.
+
+#### 1. Open the project in your code editor
+
+Open the `design-system-rte` folder in your code editor (for example VS Code: **File > Open Folder…**, then select the `design-system-rte` folder).
+
+#### 2. Go to the `main` branch
+
+New work always starts from `main`, the reference branch of the project:
+
+```bash
+git switch main
+```
+
+> You can also check which branch you are on in the bottom-left corner of VS Code. If the command refuses to switch because you have unsaved changes, ask a developer for help before going further.
+
+#### 3. Get the latest version of `main`
+
+Download the latest changes made by the team, then update your local copy of `main` with them:
+
+```bash
+git fetch --all
+git pull --rebase
+```
+
+- `git fetch --all` retrieves the latest information from GitHub without modifying your files.
+- `git pull --rebase` applies these latest changes to your local `main` branch.
+
+This ensures your work starts from the most recent version of the Design System.
+
+#### 4. Create a branch
 
 Before making any changes, create a dedicated branch from `main`:
 
@@ -69,7 +101,7 @@ Before making any changes, create a dedicated branch from `main`:
 git switch -c chore/add-icons
 ```
 
-The branch name can be more descriptive depending on the icons being added, e.g. `chore/add-eraser-icon`.
+The branch name can be more descriptive depending on the icons being added, e.g. `chore/add-eraser-icon`. Write down the branch name: you will need it later to push your work.
 
 ---
 
@@ -106,6 +138,98 @@ Once all files are created, confirm the list of added files.
 ```bash
 npm run generate:icons
 ```
+
+#### Next step — Check the generated icons
+
+Before saving your work, make sure the icons were correctly added:
+
+1. **Check the files.** In VS Code, open the **Source Control** panel (branch icon in the left sidebar, shortcut `Ctrl+Shift+G`). In the **Changes** list, you should see:
+   - the new `.svg` files in `packages/core/assets/icons/`
+   - for **React**: the new components in `packages/react/src/components/icon/generated/` and an updated `IconMap.ts`
+   - for **Angular**: updated `icon-map.ts` and `icon-glyphs.ts` files in `packages/angular/.../components/icon/`
+
+   If the React or Angular files are missing, the generation did not work: run `npm run generate:icons` again and read the messages displayed in the terminal.
+
+2. **Check the icons visually.** Click on each new `.svg` file to preview it and compare it with the Figma design: right shape, no missing part, correct `_outlined` / `_filled` variant.
+
+#### Next step — Run the linter
+
+Run the linter, which automatically fixes the formatting of the code:
+
+```bash
+npm run lint:fix
+```
+
+> `npm run generate:icons` already runs this command at the end, so this is a safety check. If the terminal displays errors that were not fixed automatically, ask a developer for help.
+
+#### Next step — Commit your changes
+
+A commit saves a snapshot of your changes in the branch, with a message describing them. In VS Code:
+
+1. Open the **Source Control** panel.
+2. Click the **+** icon that appears when hovering the **Changes** title, to stage all changes (they move to a **Staged Changes** list).
+3. In the message field at the top of the panel, type the commit message using this format:
+
+   ```
+   feat(icons) : add N icons
+   icon_name_1
+   icon_name_2
+   ...
+   icon_name_N
+   ```
+
+   - First line: `feat(icons) : add` followed by the number of icons added.
+   - Then the name of each icon, one per line. In the VS Code message field, **Enter** creates a new line.
+
+   Example:
+
+   ```
+   feat(icons) : add 3 icons
+   eraser
+   sync
+   gauge
+   ```
+
+4. Click **Commit**.
+
+#### Next step — Generate the changesets and push the branch
+
+1. Generate the changesets (files describing the change, used to produce the release notes and the new version numbers of the packages):
+
+   ```bash
+   npm run auto-changesets
+   ```
+
+   This command automatically adds the changeset files to the commit you just created. Run it **after** committing and **before** pushing.
+
+2. Send your branch to GitHub (replace `chore/add-icons` with the name of your branch):
+
+   ```bash
+   git push --set-upstream origin chore/add-icons
+   ```
+
+   `--set-upstream` links your local branch to the one created on GitHub; it is only needed the first time you push this branch.
+
+#### Last step — Open a Pull Request on GitHub
+
+A Pull Request (PR) asks the team to review your branch and merge it into `main`.
+
+1. After `git push`, the terminal displays a link to create the PR, for example:
+
+   ```
+   remote: Create a pull request for 'chore/add-icons' on GitHub by visiting:
+   remote:      https://github.com/rte-france/design-system-rte/pull/new/chore/add-icons
+   ```
+
+   Open this link: in the VS Code terminal, hold **Cmd** (Mac) or **Ctrl** (Windows) and click it. It opens the PR creation page on GitHub.
+   > If you cannot find the link, go to https://github.com/rte-france/design-system-rte: click **Compare & pull request** in the yellow banner showing your branch name, or go to the **Pull requests** tab, click **New pull request**, choose `main` as **base** and your branch as **compare**.
+2. Check that **base** is `main` and **compare** is your branch.
+3. Fill in the PR:
+   - **Title**: the first line of your commit message, e.g. `feat(icons) : add 3 icons`
+   - **Description**: the list of added icons, and optionally a link to the Figma page.
+4. Click **Create pull request**.
+5. Ask a developer of the team to review the PR (in the **Reviewers** section on the right, or directly by message).
+6. Wait for the automatic checks at the bottom of the PR to be green and for the PR to be approved. It can then be merged into `main`.
 
 ---
 
