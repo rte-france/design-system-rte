@@ -122,13 +122,19 @@
   }
 
   .rte-banner-close-icon {
-    color: var(--content-secondary);
+    color: var(--content-primary);
     display: flex;
     justify-content: center;
     width: 24px;
     height: 24px;
     min-width: 24px;
     min-height: 24px;
+    border: none;
+    background: none;
+
+    &:hover {
+      color: var(--content-secondary);
+    }
   }
 }
 

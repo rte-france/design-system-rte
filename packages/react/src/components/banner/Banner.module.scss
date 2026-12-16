@@ -89,11 +89,17 @@
   }
 
   .rte-banner-close-button {
-    color: var(--content-secondary);
+    color: var(--content-primary);
     display: flex;
     justify-content: center;
     min-width: 24px;
     min-height: 24px;
+    border: none;
+    background: none;
+
+    &:hover {
+      color: var(--content-secondary);
+    }
   }
 
   .rte-banner-content {
