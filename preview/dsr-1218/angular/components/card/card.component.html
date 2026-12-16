@@ -1,0 +1,20 @@
+@if (shouldRender()) {
+  <div
+    #cardElement
+    class="rte-card"
+    [style.width]="width()"
+    [style.height]="height()"
+    [attr.aria-disabled]="clickable() ? disabled() : null"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-labelledby]="ariaLabelledby()"
+    [attr.role]="ariaRole() || (clickable() ? 'button' : null)"
+    [attr.data-clickable]="clickable()"
+    [attr.data-disabled]="isDisabled()"
+    [attr.data-card-type]="cardType()"
+    [tabIndex]="tabIndex()"
+    (click)="onClick()"
+    (keydown)="onKeyDown($event)"
+  >
+    <ng-content />
+  </div>
+}
