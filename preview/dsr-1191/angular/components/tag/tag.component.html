@@ -1,0 +1,17 @@
+@if (isValidTag()) {
+  <div
+    class="rte-tag"
+    [attr.data-tag-type]="tagType()"
+    [attr.data-status]="status()"
+    [attr.data-color]="color()"
+    [attr.data-compact-spacing]="compactSpacing()"
+    [attr.aria-label]="ariaLabel()"
+  >
+    @if (isValidIconName()) {
+      <rte-icon [name]="computedIconName()!" [size]="16" [attr.aria-hidden]="true"></rte-icon>
+    }
+    @if (label()) {
+      <span class="tag-label">{{ label() }}</span>
+    }
+  </div>
+}
