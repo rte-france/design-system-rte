@@ -1,7 +1,8 @@
 | Nom         | Type                                | Valeur par défaut | Description                                                                                                  |
 | ----------- | ----------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| actionClick | void                                | -                 | Événement recommandé, émis au clic sur le bouton d’action.                                                   |
 | actionLabel | string                              | -                 | Libellé du bouton d’action.                                                                                  |
-| click       | void                                | -                 | Événement émis au clic sur le bouton d’action.                                                               |
+| click       | void                                | -                 | Événement déprécié, conservé pour compatibilité. Émis au clic sur le bouton d’action.                       |
 | closable    | boolean                             | false             | Affiche le bouton de fermeture.                                                                              |
 | close       | void                                | -                 | Événement émis après la fermeture et son animation de 200 ms.                                                |
 | isCompact   | boolean                             | false             | Applique la mise en page compacte.                                                                           |
