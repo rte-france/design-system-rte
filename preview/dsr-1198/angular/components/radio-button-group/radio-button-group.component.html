@@ -1,0 +1,53 @@
+@if (isDisplayed()) {
+  <div class="radio-button-group-container">
+    <fieldset
+      class="radio-button-group-fieldset"
+      [attr.aria-describedby]="isError() && errorText() ? errorMessageId : null"
+      [ngClass]="{
+        disabled: disabled(),
+        error: isError(),
+        'read-only': isReadOnly(),
+      }"
+    >
+      <div class="radio-button-group-header">
+        <div class="radio-button-group-title-container" [attr.data-show-label-requirement]="showLabelRequirement()">
+          @if (groupTitleText()) {
+            <legend class="group-title">{{ groupTitleText() }}</legend>
+          }
+          @if (required() || showLabelRequirement()) {
+            <rte-required-indicator [required]="required()" [showLabelRequirement]="showLabelRequirement()" />
+          }
+        </div>
+        @if (groupHelpText()) {
+          <p class="group-help-text">
+            {{ groupHelpText() }}
+          </p>
+        }
+        @if (isError() && errorText()) {
+          <p class="group-error-message" [attr.id]="errorMessageId">
+            {{ errorText() }}
+          </p>
+        }
+      </div>
+      <div
+        class="radio-button-group"
+        [ngClass]="{ horizontal: direction() === 'horizontal', vertical: direction() === 'vertical' }"
+      >
+        @for (item of items(); track item) {
+          <rte-radio-button
+            [labelText]="showItemsLabel() ? item.labelText || item.label || '' : ''"
+            [groupName]="groupName()"
+            [disabled]="disabled()"
+            [isError]="isError()"
+            [isReadOnly]="isReadOnly()"
+            [value]="item.value"
+            [isChecked]="item.value === internalSelectedValue()"
+            [ariaLabel]="item.ariaLabel"
+            [ariaLabelledBy]="item.ariaLabelledBy"
+            (changeEvent)="onChange(item.value)"
+          />
+        }
+      </div>
+    </fieldset>
+  </div>
+}
