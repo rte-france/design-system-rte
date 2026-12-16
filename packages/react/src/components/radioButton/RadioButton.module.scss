@@ -80,6 +80,12 @@
             cursor: default;
             pointer-events: none;
 
+            &+.radioButtonBackground {
+                .radioButtonOuter {
+                    background-color: var(--background-disabled);
+                }
+            }
+
             &:checked {
                 &+.radioButtonBackground {
                     .radioButtonOuter {
@@ -143,6 +149,7 @@
 
             &+.radioButtonBackground {
                 .radioButtonOuter {
+                    background-color: var(--background-disabled);
                     border: $width-xs solid var(--content-disabled);
                 }
 
@@ -189,6 +196,7 @@
         }
 
         .radioButtonOuter {
+            background-color: var(--background-default);
             border: $width-xs solid var(--content-tertiary);
             box-shadow: none;
         }

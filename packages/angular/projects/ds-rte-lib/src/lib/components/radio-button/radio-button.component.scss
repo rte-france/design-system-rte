@@ -80,6 +80,12 @@
             cursor: default;
             pointer-events: none;
 
+            &+.rte-radio-button-background {
+                .rte-radio-button-outer {
+                    background-color: var(--background-disabled);
+                }
+            }
+
             &:checked {
                 &+.rte-radio-button-background {
                     .rte-radio-button-outer {
@@ -143,6 +149,7 @@
 
             &+.rte-radio-button-background {
                 .rte-radio-button-outer {
+                    background-color: var(--background-disabled);
                     border: $width-xs solid var(--content-disabled);
                 }
 
@@ -189,6 +196,7 @@
         }
 
         .rte-radio-button-outer {
+            background-color: var(--background-default);
             border: $width-xs solid var(--content-tertiary);
             box-shadow: none;
         }
