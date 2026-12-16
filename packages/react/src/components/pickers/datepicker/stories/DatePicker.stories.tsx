@@ -47,6 +47,7 @@ export const Default: Story = {
     hasTodayButton: false,
     isCompact: false,
     placeholder: undefined,
+    showResetIcon: false,
   },
 
   render: (args) => {

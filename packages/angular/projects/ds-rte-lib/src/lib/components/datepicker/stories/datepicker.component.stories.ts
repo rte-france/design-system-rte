@@ -41,6 +41,7 @@ const meta: Meta<DatepickerComponent> = {
     labelPosition: { control: "select", options: ["top", "side"] },
     isCompact: { control: "boolean" },
     placeholder: { control: "text" },
+    showResetIcon: { control: "boolean" },
     valueChange: { action: "value changed" },
     openedChange: { action: "opened changed" },
   },
@@ -66,6 +67,7 @@ const meta: Meta<DatepickerComponent> = {
     width: DATEPICKER_DEFAULT_WIDTH,
     isCompact: false,
     placeholder: DATEPICKER_DEFAULT_PLACEHOLDER,
+    showResetIcon: false,
   },
 };
 
@@ -89,6 +91,7 @@ const datepickerStoryFieldBindings = `
           [width]="width"
           [isCompact]="isCompact"
           [placeholder]="placeholder"
+          [showResetIcon]="showResetIcon"
           (valueChange)="valueChange($event)"
           (openedChange)="openedChange($event)"`;
 
@@ -198,6 +201,32 @@ export const Default: Story = {
   }),
 };
 
+export const ResetButton: Story = {
+  tags: ["reset-icon"],
+  args: { showResetIcon: true },
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    await typeJuneFifteen2024(canvasElement);
+    const canvas = within(canvasElement);
+    const resetButton = canvas.getByRole("button", { name: "Réinitialiser la valeur" });
+    await userEvent.click(resetButton);
+    await waitFor(() => {
+      expect(canvas.queryByRole("button", { name: "Réinitialiser la valeur" })).not.toBeInTheDocument();
+    });
+  },
+};
+
+export const ResetButtonDisabledByDefault: Story = {
+  tags: ["reset-icon"],
+  render: () => ({
+    template: `<rte-datepicker id="datepicker-reset-default" labelText="Label" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    await typeJuneFifteen2024(canvasElement);
+    expect(within(canvasElement).queryByRole("button", { name: "Réinitialiser la valeur" })).not.toBeInTheDocument();
+  },
+};
+
 export const TodayButton: Story = {
   args: { hasTodayButton: true, todayText: "Date du jour" },
   render: Default.render,
@@ -294,7 +323,7 @@ export const Compact: Story = {
 };
 
 export const Placeholder: Story = {
-  args: { placeholder: "Choisir une date" },
+  args: { placeholder: "Choisir une date", showResetIcon: true },
   render: Default.render,
   play: async ({ canvasElement }) => {
     const field = within(canvasElement).getByRole("group", { name: "Label" });
