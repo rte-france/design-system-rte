@@ -1,0 +1,83 @@
+<div class="container" [attr.data-label-position]="labelPosition()" [style]="'width : ' + computedWidth()">
+  @if (label() && labelPosition() === "side") {
+    <div
+      class="header-container"
+      [attr.data-label-position]="labelPosition()"
+      [attr.data-show-label-requirement]="showLabelRequirement()"
+    >
+      @if (label() && labelPosition() === "side") {
+        <label [attr.data-label-position]="labelPosition()" [attr.id]="labelId()" [attr.for]="id()">{{
+          label()
+        }}</label>
+      }
+      @if (required() || showLabelRequirement()) {
+        <rte-required-indicator [required]="required()" [showLabelRequirement]="showLabelRequirement()" />
+      }
+    </div>
+  }
+  <div class="top-position-container" [attr.data-label-position]="labelPosition()">
+    @if (label() && labelPosition() === "top") {
+      <div
+        class="header-container"
+        [attr.data-label-position]="labelPosition()"
+        [attr.data-show-label-requirement]="showLabelRequirement()"
+      >
+        @if (label() && labelPosition() === "top") {
+          <label [attr.id]="labelId()" [attr.for]="id()">{{ label() }} </label>
+        }
+        @if (required() || showLabelRequirement()) {
+          <rte-required-indicator [required]="required()" [showLabelRequirement]="showLabelRequirement()" />
+        }
+        @if (isCounterVisible()) {
+          <span class="character-counter">{{ characterCount }}/{{ maxLength() }}</span>
+        }
+      </div>
+    }
+    <div class="textarea-container" [attr.data-label-position]="labelPosition()">
+      <textarea
+        #textarea
+        class="textarea {{ assistiveTextAppearance() }}"
+        [class.resizeable]="resizeable()"
+        [attr.id]="id()"
+        [attr.name]="name()"
+        [attr.aria-labelledby]="labelId() || ariaLabelledby()"
+        [attr.aria-describedby]="assistiveTextId()"
+        [attr.required]="required() || null"
+        [attr.maxLength]="maxLength() !== undefined ? maxLength() : null"
+        [attr.disabled]="isDisabled() || null"
+        [attr.readonly]="readOnly() || null"
+        [value]="internalValue()"
+        [defaultValue]="defaultValue() !== undefined ? defaultValue() : null"
+        [attr.rows]="rows()"
+        [attr.placeholder]="computedPlaceholder()"
+        (input)="onInput($event)"
+        (blur)="onBlur($event)"
+      ></textarea>
+      @if (isAssistiveTextLinkVisible()) {
+        <rte-link
+          class="assistive-text-link"
+          [attr.id]="assistiveTextId()"
+          [externalLink]="true"
+          [href]="assistiveTextLink() || ''"
+          [label]="assistiveTextLabel() || ''"
+        >
+        </rte-link>
+      }
+      @if (assistiveTextAppearance() !== "link") {
+        <div
+          class="assistive-text {{ assistiveTextAppearance() }}"
+          [attr.id]="assistiveTextId()"
+          [ngClass]="{ disabled: isDisabled() }"
+        >
+          @if (assistiveTextAppearance() === "error") {
+            <rte-icon name="error" [size]="assistiveTextIconSize"></rte-icon>
+          }
+          @if (assistiveTextAppearance() === "success") {
+            <rte-icon name="check-circle" [size]="assistiveTextIconSize"></rte-icon>
+          }
+          <span>{{ assistiveTextLabel() }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</div>
