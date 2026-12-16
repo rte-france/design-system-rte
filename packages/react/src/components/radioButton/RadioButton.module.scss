@@ -119,6 +119,11 @@
                 &+.radioButtonBackground {
                     .radioButtonOuter {
                         @include hover-box-shadow(var(--background-brand-hover-opacity-20));
+                        border-color: var(--content-brand-hover);
+                    }
+
+                    .radioButtonInner {
+                        background-color: var(--background-brand-hover);
                     }
                 }
             }
@@ -127,6 +132,18 @@
                 &+.radioButtonBackground {
                     .radioButtonOuter {
                         box-shadow: none;
+                    }
+                }
+            }
+
+            &[data-error='true'] {
+                &+.radioButtonBackground {
+                    .radioButtonOuter {
+                        border-color: var(--content-danger-hover);
+                    }
+
+                    .radioButtonInner {
+                        background-color: var(--content-danger-hover);
                     }
                 }
             }

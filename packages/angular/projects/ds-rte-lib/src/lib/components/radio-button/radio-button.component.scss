@@ -119,6 +119,11 @@
                 &+.rte-radio-button-background {
                     .rte-radio-button-outer {
                         @include hover-box-shadow(var(--background-brand-hover-opacity-20));
+                        border-color: var(--content-brand-hover);
+                    }
+
+                    .rte-radio-button-inner {
+                        background-color: var(--background-brand-hover);
                     }
                 }
             }
@@ -127,6 +132,18 @@
                 &+.rte-radio-button-background {
                     .rte-radio-button-outer {
                         box-shadow: none;
+                    }
+                }
+            }
+
+            &.error {
+                &+.rte-radio-button-background {
+                    .rte-radio-button-outer {
+                        border-color: var(--content-danger-hover);
+                    }
+
+                    .rte-radio-button-inner {
+                        background-color: var(--content-danger-hover);
                     }
                 }
             }
