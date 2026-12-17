@@ -168,7 +168,6 @@ const IconButtonGroup = forwardRef<HTMLDivElement, IconButtonGroupProps>(
                       effectiveSelectedIds.includes(iconButtonIds[index + 1]),
                     isDisabled: isDisabled,
                     appearance: appearance,
-                    isCompact: isCompact,
                     orientation: orientation,
                   }) as CSSProperties
                 }
