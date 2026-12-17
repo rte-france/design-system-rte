@@ -15,7 +15,9 @@ The `rte-checkbox` component is the public API. Import `CheckboxComponent` in th
 | tabindex | string \| number | `undefined` | Tab order override passed to the native input. |
 | ariaLabel | string | `undefined` | Accessible name applied as `aria-label` when no visible label is rendered. |
 
-| Deprecated alias | Use instead |
+Migration — these inputs were removed in v5.0.0:
+
+| Removed input | Use instead |
 |----------|------|
 | label | `labelText` |
 | showLabel | `labelText` (non-empty shows the label) |

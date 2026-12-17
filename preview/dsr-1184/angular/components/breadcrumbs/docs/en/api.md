@@ -21,7 +21,10 @@ Each entry in `items` accepts the fields below. Per-item badge props apply to th
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | — (required) | Visible text of the breadcrumb. |
-| `link` | `string` | — (required) | URL or route for the breadcrumb item. |
+| `routerLink` | `string \| UrlTree \| any[]` | — | Angular Router route for SPA navigation. |
+| `routerLinkConfig` | `RouterLinkConfig` | — | Extra router options (`queryParams`, `fragment`, …). |
+| `href` | `string` | — | Plain URL; takes precedence over `routerLink`. |
+| `externalLink` | `boolean` | — | Marks an `href` as external. |
 | `showBadge` | `boolean` | — | Shows a badge next to the item label. |
 | `badgeContent` | `"number" \| "icon" \| "empty"` | — | Badge content type. |
 | `badgeCount` | `number` | — | Numeric badge value when `badgeContent` is `"number"`. |

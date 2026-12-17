@@ -5,7 +5,7 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj, moduleMetadata } from "@storybook/angular";
-import { userEvent, waitFor, within, expect, fn } from "@storybook/test";
+import { userEvent, waitFor, within, expect, fn } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { ButtonComponent } from "../../button/button.component";
@@ -33,7 +33,7 @@ const modalUsageDoc = `
   (rteModalPrimaryActionClick)="onValidate(); modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
-  <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
 </div>
 \`\`\`
 `;
@@ -139,7 +139,7 @@ export const Default: Story = {
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHost.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHost.close()"
                 >
-                <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+                <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
               </div>
       `,
   }),
@@ -186,7 +186,7 @@ export const Sizes: Story = {
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHostXs.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHostXs.close()"
                 >
-                <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal xs</button>
+                <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal xs</button>
               </div>
               <div
                 rteModal
@@ -204,7 +204,7 @@ export const Sizes: Story = {
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHostS.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHostS.close()"
                 >
-                <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal s</button>
+                <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal s</button>
               </div>
               <div
                 rteModal
@@ -222,7 +222,7 @@ export const Sizes: Story = {
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHostM.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHostM.close()"
                 >
-                <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal m</button>
+                <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal m</button>
               </div>
               <div
                 rteModal
@@ -240,7 +240,7 @@ export const Sizes: Story = {
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHostL.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHostL.close()"
                 >
-                <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal l</button>
+                <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal l</button>
               </div>
               <div
                 rteModal
@@ -258,7 +258,7 @@ export const Sizes: Story = {
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHostXl.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHostXl.close()"
                 >
-                <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal xl</button>
+                <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal xl</button>
               </div>
     </div>
       `,
@@ -302,7 +302,7 @@ export const WithCustomContent: Story = {
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHost.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHost.close()"
                 >
-                <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+                <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
                 <ng-template #customContent>
                   <rte-textarea resizeable="true" />
                   <rte-select [options]="[{ label: 'Option 1', value: 'option1' }, { label: 'Option 2', value: 'option2' }]" />
@@ -370,7 +370,7 @@ export const PrimaryDanger: Story = {
       (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHost.close()"
       (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHost.close()"
     >
-      <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+      <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
     </div>`,
   }),
 };
@@ -418,7 +418,7 @@ export const PrimarySplitButton: Story = {
       (rteModalPrimaryActionOptionClick)="handlePrimaryOptionClick($event); modalHost.close()"
       (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHost.close()"
     >
-      <button rteButton rteButtonVariant="primary" rteModalTrigger>Open Modal</button>
+      <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
     </div>`,
   }),
 };
@@ -458,64 +458,6 @@ export const KeyboardInteractionSplitButton: Story = {
 
     await waitFor(() => expect(modal).toHaveAttribute("data-open", "false"));
   },
-};
-
-export const InputAndLegacyFooterComparison: Story = {
-  decorators: [
-    moduleMetadata({
-      imports: [ModalModule, ButtonComponent],
-    }),
-  ],
-  args: {
-    rteModalTitle: "Save changes",
-    rteModalDescription: "Compare configured footer inputs with legacy footer templates.",
-    rteModalSize: "m",
-    rteModalCloseOnClickOutside: true,
-    rteModalPrimaryActionLabel: "Save",
-    rteModalSecondaryActionLabel: "Cancel",
-  },
-  render: (args) => ({
-    props: {
-      ...args,
-      handlePrimaryClick: () => console.log("Primary action"),
-      handleSecondaryClick: () => console.log("Secondary action"),
-    },
-    imports: [ModalDirective],
-    template: `<div style="display: flex; gap: 16px; flex-wrap: wrap;">
-      <div
-        rteModal
-        #inputModalHost="rteModal"
-        [rteModalId]="'modal-input-footer'"
-        [rteModalTitle]="rteModalTitle"
-        [rteModalDescription]="rteModalDescription"
-        [rteModalSize]="rteModalSize"
-        [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
-        [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
-        [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
-        (rteModalPrimaryActionClick)="handlePrimaryClick(); inputModalHost.close()"
-        (rteModalSecondaryActionClick)="handleSecondaryClick(); inputModalHost.close()"
-      >
-        <button rteButton rteButtonVariant="primary" rteModalTrigger>Open (input footer)</button>
-      </div>
-      <div
-        rteModal
-        #legacyModalHost="rteModal"
-        [rteModalId]="'modal-legacy-footer'"
-        [rteModalTitle]="rteModalTitle"
-        [rteModalDescription]="rteModalDescription"
-        [rteModalSize]="rteModalSize"
-        [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
-      >
-        <button rteButton rteButtonVariant="primary" rteModalTrigger>Open (legacy templates)</button>
-        <ng-template #primaryButton>
-          <button rteButton rteButtonVariant="primary" (click)="handlePrimaryClick(); legacyModalHost.close()">Save</button>
-        </ng-template>
-        <ng-template #secondaryButton>
-          <button rteButton rteButtonVariant="neutral" (click)="handleSecondaryClick(); legacyModalHost.close()">Cancel</button>
-        </ng-template>
-      </div>
-    </div>`,
-  }),
 };
 
 export const KeyboardInteraction: Story = {
@@ -564,7 +506,7 @@ export const KeyboardInteraction: Story = {
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHost.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHost.close()"
                 >
-                <button rteButton rteModalTrigger variant="primary">Open Modal</button>
+                <button rteButton rteModalTrigger rteButtonHierarchy="primary">Open Modal</button>
               </div>
       `,
   }),
