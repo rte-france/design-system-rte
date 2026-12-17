@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { SPACE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
 import { Meta, StoryObj } from "@storybook/angular";
-import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { RegularIcons as RegularIconsList, TogglableIcons as TogglableIconsList } from "../../icon/icon-map";
@@ -76,11 +76,12 @@ export const Default: Story = {
 export const CompactSpacing: Story = {
   args: {
     ...Default.args,
+    compactSpacing: true,
   },
   render: (args) => ({
     props: args,
     template: `
-        <rte-text-input [label]="'Label'" [width]="width" [placeholder]="placeholder" [compactSpacing]="true"></rte-text-input>
+        <rte-text-input [label]="'Label'" [width]="width" [placeholder]="placeholder" [compactSpacing]="compactSpacing"></rte-text-input>
     `,
   }),
 };
@@ -268,7 +269,7 @@ export const LeftIcon: Story = {
     const errorInput = canvas.getByTestId("error");
     const leftIcon = errorInput.querySelector("rte-icon");
     expect(leftIcon).toBeVisible();
-    expect(leftIcon).toHaveAttribute("ng-reflect-name", "error");
+    expect(leftIcon).toHaveAttribute("data-icon-name", "error");
   },
 };
 
@@ -277,10 +278,11 @@ export const RightIconClean: Story = {
   args: {
     ...Default.args,
     rightIconAction: "clean",
+    leftIcon: "search",
   },
   render: (args) => ({
     props: args,
-    template: `<rte-text-input [width]="width" [label]="label" data-testid="input" [rightIconAction]="rightIconAction" [placeholder]="placeholder" [compactSpacing]="compactSpacing"></rte-text-input>`,
+    template: `<rte-text-input [leftIcon]="leftIcon" [width]="width" [label]="label" data-testid="input" [rightIconAction]="rightIconAction" [placeholder]="placeholder" [compactSpacing]="compactSpacing"></rte-text-input>`,
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

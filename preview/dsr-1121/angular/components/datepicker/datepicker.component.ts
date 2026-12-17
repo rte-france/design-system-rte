@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -11,6 +10,7 @@ import {
   input,
   output,
   signal,
+  untracked,
 } from "@angular/core";
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
 import { waitForNextFrame } from "@design-system-rte/core/common/animation";
@@ -20,6 +20,7 @@ import {
   buildRestoreCommittedDatepickerFieldState,
   DATEPICKER_DEFAULT_CALENDAR_TYPE,
   DATEPICKER_DEFAULT_LOCALE,
+  DATEPICKER_DEFAULT_PLACEHOLDER,
   DATEPICKER_DEFAULT_WIDTH,
   formatDate,
   getDatepickerCalendarButtonAriaLabel,
@@ -45,10 +46,9 @@ import { DatepickerSegmentedFieldComponent } from "./datepicker-segmented-field/
 
 @Component({
   selector: "rte-datepicker",
-  imports: [CommonModule, DropdownModule, DatepickerSegmentedFieldComponent, DatepickerMenuComponent],
+  imports: [DropdownModule, DatepickerSegmentedFieldComponent, DatepickerMenuComponent],
   templateUrl: "./datepicker.component.html",
   styleUrl: "./datepicker.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     DatepickerMenuService,
     {
@@ -57,6 +57,7 @@ import { DatepickerSegmentedFieldComponent } from "./datepicker-segmented-field/
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DatepickerComponent implements ControlValueAccessor, AfterViewInit {
   readonly id = input<string>();
@@ -67,6 +68,7 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   readonly showLabelRequirement = input<boolean>(false);
 
   readonly width = input<string>(DATEPICKER_DEFAULT_WIDTH);
+  readonly placeholder = input<string | undefined>(DATEPICKER_DEFAULT_PLACEHOLDER);
 
   readonly hasAssistiveText = input<boolean>(false);
   readonly assistiveTextLabel = input<string>("");
@@ -88,6 +90,7 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   readonly hasActions = input(true);
   readonly hasTodayButton = input(false);
   readonly todayText = input("Aujourd'hui");
+  readonly isCompact = input<boolean>(false);
 
   readonly valueChange = output<Date | null>();
   readonly openedChange = output<boolean>();
@@ -146,6 +149,23 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
 
   constructor() {
     effect(() => {
+      if (!this.isDisabled()) {
+        return;
+      }
+      const hasValue = this.selectedDate() !== null || this.pendingDate() !== null || this.textValue() !== "";
+      untracked(() => {
+        this.isOpen.set(false);
+        this.calendarType.set(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+        this.menuInitialActiveDate.set(null);
+        if (hasValue) {
+          this.writeValue(null);
+          this.onChange(null);
+          this.valueChange.emit(null);
+        }
+      });
+    });
+
+    effect(() => {
       this.openedChange.emit(this.isOpen());
     });
 
@@ -166,6 +186,9 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
         return;
       }
       waitForNextFrame(() => {
+        if (!this.isOpen() || this.isDisabled()) {
+          return;
+        }
         const overlayRoot = document.getElementById("overlay-root");
         const menuHost = overlayRoot?.querySelector("rte-datepicker-menu") as HTMLElement | null;
         if (!menuHost) {
@@ -300,6 +323,18 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
     this.onTouched();
   }
 
+  onResetClicked(): void {
+    if (this.readOnly() || this.isDisabled()) {
+      return;
+    }
+    this.writeValue(null);
+    this.menuInitialActiveDate.set(null);
+    this.onClosedDropdown();
+    this.onChange(null);
+    this.valueChange.emit(null);
+    this.focusTrapService.deactivate();
+  }
+
   onInputValueChange(value: string): void {
     if (this.readOnly() || this.isDisabled()) {
       return;
@@ -374,6 +409,9 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   }
 
   onMenuDateSelected(date: Date): void {
+    if (this.isDisabled()) {
+      return;
+    }
     const normalized = normalizeDatepickerMenuSelectionDate({
       date,
       constraints: this.pickerConstraints(),
@@ -448,6 +486,9 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   }
 
   onConfirm(): void {
+    if (this.isDisabled()) {
+      return;
+    }
     const confirmedDate = this.pendingDate();
     this.selectedDate.set(confirmedDate);
     this.textValue.set(confirmedDate ? formatDate(confirmedDate) : "");

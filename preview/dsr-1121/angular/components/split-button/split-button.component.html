@@ -9,7 +9,9 @@
     [disabled]="disabled()"
     (click)="handleClickLeftButton()"
   >
-    <rte-icon *ngIf="icon()" [name]="icon()!" [size]="splitButtonLeftIconSize()" />
+    @if (icon()) {
+      <rte-icon [name]="icon()!" [size]="splitButtonLeftIconSize()" />
+    }
     <p class="split-button-label size-{{ size() }}">
       {{ label() }}
     </p>

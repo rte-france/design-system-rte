@@ -2,19 +2,23 @@
 
 `iconButtons` must contain at least **2** buttons, each with a unique, non-empty identifier (`id`, or `name` when `id` is omitted). Otherwise, the component logs a console warning and does not render.
 
-### Initial selection in single-strict mode
+### Valid selection
 
-When `selectedId` is omitted or does not match any button, the first button is selected. `selectionChange` does not emit for this automatic selection.
+The component logs a console warning and does not render when the selection is invalid:
+
+- `selectedId` or `selectedIds` contains an identifier that does not match any button.
+- `selectedIds` contains the same identifier more than once.
+- `selectedId` is omitted or `null` in `"single-strict"` mode.
 
 ### Selection updates from the parent
 
 The group updates as soon as the user activates a button. A new `selectedId` or `selectedIds` value replaces the current selection, but passing the same value again has no effect. Update the bound value in `(selectionChange)` to keep both in sync.
 
-Identifiers that do not match any button are ignored. `selectionChange` only emits after a user action.
+`selectionChange` only emits after a user action.
 
 ### Changes to the buttons or selection mode
 
-When `iconButtons` changes, the remaining buttons keep their selection, even if their order changes. A selected button that is removed is selected again if it comes back before the user changes the selection.
+When `iconButtons` changes, the remaining buttons keep their selection, even if their order changes. If you remove a selected button, update `selectedId` or `selectedIds` at the same time. Otherwise, the selection becomes invalid and the group does not render.
 
 When `selectionMode` changes, the selection is reset to the current value of `selectedId` or `selectedIds`.
 

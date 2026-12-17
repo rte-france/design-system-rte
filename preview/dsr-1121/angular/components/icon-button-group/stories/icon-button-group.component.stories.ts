@@ -5,7 +5,7 @@ import {
   TESTING_SPACE_KEY,
 } from "@design-system-rte/core/constants/keyboard/keyboard-test.constants";
 import { Meta, StoryObj } from "@storybook/angular";
-import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { IconButtonGroupComponent } from "../icon-button-group.component";
@@ -214,6 +214,7 @@ export const LayoutVariants: Story = {
           <div style="display: flex; height: 240px">
             <rte-icon-button-group
               selectionMode="single-strict"
+              selectedId="format-align-left"
               [iconButtons]="iconButtons"
               [orientation]="variant.orientation"
               [isCompact]="variant.isCompact"
@@ -367,6 +368,75 @@ export const ConfigurationWarnings: Story = {
     await waitFor(() => expect(getPressedLabels(canvasElement)).toEqual(["Microphone"]));
     await expectWarning(() => clickButton("Remove group label"), "Missing required aria-label for accessibility.");
     await expect(canvas.getByRole("group")).toBeInTheDocument();
+  },
+};
+
+export const SelectionWarnings: Story = {
+  tags: ["!autodocs"],
+  render: () => ({
+    props: {
+      iconButtons: iconButtonMultiple,
+      selectedId: signal<string | null>("mic"),
+      selectedIds: signal<readonly string[]>(["mic"]),
+    },
+    template: `
+      <rte-icon-button-group
+        selectionMode="single-strict"
+        ariaLabel="Strict devices"
+        [iconButtons]="iconButtons"
+        [selectedId]="selectedId()"
+      />
+      <rte-icon-button-group
+        selectionMode="multiple"
+        ariaLabel="Multiple devices"
+        [iconButtons]="iconButtons"
+        [selectedIds]="selectedIds()"
+      />
+      <button type="button" (click)="selectedId.set(null)">Clear strict selection</button>
+      <button type="button" (click)="selectedId.set('unknown')">Select unknown id</button>
+      <button type="button" (click)="selectedId.set('mic')">Restore strict selection</button>
+      <button type="button" (click)="selectedIds.set(['mic', 'mic'])">Select duplicate ids</button>
+      <button type="button" (click)="selectedIds.set(['mic', 'unknown'])">Select partly unknown ids</button>
+      <button type="button" (click)="selectedIds.set(['mic'])">Restore multiple selection</button>
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const clickButton = (name: string) => userEvent.click(canvas.getByRole("button", { name }));
+    const invalidSelections = [
+      {
+        group: "Strict devices",
+        action: "Clear strict selection",
+        restore: "Restore strict selection",
+        message: "In single-strict mode, exactly one icon button must be selected.",
+      },
+      {
+        group: "Strict devices",
+        action: "Select unknown id",
+        restore: "Restore strict selection",
+        message: "Selected IDs must belong to the icon button group.",
+      },
+      {
+        group: "Multiple devices",
+        action: "Select duplicate ids",
+        restore: "Restore multiple selection",
+        message: "Selected IDs must be unique.",
+      },
+      {
+        group: "Multiple devices",
+        action: "Select partly unknown ids",
+        restore: "Restore multiple selection",
+        message: "Selected IDs must belong to the icon button group.",
+      },
+    ];
+
+    for (const { group, action, restore, message } of invalidSelections) {
+      await expectWarning(() => clickButton(action), message);
+      await waitFor(() => expect(canvas.queryByRole("group", { name: group })).not.toBeInTheDocument());
+      await clickButton(restore);
+      await waitFor(() => expect(canvas.getByRole("group", { name: group })).toBeInTheDocument());
+      await expect(getPressedLabels(canvas.getByRole("group", { name: group }))).toEqual(["Microphone"]);
+    }
   },
 };
 
