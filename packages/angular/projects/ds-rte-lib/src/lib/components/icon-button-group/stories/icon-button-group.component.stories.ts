@@ -16,6 +16,25 @@ const meta: Meta<IconButtonGroupComponent> = {
   tags: ["autodocs"],
   argTypes: {
     selectionChange: { action: "selectionChange" },
+    selectedId: {
+      description:
+        'Selected button in "single" and "single-strict" modes. Each new value replaces the current selection. The group also updates on click, even if the parent does not update this value.',
+    },
+    defaultSelectedId: {
+      description:
+        'Initially selected button in "single" and "single-strict" modes. Later changes do not update the selection.',
+    },
+    selectedIds: {
+      description:
+        'Selected buttons in "multiple" mode. Each new value replaces the current selection. The group also updates on click, even if the parent does not update this value.',
+    },
+    defaultSelectedIds: {
+      description: 'Initially selected buttons in "multiple" mode. Later changes do not update the selection.',
+    },
+    ariaLabel: {
+      description:
+        "Accessible name of the group. Equivalent of the React `aria-label` prop, in camelCase to follow the Angular input naming convention.",
+    },
     selectionMode: {
       control: { type: "radio" },
       options: ["single", "single-strict", "multiple"],
@@ -271,6 +290,71 @@ export const SelectionBinding: Story = {
     await expect(canvas.getByTestId("selected-id")).toHaveTextContent(/^$/);
     await userEvent.click(canvas.getByRole("button", { name: "Select read only" }));
     await waitFor(() => expect(getPressedLabels(canvasElement)).toEqual(["Read only"]));
+  },
+};
+
+export const DefaultSelection: Story = {
+  render: () => ({
+    props: { iconButtons: iconButtonMultiple },
+    template: `
+      <div style="display: grid; gap: 8px; justify-items: start; font-family: sans-serif">
+        <span>Single: defaultSelectedId="volume-up"</span>
+        <rte-icon-button-group
+          selectionMode="single"
+          ariaLabel="Single devices"
+          defaultSelectedId="volume-up"
+          [iconButtons]="iconButtons"
+        />
+        <span style="margin-top: 16px">Multiple: [defaultSelectedIds]="['mic', 'volume-up']"</span>
+        <rte-icon-button-group
+          selectionMode="multiple"
+          ariaLabel="Multiple devices"
+          [defaultSelectedIds]="['mic', 'volume-up']"
+          [iconButtons]="iconButtons"
+        />
+      </div>
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(getPressedLabels(canvas.getByRole("group", { name: "Single devices" }))).toEqual(["Volume"]);
+    await expect(getPressedLabels(canvas.getByRole("group", { name: "Multiple devices" }))).toEqual([
+      "Microphone",
+      "Volume",
+    ]);
+  },
+};
+
+export const DefaultSelectionUpdates: Story = {
+  tags: ["!autodocs"],
+  render: () => ({
+    props: {
+      iconButtons: iconButtonMultiple,
+      defaultSelectedId: signal("volume-up"),
+      selectedId: signal<string | undefined>(undefined),
+    },
+    template: `
+      <rte-icon-button-group
+        selectionMode="single"
+        ariaLabel="Devices"
+        [iconButtons]="iconButtons"
+        [defaultSelectedId]="defaultSelectedId()"
+        [selectedId]="selectedId()"
+      />
+      <button type="button" (click)="defaultSelectedId.set('mic')">Set defaultSelectedId to mic</button>
+      <button type="button" (click)="selectedId.set('mic')">Set selectedId to mic</button>
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const group = canvas.getByRole("group", { name: "Devices" });
+
+    await userEvent.click(within(group).getByRole("button", { name: "Video Camera" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Set defaultSelectedId to mic" }));
+    await expect(getPressedLabels(group)).toEqual(["Video Camera"]);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Set selectedId to mic" }));
+    await waitFor(() => expect(getPressedLabels(group)).toEqual(["Microphone"]));
   },
 };
 
