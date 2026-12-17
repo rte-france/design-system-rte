@@ -4,7 +4,7 @@ The `IconButtonGroupComponent` (`<rte-icon-button-group>`) is the public API. Pa
 |----------|------|---------|-------------|
 | iconButtons | `IconButtonItem[]` | — (required) | Buttons displayed in the group. Must contain at least 2 items. |
 | selectionMode | `"single" \| "single-strict" \| "multiple"` | — (required) | `"single"` allows zero or one selected button; `"single-strict"` always keeps one selected; `"multiple"` allows any number. |
-| selectedId | `string \| null` | `null` | Id of the selected button in `"single"` and `"single-strict"` modes. |
+| selectedId | `string \| null` | `null` | Id of the selected button in `"single"` and `"single-strict"` modes. Required in `"single-strict"` mode. |
 | selectedIds | `readonly string[]` | `[]` | Ids of the selected buttons in `"multiple"` mode. |
 | appearance | `"brand" \| "neutral"` | `"brand"` | Visual variant of the group. |
 | orientation | `"horizontal" \| "vertical"` | `"horizontal"` | Layout direction of the buttons. |
