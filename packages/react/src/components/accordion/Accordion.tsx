@@ -1,6 +1,4 @@
-import { generateId } from "@design-system-rte/core";
-import { AccordionIconSizeMap } from "@design-system-rte/core/components/accordion/accordion.constants";
-import { AccordionProps as coreAccordionProps } from "@design-system-rte/core/components/accordion/accordion.interface";
+import { generateId, AccordionProps as coreAccordionProps, AccordionIconSizeMap } from "@design-system-rte/core";
 import { forwardRef, useEffect, useRef, useState } from "react";
 
 import useAnimatedMount from "../../hooks/useAnimatedMount";
@@ -24,6 +22,7 @@ const Accordion = forwardRef<HTMLButtonElement, AccordionProps>(
       disabled = false,
       isOpen,
       appearance = "brand",
+      isCompact = false,
       compactSpacing = false,
       size = "small",
       title,
@@ -39,6 +38,8 @@ const Accordion = forwardRef<HTMLButtonElement, AccordionProps>(
     const baseIdRef = useRef<string>(id ?? generateId());
     const summaryId = `accordion-summary-${baseIdRef.current}`;
     const contentId = `accordion-content-${baseIdRef.current}`;
+
+    const computedIsCompact = isCompact || compactSpacing;
 
     useEffect(() => {
       setIsInternalOpen(isOpen ?? false);
@@ -60,7 +61,7 @@ const Accordion = forwardRef<HTMLButtonElement, AccordionProps>(
             type="button"
             data-testid="accordion-button"
             data-appearance={appearance}
-            data-compact-spacing={compactSpacing}
+            data-compact-spacing={computedIsCompact}
             data-size={size}
             className={concatClassNames(styles["accordion-summary-container"], className)}
             onClick={handleOnClick}
@@ -99,6 +100,7 @@ const Accordion = forwardRef<HTMLButtonElement, AccordionProps>(
             data-open={isInternalOpen}
             data-animating={isAnimating}
             data-disabled={disabled}
+            data-is-compact={computedIsCompact}
             id={contentId}
             aria-hidden={!isInternalOpen}
             aria-labelledby={summaryId}

@@ -3,29 +3,34 @@
 ## Overview
 
 ```tsx
-<Accordion title="Accordion title" icon="power-wind">
-  <p>Panel content</p>
-</Accordion>
+import { Accordion } from "@design-system-rte/react";
+
+const App = () => (
+  <Accordion title="Accordion title">
+    <p>Contenu du panneau</p>
+  </Accordion>
+);
 ```
 
 ## API
 
 Le composant `Accordion` constitue l'API publique. Passez la configuration via les props et placez le contenu du panneau dans `children`.
 
-| Nom | Type | Valeur par défaut | Description |
-|-----|------|-------------------|-------------|
-| title | string | — (requis) | Texte affiché dans la ligne de résumé. |
-| children | `React.ReactNode` | — | Contenu révélé lorsque l'accordéon est ouvert. |
-| id | string | auto-généré | Id de base utilisé pour le câblage `aria-controls` et `aria-labelledby`. |
-| appearance | `"brand" \| "neutral"` | `"brand"` | Variante visuelle de la ligne de résumé. |
-| alignement | `"left" \| "right"` | `"right"` | Côté sur lequel l'icône chevron est affichée. |
-| size | `"small" \| "large"` | `"small"` | Typographie du titre et hauteur de la ligne de résumé. |
-| icon | string | — | Nom d'icône optionnel affiché avant le titre. |
-| compactSpacing | boolean | `false` | Réduit le padding et la hauteur de la ligne de résumé. |
-| disabled | boolean | `false` | Empêche le basculement et applique le style désactivé. |
-| isOpen | boolean | — | Contrôle l'état ouvert. Lorsqu'il est omis, l'accordéon gère son propre état. |
-| onClick | `(event: React.MouseEvent<HTMLButtonElement>) => void` | — | Appelé lorsque le bouton de résumé est cliqué (après le basculement interne). |
-| className | string | — | Classe CSS additionnelle sur le bouton de résumé. |
+| Nom            | Type                                                   | Valeur par défaut      | Description                                                                   |
+| -------------- | ------------------------------------------------------ | ---------------------- | ----------------------------------------------------------------------------- |
+| alignement     | left \| right                                          | "right"                | Position du chevron dans la ligne de résumé. Le nom de prop est `alignement`. |
+| appearance     | brand \| neutral                                       | "brand"                | Variante visuelle de la ligne de résumé.                                      |
+| children       | React.ReactNode \| React.ReactNode[]                   | -                      | Contenu affiché dans le panneau lorsqu'il est ouvert.                         |
+| className      | string                                                 | -                      | Classe CSS additionnelle appliquée au bouton de résumé.                       |
+| compactSpacing | boolean                                                | false                  | Réduit l'espacement. Cette prop est dépréciée au profit de `isCompact`.       |
+| disabled       | boolean                                                | false                  | Désactive le bouton et empêche le basculement.                                |
+| icon           | string                                                 | -                      | Nom d'icône transmis à `Icon` et affiché avant le titre.                      |
+| id             | string                                                 | généré automatiquement | Identifiant de base des relations `aria-controls` et `aria-labelledby`.       |
+| isCompact      | boolean                                                | false                  | Réduit l'espacement du composant.                                             |
+| isOpen         | boolean                                                | -                      | Valeur initiale et valeur synchronisée lorsque cette prop change.             |
+| onClick        | (event: React.MouseEvent\<HTMLButtonElement\>) => void | -                      | Callback du bouton de résumé, appelé après la demande de basculement interne. |
+| size           | small \| large                                         | "small"                | Taille de la typographie du titre et de la ligne de résumé.                   |
+| title          | string                                                 | -                      | Texte obligatoire affiché dans la ligne de résumé.                            |
 
 Le résumé est un élément `<button>`. Les attributs HTML standard du bouton (sauf `title`) peuvent être passés et sont appliqués sur le bouton de résumé.
 
@@ -55,12 +60,10 @@ Passez `isOpen` et gérez `onClick` dans le composant parent lorsque vous devez 
 #### Compact
 
 ```tsx
-<Accordion title="Accordion title" icon="power-wind" compactSpacing>
+<Accordion title="Accordion title" icon="power-wind" isCompact>
   <p>Content</p>
 </Accordion>
 ```
-
-Réduisez le padding et la hauteur de la ligne de résumé avec `compactSpacing`.
 
 #### Disabled
 

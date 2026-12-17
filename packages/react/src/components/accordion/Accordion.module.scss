@@ -105,8 +105,7 @@
 }
 
 .accordion-content {
-  padding: 0 $positive-spacing_100;
-  transform: translateY(-10px);
+  padding: 0 $positive-spacing_050;
 
   overflow: hidden;
   opacity: 0;
@@ -117,10 +116,13 @@
   }
 
   &[data-animating='true'] {
-    padding: $positive-spacing_200 $positive-spacing_100;
+    padding: $positive-spacing_200 $positive-spacing_050;
     opacity: 1;
     overflow: visible;
-    transform: translateY(0);
+
+    &[data-is-compact='true'] {
+      padding: $positive-spacing_050;
+    }
   }
 
   &[data-disabled='true'] {

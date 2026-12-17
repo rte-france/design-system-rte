@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   ElementRef,
   HostBinding,
@@ -29,7 +30,9 @@ export class AccordionComponent {
   readonly title = input<string>();
   readonly appearance = input<AccordionProps["appearance"]>("brand");
   readonly alignement = input<AccordionProps["alignement"]>("right");
+  /** @deprecated Use isCompact instead */
   readonly compactSpacing = input(false);
+  readonly isCompact = input(false);
   readonly icon = input<string | undefined>(undefined);
   readonly disabled = input(false);
   readonly isOpen = input<boolean | undefined>(undefined);
@@ -41,6 +44,8 @@ export class AccordionComponent {
   protected readonly internalOpen = signal(false);
   protected readonly isAnimating = signal(false);
   protected readonly panelHeightPx = signal(0);
+
+  protected readonly computedIsCompact = computed(() => this.isCompact() || this.compactSpacing());
 
   @HostBinding("class")
   get hostClasses(): string {

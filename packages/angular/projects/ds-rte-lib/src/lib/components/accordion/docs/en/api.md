@@ -1,20 +1,21 @@
 The `<rte-accordion>` component is the public API. Configure it with inputs and project panel content between the opening and closing tags.
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| title | string | — (required) | Text displayed in the summary row. |
-| id | string | auto-generated | Base id used for `aria-controls` wiring. |
-| appearance | `"brand" \| "neutral"` | `"brand"` | Visual variant of the summary row. |
-| alignement | `"left" \| "right"` | `"right"` | Side on which the chevron icon is displayed. |
-| size | `"small" \| "large"` | `"small"` | Summary title typography and row height. |
-| icon | string | — | Optional leading icon name displayed before the title. |
-| compactSpacing | boolean | `false` | Reduces summary row padding and height. |
-| disabled | boolean | `false` | Prevents toggling and applies disabled styling. |
-| isOpen | boolean | — | Controls the open state. When omitted, the accordion manages its own state. |
+| Input | Type | Default | Description |
+|-------|------|---------|-------------|
+| alignement | left \| right | "right" | Chevron position. The input is named `alignement`. |
+| appearance | brand \| neutral | "brand" | Visual variant of the summary row. |
+| compactSpacing | boolean | false | Reduces spacing. Deprecated in favor of `isCompact`. |
+| disabled | boolean | false | Disables the button and prevents toggling. |
+| icon | string \| undefined | - | Icon name passed to `Icon` and displayed before the title. |
+| id | string \| undefined | - | Base id. If omitted, an id is generated for the `aria-controls` relationship. |
+| isCompact | boolean | false | Reduces the component spacing. |
+| isOpen | boolean \| undefined | - | Initial value and value synchronized when this input changes. |
+| size | small \| large | "small" | Typography size for the title and summary row. |
+| title | string \| undefined | - | Text displayed in the summary row. |
 
 | Output | Payload | Description |
 |--------|---------|-------------|
-| isOpenChange | boolean | Emitted when the accordion is toggled, with the new open state. |
-| clicked | `MouseEvent` | Emitted when the summary button is clicked. |
+| clicked | MouseEvent | Emitted when the summary button is clicked, unless the component is disabled. |
+| isOpenChange | boolean | Emitted when toggled, with the new open state. |
 
 Panel content is projected via `<ng-content>`.

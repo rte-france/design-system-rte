@@ -7,7 +7,9 @@ export interface AccordionProps {
   title: string;
   appearance?: AccordionAppearance;
   alignement?: AccordionAlignement;
+  /** @deprecated Use `isCompact` instead */
   compactSpacing?: boolean;
+  isCompact?: boolean;
   icon?: string;
   disabled?: boolean;
   isOpen?: boolean;
