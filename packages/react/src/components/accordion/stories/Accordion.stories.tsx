@@ -162,7 +162,7 @@ export const Neutral: Story = {
 export const Compact: Story = {
   args: {
     ...Default.args,
-    compactSpacing: true,
+    isCompact: true,
   },
 
   render: (args) => (
