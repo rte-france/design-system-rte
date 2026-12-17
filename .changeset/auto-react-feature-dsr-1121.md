@@ -4,4 +4,5 @@
   
   ## Changes
 
+- (Icon Button Group) correct dividers size calculation
 - (Icon Button Group) correct disable styles in vertical mode & while hovering

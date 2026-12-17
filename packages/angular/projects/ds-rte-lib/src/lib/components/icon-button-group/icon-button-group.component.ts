@@ -90,7 +90,6 @@ export class IconButtonGroupComponent {
           isCurrentAndLastActive: isActive && activeIds.includes(ids[index + 1]),
           isDisabled: this.isDisabled(),
           appearance: this.appearance(),
-          isCompact: this.isCompact(),
           orientation: this.orientation(),
         }),
       };
