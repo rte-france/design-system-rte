@@ -4,8 +4,10 @@ The `IconButtonGroupComponent` (`<rte-icon-button-group>`) is the public API. Pa
 |----------|------|---------|-------------|
 | iconButtons | `IconButtonItem[]` | — (required) | Buttons displayed in the group. Must contain at least 2 items. |
 | selectionMode | `"single" \| "single-strict" \| "multiple"` | — (required) | `"single"` allows zero or one selected button; `"single-strict"` always keeps one selected; `"multiple"` allows any number. |
-| selectedId | `string \| null` | `null` | Id of the selected button in `"single"` and `"single-strict"` modes. Required in `"single-strict"` mode. |
-| selectedIds | `readonly string[]` | `[]` | Ids of the selected buttons in `"multiple"` mode. |
+| selectedId | `string \| null` | — | Id of the selected button in `"single"` and `"single-strict"` modes. Each new value replaces the current selection. |
+| defaultSelectedId | `string \| null` | — | Id of the initially selected button in `"single"` and `"single-strict"` modes. Later changes do not update the selection. |
+| selectedIds | `readonly string[]` | — | Ids of the selected buttons in `"multiple"` mode. Each new value replaces the current selection. |
+| defaultSelectedIds | `readonly string[]` | — | Ids of the initially selected buttons in `"multiple"` mode. Later changes do not update the selection. |
 | appearance | `"brand" \| "neutral"` | `"brand"` | Visual variant of the group. |
 | orientation | `"horizontal" \| "vertical"` | `"horizontal"` | Layout direction of the buttons. |
 | tooltipPosition | `"auto" \| "top" \| "bottom" \| "left" \| "right"` | `"top"` | Placement of the button tooltips. In vertical orientation, `"auto"` places them on the left. |

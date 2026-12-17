@@ -1,5 +1,14 @@
 import { CommonModule } from "@angular/common";
-import { ChangeDetectionStrategy, Component, computed, effect, input, linkedSignal, output } from "@angular/core";
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  input,
+  linkedSignal,
+  output,
+  untracked,
+} from "@angular/core";
 import {
   computeNextIconButtonSelection,
   computedDividerStyle,
@@ -9,7 +18,6 @@ import {
   Position,
   validateIconButtonConfiguration,
   validateIconButtonSelection,
-  validateSelectionShape,
 } from "@design-system-rte/core";
 import { logWarn } from "@design-system-rte/core/utils/log-handlers";
 
@@ -26,8 +34,10 @@ import { TooltipDirective } from "../tooltip/tooltip.directive";
 export class IconButtonGroupComponent {
   readonly iconButtons = input.required<IconButtonItem[]>();
   readonly selectionMode = input.required<IconButtonGroupSelectionMode>();
-  readonly selectedId = input<string | null>(null);
-  readonly selectedIds = input<readonly string[]>([]);
+  readonly selectedId = input<string | null>();
+  readonly defaultSelectedId = input<string | null>();
+  readonly selectedIds = input<readonly string[]>();
+  readonly defaultSelectedIds = input<readonly string[]>();
   readonly isDisabled = input<boolean>(false);
   readonly isCompact = input<boolean>(false);
   readonly orientation = input<"horizontal" | "vertical">("horizontal");
@@ -39,21 +49,17 @@ export class IconButtonGroupComponent {
 
   private readonly internalSelectedIds = linkedSignal<readonly string[]>(() => {
     if (this.selectionMode() === "multiple") {
-      return this.selectedIds();
+      return this.selectedIds() ?? untracked(this.defaultSelectedIds) ?? [];
     }
-    const selectedId = this.selectedId();
-    return selectedId === null ? [] : [selectedId];
+    const selectedId = this.selectedId() ?? untracked(this.defaultSelectedId);
+    return selectedId ? [selectedId] : [];
   });
 
   private readonly iconButtonIds = computed(() => this.iconButtons().map(getIconButtonId));
+
   private readonly configurationIssue = computed(
     () =>
       validateIconButtonConfiguration(this.iconButtonIds()) ??
-      validateSelectionShape({
-        isControlled: true,
-        selectionMode: this.selectionMode(),
-        controlledSelection: this.selectionMode() === "multiple" ? this.selectedIds() : this.selectedId(),
-      }) ??
       validateIconButtonSelection({
         ids: this.iconButtonIds(),
         selectedIds: this.internalSelectedIds(),
@@ -84,7 +90,6 @@ export class IconButtonGroupComponent {
           isCurrentAndLastActive: isActive && activeIds.includes(ids[index + 1]),
           isDisabled: this.isDisabled(),
           appearance: this.appearance(),
-          isCompact: this.isCompact(),
           orientation: this.orientation(),
         }),
       };
