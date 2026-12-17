@@ -84,42 +84,32 @@ export const computeNextIconButtonSelection = ({
   return ids.filter((id) => (id === clickedId ? !selectedIds.includes(id) : selectedIds.includes(id)));
 };
 
-export const computedDividerStyle = ({
-  isCurrentAndLastActive,
-  isDisabled,
-  appearance,
-  isCompact,
-  orientation,
-}: {
+type DividerStyleConfig = {
   isCurrentAndLastActive: boolean;
   isDisabled?: boolean;
   appearance: "neutral" | "brand";
-  isCompact?: boolean;
   orientation?: "horizontal" | "vertical";
-}) => {
-  const style = {
-    boxSizing: "border-box",
-    zIndex: 1,
-    backgroundColor: isDisabled
-      ? `var(--border-disabled)`
-      : isCurrentAndLastActive
-        ? `var(--background-default)`
-        : appearance === "neutral"
-          ? `var(--border-disabled)`
-          : `var(--border-brand-default)`,
-  };
+};
 
-  if (isCompact) {
-    return {
-      ...style,
-      height: orientation === "horizontal" ? "32px" : "1px",
-      width: orientation === "vertical" ? "32px" : "1px",
-    };
-  }
+const getDividerColor = ({
+  isCurrentAndLastActive,
+  isDisabled,
+  appearance,
+}: Omit<DividerStyleConfig, "orientation">): string => {
+  if (isDisabled) return "var(--border-disabled)";
+  if (isCurrentAndLastActive) return "var(--background-default)";
+  return appearance === "neutral" ? "var(--border-divider)" : "var(--border-brand-default)";
+};
+
+export const computedDividerStyle = ({ orientation = "horizontal", ...colorConfig }: DividerStyleConfig) => {
+  const isVertical = orientation === "vertical";
 
   return {
-    ...style,
-    height: orientation === "horizontal" ? "38px" : "1px",
-    width: orientation === "vertical" ? "38px" : "1px",
+    boxSizing: "border-box",
+    zIndex: 1,
+    alignSelf: "stretch",
+    backgroundColor: getDividerColor(colorConfig),
+    height: isVertical ? "1px" : "auto",
+    width: isVertical ? "auto" : "1px",
   };
 };
