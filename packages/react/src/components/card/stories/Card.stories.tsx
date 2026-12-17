@@ -1,4 +1,4 @@
-import { CARD_MISSING_ACCESSIBLE_NAME_ERROR } from "@design-system-rte/core";
+import { CARD_DISABLED_WITHOUT_CLICKABLE_WARNING, CARD_MISSING_ACCESSIBLE_NAME_ERROR } from "@design-system-rte/core";
 import {
   cardStoryArgTypes,
   widthExamples,
@@ -11,7 +11,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Fragment, type ComponentProps } from "react";
 import { fn, userEvent, within, expect } from "storybook/test";
 
-import { acceptLogError } from "../../../../.storybook/testing/testing.utils";
+import { acceptLogError, expectLogWarn } from "../../../../.storybook/testing/testing.utils";
 import Button from "../../button/Button";
 import Card from "../Card";
 
@@ -168,6 +168,23 @@ export const Disabled: Story = {
       expect(card).toHaveAttribute("tabindex", "-1");
     });
   },
+};
+
+export const DisabledWithoutClickable: Story = {
+  tags: ["!autodocs"],
+  args: { ...defaultStoryArgs, disabled: true, onClick: undefined },
+  beforeEach: expectLogWarn(`[Card] ${CARD_DISABLED_WITHOUT_CLICKABLE_WARNING}`),
+  play: async ({ canvasElement }) => {
+    const card = within(canvasElement).getByText("Disabled non-clickable Card").closest("[data-clickable='false']");
+    expect(card).toBeInTheDocument();
+    expect(card).toHaveAttribute("data-clickable", "false");
+    expect(card).toHaveAttribute("data-disabled", "false");
+  },
+  render: (args) => (
+    <Card {...args}>
+      <div>Disabled non-clickable Card</div>
+    </Card>
+  ),
 };
 
 export const WithButtons: Story = {
