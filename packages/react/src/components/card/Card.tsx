@@ -1,10 +1,11 @@
 import {
+  CARD_DISABLED_WITHOUT_CLICKABLE_WARNING,
   CARD_MISSING_ACCESSIBLE_NAME_ERROR,
   DEFAULT_CARD_WIDTH,
 } from "@design-system-rte/core/components/card/card.constants";
 import { CardProps as CardPropsCore } from "@design-system-rte/core/components/card/card.interface";
 import { ENTER_KEY, SPACE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
-import { logError } from "@design-system-rte/core/utils/log-handlers";
+import { logError, logWarn } from "@design-system-rte/core/utils/log-handlers";
 import { HTMLAttributes, forwardRef, useLayoutEffect, useRef, useState, KeyboardEvent } from "react";
 
 import { useActiveKeyboard } from "../../hooks/useActiveKeyboard";
@@ -41,11 +42,15 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     const isDisabled = disabled && isClickable;
 
     useLayoutEffect(() => {
+      if (disabled && !isClickable) {
+        logWarn("Card", CARD_DISABLED_WITHOUT_CLICKABLE_WARNING);
+      }
+
       if (isClickable && !ariaLabel && !ariaLabelledby && !cardRef.current?.textContent?.trim()) {
         logError("Card", CARD_MISSING_ACCESSIBLE_NAME_ERROR);
         setShouldRender(false);
       }
-    }, [ariaLabel, ariaLabelledby, isClickable]);
+    }, [ariaLabel, ariaLabelledby, disabled, isClickable]);
 
     const keyboardHandler = (event: KeyboardEvent<HTMLDivElement>) => {
       if (!isDisabled && (event.key === SPACE_KEY || event.key === ENTER_KEY)) {
