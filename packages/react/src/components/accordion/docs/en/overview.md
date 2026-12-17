@@ -1,5 +1,9 @@
 ```tsx
-<Accordion title="Accordion title" icon="power-wind">
-  <p>Panel content</p>
-</Accordion>
+import { Accordion } from "@design-system-rte/react";
+
+const App = () => (
+  <Accordion title="Accordion title">
+    <p>Panel content</p>
+  </Accordion>
+);
 ```

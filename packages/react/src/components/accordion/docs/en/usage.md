@@ -22,12 +22,12 @@ Pass `isOpen` and handle `onClick` in the parent when you need to control which 
 #### Compact
 
 ```tsx
-<Accordion title="Accordion title" icon="power-wind" compactSpacing>
+<Accordion title="Accordion title" icon="power-wind" isCompact>
   <p>Content</p>
 </Accordion>
 ```
 
-Reduce summary row padding and height with `compactSpacing`.
+Reduce component spacing with `isCompact`.
 
 #### Disabled
 
