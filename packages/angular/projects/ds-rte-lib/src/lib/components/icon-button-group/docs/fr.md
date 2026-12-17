@@ -19,7 +19,7 @@
 |-----|------|-------------------|-------------|
 | iconButtons | `IconButtonItem[]` | — (requis) | Boutons affichés dans le groupe. Doit contenir au moins 2 éléments. |
 | selectionMode | `"single" \| "single-strict" \| "multiple"` | — (requis) | `"single"` autorise zéro ou un bouton sélectionné ; `"single-strict"` en garde toujours un sélectionné ; `"multiple"` en autorise un nombre quelconque. |
-| selectedId | `string \| null` | `null` | Identifiant du bouton sélectionné en modes `"single"` et `"single-strict"`. |
+| selectedId | `string \| null` | `null` | Identifiant du bouton sélectionné en modes `"single"` et `"single-strict"`. Requis en mode `"single-strict"`. |
 | selectedIds | `readonly string[]` | `[]` | Identifiants des boutons sélectionnés en mode `"multiple"`. |
 | appearance | `"brand" \| "neutral"` | `"brand"` | Variante visuelle du groupe. |
 | orientation | `"horizontal" \| "vertical"` | `"horizontal"` | Sens de disposition des boutons. |
@@ -173,19 +173,23 @@ Utilisez `isCompact` pour une mise en page plus dense dans les barres d'outils o
 
 `iconButtons` doit contenir au moins **2** boutons, chacun avec un identifiant unique et non vide (`id`, ou `name` lorsque `id` est omis). Sinon, le composant affiche un avertissement dans la console et ne s'affiche pas.
 
-### Sélection initiale en mode single-strict
+### Validité de la sélection
 
-Lorsque `selectedId` est omis ou ne correspond à aucun bouton, le premier bouton est sélectionné. `selectionChange` n'est pas émis pour cette sélection automatique.
+Le composant affiche un avertissement dans la console et n'est pas rendu lorsque la sélection est invalide :
+
+- `selectedId` ou `selectedIds` contient un identifiant qui ne correspond à aucun bouton.
+- `selectedIds` contient plusieurs fois le même identifiant.
+- `selectedId` est omis ou vaut `null` en mode `"single-strict"`.
 
 ### Mise à jour de la sélection par le parent
 
 Le groupe se met à jour dès que l'utilisateur active un bouton. Une nouvelle valeur de `selectedId` ou `selectedIds` remplace la sélection en cours, mais transmettre de nouveau la même valeur n'a aucun effet. Mettez à jour la valeur liée dans `(selectionChange)` pour garder les deux synchronisées.
 
-Les identifiants qui ne correspondent à aucun bouton sont ignorés. `selectionChange` n'est émis qu'après une action de l'utilisateur.
+`selectionChange` n'est émis qu'après une action de l'utilisateur.
 
 ### Modification des boutons ou du mode de sélection
 
-Lorsque `iconButtons` change, les boutons restants conservent leur sélection, même si leur ordre change. Un bouton sélectionné puis retiré est de nouveau sélectionné s'il réapparaît avant que l'utilisateur ne modifie la sélection.
+Lorsque `iconButtons` change, les boutons restants conservent leur sélection, même si leur ordre change. Si vous retirez un bouton sélectionné, mettez à jour `selectedId` ou `selectedIds` en même temps. Sinon, la sélection devient invalide et le groupe n'est pas rendu.
 
 Lorsque `selectionMode` change, la sélection est réinitialisée à la valeur actuelle de `selectedId` ou `selectedIds`.
 

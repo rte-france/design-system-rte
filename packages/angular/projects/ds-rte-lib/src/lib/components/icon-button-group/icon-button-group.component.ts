@@ -1,14 +1,15 @@
 import { CommonModule } from "@angular/common";
-import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, effect, input, linkedSignal, output } from "@angular/core";
 import {
   computeNextIconButtonSelection,
   computedDividerStyle,
   getIconButtonId,
   IconButtonGroupSelectionMode,
   IconButtonItem,
-  normalizeIconButtonSelection,
   Position,
   validateIconButtonConfiguration,
+  validateIconButtonSelection,
+  validateSelectionShape,
 } from "@design-system-rte/core";
 import { logWarn } from "@design-system-rte/core/utils/log-handlers";
 
@@ -36,17 +37,28 @@ export class IconButtonGroupComponent {
 
   readonly selectionChange = output<string | string[] | null>();
 
-  private readonly internalSelectedIds = signal<readonly string[]>([]);
+  private readonly internalSelectedIds = linkedSignal<readonly string[]>(() => {
+    if (this.selectionMode() === "multiple") {
+      return this.selectedIds();
+    }
+    const selectedId = this.selectedId();
+    return selectedId === null ? [] : [selectedId];
+  });
 
   private readonly iconButtonIds = computed(() => this.iconButtons().map(getIconButtonId));
-  private readonly configurationIssue = computed(() => validateIconButtonConfiguration(this.iconButtonIds()));
-
-  private readonly activeIds = computed(() =>
-    normalizeIconButtonSelection({
-      ids: this.iconButtonIds(),
-      selectedIds: this.internalSelectedIds(),
-      selectionMode: this.selectionMode(),
-    }),
+  private readonly configurationIssue = computed(
+    () =>
+      validateIconButtonConfiguration(this.iconButtonIds()) ??
+      validateSelectionShape({
+        isControlled: true,
+        selectionMode: this.selectionMode(),
+        controlledSelection: this.selectionMode() === "multiple" ? this.selectedIds() : this.selectedId(),
+      }) ??
+      validateIconButtonSelection({
+        ids: this.iconButtonIds(),
+        selectedIds: this.internalSelectedIds(),
+        selectionMode: this.selectionMode(),
+      }),
   );
 
   readonly isValid = computed(() => !this.configurationIssue());
@@ -57,7 +69,7 @@ export class IconButtonGroupComponent {
 
   readonly items = computed(() => {
     const ids = this.iconButtonIds();
-    const activeIds = this.activeIds();
+    const activeIds = this.internalSelectedIds();
 
     return this.iconButtons().map(({ name, label, isDisabled }, index) => {
       const isActive = activeIds.includes(ids[index]);
@@ -81,15 +93,9 @@ export class IconButtonGroupComponent {
 
   constructor() {
     effect(() => {
-      const selectedId = this.selectedId();
-      const singleSelection = selectedId === null ? [] : [selectedId];
-      this.internalSelectedIds.set(this.selectionMode() === "multiple" ? this.selectedIds() : singleSelection);
-    });
-
-    effect(() => {
-      const configurationIssue = this.configurationIssue();
-      if (configurationIssue) {
-        logWarn("IconButtonGroup", configurationIssue);
+      const issue = this.configurationIssue();
+      if (issue) {
+        logWarn("IconButtonGroup", issue);
       } else if (!this.ariaLabel()?.trim()) {
         logWarn("IconButtonGroup", "Missing required aria-label for accessibility.");
       }
@@ -98,7 +104,7 @@ export class IconButtonGroupComponent {
 
   onItemClick(clickedId: string): void {
     const selectionMode = this.selectionMode();
-    const isAlreadySelected = this.activeIds().includes(clickedId);
+    const isAlreadySelected = this.internalSelectedIds().includes(clickedId);
 
     if (selectionMode === "single-strict" && isAlreadySelected) {
       return;
@@ -106,7 +112,7 @@ export class IconButtonGroupComponent {
 
     const nextIds = computeNextIconButtonSelection({
       ids: this.iconButtonIds(),
-      selectedIds: this.activeIds(),
+      selectedIds: this.internalSelectedIds(),
       clickedId,
       selectionMode,
     });
