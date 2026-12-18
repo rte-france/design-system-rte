@@ -58,7 +58,8 @@
     }
   }
 
-  &.size-large {
+  &.size-large,
+  &.size-l {
     height: 60px;
 
     &.compact-spacing {
@@ -92,7 +93,8 @@
     flex: 1 1 auto;
     @include typography-heading-s;
 
-    &.size-large {
+    &.size-large,
+    &.size-l {
       @include typography-heading-l;
     }
   }

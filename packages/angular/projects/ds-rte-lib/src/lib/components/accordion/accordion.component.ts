@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   ElementRef,
   HostBinding,
@@ -28,12 +29,15 @@ export class AccordionComponent {
   readonly id = input<string | undefined>(undefined);
   readonly title = input<string>();
   readonly appearance = input<AccordionProps["appearance"]>("brand");
-  readonly alignement = input<AccordionProps["alignement"]>("right");
+  /** @deprecated Use `alignment` instead */
+  readonly alignement = input<AccordionProps["alignment"]>();
+  readonly alignment = input<AccordionProps["alignment"]>();
   readonly compactSpacing = input(false);
   readonly icon = input<string | undefined>(undefined);
   readonly disabled = input(false);
   readonly isOpen = input<boolean | undefined>(undefined);
-  readonly size = input<AccordionProps["size"]>("small");
+  /** `small` and `large` are deprecated, use `s` and `l` instead */
+  readonly size = input<AccordionProps["size"]>("s");
 
   readonly isOpenChange = output<boolean>();
   readonly clicked = output<MouseEvent>();
@@ -41,6 +45,7 @@ export class AccordionComponent {
   protected readonly internalOpen = signal(false);
   protected readonly isAnimating = signal(false);
   protected readonly panelHeightPx = signal(0);
+  protected readonly computedAlignment = computed(() => this.alignment() ?? this.alignement() ?? "right");
 
   @HostBinding("class")
   get hostClasses(): string {
@@ -84,7 +89,7 @@ export class AccordionComponent {
   }
 
   protected iconPixelSize(): number {
-    const currentSize = this.size() ?? "small";
+    const currentSize = this.size() ?? "s";
     return AccordionIconSizeMap[currentSize];
   }
 

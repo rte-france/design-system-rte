@@ -18,8 +18,9 @@ Le composant `Accordion` constitue l'API publique. Passez la configuration via l
 | children | `React.ReactNode` | — | Contenu révélé lorsque l'accordéon est ouvert. |
 | id | string | auto-généré | Id de base utilisé pour le câblage `aria-controls` et `aria-labelledby`. |
 | appearance | `"brand" \| "neutral"` | `"brand"` | Variante visuelle de la ligne de résumé. |
-| alignement | `"left" \| "right"` | `"right"` | Côté sur lequel l'icône chevron est affichée. |
-| size | `"small" \| "large"` | `"small"` | Typographie du titre et hauteur de la ligne de résumé. |
+| alignement | "left" \| "right" | "right" | Prop dépréciée. Utiliser `alignment`. |
+| alignment | "left" \| "right" | "right" | Côté sur lequel le chevron est affiché. Utiliser cette prop plutôt que `alignement`, qui est dépréciée. |
+| size | "s" \| "l" \| "small" \| "large" | "s" | Typographie du titre et hauteur de la ligne de résumé. Remplacer les valeurs dépréciées `small` et `large` par `s` et `l`, respectivement. |
 | icon | string | — | Nom d'icône optionnel affiché avant le titre. |
 | compactSpacing | boolean | `false` | Réduit le padding et la hauteur de la ligne de résumé. |
 | disabled | boolean | `false` | Empêche le basculement et applique le style désactivé. |
