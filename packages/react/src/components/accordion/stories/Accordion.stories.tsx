@@ -9,7 +9,7 @@ const meta = {
   title: "Composants/Accordion",
   component: Accordion,
   argTypes: {
-    alignement: {
+    alignment: {
       options: ["left", "right"],
       control: { type: "radio" },
     },
@@ -24,7 +24,7 @@ const meta = {
       control: { type: "boolean" },
     },
     size: {
-      options: ["small", "large"],
+      options: ["s", "l"],
       control: { type: "radio" },
     },
     title: {
@@ -41,13 +41,13 @@ const secondTitle = "Second accordion title";
 export const Default: Story = {
   tags: ["!autodocs"],
   args: {
-    alignement: "right",
+    alignment: "right",
     icon: "power-wind",
     disabled: false,
     isOpen: false,
     appearance: "brand",
     compactSpacing: false,
-    size: "small",
+    size: "s",
     title: "Accordion title",
   },
 
@@ -91,6 +91,27 @@ export const Default: Story = {
   },
 };
 
+export const Compatibility: Story = {
+  tags: ["!autodocs"],
+  args: { title: "Accordion title" },
+  render: () => (
+    <>
+      <Accordion title="Legacy" alignement="left" compactSpacing size="large" />
+      <Accordion title="Current" alignement="left" alignment="right" isCompact size="l" />
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const legacy = canvas.getByRole("button", { name: "Legacy" });
+    const current = canvas.getByRole("button", { name: "Current" });
+
+    await expect(legacy.firstElementChild?.firstElementChild).toHaveAttribute("width", "32");
+    await expect(current.firstElementChild?.lastElementChild).toHaveAttribute("width", "32");
+    await expect(legacy).toHaveAttribute("data-compact-spacing", "true");
+    await expect(current).toHaveAttribute("data-compact-spacing", "true");
+  },
+};
+
 export const Brand: Story = {
   args: {
     ...Default.args,
@@ -105,7 +126,7 @@ export const Brand: Story = {
             tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
           </p>
         </Accordion>
-        <Accordion {...args} alignement="left">
+        <Accordion {...args} alignment="left">
           <p style={{ margin: 0, fontFamily: "Arial" }}>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
             tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -113,13 +134,13 @@ export const Brand: Story = {
         </Accordion>
       </div>
       <div style={{ width: "400px" }}>
-        <Accordion {...args} alignement="left" size="large">
+        <Accordion {...args} alignment="left" size="l">
           <p style={{ margin: 0, fontFamily: "Arial" }}>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
             tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
           </p>
         </Accordion>
-        <Accordion {...args} alignement="right" size="large">
+        <Accordion {...args} alignment="right" size="l">
           <p style={{ margin: 0, fontFamily: "Arial" }}>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
             tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -144,7 +165,7 @@ export const Neutral: Story = {
             tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
           </p>
         </Accordion>
-        <Accordion {...args} alignement="left">
+        <Accordion {...args} alignment="left">
           <p style={{ margin: 0, fontFamily: "Arial" }}>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
             tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -152,13 +173,13 @@ export const Neutral: Story = {
         </Accordion>
       </div>
       <div style={{ width: "400px" }}>
-        <Accordion {...args} alignement="left" size="large">
+        <Accordion {...args} alignment="left" size="l">
           <p style={{ margin: 0, fontFamily: "Arial" }}>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
             tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
           </p>
         </Accordion>
-        <Accordion {...args} alignement="right" size="large">
+        <Accordion {...args} alignment="right" size="l">
           <p style={{ margin: 0, fontFamily: "Arial" }}>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
             tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -185,7 +206,7 @@ export const Compact: Story = {
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
             </p>
           </Accordion>
-          <Accordion {...args} alignement="left">
+          <Accordion {...args} alignment="left">
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -193,13 +214,13 @@ export const Compact: Story = {
           </Accordion>
         </div>
         <div style={{ width: "400px" }}>
-          <Accordion {...args} alignement="left" size="large">
+          <Accordion {...args} alignment="left" size="l">
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
             </p>
           </Accordion>
-          <Accordion {...args} alignement="right" size="large">
+          <Accordion {...args} alignment="right" size="l">
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -215,7 +236,7 @@ export const Compact: Story = {
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
             </p>
           </Accordion>
-          <Accordion {...args} alignement="left" appearance="neutral">
+          <Accordion {...args} alignment="left" appearance="neutral">
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -223,13 +244,13 @@ export const Compact: Story = {
           </Accordion>
         </div>
         <div style={{ width: "400px" }}>
-          <Accordion {...args} alignement="left" size="large" appearance="neutral">
+          <Accordion {...args} alignment="left" size="l" appearance="neutral">
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
             </p>
           </Accordion>
-          <Accordion {...args} alignement="right" size="large" appearance="neutral">
+          <Accordion {...args} alignment="right" size="l" appearance="neutral">
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -257,7 +278,7 @@ export const Disabled: Story = {
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
             </p>
           </Accordion>
-          <Accordion {...args} alignement="left">
+          <Accordion {...args} alignment="left">
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -265,13 +286,13 @@ export const Disabled: Story = {
           </Accordion>
         </div>
         <div style={{ width: "400px" }}>
-          <Accordion {...args} alignement="left" size="large">
+          <Accordion {...args} alignment="left" size="l">
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
             </p>
           </Accordion>
-          <Accordion {...args} alignement="right" size="large">
+          <Accordion {...args} alignment="right" size="l">
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -287,7 +308,7 @@ export const Disabled: Story = {
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
             </p>
           </Accordion>
-          <Accordion {...args} alignement="left" compactSpacing>
+          <Accordion {...args} alignment="left" compactSpacing>
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -295,13 +316,13 @@ export const Disabled: Story = {
           </Accordion>
         </div>
         <div style={{ width: "400px" }}>
-          <Accordion {...args} alignement="left" size="large" compactSpacing>
+          <Accordion {...args} alignment="left" size="l" compactSpacing>
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
             </p>
           </Accordion>
-          <Accordion {...args} alignement="right" size="large" compactSpacing>
+          <Accordion {...args} alignment="right" size="l" compactSpacing>
             <p style={{ margin: 0, fontFamily: "Arial" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
               tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
