@@ -18,15 +18,16 @@ Le composant `<rte-accordion>` constitue l'API publique. Configurez-le avec les 
 
 | Nom            | Type                 | Valeur par défaut | Description                                                                              |
 | -------------- | -------------------- | ----------------- | ---------------------------------------------------------------------------------------- |
-| alignement     | left \| right        | "right"           | Position du chevron. Le nom de l'input est `alignement`.                                 |
+| alignement     | left \| right        | -                 | Input déprécié. Utiliser `alignment`.                                                   |
+| alignment      | left \| right        | "right"           | Position du chevron. Cet input est prioritaire sur `alignement` lorsqu'il est renseigné. |
 | appearance     | brand \| neutral     | "brand"           | Variante visuelle de la ligne de résumé.                                                 |
-| compactSpacing | boolean              | false             | Réduit l'espacement. Cet input est déprécié au profit de `isCompact`.                    |
+| compactSpacing | boolean              | false             | Input déprécié. Utiliser `isCompact`. L'espacement est réduit si l'un des deux vaut `true`. |
 | disabled       | boolean              | false             | Désactive le bouton et empêche le basculement.                                           |
 | icon           | string \| undefined  | -                 | Nom d'icône transmis à `Icon` et affiché avant le titre.                                 |
 | id             | string \| undefined  | -                 | Identifiant de base. S'il est absent, un identifiant est généré pour les relations ARIA. |
 | isCompact      | boolean              | false             | Réduit l'espacement du composant.                                                        |
 | isOpen         | boolean \| undefined | -                 | Valeur initiale et valeur synchronisée lorsque cet input change.                         |
-| size           | small \| large       | "small"           | Taille de la typographie du titre et de la ligne de résumé.                              |
+| size           | s \| l \| small \| large | "s"           | Typographie du titre et hauteur de la ligne de résumé. Utiliser `s` et `l` à la place de `small` et `large`, respectivement. |
 | title          | string \| undefined  | -                 | Texte affiché dans la ligne de résumé.                                                   |
 
 | Sortie       | Charge utile | Description                                                                    |

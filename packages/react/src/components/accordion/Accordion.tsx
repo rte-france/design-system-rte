@@ -18,13 +18,14 @@ const Accordion = forwardRef<HTMLButtonElement, AccordionProps>(
       id,
       children,
       icon,
-      alignement = "right",
+      alignement,
+      alignment,
       disabled = false,
       isOpen,
       appearance = "brand",
       isCompact = false,
       compactSpacing = false,
-      size = "small",
+      size = "s",
       title,
       onClick,
       className,
@@ -39,6 +40,7 @@ const Accordion = forwardRef<HTMLButtonElement, AccordionProps>(
     const summaryId = `accordion-summary-${baseIdRef.current}`;
     const contentId = `accordion-content-${baseIdRef.current}`;
 
+    const computedAlignment = alignment ?? alignement ?? "right";
     const computedIsCompact = isCompact || compactSpacing;
 
     useEffect(() => {
@@ -71,7 +73,7 @@ const Accordion = forwardRef<HTMLButtonElement, AccordionProps>(
             {...props}
           >
             <div className={styles["accordion-summary"]} id={summaryId}>
-              {alignement === "left" && (
+              {computedAlignment === "left" && (
                 <Icon
                   className={styles["accordion-chevron"]}
                   data-animating={isAnimating}
@@ -84,7 +86,7 @@ const Accordion = forwardRef<HTMLButtonElement, AccordionProps>(
               <span className={styles["accordion-title"]} data-size={size}>
                 {title}
               </span>
-              {alignement === "right" && (
+              {computedAlignment === "right" && (
                 <Icon
                   className={styles["accordion-chevron"]}
                   data-animating={isAnimating}

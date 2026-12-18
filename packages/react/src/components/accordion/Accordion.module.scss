@@ -57,7 +57,8 @@
     }
   }
 
-  &[data-size='large'] {
+  &[data-size='large'],
+  &[data-size='l'] {
     height: 60px;
 
     &[data-compact-spacing='true'] {
@@ -94,7 +95,8 @@
     flex: 1 1 auto;
     @include typography-heading-s;
 
-    &[data-size='large'] {
+    &[data-size='large'],
+    &[data-size='l'] {
       @include typography-heading-l;
     }
   }
