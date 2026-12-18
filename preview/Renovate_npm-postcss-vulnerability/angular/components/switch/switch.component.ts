@@ -13,7 +13,6 @@ import { BaseValueAccessor } from "../input/base-value-accessor";
   imports: [CommonModule, IconComponent],
   templateUrl: "./switch.component.html",
   styleUrl: "./switch.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -21,6 +20,7 @@ import { BaseValueAccessor } from "../input/base-value-accessor";
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SwitchComponent extends BaseValueAccessor<boolean> {
   readonly id = input("");

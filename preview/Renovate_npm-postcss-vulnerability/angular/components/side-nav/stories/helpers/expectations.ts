@@ -1,4 +1,4 @@
-import { expect, waitFor, within } from "@storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import { getNavElement, getNavItemContainer } from "./elementFinders";
 

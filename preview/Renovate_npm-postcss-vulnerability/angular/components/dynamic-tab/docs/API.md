@@ -3,7 +3,6 @@
 | appearance      | neutral \| brand                  | "neutral"         | Apparence des onglets                                                                                          |
 | changeActiveTab | output<string>                    | -                 | Événement émis lorsque l’onglet actif change                                                                   |
 | compactSpacing  | boolean                           | false             | Active l’espacement compact                                                                                    |
-| hiddenTabsLabel | string \| undefined               | -                 | Libellé personnalisé du menu contenant les onglets masqués                                                     |
 | iconName        | string \| undefined               | -                 | Icône affichée avec le titre. La valeur doit correspondre à une clé `RegularIconIdKey` ou `TogglableIconIdKey` |
 | id              | string                            | "dynamic-tab"     | Identifiant du composant et de la liste d’onglets                                                              |
 | isClosable      | boolean                           | true              | Autorise la fermeture des onglets                                                                              |

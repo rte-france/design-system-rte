@@ -48,9 +48,9 @@ import { DynamicTabKeyboardService } from "./dynamic-tab-keyboard.service";
 @Component({
   selector: "rte-dynamic-tab",
   imports: [CommonModule, DragDropModule, DropdownModule, IconComponent, DynamicTabItemComponent],
-  providers: [DynamicTabKeyboardService],
   templateUrl: "./dynamic-tab.component.html",
   styleUrl: "./dynamic-tab.component.scss",
+  providers: [DynamicTabKeyboardService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: "rte-dynamic-tab",
@@ -72,7 +72,6 @@ export class DynamicTabComponent implements AfterViewInit, OnDestroy {
   readonly isEditable = input(true);
   readonly newTabConfig = input<DynamicTabItemOption | undefined>(undefined);
   readonly iconName = input<string | undefined>(undefined);
-  readonly hiddenTabsLabel = input<string | undefined>(undefined);
 
   readonly changeActiveTab = output<string>();
   readonly updateTabs = output<DynamicTabItemOption[]>();
@@ -101,7 +100,7 @@ export class DynamicTabComponent implements AfterViewInit, OnDestroy {
       .map(({ id, title }) => ({ id, label: title })),
   );
 
-  readonly hiddenTabsText = computed(() => this.hiddenTabsLabel() || formatHiddenTabsLabel(this.hiddenCount()));
+  readonly hiddenTabsText = computed(() => formatHiddenTabsLabel(this.hiddenCount()));
 
   readonly indicatorStyle = computed(() => ({
     visibility: this.isMoving() || !this.visibleOptions()?.length ? ("hidden" as const) : ("visible" as const),

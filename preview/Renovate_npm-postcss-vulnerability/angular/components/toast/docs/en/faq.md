@@ -17,3 +17,7 @@ A: See the Limitations / Auto-dismiss and action button section. Auto-dismiss is
 Q: My neutral toast has no icon
 
 A: See the Limitations / Neutral type icon section. Set `iconName` to display a custom icon on the `neutral` type.
+
+Q: Do I need `providers: [ToastService]` on my component?
+
+A: No. `ToastService` is `providedIn: 'root'`. Registering it again on a component was only a temporary workaround for an older release. Use `inject(ToastService)` without adding a component-level provider, or you may get a separate queue instance.
