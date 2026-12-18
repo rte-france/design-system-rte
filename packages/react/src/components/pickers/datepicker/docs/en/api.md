@@ -5,6 +5,8 @@ The `DatePicker` component is the public API. Control the selected date through 
 | assistiveAppearance | "description" \| "error" \| "success" \| "link" | "description" | Assistive text style. Overridden to `"error"` when `isError` is `true`. |
 | assistiveTextLabel | string | - | Assistive text rendered below the field. Hidden while the calendar is open. |
 | assistiveTextLink | string | - | Optional link URL for assistive text with `"link"` appearance. |
+| cancelText | string | "Annuler" | Label of the cancel button when `hasActions` is `true`. Example: `cancelText="Revenir"`. |
+| confirmText | string | "Confirmer" | Label of the confirm button when `hasActions` is `true`. Example: `confirmText="Appliquer"`. |
 | defaultValue | Date \| null | - | Initial date when uncontrolled. |
 | disabled | boolean | false | Disables the field and prevents opening the calendar. |
 | disabledDates | readonly Date[] | - | Individual dates that cannot be selected. |

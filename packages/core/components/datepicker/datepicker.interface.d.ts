@@ -68,6 +68,8 @@ export interface DatepickerProps extends DatepickerDisabledConstraints, InputPro
   onCancel?: () => void;
   isError?: boolean;
   hasActions?: boolean;
+  cancelText?: string;
+  confirmText?: string;
   width?: string | number;
   hasTodayButton?: boolean;
   todayText?: string;
