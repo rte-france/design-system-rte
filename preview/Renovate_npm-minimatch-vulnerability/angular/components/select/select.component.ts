@@ -15,11 +15,12 @@ import {
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR } from "@angular/forms";
 import { IconSize } from "@design-system-rte/core";
+import { ButtonAppearance } from "@design-system-rte/core/components/button/common/common-button";
 import {
   SELECT_DROPDOWN_OFFSET,
   THRESHOLD_BOTTOM_POSITION,
 } from "@design-system-rte/core/components/select/select.constants";
-import { SelectProps } from "@design-system-rte/core/components/select/select.interface";
+import { SelectOption, SelectProps } from "@design-system-rte/core/components/select/select.interface";
 import { getSelectedOption } from "@design-system-rte/core/components/select/select.utils";
 import { ENTER_KEY, SPACE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
 
@@ -50,7 +51,6 @@ import { SelectHeaderDirective } from "./select-header.directive";
   ],
   templateUrl: "./select.component.html",
   styleUrl: "./select.component.scss",
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -58,8 +58,9 @@ import { SelectHeaderDirective } from "./select-header.directive";
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SelectComponent extends BaseValueAccessor<string | string[]> implements AfterViewInit {
+export class SelectComponent<T extends string = string> extends BaseValueAccessor<T | T[]> implements AfterViewInit {
   readonly id = input<string>();
   readonly name = input<string>();
   readonly ariaLabelledby = input<string>();
@@ -74,12 +75,12 @@ export class SelectComponent extends BaseValueAccessor<string | string[]> implem
   readonly showLabelRequirement = input<boolean>(false);
   readonly disabled = input<boolean>(false);
   readonly readOnly = input<boolean>(false);
-  readonly options = input<{ value: string; label: string }[]>([]);
+  readonly options = input<SelectOption<T>[]>([]);
   readonly isError = input<boolean>(false);
   readonly showAssistiveIcon = input<boolean>(false);
   readonly showResetButton = input<boolean>(false);
   readonly multiple = input<boolean>(false);
-  readonly value = input<string | string[]>();
+  readonly value = input<T | T[]>();
   readonly withSelectAll = input<boolean>(false);
   readonly optionToDisplay = input<SelectProps["optionToDisplay"]>("first-selected");
   readonly width = input<number | string>("350px");
@@ -157,9 +158,9 @@ export class SelectComponent extends BaseValueAccessor<string | string[]> implem
     return options.map((option) => ({ ...this.mapOptionToDropdownItemConfig(option), hasSeparator: false }));
   });
 
-  readonly internalValue = signal(this.value());
+  readonly internalValue = signal<T | T[] | undefined>(this.value());
 
-  readonly valueChange = output<string | string[]>();
+  readonly valueChange = output<T | T[]>();
 
   readonly currentDisplayedOption = computed(() =>
     getSelectedOption(this.optionToDisplay() || "first-selected", this.options(), this.internalValue()!),
@@ -194,6 +195,10 @@ export class SelectComponent extends BaseValueAccessor<string | string[]> implem
   });
 
   readonly isActive = signal(false);
+
+  readonly isVisiblySelected = computed(() => this.variant() === "visibly-selected");
+  readonly clearButtonAppearance = computed<ButtonAppearance>(() => (this.isVisiblySelected() ? "brand" : "neutral"));
+  readonly isClearButtonReversed = computed(() => this.isVisiblySelected() && this.isActive());
 
   readonly selectWidth = computed(() => {
     const nativeElement = this.selectRef()?.nativeElement;
@@ -241,16 +246,17 @@ export class SelectComponent extends BaseValueAccessor<string | string[]> implem
     this.internalValue.set(this.value());
   }
 
-  writeValue(value: string | string[]): void {
+  writeValue(value: T | T[]): void {
     if (Array.isArray(value)) {
       this.internalValue.set([...value]);
     } else {
-      this.internalValue.set(value ?? (this.multiple() ? [] : ""));
+      this.internalValue.set(value ?? ((this.multiple() ? [] : "") as T | T[]));
     }
   }
 
   private emitValueChange(): void {
-    const value = this.internalValue() ?? (this.multiple() ? [] : "");
+    const emptyValue = (this.multiple() ? [] : "") as T | T[];
+    const value = this.internalValue() ?? emptyValue;
     this.valueChange.emit(value);
     this.onChange(value);
   }
@@ -284,7 +290,7 @@ export class SelectComponent extends BaseValueAccessor<string | string[]> implem
     }
   }
 
-  handleOnCloseChip(event: Event, value: string) {
+  handleOnCloseChip(event: Event, value: T) {
     event.stopPropagation();
     if (this.readOnly() || this.isDisabled()) {
       return;
@@ -310,20 +316,26 @@ export class SelectComponent extends BaseValueAccessor<string | string[]> implem
     this.clearSelection();
   }
 
-  handleOnClickItem(value: string) {
+  handleOnClickItem(itemId: string) {
     if (this.readOnly() || this.isDisabled()) {
       return;
     }
 
     if (this.multiple()) {
-      if (value === "select-all") {
+      if (itemId === "select-all") {
         this.clickedSelectAll();
       } else {
-        this.clickedSelectItemMultiple(value);
+        const option = this.options().find((entry) => entry.value === itemId);
+        if (option) {
+          this.clickedSelectItemMultiple(option.value);
+        }
       }
     } else {
-      this.internalValue.set(value);
-      this.isActive.set(!this.isActive());
+      const option = this.options().find((entry) => entry.value === itemId);
+      if (option) {
+        this.internalValue.set(option.value);
+        this.isActive.set(!this.isActive());
+      }
     }
 
     this.emitValueChange();
@@ -350,13 +362,13 @@ export class SelectComponent extends BaseValueAccessor<string | string[]> implem
   }
 
   private clearSelection() {
-    this.internalValue.set(this.multiple() ? [] : "");
+    this.internalValue.set((this.multiple() ? [] : "") as T | T[]);
     this.isActive.set(false);
     this.emitValueChange();
     this.selectRef()?.nativeElement.dispatchEvent(new Event("clearContent"));
   }
 
-  private isSelected(value: string): boolean {
+  private isSelected(value: T): boolean {
     if (this.multiple()) {
       const currentValue = this.internalValue();
       if (currentValue) {
@@ -374,7 +386,7 @@ export class SelectComponent extends BaseValueAccessor<string | string[]> implem
     }
   }
 
-  private clickedSelectItemMultiple(value: string) {
+  private clickedSelectItemMultiple(value: T) {
     const currentValue = this.internalValue();
     if (!Array.isArray(currentValue)) {
       this.internalValue.set([value]);
@@ -386,7 +398,7 @@ export class SelectComponent extends BaseValueAccessor<string | string[]> implem
     this.internalValue.set(valuesArray);
   }
 
-  private mapOptionToDropdownItemConfig(option: { value: string; label: string }): DropdownItemConfig {
+  private mapOptionToDropdownItemConfig(option: SelectOption<T>): DropdownItemConfig {
     const { value, label } = option;
     return {
       id: value,

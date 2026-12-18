@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, input, computed, AfterViewInit, signal } from "@angular/core";
 import { TAG_ERROR_NO_LABEL } from "@design-system-rte/core";
 import { TagProps } from "@design-system-rte/core/components/tag/tag.interface";
@@ -9,7 +8,7 @@ import { IconComponent } from "../icon/icon.component";
 
 @Component({
   selector: "rte-tag",
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: "./tag.component.html",
   styleUrl: "./tag.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

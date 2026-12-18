@@ -2,11 +2,9 @@
 
 The footer supports one primary and one optional secondary action button, plus the header close icon button. A tertiary footer button is not supported. When more actions are needed, prefer opening the content outside the modal, grouping related actions in a Split Button as the primary action (see DSR-838), or placing additional actions in `#customContent`.
 
-### Configured footer vs legacy templates
+### Configured footer
 
-Prefer footer action inputs (`rteModalPrimaryActionLabel`, outputs, and related inputs). Legacy `#primaryButton` and `#secondaryButton` templates remain supported for existing applications but are deprecated in published documentation.
-
-When both configured inputs and legacy footer templates are present, the configured footer is rendered and a development console warning is logged.
+The footer is defined through the action inputs (`rteModalPrimaryActionLabel`, outputs, and related inputs). The `#primaryButton` and `#secondaryButton` templates were removed in v5.0.0.
 
 On the configured path, the primary action must be a design system Button (`rteModalPrimaryActionType` `"button"`) or Split Button (`"split-button"`). The secondary action is always a neutral Button when `rteModalSecondaryActionLabel` is set.
 
@@ -16,7 +14,7 @@ The header icon size is fixed (`xl`) and its color follows design tokens. Only t
 
 ### Primary action required
 
-The modal does not open without a primary footer action. Provide `rteModalPrimaryActionLabel` on the configured path, or a legacy `#primaryButton` template. If neither is present, the directive logs an error and does not create the overlay.
+The modal does not open without a primary footer action. Provide `rteModalPrimaryActionLabel`. If it is missing, the directive logs an error and does not create the overlay.
 
 ### Internal component selector
 
