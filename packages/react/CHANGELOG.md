@@ -1,5 +1,69 @@
 # @design-system-rte/react
 
+## 3.1.0
+
+### Minor Changes
+
+- 3cebd83: ## Changes
+
+  - (Daterange Picker) add reset functionality
+  - (Daterange Picker) add compact + handle disabled + add placeholder
+
+- 7d9dbb4: ## Changes
+
+  - (Radio Button) replace deprecated 'disabled' prop with 'isDisabled' and update styles for disabled state
+  - (Radio Button) add assitive text with error and description appearance
+
+- e07e85e: ## Changes
+
+  - (Daterange Picker) add "Aujourd'hui" button
+
+- 28615ab: ## Changes
+
+  - (Base-input) unify field styles and move calendar overrides to datepicker
+  - (Datepicker) improve focus / blur state
+
+- 8b2d1bf: ## Changes
+
+  - (Card) add warning for disabled non-clickable cards
+
+### Patch Changes
+
+- 0709264: ## Changes
+
+  - (Card) prevent button click action to trigger active state
+  - (Card) set correct appearances in all variants
+
+- 7be5eba: ## Changes
+
+  - (Base-input) remove default reveal icon on edge for input type password
+
+- 6527bac: ## Changes
+
+  - (Textarea) change input font color from content-primary to content-secondary
+
+- 0b22a96: ## Changes
+
+  - (Radio Button) apply correct background color depending on the state
+
+- a26c524: ## Changes
+
+  - (Radio Button) set correct hover color for selected default and error state
+
+- a4d3d43: ## Changes
+
+  - (Datepicker) enable showResetIcon prop and set it to false by default
+
+- 1219815: ## Changes
+
+  - (Banner) restore missing style on close button
+
+- Updated dependencies [3cebd83]
+- Updated dependencies [7d9dbb4]
+- Updated dependencies [e07e85e]
+- Updated dependencies [8b2d1bf]
+  - @design-system-rte/core@2.1.0
+
 ## 3.0.0
 
 ### Major Changes
