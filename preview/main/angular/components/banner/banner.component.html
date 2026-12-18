@@ -30,7 +30,7 @@
         rteButtonHierarchy="text"
         [rteButtonSize]="actionButtonSize()"
         [attr.aria-label]="actionLabel()!"
-        (click)="clickAction()"
+        (click)="clickAction($event)"
       >
         {{ actionLabel() }}
       </button>
