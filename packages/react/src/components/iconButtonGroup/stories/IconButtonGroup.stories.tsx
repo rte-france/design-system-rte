@@ -193,6 +193,23 @@ export const Compact: Story = {
   },
 };
 
+const getDividers = (group: HTMLElement) =>
+  Array.from(group.querySelectorAll<HTMLElement>(":scope > div:not(:has(button))"));
+
+const expectOuterBorders = async (group: HTMLElement, orientation: string) => {
+  const isVertical = orientation === "vertical";
+  const buttons = within(group).getAllByRole("button");
+
+  for (const [index, button] of buttons.entries()) {
+    const startWidth = index === 0 ? "1px" : "0px";
+    const endWidth = index === buttons.length - 1 ? "1px" : "0px";
+    const { borderTopWidth, borderRightWidth, borderBottomWidth, borderLeftWidth } = getComputedStyle(button);
+
+    await expect([borderLeftWidth, borderRightWidth]).toEqual(isVertical ? ["1px", "1px"] : [startWidth, endWidth]);
+    await expect([borderTopWidth, borderBottomWidth]).toEqual(isVertical ? [startWidth, endWidth] : ["1px", "1px"]);
+  }
+};
+
 export const LayoutVariants: Story = {
   args: {
     ...SingleStrict.args,
@@ -227,6 +244,16 @@ export const LayoutVariants: Story = {
           const buttonBounds = button.getBoundingClientRect();
           await expect(buttonBounds.width).toBe(itemSize);
           await expect(buttonBounds.height).toBe(itemSize);
+          await expect(button.querySelector("svg")?.getBoundingClientRect().width).toBe(isCompact ? 20 : 24);
+        }
+        await expectOuterBorders(group, orientation);
+        const innerSize = itemSize - 2;
+        const dividers = getDividers(group);
+        await expect(dividers).toHaveLength(3);
+        for (const divider of dividers) {
+          const dividerBounds = divider.getBoundingClientRect();
+          await expect(dividerBounds.width).toBe(orientation === "horizontal" ? 1 : innerSize);
+          await expect(dividerBounds.height).toBe(orientation === "vertical" ? 1 : innerSize);
         }
       }
     }
@@ -851,5 +878,68 @@ export const SameIconDifferentIds: Story = {
     } finally {
       form.removeEventListener("submit", submit);
     }
+  },
+};
+
+const getTokenColor = (token: string) => {
+  const colorSample = document.createElement("span");
+  colorSample.style.color = `var(${token})`;
+  document.body.append(colorSample);
+  const { color } = getComputedStyle(colorSample);
+  colorSample.remove();
+  return color;
+};
+
+const expectVerticalBorderColor = async (canvasElement: HTMLElement, token: string) => {
+  const expectedColor = getTokenColor(token);
+  const buttonStyles = within(canvasElement)
+    .getAllByRole("button")
+    .map((button) => getComputedStyle(button));
+  for (const { borderLeftColor, borderRightColor } of buttonStyles) {
+    await expect(borderLeftColor).toBe(expectedColor);
+    await expect(borderRightColor).toBe(expectedColor);
+  }
+  await expect(buttonStyles[0].borderTopColor).toBe(expectedColor);
+  await expect(buttonStyles[buttonStyles.length - 1].borderBottomColor).toBe(expectedColor);
+};
+
+export const NeutralDisabledSelected: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    appearance: "neutral",
+    isDisabled: true,
+  },
+  play: async ({ canvasElement }) => {
+    const selectedButton = within(canvasElement).getByRole("button", { name: "Read only" });
+    const { backgroundColor, color } = getComputedStyle(selectedButton);
+    await expect(backgroundColor).toBe(getTokenColor("--background-disabled"));
+    await expect(color).toBe(getTokenColor("--content-disabled"));
+  },
+};
+
+export const VerticalNeutral: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    appearance: "neutral",
+    orientation: "vertical",
+  },
+  play: async ({ canvasElement }) => {
+    await expectVerticalBorderColor(canvasElement, "--border-divider");
+    const [divider] = getDividers(within(canvasElement).getByRole("group"));
+    await expect(divider.style.backgroundColor).toBe("var(--border-divider)");
+  },
+};
+
+export const VerticalDisabled: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    isDisabled: true,
+    orientation: "vertical",
+  },
+  play: async ({ canvasElement }) => {
+    await expectVerticalBorderColor(canvasElement, "--border-disabled");
   },
 };
