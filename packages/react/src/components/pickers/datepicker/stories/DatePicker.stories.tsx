@@ -10,7 +10,7 @@ import {
 } from "@design-system-rte/core";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { userEvent, expect, within, waitFor } from "storybook/test";
+import { userEvent, expect, fn, within, waitFor } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../.storybook/testing/testing.utils";
 import DatePicker from "../DatePicker";
@@ -27,6 +27,14 @@ const meta = {
   title: "Composants/DatePicker/DatePicker",
   component: DatePicker,
   tags: ["autodocs"],
+  argTypes: {
+    confirmText: {
+      control: "text",
+    },
+    cancelText: {
+      control: "text",
+    },
+  },
 } satisfies Meta<typeof DatePicker>;
 
 export default meta;
@@ -47,6 +55,8 @@ export const Default: Story = {
     hasTodayButton: false,
     isCompact: false,
     placeholder: undefined,
+    confirmText: undefined,
+    cancelText: undefined,
   },
 
   render: (args) => {
@@ -75,6 +85,7 @@ export const TodayButton: Story = {
     await userEvent.click(within(canvasElement).getByRole("button", { name: calendarTriggerAccessibleName }));
     const dropdown = await getDropdown();
     const menu = within(dropdown);
+    expect(menu.getByRole("button", { name: "Annuler" })).toBeInTheDocument();
     const todayButton = menu.getByRole("button", { name: "Date du jour" });
     expect(todayButton).toBeEnabled();
 
@@ -113,6 +124,51 @@ export const TodayButton: Story = {
     await waitFor(() =>
       expect(normalizedDateInputValue(canvasElement.querySelector("input"))).toBe(formatDate(new Date())),
     );
+  },
+};
+
+export const CustomActionTexts: Story = {
+  args: { ...Default.args, cancelText: "Revenir", confirmText: "Appliquer", onCancel: fn(), onValidate: fn() },
+  render: Default.render,
+  play: async ({ args, canvasElement }) => {
+    const trigger = within(canvasElement).getByRole("button", { name: calendarTriggerAccessibleName });
+    const input = canvasElement.querySelector("input");
+
+    await userEvent.click(trigger);
+    const dropdown = await getDropdown();
+    await userEvent.click(within(dropdown).getByRole("button", { name: "Revenir" }));
+    await waitFor(() => expect(dropdown).not.toBeInTheDocument());
+    expect(args.onCancel).toHaveBeenCalledTimes(1);
+    expect(args.onValidate).not.toHaveBeenCalled();
+
+    await userEvent.click(trigger);
+    const reopenedMenu = within(await getDropdown());
+    await userEvent.click(reopenedMenu.getByRole("gridcell", { current: "date" }));
+    await userEvent.click(reopenedMenu.getByRole("button", { name: "Appliquer" }));
+    expect(args.onValidate).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(normalizedDateInputValue(input)).toBe(formatDate(new Date())));
+  },
+};
+
+export const EmptyActionTexts: Story = {
+  args: { ...Default.args, cancelText: "", confirmText: "   " },
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: calendarTriggerAccessibleName }));
+    const menu = within(await getDropdown());
+    expect(menu.getByRole("button", { name: "Annuler" })).toBeInTheDocument();
+    expect(menu.getByRole("button", { name: "Confirmer" })).toBeInTheDocument();
+  },
+};
+
+export const HiddenActions: Story = {
+  tags: ["!autodocs"],
+  args: { ...CustomActionTexts.args, hasActions: false },
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: calendarTriggerAccessibleName }));
+    const menu = within(await getDropdown());
+    expect(menu.queryAllByRole("button", { name: /^(Revenir|Appliquer|Annuler|Confirmer)$/ })).toHaveLength(0);
   },
 };
 

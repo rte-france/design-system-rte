@@ -498,6 +498,7 @@
 
 .rte-datepicker-dropdown-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: $positive-spacing_100;
   padding: $positive-spacing_050 $positive-spacing_150;

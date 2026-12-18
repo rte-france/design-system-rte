@@ -76,6 +76,8 @@ export class DatepickerMenuComponent {
   readonly focusSessionId = input(0);
   readonly initialActiveDate = input<Date | null>(null);
   readonly hasActions = input(true);
+  readonly cancelText = input.required<string>();
+  readonly confirmText = input.required<string>();
   readonly hasTodayButton = input(false);
   readonly todayText = input("Aujourd'hui");
 
