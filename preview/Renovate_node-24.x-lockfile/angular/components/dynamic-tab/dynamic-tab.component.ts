@@ -48,9 +48,9 @@ import { DynamicTabKeyboardService } from "./dynamic-tab-keyboard.service";
 @Component({
   selector: "rte-dynamic-tab",
   imports: [CommonModule, DragDropModule, DropdownModule, IconComponent, DynamicTabItemComponent],
-  providers: [DynamicTabKeyboardService],
   templateUrl: "./dynamic-tab.component.html",
   styleUrl: "./dynamic-tab.component.scss",
+  providers: [DynamicTabKeyboardService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: "rte-dynamic-tab",

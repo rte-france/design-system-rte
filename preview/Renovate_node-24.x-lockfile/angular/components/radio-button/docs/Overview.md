@@ -6,5 +6,5 @@ import { RadioButtonComponent } from "@design-system-rte/angular";
 ```
 
 ```html
-<rte-radio-button label="Radio Button" value="radio-value" groupName="radio-group"></rte-radio-button>
+<rte-radio-button labelText="Radio Button" value="radio-value" groupName="radio-group"></rte-radio-button>
 ```

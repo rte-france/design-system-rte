@@ -5,7 +5,7 @@ import {
   TESTING_ESCAPE_KEY,
 } from "@design-system-rte/core";
 import { Meta, StoryObj, moduleMetadata } from "@storybook/angular";
-import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import {
   acceptLogError,
@@ -36,7 +36,7 @@ const drawerModalModeDoc = `
   (rteDrawerOnPrimary)="onSave()"
   (rteDrawerOnSecondary)="drawerHost.close()"
 >
-  <button type="button" rteButton rteButtonVariant="primary" rteDrawerTrigger>Open</button>
+  <button type="button" rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open</button>
   <ng-template #drawerContent>
     <p>Panel body.</p>
   </ng-template>
@@ -62,7 +62,7 @@ const drawerResponsiveModeDoc = `
   </ng-template>
   <ng-template #drawerContextContent>
     <div>
-      <button type="button" rteButton rteButtonVariant="primary" rteDrawerTrigger>Open</button>
+      <button type="button" rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open</button>
       <p>Main area next to the panel.</p>
     </div>
   </ng-template>
@@ -183,7 +183,7 @@ export const Default: Story = {
       (rteDrawerOnPrimary)="rteDrawerOnPrimary(); drawerHost.close()"
       (rteDrawerOnSecondary)="rteDrawerOnSecondary()"
     >
-      <button rteButton rteButtonVariant="primary" rteDrawerTrigger>Open drawer</button>
+      <button rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open drawer</button>
       <ng-template #drawerContent>
         <span style="font-family: arial; font-size: 14px; line-height: 20px; color: var(--content-primary)">
           Body content.
@@ -314,7 +314,7 @@ export const ModalBackgroundScreenReaderManualCheck: Story = {
           (rteDrawerOnPrimary)="rteDrawerOnPrimary(); drawerHost.close()"
           (rteDrawerOnSecondary)="rteDrawerOnSecondary()"
         >
-          <button rteButton rteButtonVariant="primary" rteDrawerTrigger>Open drawer</button>
+          <button rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open drawer</button>
           <ng-template #drawerContent>
             <span style="font-family: arial; font-size: 14px; line-height: 20px; color: var(--content-primary)">
               Contenu du drawer modal. Seul ce panneau doit être accessible en navigation virtuelle.
@@ -429,7 +429,7 @@ const drawerConfigurationErrorTemplate = `<div
   (rteDrawerOnPrimary)="rteDrawerOnPrimary(); drawerHost.close()"
   (rteDrawerOnSecondary)="rteDrawerOnSecondary()"
 >
-  <button rteButton rteButtonVariant="primary" rteDrawerTrigger>Open drawer</button>
+  <button rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open drawer</button>
   <ng-template #drawerContent>
     <span style="font-family: arial; font-size: 14px; line-height: 20px; color: var(--content-primary)">
       Body content.
@@ -458,7 +458,7 @@ const drawerConfigurationErrorTemplateWithoutContent = `<div
   (rteDrawerOnPrimary)="rteDrawerOnPrimary(); drawerHost.close()"
   (rteDrawerOnSecondary)="rteDrawerOnSecondary()"
 >
-  <button rteButton rteButtonVariant="primary" rteDrawerTrigger>Open drawer</button>
+  <button rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open drawer</button>
 </div>`;
 
 const playExpectsConfigurationErrorOnOpen = (expectedError: string): NonNullable<Story["play"]> => {
@@ -625,7 +625,7 @@ export const WithoutFooter: Story = {
       [rteDrawerCloseOnEscape]="rteDrawerCloseOnEscape"
       [rteDrawerIsClosable]="rteDrawerIsClosable"
     >
-      <button rteButton rteButtonVariant="primary" rteDrawerTrigger>Open drawer</button>
+      <button rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open drawer</button>
       <ng-template #drawerContent>
         <span style="font-family: arial; font-size: 14px; line-height: 20px; color: var(--content-primary)">
           Drawer panel.
@@ -704,7 +704,7 @@ export const ResponsiveWithoutFooter: Story = {
       </ng-template>
       <ng-template #drawerContextContent>
         <div style="height: 100%; display: flex; flex-direction: column; gap: 16px; padding: 16px">
-          <button rteButton rteButtonVariant="primary" rteDrawerTrigger>Open drawer</button>
+          <button rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open drawer</button>
           <span style="font-family: arial; font-size: 14px; line-height: 20px; color: var(--content-primary)">
             Main area next to the panel.
           </span>
@@ -769,7 +769,7 @@ export const CloseOnEscape: Story = {
       [rteDrawerCloseOnEscape]="rteDrawerCloseOnEscape"
       [rteDrawerIsClosable]="rteDrawerIsClosable"
     >
-      <button rteButton rteButtonVariant="primary" rteDrawerTrigger>Open drawer</button>
+      <button rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open drawer</button>
       <ng-template #drawerContent>
         <span style="font-family: arial; font-size: 14px; line-height: 20px; color: var(--content-primary)">
           ${content}
@@ -827,7 +827,7 @@ export const CloseOnOverlayClick: Story = {
       [rteDrawerCloseOnEscape]="rteDrawerCloseOnEscape"
       [rteDrawerIsClosable]="rteDrawerIsClosable"
     >
-      <button rteButton rteButtonVariant="primary" rteDrawerTrigger>Open drawer</button>
+      <button rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open drawer</button>
       <ng-template #drawerContent>
         <span style="font-family: arial; font-size: 14px; line-height: 20px; color: var(--content-primary)">
           ${content}
@@ -908,7 +908,7 @@ ${drawerResponsiveModeDoc.trim()}`,
       </ng-template>
       <ng-template #drawerContextContent>
         <div style="height: 100%; display: flex; flex-direction: column; gap: 16px; padding: 16px">
-          <button rteButton rteButtonVariant="primary" rteDrawerTrigger>Open drawer</button>
+          <button rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open drawer</button>
           <span style="font-family: arial; font-size: 14px; line-height: 20px; color: var(--content-primary)">
             ${content}
           </span>
@@ -977,7 +977,7 @@ export const CustomHeaderFooter: Story = {
       [rteDrawerCloseOnEscape]="rteDrawerCloseOnEscape"
       [rteDrawerIsClosable]="rteDrawerIsClosable"
     >
-      <button rteButton rteButtonVariant="primary" rteDrawerTrigger>Open drawer</button>
+      <button rteButton rteButtonHierarchy="primary" rteDrawerTrigger>Open drawer</button>
       <ng-template #drawerContent>
         <span style="font-family: arial; font-size: 14px; line-height: 20px; color: var(--content-primary)">
           ${content}
@@ -991,7 +991,8 @@ export const CustomHeaderFooter: Story = {
           <rte-icon-button
             name="close"
             size="m"
-            variant="neutral"
+            appearance="neutral"
+            hierarchy="transparent"
             ariaLabel="Close drawer"
             (clickEvent)="drawerHost.close()"
           />
@@ -1001,7 +1002,7 @@ export const CustomHeaderFooter: Story = {
         <div
           style="display: flex; justify-content: flex-end; gap: 8px; box-sizing: border-box; width: 100%"
         >
-          <button rteButton rteButtonVariant="primary">Custom Action</button>
+          <button rteButton rteButtonHierarchy="primary">Custom Action</button>
         </div>
       </ng-template>
     </div>`,

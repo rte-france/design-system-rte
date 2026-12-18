@@ -9,7 +9,7 @@ import {
 } from "@design-system-rte/core/components/card/card.stories.shared";
 import type { Meta, StoryObj } from "@storybook/angular";
 import { moduleMetadata } from "@storybook/angular";
-import { fn, userEvent, within, expect } from "@storybook/test";
+import { fn, userEvent, within, expect } from "storybook/test";
 
 import { acceptLogError } from "../../../../../../../.storybook/testing/testing.utils";
 import { ButtonComponent } from "../../button/button.component";
@@ -110,6 +110,25 @@ export const CardTypes: Story = {
   }),
 };
 
+export const OnNeutralBackground: Story = {
+  render: (args) => ({
+    props: { ...args, cardTypeExamples },
+    template: `
+      <div style="background: var(--background-neutral-regular-default); padding: 16px;
+                  display: flex; flex-direction: column; gap: 16px;">
+        @for (example of cardTypeExamples; track example.cardType) {
+          <rte-card [cardType]="example.cardType">
+            <div style="padding: 16px;">{{ example.title }} (static)</div>
+          </rte-card>
+          <rte-card [cardType]="example.cardType" [clickable]="true" (cardClicked)="cardClicked()">
+            <div style="padding: 16px;">{{ example.title }} (clickable)</div>
+          </rte-card>
+        }
+      </div>
+    `,
+  }),
+};
+
 export const Clickable: Story = {
   tags: ["!autodocs"],
   args: clickableStoryArgs,
@@ -144,11 +163,10 @@ export const Clickable: Story = {
   }),
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    const card = canvas.getByText("Clickable Card").closest(".card");
-    if (card) {
-      await userEvent.click(card);
-      expect(args.cardClicked).toHaveBeenCalled();
-    }
+    const card = canvas.getByRole("button", { name: /^Clickable Card/ });
+    expect(card).toHaveClass("rte-card");
+    await userEvent.click(card);
+    expect(args.cardClicked).toHaveBeenCalled();
   },
 };
 
@@ -167,7 +185,7 @@ export const ClickableWithoutAccessibleName: Story = {
     `,
   }),
   play: async ({ canvasElement }) => {
-    expect(canvasElement.querySelector(".card")).not.toBeInTheDocument();
+    expect(canvasElement.querySelector(".rte-card")).not.toBeInTheDocument();
   },
 };
 
@@ -215,9 +233,10 @@ export const Disabled: Story = {
     `,
   }),
   play: async ({ canvasElement }) => {
-    const cards = canvasElement.querySelectorAll(".card");
+    const cards = canvasElement.querySelectorAll(".rte-card");
+    expect(cards).toHaveLength(2);
     cards.forEach((card) => {
-      expect(card).toHaveAttribute("disabled", "true");
+      expect(card).toHaveAttribute("data-disabled", "true");
       expect(card).toHaveAttribute("aria-disabled", "true");
       expect(card).toHaveAttribute("tabindex", "-1");
     });
@@ -252,7 +271,7 @@ export const WithButtons: Story = {
             <p style="margin: 0 0 16px 0; color: #666; line-height: 1.5;">
               Card with primary button variant
             </p>
-            <button rteButton rteButtonVariant="primary" rteButtonSize="m" (click)="onPrimaryClick()">
+            <button rteButton rteButtonHierarchy="primary" rteButtonSize="m" (click)="onPrimaryClick()">
               Primary Action
             </button>
           </div>
@@ -263,7 +282,7 @@ export const WithButtons: Story = {
             <p style="margin: 0 0 16px 0; color: #666; line-height: 1.5;">
               Card with secondary button variant
             </p>
-            <button rteButton rteButtonVariant="secondary" rteButtonSize="m" (click)="onSecondaryClick()">
+            <button rteButton rteButtonHierarchy="secondary" rteButtonSize="m" (click)="onSecondaryClick()">
               Secondary Action
             </button>
           </div>
@@ -275,10 +294,10 @@ export const WithButtons: Story = {
               Card with multiple button actions
             </p>
             <div style="display: flex; gap: 8px;">
-              <button rteButton rteButtonVariant="primary" rteButtonSize="m" (click)="onPrimaryClick()">
+              <button rteButton rteButtonHierarchy="primary" rteButtonSize="m" (click)="onPrimaryClick()">
                 Save
               </button>
-              <button rteButton rteButtonVariant="neutral" rteButtonSize="m" (click)="onNeutralClick()">
+              <button rteButton rteButtonAppearance="neutral" rteButtonHierarchy="transparent" rteButtonSize="m" (click)="onNeutralClick()">
                 Cancel
               </button>
             </div>
@@ -323,7 +342,7 @@ export const ClickableWithContent: Story = {
             This card is clickable. Click anywhere on the card to trigger the card click event.
             The button inside will stop propagation, so clicking it won't trigger the card click.
           </p>
-          <button rteButton rteButtonVariant="primary" rteButtonSize="m" (click)="onButtonClick($event)">
+          <button rteButton rteButtonHierarchy="primary" rteButtonSize="m" (click)="onButtonClick($event)">
             Action Button
           </button>
         </div>
