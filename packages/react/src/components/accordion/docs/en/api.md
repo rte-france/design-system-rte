@@ -6,8 +6,9 @@ The `Accordion` component is the public API. Pass configuration via props and pl
 | children | `React.ReactNode` | — | Content revealed when the accordion is open. |
 | id | string | auto-generated | Base id used for `aria-controls` and `aria-labelledby` wiring. |
 | appearance | `"brand" \| "neutral"` | `"brand"` | Visual variant of the summary row. |
-| alignement | `"left" \| "right"` | `"right"` | Side on which the chevron icon is displayed. |
-| size | `"small" \| "large"` | `"small"` | Summary title typography and row height. |
+| alignement | "left" \| "right" | "right" | Deprecated. Use `alignment` instead. |
+| alignment | "left" \| "right" | "right" | Side on which the chevron icon is displayed. Use this prop instead of the deprecated `alignement` prop. |
+| size | "s" \| "l" \| "small" \| "large" | "s" | Summary title typography and row height. `small` and `large` are deprecated. Use `s` and `l` instead, respectively. |
 | icon | string | — | Optional leading icon name displayed before the title. |
 | compactSpacing | boolean | `false` | Reduces summary row padding and height. |
 | disabled | boolean | `false` | Prevents toggling and applies disabled styling. |

@@ -5,8 +5,9 @@ The `<rte-accordion>` component is the public API. Configure it with inputs and 
 | title | string | — (required) | Text displayed in the summary row. |
 | id | string | auto-generated | Base id used for `aria-controls` wiring. |
 | appearance | `"brand" \| "neutral"` | `"brand"` | Visual variant of the summary row. |
-| alignement | `"left" \| "right"` | `"right"` | Side on which the chevron icon is displayed. |
-| size | `"small" \| "large"` | `"small"` | Summary title typography and row height. |
+| alignement | "left" \| "right" | - | Deprecated. Use `alignment` instead. |
+| alignment | "left" \| "right" | "right" | Side on which the chevron icon is displayed. Takes precedence over the deprecated `alignement` input. |
+| size | "s" \| "l" \| "small" \| "large" | "s" | Summary title typography and row height. `small` and `large` are deprecated. Use `s` and `l` instead, respectively. |
 | icon | string | — | Optional leading icon name displayed before the title. |
 | compactSpacing | boolean | `false` | Reduces summary row padding and height. |
 | disabled | boolean | `false` | Prevents toggling and applies disabled styling. |

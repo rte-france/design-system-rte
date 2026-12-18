@@ -17,8 +17,9 @@ Le composant `<rte-accordion>` constitue l'API publique. Configurez-le avec les 
 | title | string | — (requis) | Texte affiché dans la ligne de résumé. |
 | id | string | auto-généré | Id de base utilisé pour le câblage `aria-controls`. |
 | appearance | `"brand" \| "neutral"` | `"brand"` | Variante visuelle de la ligne de résumé. |
-| alignement | `"left" \| "right"` | `"right"` | Côté sur lequel l'icône chevron est affichée. |
-| size | `"small" \| "large"` | `"small"` | Typographie du titre et hauteur de la ligne de résumé. |
+| alignement | "left" \| "right" | - | Input déprécié. Utiliser `alignment`. |
+| alignment | "left" \| "right" | "right" | Côté sur lequel le chevron est affiché. Cet input est prioritaire sur `alignement`, qui est déprécié. |
+| size | "s" \| "l" \| "small" \| "large" | "s" | Typographie du titre et hauteur de la ligne de résumé. Remplacer les valeurs dépréciées `small` et `large` par `s` et `l`, respectivement. |
 | icon | string | — | Nom d'icône optionnel affiché avant le titre. |
 | compactSpacing | boolean | `false` | Réduit le padding et la hauteur de la ligne de résumé. |
 | disabled | boolean | `false` | Empêche le basculement et applique le style désactivé. |

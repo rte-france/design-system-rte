@@ -1,15 +1,19 @@
-export type AccordionAppearance = "brand" | "neutral";
-export type AccordionAlignement = "left" | "right";
-export type AccordionSize = "small" | "large";
+type AccordionAppearance = "brand" | "neutral";
+type AccordionAlignment = "left" | "right";
+/** "small" and "large" are deprecated, use "s" and "l" instead */
+export type AccordionSize = "small" | "large" | "s" | "l";
 
 export interface AccordionProps {
   id?: string;
   title: string;
   appearance?: AccordionAppearance;
-  alignement?: AccordionAlignement;
+  /** @deprecated Use `alignment` instead */
+  alignement?: AccordionAlignment;
+  alignment?: AccordionAlignment;
   compactSpacing?: boolean;
   icon?: string;
   disabled?: boolean;
   isOpen?: boolean;
+  /** "small" and "large" are deprecated, use "s" and "l" instead */
   size?: AccordionSize;
 }

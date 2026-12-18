@@ -13,13 +13,13 @@ import { AccordionComponent } from "../accordion.component";
     <div style="width: 400px; background: #c7dbf0; padding: 16px; overflow: scroll; height: 200px;">
       <rte-accordion
         title="Accordion title"
-        alignement="right"
+        alignment="right"
         appearance="brand"
         [compactSpacing]="false"
         [disabled]="false"
         icon="power-wind"
         [isOpen]="openIndex() === 0"
-        size="small"
+        size="s"
         (isOpenChange)="onFirstOpenChange($event)"
       >
         <p style="margin: 0; font-family: Arial">
@@ -29,13 +29,13 @@ import { AccordionComponent } from "../accordion.component";
       </rte-accordion>
       <rte-accordion
         title="Accordion title"
-        alignement="right"
+        alignment="right"
         appearance="brand"
         [compactSpacing]="false"
         [disabled]="false"
         icon="power-wind"
         [isOpen]="openIndex() === 1"
-        size="small"
+        size="s"
         (isOpenChange)="onSecondOpenChange($event)"
       >
         <p style="margin: 0; font-family: Arial">
@@ -75,7 +75,7 @@ const meta: Meta<AccordionComponent> = {
     }),
   ],
   argTypes: {
-    alignement: {
+    alignment: {
       options: ["left", "right"],
       control: { type: "radio" },
     },
@@ -90,7 +90,7 @@ const meta: Meta<AccordionComponent> = {
       control: { type: "boolean" },
     },
     size: {
-      options: ["small", "large"],
+      options: ["s", "l"],
       control: { type: "radio" },
     },
   },
@@ -106,20 +106,20 @@ type Story = StoryObj<AccordionComponent>;
 export const Default: Story = {
   tags: ["!autodocs"],
   args: {
-    alignement: "right",
+    alignment: "right",
     title: "Accordion title",
     icon: "power-wind",
     disabled: false,
     appearance: "brand",
     compactSpacing: false,
-    size: "small",
+    size: "s",
   },
   render: (args) => ({
     props: args,
     template: `
       <div style="width: 400px; background: #c7dbf0; padding: 16px">
         <rte-accordion
-          [alignement]="alignement"
+          [alignment]="alignment"
           [title]="title"
           [appearance]="appearance"
           [compactSpacing]="compactSpacing"
@@ -132,7 +132,7 @@ export const Default: Story = {
           ${loremParagraph}
         </rte-accordion>
         <rte-accordion
-          [alignement]="alignement"
+          [alignment]="alignment"
           [appearance]="appearance"
           [compactSpacing]="compactSpacing"
           [disabled]="disabled"
@@ -170,7 +170,7 @@ export const Brand: Story = {
       <div style="background: #c7dbf0; padding: 16px; display: flex; flex-direction: column">
         <div style="width: 400px">
           <rte-accordion
-            [alignement]="alignement"
+            [alignment]="alignment"
             [appearance]="appearance"
             [title]="title"
             [compactSpacing]="compactSpacing"
@@ -183,7 +183,7 @@ export const Brand: Story = {
             ${loremParagraph}
           </rte-accordion>
           <rte-accordion
-            alignement="left"
+            alignment="left"
             [appearance]="appearance"
             [title]="title"
             [compactSpacing]="compactSpacing"
@@ -198,26 +198,26 @@ export const Brand: Story = {
         </div>
         <div style="width: 400px">
           <rte-accordion
-            alignement="left"
+            alignment="left"
             [appearance]="appearance"
             [title]="title"
             [compactSpacing]="compactSpacing"
             [disabled]="disabled"
             [icon]="icon"
-            size="large"
+            size="l"
             (clicked)="clicked($event)"
             (isOpenChange)="isOpenChange($event)"
           >
             ${loremParagraph}
           </rte-accordion>
           <rte-accordion
-            alignement="right"
+            alignment="right"
             [appearance]="appearance"
             [title]="title"
             [compactSpacing]="compactSpacing"
             [disabled]="disabled"
             [icon]="icon"
-            size="large"
+            size="l"
             (clicked)="clicked($event)"
             (isOpenChange)="isOpenChange($event)"
           >
@@ -249,7 +249,7 @@ export const Compact: Story = {
         <div style="background: #c7dbf0; padding: 16px; display: flex; flex-direction: column">
           <div style="width: 400px">
             <rte-accordion
-              [alignement]="alignement"
+              [alignment]="alignment"
               [appearance]="appearance"
               [title]="title"
               [compactSpacing]="compactSpacing"
@@ -262,7 +262,7 @@ export const Compact: Story = {
               ${loremParagraph}
             </rte-accordion>
             <rte-accordion
-              alignement="left"
+              alignment="left"
               [appearance]="appearance"
               [title]="title"
               [compactSpacing]="compactSpacing"
@@ -277,26 +277,26 @@ export const Compact: Story = {
           </div>
           <div style="width: 400px">
             <rte-accordion
-              alignement="left"
+              alignment="left"
               [appearance]="appearance"
               [title]="title"
               [compactSpacing]="compactSpacing"
               [disabled]="disabled"
               [icon]="icon"
-              size="large"
+              size="l"
               (clicked)="clicked($event)"
               (isOpenChange)="isOpenChange($event)"
             >
               ${loremParagraph}
             </rte-accordion>
             <rte-accordion
-              alignement="right"
+              alignment="right"
               [appearance]="appearance"
               [title]="title"
               [compactSpacing]="compactSpacing"
               [disabled]="disabled"
               [icon]="icon"
-              size="large"
+              size="l"
               (clicked)="clicked($event)"
               (isOpenChange)="isOpenChange($event)"
             >
@@ -308,7 +308,7 @@ export const Compact: Story = {
           <div style="width: 400px">
             <rte-accordion
               appearance="neutral"
-              [alignement]="alignement"
+              [alignment]="alignment"
               [title]="title"
               [compactSpacing]="compactSpacing"
               [disabled]="disabled"
@@ -320,7 +320,7 @@ export const Compact: Story = {
               ${loremParagraph}
             </rte-accordion>
             <rte-accordion
-              alignement="left"
+              alignment="left"
               appearance="neutral"
               [title]="title"
               [compactSpacing]="compactSpacing"
@@ -335,26 +335,26 @@ export const Compact: Story = {
           </div>
           <div style="width: 400px">
             <rte-accordion
-              alignement="left"
+              alignment="left"
               appearance="neutral"
               [title]="title"
               [compactSpacing]="compactSpacing"
               [disabled]="disabled"
               [icon]="icon"
-              size="large"
+              size="l"
               (clicked)="clicked($event)"
               (isOpenChange)="isOpenChange($event)"
             >
               ${loremParagraph}
             </rte-accordion>
             <rte-accordion
-              alignement="right"
+              alignment="right"
               appearance="neutral"
               [title]="title"
               [compactSpacing]="compactSpacing"
               [disabled]="disabled"
               [icon]="icon"
-              size="large"
+              size="l"
               (clicked)="clicked($event)"
               (isOpenChange)="isOpenChange($event)"
             >
@@ -379,7 +379,7 @@ export const Disabled: Story = {
         <div style="background: #c7dbf0; padding: 16px; display: flex; flex-direction: column">
           <div style="width: 400px">
             <rte-accordion
-              [alignement]="alignement"
+              [alignment]="alignment"
               [appearance]="appearance"
               [title]="title"
               [compactSpacing]="compactSpacing"
@@ -392,7 +392,7 @@ export const Disabled: Story = {
               ${loremParagraph}
             </rte-accordion>
             <rte-accordion
-              alignement="left"
+              alignment="left"
               [appearance]="appearance"
               [title]="title"
               [compactSpacing]="compactSpacing"
@@ -407,26 +407,26 @@ export const Disabled: Story = {
           </div>
           <div style="width: 400px">
             <rte-accordion
-              alignement="left"
+              alignment="left"
               [appearance]="appearance"
               [title]="title"
               [compactSpacing]="compactSpacing"
               [disabled]="disabled"
               [icon]="icon"
-              size="large"
+              size="l"
               (clicked)="clicked($event)"
               (isOpenChange)="isOpenChange($event)"
             >
               ${loremParagraph}
             </rte-accordion>
             <rte-accordion
-              alignement="right"
+              alignment="right"
               [appearance]="appearance"
               [title]="title"
               [compactSpacing]="compactSpacing"
               [disabled]="disabled"
               [icon]="icon"
-              size="large"
+              size="l"
               (clicked)="clicked($event)"
               (isOpenChange)="isOpenChange($event)"
             >
@@ -439,7 +439,7 @@ export const Disabled: Story = {
             <rte-accordion
               [title]="title"
               [compactSpacing]="true"
-              [alignement]="alignement"
+              [alignment]="alignment"
               [appearance]="appearance"
               [disabled]="disabled"
               [icon]="icon"
@@ -450,7 +450,7 @@ export const Disabled: Story = {
               ${loremParagraph}
             </rte-accordion>
             <rte-accordion
-              alignement="left"
+              alignment="left"
               [title]="title"
               [compactSpacing]="true"
               [appearance]="appearance"
@@ -465,26 +465,26 @@ export const Disabled: Story = {
           </div>
           <div style="width: 400px">
             <rte-accordion
-              alignement="left"
+              alignment="left"
               [title]="title"
               [compactSpacing]="true"
               [appearance]="appearance"
               [disabled]="disabled"
               [icon]="icon"
-              size="large"
+              size="l"
               (clicked)="clicked($event)"
               (isOpenChange)="isOpenChange($event)"
             >
               ${loremParagraph}
             </rte-accordion>
             <rte-accordion
-              alignement="right"
+              alignment="right"
               [title]="title"
               [compactSpacing]="true"
               [appearance]="appearance"
               [disabled]="disabled"
               [icon]="icon"
-              size="large"
+              size="l"
               (clicked)="clicked($event)"
               (isOpenChange)="isOpenChange($event)"
             >
