@@ -30,7 +30,7 @@ export class AccordionComponent {
   readonly title = input<string>();
   readonly appearance = input<AccordionProps["appearance"]>("brand");
   /** @deprecated Use `alignment` instead */
-  readonly alignement = input<AccordionProps["alignement"]>();
+  readonly alignement = input<AccordionProps["alignment"]>();
   readonly alignment = input<AccordionProps["alignment"]>();
   readonly compactSpacing = input(false);
   readonly icon = input<string | undefined>(undefined);
