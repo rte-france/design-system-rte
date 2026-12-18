@@ -3,7 +3,7 @@ import {
   DATEPICKER_DEFAULT_WIDTH,
   formatDate,
 } from "@design-system-rte/core/components/datepicker";
-import type { Meta, StoryObj } from "@storybook/angular";
+import { argsToTemplate, type Meta, type StoryObj } from "@storybook/angular";
 import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
@@ -43,6 +43,8 @@ const meta: Meta<DatepickerComponent> = {
     placeholder: { control: "text" },
     valueChange: { action: "value changed" },
     openedChange: { action: "opened changed" },
+    confirmText: { control: "text" },
+    cancelText: { control: "text" },
   },
   args: {
     id: "datepicker",
@@ -66,6 +68,8 @@ const meta: Meta<DatepickerComponent> = {
     width: DATEPICKER_DEFAULT_WIDTH,
     isCompact: false,
     placeholder: DATEPICKER_DEFAULT_PLACEHOLDER,
+    confirmText: undefined,
+    cancelText: undefined,
   },
 };
 
@@ -92,7 +96,7 @@ const datepickerStoryFieldBindings = `
           (valueChange)="valueChange($event)"
           (openedChange)="openedChange($event)"`;
 
-const datepickerStoryInnerTemplate = `
+const datepickerStoryInnerTemplate = (actionBindings: string) => `
         <rte-datepicker
           [id]="id"
           ${datepickerStoryFieldBindings}
@@ -100,6 +104,7 @@ const datepickerStoryInnerTemplate = `
           [maxDate]="maxDate"
           [disabledDates]="disabledDates"
           [hasActions]="hasActions"
+          ${actionBindings}
           [hasTodayButton]="hasTodayButton"
           [todayText]="todayText"
           [showLabelRequirement]="true"
@@ -192,7 +197,7 @@ export const Default: Story = {
     props: { ...args },
     template: `
       <div style="width: 500px">
-        ${datepickerStoryInnerTemplate}
+        ${datepickerStoryInnerTemplate(argsToTemplate(args, { include: ["cancelText", "confirmText"] }))}
       </div>
     `,
   }),
@@ -204,6 +209,7 @@ export const TodayButton: Story = {
   play: async ({ canvasElement }) => {
     const overlay = await openDayPickerOverlay(canvasElement);
     const menu = within(overlay);
+    expect(menu.getByRole("button", { name: "Annuler" })).toBeInTheDocument();
     const todayButton = menu.getByRole("button", { name: "Date du jour" });
     expect(todayButton).toBeEnabled();
 
@@ -240,6 +246,37 @@ export const TodayButton: Story = {
 
     await userEvent.click(menu.getByRole("button", { name: "Confirmer" }));
     await waitFor(() => expect(normalizedSegmentedDateText(canvasElement)).toContain(formatDate(new Date())));
+  },
+};
+
+export const CustomActionTexts: Story = {
+  args: { cancelText: "Revenir", confirmText: "Appliquer" },
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    const field = canvasElement.querySelector(".segmented-date-field");
+    const initialValue = normalizedSegmentedDateText(field);
+
+    const overlay = await openDayPickerOverlay(canvasElement);
+    const menu = within(overlay);
+    await userEvent.click(menu.getByRole("gridcell", { current: "date" }));
+    await userEvent.click(menu.getByRole("button", { name: "Revenir" }));
+    await waitFor(() => expect(overlay.querySelector("rte-datepicker-menu")).not.toBeInTheDocument());
+    expect(normalizedSegmentedDateText(field)).toBe(initialValue);
+
+    const reopenedMenu = within(await openDayPickerOverlay(canvasElement));
+    await userEvent.click(reopenedMenu.getByRole("gridcell", { current: "date" }));
+    await userEvent.click(reopenedMenu.getByRole("button", { name: "Appliquer" }));
+    await waitFor(() => expect(normalizedSegmentedDateText(field)).toContain(formatDate(new Date())));
+  },
+};
+
+export const EmptyActionTexts: Story = {
+  args: { cancelText: "", confirmText: "   " },
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    const menu = within(await openDayPickerOverlay(canvasElement));
+    expect(menu.getByRole("button", { name: "Annuler" })).toBeInTheDocument();
+    expect(menu.getByRole("button", { name: "Confirmer" })).toBeInTheDocument();
   },
 };
 
@@ -1270,7 +1307,7 @@ export const PendingVersusCommitted: Story = {
     expect(restoreRoot).toBeTruthy();
 
     const overlayImmediate = await typeJuneFifteenAndOpenDayGridOverlay(immediateRoot);
-    expect(within(overlayImmediate).queryByRole("button", { name: /confirmer/i })).not.toBeInTheDocument();
+    expect(within(overlayImmediate).queryAllByRole("button", { name: /^(Annuler|Confirmer)$/ })).toHaveLength(0);
     const day20Immediate = dayCellButtonJune2024(overlayImmediate, 20);
     expect(day20Immediate).toBeTruthy();
     await userEvent.click(day20Immediate!);

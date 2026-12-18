@@ -57,6 +57,8 @@ interface DatePickerMenuProps {
   updateFullDate: (date: Date | null) => void;
   updateDisplayedDate: (date: Date | null) => void;
   hasActions?: boolean;
+  cancelText: string;
+  confirmText: string;
   onValidate?: () => void;
   onCancel?: () => void;
   displayValue: string;
@@ -72,6 +74,8 @@ const DatePickerMenu = ({
   isOpen,
   currentValue,
   hasActions,
+  cancelText,
+  confirmText,
   updateFullDate,
   updateDisplayedDate,
   onValidate,
@@ -940,14 +944,14 @@ const DatePickerMenu = ({
         {hasActions && (
           <div className={styles["rte-datepicker-dropdown-actions"]}>
             <Button
-              label="Annuler"
+              label={cancelText}
               size="s"
               hierarchy="transparent"
               onClick={onCancel}
               data-datepicker-tab={DATEPICKER_TAB_DATA.cancel}
             />
             <Button
-              label="Confirmer"
+              label={confirmText}
               size="s"
               hierarchy="transparent"
               onClick={handleOnClickValidate}

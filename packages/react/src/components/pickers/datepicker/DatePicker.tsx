@@ -56,6 +56,8 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
       readonly = false,
       onChange,
       hasActions = true,
+      cancelText = "Annuler",
+      confirmText = "Confirmer",
       onCancel,
       onValidate,
       minDate,
@@ -88,6 +90,9 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
     const isControlled = value !== undefined;
     const initialValueRef = useRef<Date | null>(value ?? defaultValue ?? null);
     const currentValue = isControlled ? (value ?? null) : initialValueRef.current;
+
+    const sanitizedCancelText = cancelText.trim().length > 0 ? cancelText : "Annuler";
+    const sanitizedConfirmText = confirmText.trim().length > 0 ? confirmText : "Confirmer";
 
     const {
       increaseActiveSegmentValue,
@@ -380,6 +385,8 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
               isOpen={isDropdownOpen}
               currentValue={internalValue}
               hasActions={hasActions}
+              cancelText={sanitizedCancelText}
+              confirmText={sanitizedConfirmText}
               onValidate={handleOnValidate}
               onCancel={handleOnCancel}
               updateDisplayedDate={updateDisplayedDate}
