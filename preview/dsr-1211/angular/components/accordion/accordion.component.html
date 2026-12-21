@@ -2,7 +2,7 @@
   <button
     class="rte-accordion-summary {{ appearance() }} size-{{ size() }}"
     type="button"
-    [class.compact-spacing]="compactSpacing()"
+    [attr.data-is-compact]="computedIsCompact()"
     [disabled]="disabled()"
     [attr.aria-expanded]="internalOpen()"
     [attr.aria-controls]="contentElementId()"
@@ -39,6 +39,7 @@
     [class.animating]="isAnimating()"
     [class.is-disabled]="disabled()"
     [attr.aria-hidden]="!internalOpen()"
+    [attr.data-is-compact]="computedIsCompact()"
     [id]="contentElementId()"
     [style.height.px]="panelHeightPx()"
   >

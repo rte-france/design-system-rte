@@ -49,7 +49,7 @@
     }
   }
 
-  &.compact-spacing {
+  &[data-is-compact="true"] {
     padding: 0;
     height: 32px;
 
@@ -62,7 +62,7 @@
   &.size-l {
     height: 60px;
 
-    &.compact-spacing {
+    &[data-is-compact="true"] {
       height: 48px;
     }
   }
@@ -101,8 +101,7 @@
 }
 
 .rte-accordion-panel {
-  padding: 0 $positive-spacing_100;
-  transform: translateY(-10px);
+  padding: 0 $positive-spacing_050;
   overflow: hidden;
   opacity: 0;
   transition: all 0.12s cubic-bezier(0, 0, 0.38, 0.9) allow-discrete;
@@ -112,10 +111,13 @@
   }
 
   &.animating {
-    padding: $positive-spacing_200 $positive-spacing_100;
+    padding: $positive-spacing_200 $positive-spacing_050;
     opacity: 1;
     overflow: visible;
-    transform: translateY(0);
+
+    &[data-is-compact="true"] {
+      padding: $positive-spacing_050;
+    }
   }
 
   &.is-disabled {

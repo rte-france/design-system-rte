@@ -1,21 +1,22 @@
 The `<rte-accordion>` component is the public API. Configure it with inputs and project panel content between the opening and closing tags.
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| title | string | — (required) | Text displayed in the summary row. |
-| id | string | auto-generated | Base id used for `aria-controls` wiring. |
-| appearance | `"brand" \| "neutral"` | `"brand"` | Visual variant of the summary row. |
-| alignement | "left" \| "right" | - | Deprecated. Use `alignment` instead. |
-| alignment | "left" \| "right" | "right" | Side on which the chevron icon is displayed. Takes precedence over the deprecated `alignement` input. |
-| size | "s" \| "l" \| "small" \| "large" | "s" | Summary title typography and row height. `small` and `large` are deprecated. Use `s` and `l` instead, respectively. |
-| icon | string | — | Optional leading icon name displayed before the title. |
-| compactSpacing | boolean | `false` | Reduces summary row padding and height. |
-| disabled | boolean | `false` | Prevents toggling and applies disabled styling. |
-| isOpen | boolean | — | Controls the open state. When omitted, the accordion manages its own state. |
+| Input | Type | Default | Description |
+|-------|------|---------|-------------|
+| alignement | left \| right | - | Deprecated. Use `alignment` instead. |
+| alignment | left \| right | "right" | Chevron position. Takes precedence over `alignement` when provided. |
+| appearance | brand \| neutral | "brand" | Visual variant of the summary row. |
+| compactSpacing | boolean | false | Deprecated. Use `isCompact` instead. Spacing is reduced when either input is `true`. |
+| disabled | boolean | false | Disables the button and prevents toggling. |
+| icon | string \| undefined | - | Icon name passed to `Icon` and displayed before the title. |
+| id | string \| undefined | - | Base id. If omitted, an id is generated for the `aria-controls` relationship. |
+| isCompact | boolean | false | Reduces the component spacing. |
+| isOpen | boolean \| undefined | - | Initial value and value synchronized when this input changes. |
+| size | s \| l \| small \| large | "s" | Title typography and summary row height. Use `s` and `l` instead of `small` and `large`, respectively. |
+| title | string \| undefined | - | Text displayed in the summary row. |
 
 | Output | Payload | Description |
 |--------|---------|-------------|
-| isOpenChange | boolean | Emitted when the accordion is toggled, with the new open state. |
-| clicked | `MouseEvent` | Emitted when the summary button is clicked. |
+| clicked | MouseEvent | Emitted when the summary button is clicked, unless the component is disabled. |
+| isOpenChange | boolean | Emitted when toggled, with the new open state. |
 
 Panel content is projected via `<ng-content>`.

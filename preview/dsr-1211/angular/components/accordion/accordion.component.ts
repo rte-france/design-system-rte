@@ -30,9 +30,11 @@ export class AccordionComponent {
   readonly title = input<string>();
   readonly appearance = input<AccordionProps["appearance"]>("brand");
   /** @deprecated Use `alignment` instead */
-  readonly alignement = input<AccordionProps["alignment"]>();
+  readonly alignement = input<AccordionProps["alignement"]>();
   readonly alignment = input<AccordionProps["alignment"]>();
+  /** @deprecated Use `isCompact` instead */
   readonly compactSpacing = input(false);
+  readonly isCompact = input(false);
   readonly icon = input<string | undefined>(undefined);
   readonly disabled = input(false);
   readonly isOpen = input<boolean | undefined>(undefined);
@@ -46,6 +48,7 @@ export class AccordionComponent {
   protected readonly isAnimating = signal(false);
   protected readonly panelHeightPx = signal(0);
   protected readonly computedAlignment = computed(() => this.alignment() ?? this.alignement() ?? "right");
+  protected readonly computedIsCompact = computed(() => this.isCompact() || this.compactSpacing());
 
   @HostBinding("class")
   get hostClasses(): string {

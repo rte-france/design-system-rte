@@ -2,6 +2,10 @@
 
 ## Overview
 
+```typescript
+import { AccordionComponent } from "@design-system-rte/angular";
+```
+
 ```html
 <rte-accordion title="Accordion title" icon="power-wind">
   <p>Panel content</p>
@@ -12,23 +16,24 @@
 
 Le composant `<rte-accordion>` constitue l'API publique. Configurez-le avec les inputs et projetez le contenu du panneau entre les balises ouvrante et fermante.
 
-| Nom | Type | Valeur par défaut | Description |
-|-----|------|-------------------|-------------|
-| title | string | — (requis) | Texte affiché dans la ligne de résumé. |
-| id | string | auto-généré | Id de base utilisé pour le câblage `aria-controls`. |
-| appearance | `"brand" \| "neutral"` | `"brand"` | Variante visuelle de la ligne de résumé. |
-| alignement | "left" \| "right" | - | Input déprécié. Utiliser `alignment`. |
-| alignment | "left" \| "right" | "right" | Côté sur lequel le chevron est affiché. Cet input est prioritaire sur `alignement`, qui est déprécié. |
-| size | "s" \| "l" \| "small" \| "large" | "s" | Typographie du titre et hauteur de la ligne de résumé. Remplacer les valeurs dépréciées `small` et `large` par `s` et `l`, respectivement. |
-| icon | string | — | Nom d'icône optionnel affiché avant le titre. |
-| compactSpacing | boolean | `false` | Réduit le padding et la hauteur de la ligne de résumé. |
-| disabled | boolean | `false` | Empêche le basculement et applique le style désactivé. |
-| isOpen | boolean | — | Contrôle l'état ouvert. Lorsqu'il est omis, l'accordéon gère son propre état. |
+| Nom            | Type                 | Valeur par défaut | Description                                                                              |
+| -------------- | -------------------- | ----------------- | ---------------------------------------------------------------------------------------- |
+| alignement     | left \| right        | -                 | Input déprécié. Utiliser `alignment`.                                                   |
+| alignment      | left \| right        | "right"           | Position du chevron. Cet input est prioritaire sur `alignement` lorsqu'il est renseigné. |
+| appearance     | brand \| neutral     | "brand"           | Variante visuelle de la ligne de résumé.                                                 |
+| compactSpacing | boolean              | false             | Input déprécié. Utiliser `isCompact`. L'espacement est réduit si l'un des deux vaut `true`. |
+| disabled       | boolean              | false             | Désactive le bouton et empêche le basculement.                                           |
+| icon           | string \| undefined  | -                 | Nom d'icône transmis à `Icon` et affiché avant le titre.                                 |
+| id             | string \| undefined  | -                 | Identifiant de base. S'il est absent, un identifiant est généré pour les relations ARIA. |
+| isCompact      | boolean              | false             | Réduit l'espacement du composant.                                                        |
+| isOpen         | boolean \| undefined | -                 | Valeur initiale et valeur synchronisée lorsque cet input change.                         |
+| size           | s \| l \| small \| large | "s"           | Typographie du titre et hauteur de la ligne de résumé. Utiliser `s` et `l` à la place de `small` et `large`, respectivement. |
+| title          | string \| undefined  | -                 | Texte affiché dans la ligne de résumé.                                                   |
 
-| Sortie | Charge utile | Description |
-|--------|--------------|-------------|
-| isOpenChange | boolean | Émis lors du basculement, avec le nouvel état ouvert. |
-| clicked | `MouseEvent` | Émis lorsque le bouton de résumé est cliqué. |
+| Sortie       | Charge utile | Description                                                                    |
+| ------------ | ------------ | ------------------------------------------------------------------------------ |
+| clicked      | MouseEvent   | Émis lors du clic sur le bouton de résumé, sauf si le composant est désactivé. |
+| isOpenChange | boolean      | Émis lors du basculement avec le nouvel état ouvert.                           |
 
 Le contenu du panneau est projeté via `<ng-content>`.
 
@@ -59,12 +64,12 @@ Liez `[isOpen]` et gérez `(isOpenChange)` dans le composant parent lorsque vous
 #### Compact
 
 ```html
-<rte-accordion title="Accordion title" icon="power-wind" [compactSpacing]="true">
+<rte-accordion title="Accordion title" icon="power-wind" [isCompact]="true">
   <p>Content</p>
 </rte-accordion>
 ```
 
-Réduisez le padding et la hauteur de la ligne de résumé avec `compactSpacing`.
+Réduisez l'espacement du composant avec `isCompact`.
 
 #### Disabled
 

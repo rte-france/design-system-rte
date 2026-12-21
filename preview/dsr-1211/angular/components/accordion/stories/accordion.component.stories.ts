@@ -1,7 +1,7 @@
 import { Component, signal } from "@angular/core";
 import type { Meta, StoryObj } from "@storybook/angular";
 import { moduleMetadata } from "@storybook/angular";
-import { expect, fn, userEvent } from "storybook/test";
+import { expect, fn, userEvent, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { AccordionComponent } from "../accordion.component";
@@ -160,6 +160,26 @@ export const Default: Story = {
   },
 };
 
+export const Compatibility: Story = {
+  tags: ["!autodocs"],
+  render: () => ({
+    template: `
+      <rte-accordion title="Legacy" alignement="left" [compactSpacing]="true" size="large" />
+      <rte-accordion title="Current" alignement="left" alignment="right" [isCompact]="true" size="l" />
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const legacy = canvas.getByRole("button", { name: "Legacy" });
+    const current = canvas.getByRole("button", { name: "Current" });
+
+    await expect(legacy.firstElementChild?.firstElementChild).toHaveClass("rte-accordion-chevron");
+    await expect(current.firstElementChild?.lastElementChild).toHaveClass("rte-accordion-chevron");
+    await expect(legacy).toHaveAttribute("data-is-compact", "true");
+    await expect(current).toHaveAttribute("data-is-compact", "true");
+  },
+};
+
 export const Brand: Story = {
   args: {
     ...Default.args,
@@ -240,7 +260,7 @@ export const Neutral: Story = {
 export const Compact: Story = {
   args: {
     ...Default.args,
-    compactSpacing: true,
+    isCompact: true,
   },
   render: (args) => ({
     props: args,
@@ -252,7 +272,7 @@ export const Compact: Story = {
               [alignment]="alignment"
               [appearance]="appearance"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               [size]="size"
@@ -265,7 +285,7 @@ export const Compact: Story = {
               alignment="left"
               [appearance]="appearance"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               [size]="size"
@@ -280,7 +300,7 @@ export const Compact: Story = {
               alignment="left"
               [appearance]="appearance"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               size="l"
@@ -293,7 +313,7 @@ export const Compact: Story = {
               alignment="right"
               [appearance]="appearance"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               size="l"
@@ -310,7 +330,7 @@ export const Compact: Story = {
               appearance="neutral"
               [alignment]="alignment"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               [size]="size"
@@ -323,7 +343,7 @@ export const Compact: Story = {
               alignment="left"
               appearance="neutral"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               [size]="size"
@@ -338,7 +358,7 @@ export const Compact: Story = {
               alignment="left"
               appearance="neutral"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               size="l"
@@ -351,7 +371,7 @@ export const Compact: Story = {
               alignment="right"
               appearance="neutral"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               size="l"

@@ -1,4 +1,4 @@
-import { AccordionProps as coreAccordionProps } from '../../../../core/components/accordion/accordion.interface';
+import { AccordionProps as coreAccordionProps } from '../../../../core';
 interface AccordionProps extends coreAccordionProps, Omit<React.HTMLAttributes<HTMLButtonElement>, "title"> {
     children?: React.ReactNode | React.ReactNode[];
 }

@@ -23,12 +23,12 @@ Bind `[isOpen]` and handle `(isOpenChange)` in the parent when you need to contr
 #### Compact
 
 ```html
-<rte-accordion title="Accordion title" icon="power-wind" [compactSpacing]="true">
+<rte-accordion title="Accordion title" icon="power-wind" [isCompact]="true">
   <p>Content</p>
 </rte-accordion>
 ```
 
-Reduce summary row padding and height with `compactSpacing`.
+Reduce component spacing with `isCompact`.
 
 #### Disabled
 
