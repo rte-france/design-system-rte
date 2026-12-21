@@ -20,7 +20,7 @@
 
 - 28615ab: ## Changes
 
-  - (Base-input) unify field styles and move calendar overrides to datepicker
+  - (Base Input) unify field styles and move calendar overrides to datepicker
   - (Datepicker) improve focus / blur state
 
 - 8b2d1bf: ## Changes
@@ -45,7 +45,7 @@
 
 - 7be5eba: ## Changes
 
-  - (Base-input) remove default reveal icon on edge for input type password
+  - (Base Input) remove default reveal icon on edge for input type password
 
 - 6527bac: ## Changes
 

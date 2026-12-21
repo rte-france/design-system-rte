@@ -2,7 +2,7 @@
 
 # Angular
 
-## 6.0.0
+## 5.1.0
 
 ### Daterange Picker
 
@@ -24,7 +24,7 @@
 - apply correct background color depending on the state
 - set correct hover color for selected default and error state
 
-### Base-input
+### Base Input
 
 #### Minor Changes
 
@@ -33,6 +33,7 @@
 #### Patch Changes
 
 - remove default reveal icon on edge for input type password
+- change font color from content-primary to content-secondary
 
 ### Datepicker
 
@@ -54,6 +55,10 @@
 - add missing validations and logs for invalid selections
 - correct disable styles in vertical mode & while hovering
 - add Angular component
+
+#### Patch Changes
+
+- correct border width values for button group in tests
 
 ### Banner
 
@@ -96,18 +101,6 @@
 #### Patch Changes
 
 - change input font color from content-primary to content-secondary
-
-### Base Input
-
-#### Patch Changes
-
-- change font color from content-primary to content-secondary
-
-### Icon-button-group
-
-#### Patch Changes
-
-- correct border width values for button group in tests
 
 ### Other
 
@@ -281,7 +274,7 @@
 - apply correct background color depending on the state
 - set correct hover color for selected default and error state
 
-### Base-input
+### Base Input
 
 #### Minor Changes
 
