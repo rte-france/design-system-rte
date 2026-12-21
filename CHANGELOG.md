@@ -2,6 +2,125 @@
 
 # Angular
 
+## 6.0.0
+
+### Daterange Picker
+
+#### Minor Changes
+
+- add reset functionality
+- add compact + handle disabled + add placeholder
+- add "Aujourd'hui" button
+
+### Radio Button
+
+#### Minor Changes
+
+- replace deprecated 'disabled' prop with 'isDisabled' and update styles for disabled state
+- add assitive text with error and description appearance
+
+#### Patch Changes
+
+- apply correct background color depending on the state
+- set correct hover color for selected default and error state
+
+### Base-input
+
+#### Minor Changes
+
+- unify field styles and move calendar overrides to datepicker
+
+#### Patch Changes
+
+- remove default reveal icon on edge for input type password
+
+### Datepicker
+
+#### Minor Changes
+
+- refactor structure with projected right icon
+
+#### Patch Changes
+
+- remove error left icon from date input
+- enable showResetIcon prop and set it to false by default
+
+### Icon Button Group
+
+#### Minor Changes
+
+- correct dividers size calculation
+- add defaultSelectedId & defaultSelectedIds to opt-in for a data flow where changes should be updated from parent component
+- add missing validations and logs for invalid selections
+- correct disable styles in vertical mode & while hovering
+- add Angular component
+
+### Banner
+
+#### Minor Changes
+
+- replace deprecated 'click' event with 'actionClick' to prevent duplicate event emit
+
+#### Patch Changes
+
+- restore missing style on close button
+
+### Card
+
+#### Minor Changes
+
+- add warning for disabled non-clickable cards
+
+#### Patch Changes
+
+- set correct appearances in all variants
+
+### Accordion
+
+#### Minor Changes
+
+- replace compactSpacing prop with isCompact + set correct padding
+
+#### Patch Changes
+
+- add aria attributes for accessibility
+
+### Number Input
+
+#### Patch Changes
+
+- add value type transform so component can handle string number seamessly
+
+### Textarea
+
+#### Patch Changes
+
+- change input font color from content-primary to content-secondary
+
+### Base Input
+
+#### Patch Changes
+
+- change font color from content-primary to content-secondary
+
+### Icon-button-group
+
+#### Patch Changes
+
+- correct border width values for button group in tests
+
+### Other
+
+#### Patch Changes
+
+- Updated dependencies [3cebd83]
+- Updated dependencies [7d9dbb4]
+- Updated dependencies [e07e85e]
+- Updated dependencies [c5d5c8b]
+- Updated dependencies [8b2d1bf]
+- Updated dependencies [9438bd7]
+- @design-system-rte/core@2.1.0
+
 ## 5.0.0
 
 ### Header & Dropdown
@@ -138,30 +257,101 @@
 - Updated dependencies [66b91bf]
 - Updated dependencies [5937833]
 - @design-system-rte/core@1.27.0
+# React
 
-## 4.8.0
+## 3.1.0
 
-### Modal
-
-#### Minor Changes
-
-- avoid closing Modal immediatly when a Primary Action Split Button's menu is active
-- add inputs to component to enforce compliance with footer elements instead of passing legacy porjected content
-- add Split Button capacities for component primary action button
-
-### Split Button
+### Daterange Picker
 
 #### Minor Changes
 
-- propagate dropdown menu events to be used for another parent components
+- add reset functionality
+- add compact + handle disabled + add placeholder
+- add "Aujourd'hui" button
+
+### Radio Button
+
+#### Minor Changes
+
+- replace deprecated 'disabled' prop with 'isDisabled' and update styles for disabled state
+- add assitive text with error and description appearance
+
+#### Patch Changes
+
+- apply correct background color depending on the state
+- set correct hover color for selected default and error state
+
+### Base-input
+
+#### Minor Changes
+
+- unify field styles and move calendar overrides to datepicker
+
+#### Patch Changes
+
+- remove default reveal icon on edge for input type password
+
+### Datepicker
+
+#### Minor Changes
+
+- improve focus / blur state
+
+#### Patch Changes
+
+- enable showResetIcon prop and set it to false by default
+
+### Card
+
+#### Minor Changes
+
+- add warning for disabled non-clickable cards
+
+#### Patch Changes
+
+- prevent button click action to trigger active state
+- set correct appearances in all variants
+
+### Accordion
+
+#### Minor Changes
+
+- replace compactSpacing prop with isCompact + set correct padding
+
+#### Patch Changes
+
+- add aria attributes for accessibility
+
+### Icon Button Group
+
+#### Patch Changes
+
+- correct dividers size calculation
+- correct disable styles in vertical mode & while hovering
+
+### Textarea
+
+#### Patch Changes
+
+- change input font color from content-primary to content-secondary
+
+### Banner
+
+#### Patch Changes
+
+- restore missing style on close button
 
 ### Other
 
 #### Patch Changes
 
-- Updated dependencies [0512ad1]
-- @design-system-rte/core@1.26.0
-# React
+- Updated dependencies [3cebd83]
+- Updated dependencies [7d9dbb4]
+- Updated dependencies [e07e85e]
+- Updated dependencies [c5d5c8b]
+- Updated dependencies [8b2d1bf]
+- Updated dependencies [9438bd7]
+- @design-system-rte/core@2.1.0
 
 ## 3.0.0
 
@@ -259,28 +449,45 @@
 - Updated dependencies [66b91bf]
 - Updated dependencies [5937833]
 - @design-system-rte/core@1.27.0
+# Core
 
-## 2.8.0
+## 2.1.0
 
-### Modal
+### Daterange Picker
 
 #### Minor Changes
 
-- add Split Button capacities for component primary action button
+- add reset functionality
+- add compact + handle disabled + add placeholder
+- add "Aujourd'hui" button
 
-### Dynamic Tab
+### Radio Button
+
+#### Minor Changes
+
+- replace deprecated 'disabled' prop with 'isDisabled' and update styles for disabled state
+- add assitive text with error and description appearance
+
+### Card
+
+#### Minor Changes
+
+- add warning for disabled non-clickable cards
+
+### Accordion
+
+#### Minor Changes
+
+- replace compactSpacing prop with isCompact + set correct padding
+
+### Icon Button Group
 
 #### Patch Changes
 
-- add export to public api
+- correct dividers size calculation
 
 ### Other
 
-#### Patch Changes
-
-- Updated dependencies [0512ad1]
-- @design-system-rte/core@1.26.0
-# Core
 
 ## 2.0.0
 
@@ -341,17 +548,6 @@
 #### Patch Changes
 
 - delete legacy content-status token
-
-### Other
-
-
-## 1.26.0
-
-### Modal
-
-#### Minor Changes
-
-- add inputs to component to enforce compliance with footer elements instead of passing legacy porjected content
 
 ### Other
 
