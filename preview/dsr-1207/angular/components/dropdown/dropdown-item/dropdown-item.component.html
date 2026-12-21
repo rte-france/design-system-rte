@@ -1,0 +1,83 @@
+<ng-container>
+  <li
+    #itemRef
+    class="rte-dropdown-item"
+    role="menuitem"
+    tabindex="0"
+    [attr.data-disabled]="item()?.disabled"
+    [attr.data-active]="hasChildren() ? subMenuOpen() : item()?.selected"
+    [attr.data-critical]="item()?.isCritical"
+    [attr.aria-haspopup]="hasChildren() ? 'menu' : null"
+    [attr.aria-expanded]="hasChildren() ? subMenuOpen() : null"
+    (click)="handleClick($event)"
+    (keydown)="handleKeyDown($event)"
+    (mouseenter)="handleMouseEnter()"
+    (mouseleave)="handleMouseLeave()"
+    (focus)="handleFocus()"
+  >
+    @if (item()?.hasCheckbox) {
+      <rte-checkbox
+        [labelText]="''"
+        [ariaLabel]="item()?.label ?? ''"
+        [id]="menuId() + ':' + item()?.id"
+        [checked]="item()?.selected ?? false"
+        [isDisabled]="item()?.disabled ?? false"
+        [indeterminate]="item()?.isIndeterminate ?? false"
+      ></rte-checkbox>
+    }
+    @if (item()?.hasIndent && !item()?.leftIcon) {
+      <span style="width: 20px"></span>
+    }
+    @if (item()?.leftIcon) {
+      <rte-icon [name]="item()?.leftIcon ?? ''" />
+    }
+    @if (isNavigableLink()) {
+      @if (navigationHref()) {
+        <a
+          style="flex: 2; text-decoration: none; color: inherit"
+          [href]="navigationHref()!"
+          [attr.target]="item()?.externalLink ? '_blank' : null"
+          [attr.rel]="item()?.externalLink ? 'noopener noreferrer' : null"
+        >
+          {{ item()?.label }}
+        </a>
+      } @else {
+        <a
+          style="flex: 2; text-decoration: none; color: inherit"
+          [routerLink]="navigationRouterLink()"
+          [queryParams]="item()?.routerLinkConfig?.queryParams"
+          [fragment]="item()?.routerLinkConfig?.fragment"
+          [queryParamsHandling]="item()?.routerLinkConfig?.queryParamsHandling"
+          [preserveFragment]="item()?.routerLinkConfig?.preserveFragment"
+          [replaceUrl]="item()?.routerLinkConfig?.replaceUrl"
+          [state]="item()?.routerLinkConfig?.state"
+        >
+          {{ item()?.label }}
+        </a>
+      }
+    } @else {
+      <span style="flex: 2">{{ item()?.label }}</span>
+    }
+    @if (hasChildren()) {
+      <rte-icon name="arrow-chevron-right" />
+    }
+    @if (item()?.trailingText) {
+      <div>{{ item()?.trailingText }}</div>
+    }
+    @if (shouldDisplayBadge()) {
+      <rte-badge
+        [badgeType]="item()?.badgeType!"
+        [badgeContent]="item()?.badgeContent!"
+        [count]="item()?.badgeCount"
+        [simpleBadge]="true"
+        [icon]="item()?.badgeIcon ?? ''"
+        [badgeSize]="item()?.badgeSize!"
+      ></rte-badge>
+    }
+  </li>
+  @if (item()?.hasSeparator) {
+    <div class="dropdown-divider">
+      <rte-divider />
+    </div>
+  }
+</ng-container>
