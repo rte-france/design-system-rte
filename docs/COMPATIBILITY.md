@@ -24,7 +24,7 @@ Do **not** run `npm install @design-system-rte/angular` on an Angular 19/18/17 a
 
 | npm dist-tag | Package version | Angular peer | `@design-system-rte/core` | Install |
 |--------------|-----------------|--------------|---------------------------|---------|
-| `latest` | 5.0.0 | `^20.3.36` | peer `@design-system-rte/core` (latest) ~2.0.0 | `npm install @design-system-rte/angular @design-system-rte/core` |
+| `latest` | 6.0.0 | `^20.3.36` | peer `@design-system-rte/core` (latest) ~2.1.0 | `npm install @design-system-rte/angular @design-system-rte/core` |
 | `angular19` | 4.9.0 | `^19.2.25` | peer `@design-system-rte/core` ~1.27.0 | `npm install @design-system-rte/angular@angular19 @design-system-rte/core@1.27.0` |
 | `angular18` | 1.11.0 | `^18.2.14` | peer `@design-system-rte/core` ^1.11.0 | `npm install @design-system-rte/angular@angular18 @design-system-rte/core@1.11.0` |
 | `angular17` | 0.13.0 | `^17.3.12` | dependency `@design-system-rte/core` ^0.17.0 | `npm install @design-system-rte/angular@angular17 @design-system-rte/core@0.17.0` |
@@ -35,9 +35,9 @@ Other npm dist-tags (`rc`, `routerlink`, …) are internal or preview lines — 
 
 | Package | Version | Core relationship |
 |---------|---------|-------------------|
-| `@design-system-rte/core` | 2.0.0 | — |
-| `@design-system-rte/angular` | 5.0.0 | peer `@design-system-rte/core` ~2.0.0 |
-| `@design-system-rte/react` | 3.0.0 | dependency `@design-system-rte/core` ~2.0.0 |
+| `@design-system-rte/core` | 2.1.0 | — |
+| `@design-system-rte/angular` | 6.0.0 | peer `@design-system-rte/core` ~2.1.0 |
+| `@design-system-rte/react` | 3.1.0 | dependency `@design-system-rte/core` ~2.1.0 |
 
 ## Installing a compatible set
 
