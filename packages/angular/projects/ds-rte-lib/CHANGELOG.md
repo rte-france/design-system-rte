@@ -1,5 +1,103 @@
 # @design-system-rte/angular
 
+## 6.0.0
+
+### Minor Changes
+
+- 3cebd83: ## Changes
+
+  - (Daterange Picker) add reset functionality
+  - (Daterange Picker) add compact + handle disabled + add placeholder
+
+- 7d9dbb4: ## Changes
+
+  - (Radio Button) replace deprecated 'disabled' prop with 'isDisabled' and update styles for disabled state
+  - (Radio Button) add assitive text with error and description appearance
+
+- e07e85e: ## Changes
+
+  - (Daterange Picker) add "Aujourd'hui" button
+
+- 28615ab: ## Changes
+
+  - (Base-input) unify field styles and move calendar overrides to datepicker
+  - (Datepicker) refactor structure with projected right icon
+
+- a08577f: ## Changes
+
+  - (Icon Button Group) correct dividers size calculation
+  - (Icon Button Group) add defaultSelectedId & defaultSelectedIds to opt-in for a data flow where changes should be updated from parent component
+  - (Icon Button Group) add missing validations and logs for invalid selections
+  - (Icon Button Group) correct disable styles in vertical mode & while hovering
+  - (Icon Button Group) add Angular component
+
+- a639154: ## Changes
+
+  - (Banner) replace deprecated 'click' event with 'actionClick' to prevent duplicate event emit
+
+- 8b2d1bf: ## Changes
+
+  - (Card) add warning for disabled non-clickable cards
+
+- 9438bd7: ## Changes
+
+  - (Accordion) replace compactSpacing prop with isCompact + set correct padding
+
+### Patch Changes
+
+- 5c8129a: ## Changes
+
+  - (Number Input) add value type transform so component can handle string number seamessly
+
+- 0709264: ## Changes
+
+  - (Card) set correct appearances in all variants
+
+- 7be5eba: ## Changes
+
+  - (Base-input) remove default reveal icon on edge for input type password
+
+- 6527bac: ## Changes
+
+  - (Textarea) change input font color from content-primary to content-secondary
+
+- 418cc36: ## Changes
+
+  - (Base Input) change font color from content-primary to content-secondary
+
+- 030b80b: ## Changes
+
+  - (Datepicker) remove error left icon from date input
+
+- 0b22a96: ## Changes
+
+  - (Radio Button) apply correct background color depending on the state
+
+- a26c524: ## Changes
+
+  - (Radio Button) set correct hover color for selected default and error state
+
+- a4d3d43: ## Changes
+
+  - (Datepicker) enable showResetIcon prop and set it to false by default
+
+- 6ff4110: ## Changes
+
+  - (Icon-button-group) correct border width values for button group in tests
+  - (Accordion) add aria attributes for accessibility
+
+- 1219815: ## Changes
+
+  - (Banner) restore missing style on close button
+
+- Updated dependencies [3cebd83]
+- Updated dependencies [7d9dbb4]
+- Updated dependencies [e07e85e]
+- Updated dependencies [c5d5c8b]
+- Updated dependencies [8b2d1bf]
+- Updated dependencies [9438bd7]
+  - @design-system-rte/core@2.1.0
+
 ## 5.0.0
 
 ### Major Changes
