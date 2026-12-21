@@ -1,0 +1,15 @@
+<div
+  class="badge size-{{ badgeSize() }} type-{{ badgeType() }}"
+  data-testid="badge"
+  [attr.data-simple-badge]="simpleBadge()"
+  [ngClass]="{ hidden: !showBadge(), 'count-overflow': countOverflow() }"
+>
+  @if (showIcon()) {
+    <rte-icon class="badge-icon" [name]="icon()!" [size]="iconSize()!" />
+  }
+  @if (showText()) {
+    <span class="badge-text">
+      {{ badgeText() }}
+    </span>
+  }
+</div>
