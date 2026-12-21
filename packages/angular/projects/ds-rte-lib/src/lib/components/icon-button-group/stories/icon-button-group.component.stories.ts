@@ -226,8 +226,8 @@ const expectOuterBorders = async (group: HTMLElement, orientation: string) => {
   const buttons = within(group).getAllByRole("button");
 
   for (const [index, button] of buttons.entries()) {
-    const startWidth = index === 0 ? "1px" : "0";
-    const endWidth = index === buttons.length - 1 ? "1px" : "0";
+    const startWidth = index === 0 ? "1px" : "0px";
+    const endWidth = index === buttons.length - 1 ? "1px" : "0px";
     const { borderTopWidth, borderRightWidth, borderBottomWidth, borderLeftWidth } = getComputedStyle(button);
 
     await expect([borderLeftWidth, borderRightWidth]).toEqual(isVertical ? ["1px", "1px"] : [startWidth, endWidth]);
