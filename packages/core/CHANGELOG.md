@@ -1,5 +1,37 @@
 # @design-system-rte/core
 
+## 2.1.0
+
+### Minor Changes
+
+- 3cebd83: ## Changes
+
+  - (Daterange Picker) add reset functionality
+  - (Daterange Picker) add compact + handle disabled + add placeholder
+
+- 7d9dbb4: ## Changes
+
+  - (Radio Button) replace deprecated 'disabled' prop with 'isDisabled' and update styles for disabled state
+  - (Radio Button) add assitive text with error and description appearance
+
+- e07e85e: ## Changes
+
+  - (Daterange Picker) add "Aujourd'hui" button
+
+- 8b2d1bf: ## Changes
+
+  - (Card) add warning for disabled non-clickable cards
+
+- 9438bd7: ## Changes
+
+  - (Accordion) replace compactSpacing prop with isCompact + set correct padding
+
+### Patch Changes
+
+- c5d5c8b: ## Changes
+
+  - (Icon Button Group) correct dividers size calculation
+
 ## 2.0.0
 
 ### Major Changes
