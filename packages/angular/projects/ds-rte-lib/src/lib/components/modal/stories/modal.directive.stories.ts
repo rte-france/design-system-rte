@@ -83,6 +83,8 @@ const meta: Meta<ModalDirective> = {
       description: "Primary footer action type",
     },
     rteModalPrimaryActionIsCritical: { control: "boolean", description: "Critical primary button styling" },
+    rteModalPrimaryActionDisabled: { control: "boolean", description: "Disable the primary footer action" },
+    rteModalSecondaryActionDisabled: { control: "boolean", description: "Disable the secondary footer action" },
   },
   parameters: {
     docs: {
@@ -115,6 +117,9 @@ export const Default: Story = {
     rteModalCloseOnClickOutside: true,
     rteModalPrimaryActionLabel: "Continue",
     rteModalSecondaryActionLabel: "Cancel",
+    rteModalPrimaryActionIsCritical: false,
+    rteModalPrimaryActionDisabled: false,
+    rteModalSecondaryActionDisabled: false,
   },
   render: (args) => ({
     props: {
@@ -136,6 +141,9 @@ export const Default: Story = {
                 [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
                 [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
                 [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+                [rteModalPrimaryActionIsCritical]="rteModalPrimaryActionIsCritical"
+                [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+                [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHost.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHost.close()"
                 >
@@ -183,6 +191,9 @@ export const Sizes: Story = {
                 [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
                 [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
                 [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+                [rteModalPrimaryActionIsCritical]="rteModalPrimaryActionIsCritical"
+                [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+                [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHostXs.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHostXs.close()"
                 >
@@ -201,6 +212,9 @@ export const Sizes: Story = {
                 [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
                 [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
                 [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+                [rteModalPrimaryActionIsCritical]="rteModalPrimaryActionIsCritical"
+                [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+                [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHostS.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHostS.close()"
                 >
@@ -219,6 +233,9 @@ export const Sizes: Story = {
                 [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
                 [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
                 [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+                [rteModalPrimaryActionIsCritical]="rteModalPrimaryActionIsCritical"
+                [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+                [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHostM.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHostM.close()"
                 >
@@ -237,6 +254,9 @@ export const Sizes: Story = {
                 [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
                 [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
                 [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+                [rteModalPrimaryActionIsCritical]="rteModalPrimaryActionIsCritical"
+                [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+                [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHostL.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHostL.close()"
                 >
@@ -255,6 +275,9 @@ export const Sizes: Story = {
                 [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
                 [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
                 [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+                [rteModalPrimaryActionIsCritical]="rteModalPrimaryActionIsCritical"
+                [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+                [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHostXl.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHostXl.close()"
                 >
@@ -299,6 +322,9 @@ export const WithCustomContent: Story = {
                 [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
                 [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
                 [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+                [rteModalPrimaryActionIsCritical]="rteModalPrimaryActionIsCritical"
+                [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+                [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
                 (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHost.close()"
                 (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHost.close()"
                 >
@@ -366,6 +392,8 @@ export const PrimaryDanger: Story = {
       [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
       [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
       [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+      [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+      [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
       [rteModalPrimaryActionIsCritical]="rteModalPrimaryActionIsCritical"
       (rteModalPrimaryActionClick)="handlePrimaryClick(); modalHost.close()"
       (rteModalSecondaryActionClick)="handleSecondaryClick(); modalHost.close()"
@@ -411,6 +439,8 @@ export const PrimarySplitButton: Story = {
       [rteModalCloseOnClickOutside]="rteModalCloseOnClickOutside"
       [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
       [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+      [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+      [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
       [rteModalPrimaryActionType]="rteModalPrimaryActionType"
       [rteModalPrimarySplitButtonOptions]="splitMenuOptions"
       [rteModalPrimarySplitButtonAriaLabelRight]="rteModalPrimarySplitButtonAriaLabelRight"
@@ -421,6 +451,109 @@ export const PrimarySplitButton: Story = {
       <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
     </div>`,
   }),
+};
+
+export const ActionsInitiallyDisabled: Story = {
+  decorators: [
+    moduleMetadata({
+      imports: [ModalModule, ButtonComponent],
+    }),
+  ],
+  args: {
+    ...Default.args,
+    rteModalId: "modal-actions-initially-disabled",
+    rteModalPrimaryActionDisabled: true,
+    rteModalSecondaryActionDisabled: true,
+  },
+  render: (args) => ({
+    props: args,
+    template: `<div
+                rteModal
+                [rteModalId]="rteModalId"
+                [rteModalTitle]="rteModalTitle"
+                [rteModalDescription]="rteModalDescription"
+                [rteModalSize]="rteModalSize"
+                [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
+                [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+                [rteModalPrimaryActionIsCritical]="rteModalPrimaryActionIsCritical"
+                [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+                [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
+                >
+                <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
+              </div>
+      `,
+  }),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Open Modal" }));
+
+    const modal = await within(document.body).findByRole("dialog");
+    await waitFor(() => expect(modal).toHaveAttribute("data-open", "true"));
+    expect(within(modal).getByRole("button", { name: "Continue" })).toBeDisabled();
+    expect(within(modal).getByRole("button", { name: "Cancel" })).toBeDisabled();
+  },
+};
+
+export const ToggleDisabledActions: Story = {
+  tags: ["!autodocs"],
+  decorators: [
+    moduleMetadata({
+      imports: [ModalModule, ButtonComponent],
+    }),
+  ],
+  args: {
+    ...Default.args,
+    rteModalId: "modal-toggle-disabled-actions",
+    rteModalPrimaryActionDisabled: true,
+    rteModalSecondaryActionDisabled: true,
+  },
+  render: (args) => ({
+    props: args,
+    template: `<div
+                rteModal
+                #modalHost="rteModal"
+                [rteModalId]="rteModalId"
+                [rteModalTitle]="rteModalTitle"
+                [rteModalDescription]="rteModalDescription"
+                [rteModalSize]="rteModalSize"
+                [rteModalPrimaryActionLabel]="rteModalPrimaryActionLabel"
+                [rteModalSecondaryActionLabel]="rteModalSecondaryActionLabel"
+                [rteModalPrimaryActionIsCritical]="rteModalPrimaryActionIsCritical"
+                [rteModalPrimaryActionDisabled]="rteModalPrimaryActionDisabled"
+                [rteModalSecondaryActionDisabled]="rteModalSecondaryActionDisabled"
+                (rteModalPrimaryActionClick)="modalHost.close()"
+                (rteModalSecondaryActionClick)="modalHost.close()"
+                >
+                <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
+                <ng-template #customContent>
+                  <button
+                    rteButton
+                    rteButtonHierarchy="secondary"
+                    type="button"
+                    (click)="rteModalPrimaryActionDisabled = !rteModalPrimaryActionDisabled; rteModalSecondaryActionDisabled = !rteModalSecondaryActionDisabled"
+                  >Toggle actions</button>
+                </ng-template>
+              </div>
+      `,
+  }),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Open Modal" }));
+
+    const modal = await within(document.body).findByRole("dialog");
+    await waitFor(() => expect(modal).toHaveAttribute("data-open", "true"));
+    const primaryButton = within(modal).getByRole("button", { name: "Continue" });
+    const secondaryButton = within(modal).getByRole("button", { name: "Cancel" });
+    expect(primaryButton).toBeDisabled();
+    expect(secondaryButton).toBeDisabled();
+
+    await userEvent.click(within(modal).getByRole("button", { name: "Toggle actions" }));
+    await waitFor(() => {
+      expect(primaryButton).toBeEnabled();
+      expect(secondaryButton).toBeEnabled();
+    });
+
+    await userEvent.click(primaryButton);
+    await waitFor(() => expect(modal).not.toBeInTheDocument());
+  },
 };
 
 export const KeyboardInteractionSplitButton: Story = {
