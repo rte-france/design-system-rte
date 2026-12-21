@@ -19,6 +19,8 @@ The public API is the `[rteModal]` directive (with `exportAs="rteModal"`), the `
 | rteModalPrimarySplitButtonOptions | `SplitButtonItemProps[]` | `[]` | Menu items when `rteModalPrimaryActionType` is `split-button`. At least one item is required on that path. |
 | rteModalPrimarySplitButtonAriaLabelRight | `string \| undefined` | `undefined` | Accessible name for the split-button menu trigger. Required when `rteModalPrimaryActionType` is `split-button`. |
 | rteModalPrimaryActionIsCritical | `boolean` | `false` | When `true` and primary type is `button`, applies critical styling to the primary button (`brand` / `primary` + critical). |
+| rteModalPrimaryActionDisabled | `boolean` | `false` | When `true`, disables the primary action. With `split-button`, both segments are disabled. Updates while the modal is open. |
+| rteModalSecondaryActionDisabled | `boolean` | `false` | When `true`, disables the secondary action. Updates while the modal is open. |
 
 ### ModalDirective outputs
 
