@@ -36,9 +36,11 @@
   <div
     #accordionContent
     class="rte-accordion-panel"
+    role="region"
     [class.animating]="isAnimating()"
     [class.is-disabled]="disabled()"
     [attr.aria-hidden]="!internalOpen()"
+    [attr.aria-labelledby]="summaryElementId()"
     [attr.data-is-compact]="computedIsCompact()"
     [id]="contentElementId()"
     [style.height.px]="panelHeightPx()"

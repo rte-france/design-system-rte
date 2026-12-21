@@ -36,6 +36,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const secondTitle = "Second accordion title";
+
 export const Default: Story = {
   tags: ["!autodocs"],
   args: {
@@ -57,7 +59,7 @@ export const Default: Story = {
           tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
         </p>
       </Accordion>
-      <Accordion {...args}>
+      <Accordion {...args} title={secondTitle}>
         <p style={{ margin: 0, fontFamily: "Arial" }}>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc accumsan bibendum. Sed
           tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
@@ -66,9 +68,11 @@ export const Default: Story = {
     </div>
   ),
 
-  play: async ({ canvasElement }) => {
+  play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    const buttons = await canvas.findAllByTestId("accordion-button");
+    const titles = [args.title, secondTitle];
+    const buttons = await Promise.all(titles.map((name) => canvas.findByRole("button", { name })));
+    await expect(canvas.queryByRole("region")).not.toBeInTheDocument();
     focusElementBeforeComponent();
 
     await userEvent.tab();
@@ -76,8 +80,14 @@ export const Default: Story = {
     await userEvent.tab();
     await userEvent.keyboard("{Enter}");
 
-    expect(buttons[0]).toHaveAttribute("aria-expanded", "true");
-    expect(buttons[1]).toHaveAttribute("aria-expanded", "true");
+    for (const [index, name] of titles.entries()) {
+      const button = buttons[index];
+      const panel = canvas.getByRole("region", { name });
+      await expect(button).toHaveAttribute("aria-expanded", "true");
+      await expect(button).toHaveAttribute("aria-controls", panel.id);
+      const label = panel.ownerDocument.getElementById(panel.getAttribute("aria-labelledby") ?? "");
+      await expect(button).toContainElement(label);
+    }
   },
 };
 
