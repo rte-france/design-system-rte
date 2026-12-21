@@ -1,6 +1,6 @@
 # @design-system-rte/angular
 
-## 6.0.0
+## 5.1.0
 
 ### Minor Changes
 
@@ -20,7 +20,7 @@
 
 - 28615ab: ## Changes
 
-  - (Base-input) unify field styles and move calendar overrides to datepicker
+  - (Base Input) unify field styles and move calendar overrides to datepicker
   - (Datepicker) refactor structure with projected right icon
 
 - a08577f: ## Changes
@@ -55,7 +55,7 @@
 
 - 7be5eba: ## Changes
 
-  - (Base-input) remove default reveal icon on edge for input type password
+  - (Base Input) remove default reveal icon on edge for input type password
 
 - 6527bac: ## Changes
 
@@ -83,7 +83,7 @@
 
 - 6ff4110: ## Changes
 
-  - (Icon-button-group) correct border width values for button group in tests
+  - (Icon Button Group) correct border width values for button group in tests
   - (Accordion) add aria attributes for accessibility
 
 - 1219815: ## Changes
