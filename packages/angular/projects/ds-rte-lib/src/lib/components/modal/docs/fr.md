@@ -44,6 +44,8 @@ L'API publique est la directive `[rteModal]` (avec `exportAs="rteModal"`), la di
 | rteModalPrimarySplitButtonOptions | `SplitButtonItemProps[]` | `[]` | Entrées de menu lorsque `rteModalPrimaryActionType` est `split-button`. Au moins un élément est requis sur ce chemin. |
 | rteModalPrimarySplitButtonAriaLabelRight | `string \| undefined` | `undefined` | Nom accessible du déclencheur de menu du split button. Requis lorsque `rteModalPrimaryActionType` est `split-button`. |
 | rteModalPrimaryActionIsCritical | `boolean` | `false` | Lorsque `true` et que le type principal est `button`, applique le style critical au bouton principal (`brand` / `primary` + critical). |
+| rteModalPrimaryActionDisabled | `boolean` | `false` | Lorsque `true`, désactive l'action principale. Avec `split-button`, les deux segments sont désactivés. Se met à jour pendant que la modale est ouverte. |
+| rteModalSecondaryActionDisabled | `boolean` | `false` | Lorsque `true`, désactive l'action secondaire. Se met à jour pendant que la modale est ouverte. |
 
 ### Sorties ModalDirective
 
@@ -215,6 +217,27 @@ Utilisez `[rteModalPrimaryActionIsCritical]="true"` pour les actions destructive
   [rteModalSecondaryActionLabel]="'Cancel'"
   [rteModalPrimaryActionIsCritical]="true"
   (rteModalPrimaryActionClick)="onDelete(); modalHost.close()"
+  (rteModalSecondaryActionClick)="modalHost.close()"
+>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
+</div>
+```
+
+#### Actions désactivées
+
+Utilisez `[rteModalPrimaryActionDisabled]` et `[rteModalSecondaryActionDisabled]` pour désactiver les actions du pied de page, par exemple tant qu'un formulaire dans `#customContent` n'est pas valide. Les changements s'appliquent pendant que la modale est ouverte.
+
+```html
+<div
+  rteModal
+  #modalHost="rteModal"
+  [rteModalId]="'modal-disabled-actions'"
+  [rteModalTitle]="'Rejection reason'"
+  [rteModalPrimaryActionLabel]="'Continue'"
+  [rteModalSecondaryActionLabel]="'Cancel'"
+  [rteModalPrimaryActionDisabled]="!isFormValid"
+  [rteModalSecondaryActionDisabled]="isSubmitting"
+  (rteModalPrimaryActionClick)="onSubmit(); modalHost.close()"
   (rteModalSecondaryActionClick)="modalHost.close()"
 >
   <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
