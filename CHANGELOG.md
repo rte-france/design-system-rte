@@ -2,6 +2,29 @@
 
 # Angular
 
+## 6.0.0
+
+### Datepicker
+
+#### Minor Changes
+
+- enable customization of the cancel and confirm button text
+
+### Accordion
+
+#### Minor Changes
+
+- harmonize prop name and values with figma mockup.
+- remove unused css class
+
+### Other
+
+#### Patch Changes
+
+- Updated dependencies [2c724e5]
+- Updated dependencies [e8759d6]
+- @design-system-rte/core@2.2.0
+
 ## 5.1.0
 
 ### Daterange Picker
@@ -179,78 +202,30 @@
 - Updated dependencies [ec04880]
 - Updated dependencies [94cf1f8]
 - @design-system-rte/core@2.0.0
+# React
 
-## 4.9.0
-
-### Icons
-
-#### Minor Changes
-
-- add 12 icons auto hand notification_active sync cell_merge task card card_add customize gauge store controller
-
-### Switch
-
-#### Minor Changes
-
-- correct attribute binding for label element
-- reduce label font size
+## 3.2.0
 
 ### Datepicker
 
 #### Minor Changes
 
-- add "Aujourd'hui" button to quickly select today's date
+- enable customization of the cancel and confirm button text
 
-### Checkbox
-
-#### Minor Changes
-
-- correct hover styles from brand and error
-- hide description when label is not provided
-- add new properties naming and deprecate old ones
-- priorise use of label instead of hasLabel
-- change label size from L to M and tag deprecated properties in favor of isError and hasLabel
-
-### Checkbox & Radio Groups
+### Accordion
 
 #### Minor Changes
 
-- reduce font-size default sizing and correct gaps
-
-### Overlay
-
-#### Patch Changes
-
-- migrate overlay component creation from viewContainer to environmentInjector to avoid issues when toastService is called without a view reference
-
-### Tag
-
-#### Patch Changes
-
-- correct tokens used for status-warning and decorative tags
-
-### Tokens
-
-#### Patch Changes
-
-- delete legacy content-status token
-
-### Dynamic Tab
-
-#### Patch Changes
-
-- remove input to control hidden tabs label
+- harmonize prop name and values with figma mockup.
+- remove unused css class
 
 ### Other
 
 #### Patch Changes
 
-- Updated dependencies [603f25c]
-- Updated dependencies [8587d3c]
-- Updated dependencies [66b91bf]
-- Updated dependencies [5937833]
-- @design-system-rte/core@1.27.0
-# React
+- Updated dependencies [2c724e5]
+- Updated dependencies [e8759d6]
+- @design-system-rte/core@2.2.0
 
 ## 3.1.0
 
@@ -384,65 +359,24 @@
 - Updated dependencies [ec04880]
 - Updated dependencies [94cf1f8]
 - @design-system-rte/core@2.0.0
+# Core
 
-## 2.9.0
-
-### Icons
-
-#### Minor Changes
-
-- add 12 icons auto hand notification_active sync cell_merge task card card_add customize gauge store controller
-
-### Switch
-
-#### Minor Changes
-
-- reduce label font size
+## 2.2.0
 
 ### Datepicker
 
 #### Minor Changes
 
-- add "Aujourd'hui" button to quickly select today's date
+- enable customization of the cancel and confirm button text
 
-### Checkbox
-
-#### Minor Changes
-
-- correct hover styles from brand and error
-- hide description when label is not provided
-- add new properties naming and deprecate old ones
-- priorise use of label instead of hasLabel
-- change label size from L to M and tag deprecated properties in favor of isError and hasLabel
-
-### Checkbox & Radio Groups
+### Accordion
 
 #### Minor Changes
 
-- reduce font-size default sizing and correct gaps
-
-### Tag
-
-#### Patch Changes
-
-- correct tokens used for status-warning and decorative tags
-
-### Tokens
-
-#### Patch Changes
-
-- delete legacy content-status token
+- harmonize prop name and values with figma mockup.
 
 ### Other
 
-#### Patch Changes
-
-- Updated dependencies [603f25c]
-- Updated dependencies [8587d3c]
-- Updated dependencies [66b91bf]
-- Updated dependencies [5937833]
-- @design-system-rte/core@1.27.0
-# Core
 
 ## 2.1.0
 
@@ -513,34 +447,3 @@
 #### Major Changes
 
 - delete deprecated symbols
-
-## 1.27.0
-
-### Icons
-
-#### Minor Changes
-
-- add 12 icons auto hand notification_active sync cell_merge task card card_add customize gauge store controller
-
-### Datepicker
-
-#### Minor Changes
-
-- add "Aujourd'hui" button to quickly select today's date
-
-### Checkbox
-
-#### Minor Changes
-
-- add new properties naming and deprecate old ones
-- priorise use of label instead of hasLabel
-- change label size from L to M and tag deprecated properties in favor of isError and hasLabel
-
-### Tokens
-
-#### Patch Changes
-
-- delete legacy content-status token
-
-### Other
-
