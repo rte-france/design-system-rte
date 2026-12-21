@@ -1,5 +1,24 @@
 # @design-system-rte/react
 
+## 3.2.0
+
+### Minor Changes
+
+- 2c724e5: ## Changes
+
+  - (Datepicker) enable customization of the cancel and confirm button text
+
+- e8759d6: ## Changes
+
+  - (Accordion) harmonize prop name and values with figma mockup.
+  - (Accordion) remove unused css class
+
+### Patch Changes
+
+- Updated dependencies [2c724e5]
+- Updated dependencies [e8759d6]
+  - @design-system-rte/core@2.2.0
+
 ## 3.1.0
 
 ### Minor Changes
