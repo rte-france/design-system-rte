@@ -58,7 +58,8 @@
     }
   }
 
-  &.size-large {
+  &.size-large,
+  &.size-l {
     height: 60px;
 
     &[data-is-compact="true"] {
@@ -92,14 +93,11 @@
     flex: 1 1 auto;
     @include typography-heading-s;
 
-    &.size-large {
+    &.size-large,
+    &.size-l {
       @include typography-heading-l;
     }
   }
-}
-
-.rte-accordion-panel-container {
-  border-block-end: solid 1px var(--border-divider);
 }
 
 .rte-accordion-panel {
@@ -126,5 +124,4 @@
     background: var(--background-disabled);
     color: var(--content-disabled);
   }
-
 }
