@@ -1,7 +1,7 @@
 import { Component, signal } from "@angular/core";
 import type { Meta, StoryObj } from "@storybook/angular";
 import { moduleMetadata } from "@storybook/angular";
-import { expect, fn, userEvent } from "storybook/test";
+import { expect, fn, userEvent, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { AccordionComponent } from "../accordion.component";
@@ -64,6 +64,7 @@ const loremParagraph = `
     tristique, nisl a bibendum commodo, nisl nunc consectetur nisi, euismod aliquam nisl nunc euismod nisi.
   </p>
 `;
+const secondTitle = "Second accordion title";
 
 const meta: Meta<AccordionComponent> = {
   title: "Composants/Accordion",
@@ -137,7 +138,7 @@ export const Default: Story = {
           [compactSpacing]="compactSpacing"
           [disabled]="disabled"
           [icon]="icon"
-          [title]="title"
+          title="${secondTitle}"
           [size]="size"
           (clicked)="clicked($event)"
           (isOpenChange)="isOpenChange($event)"
@@ -147,9 +148,11 @@ export const Default: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
-    const buttons = canvasElement.querySelectorAll<HTMLButtonElement>(".rte-accordion-summary");
-    await expect(buttons.length).toBe(2);
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const titles = [args.title, secondTitle];
+    const buttons = titles.map((name) => canvas.getByRole("button", { name }));
+    await expect(canvas.queryByRole("region")).not.toBeInTheDocument();
     await focusElementBeforeComponent();
     await userEvent.tab();
     await userEvent.keyboard("{Enter}");
@@ -157,6 +160,13 @@ export const Default: Story = {
     await userEvent.keyboard("{Enter}");
     await expect(buttons[0]).toHaveAttribute("aria-expanded", "true");
     await expect(buttons[1]).toHaveAttribute("aria-expanded", "true");
+    for (const [index, name] of titles.entries()) {
+      const button = buttons[index];
+      const panel = canvas.getByRole("region", { name });
+      await expect(button).toHaveAttribute("aria-controls", panel.id);
+      const label = panel.ownerDocument.getElementById(panel.getAttribute("aria-labelledby") ?? "");
+      await expect(button).toContainElement(label);
+    }
   },
 };
 
@@ -240,7 +250,7 @@ export const Neutral: Story = {
 export const Compact: Story = {
   args: {
     ...Default.args,
-    compactSpacing: true,
+    isCompact: true,
   },
   render: (args) => ({
     props: args,
@@ -252,7 +262,7 @@ export const Compact: Story = {
               [alignement]="alignement"
               [appearance]="appearance"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               [size]="size"
@@ -265,7 +275,7 @@ export const Compact: Story = {
               alignement="left"
               [appearance]="appearance"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               [size]="size"
@@ -280,7 +290,7 @@ export const Compact: Story = {
               alignement="left"
               [appearance]="appearance"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               size="large"
@@ -293,7 +303,7 @@ export const Compact: Story = {
               alignement="right"
               [appearance]="appearance"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               size="large"
@@ -310,7 +320,7 @@ export const Compact: Story = {
               appearance="neutral"
               [alignement]="alignement"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               [size]="size"
@@ -323,7 +333,7 @@ export const Compact: Story = {
               alignement="left"
               appearance="neutral"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               [size]="size"
@@ -338,7 +348,7 @@ export const Compact: Story = {
               alignement="left"
               appearance="neutral"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               size="large"
@@ -351,7 +361,7 @@ export const Compact: Story = {
               alignement="right"
               appearance="neutral"
               [title]="title"
-              [compactSpacing]="compactSpacing"
+              [isCompact]="isCompact"
               [disabled]="disabled"
               [icon]="icon"
               size="large"

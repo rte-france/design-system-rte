@@ -69,6 +69,7 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
 
   readonly width = input<string>(DATEPICKER_DEFAULT_WIDTH);
   readonly placeholder = input<string | undefined>(DATEPICKER_DEFAULT_PLACEHOLDER);
+  readonly showResetIcon = input<boolean>(false);
 
   readonly hasAssistiveText = input<boolean>(false);
   readonly assistiveTextLabel = input<string>("");
