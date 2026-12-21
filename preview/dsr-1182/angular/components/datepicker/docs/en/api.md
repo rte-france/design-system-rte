@@ -28,6 +28,7 @@ The `rte-datepicker` component is the public API. It implements `ControlValueAcc
 | required | boolean | false | Marks the field as required for the label and segmented control. |
 | showAssistiveIcon | boolean | false | Shows an icon alongside assistive text. |
 | showLabelRequirement | boolean | false | Shows the required indicator on the label when `required` is `true`. |
+| showResetIcon | boolean | false | Shows the reset button when the field contains an editable date. |
 | todayText | string | "Aujourd'hui" | Label of the button that selects today's date. |
 | width | string | "248px" | Field width. Values without a unit are treated as pixels. |
 

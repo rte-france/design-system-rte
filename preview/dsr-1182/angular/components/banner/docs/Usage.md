@@ -25,9 +25,11 @@
   title="Mise à jour disponible"
   message="Consultez les nouveautés."
   actionLabel="Voir les détails"
-  (click)="showDetails()"
+  (actionClick)="showDetails()"
 />
 ```
+
+Utilisez `actionClick` pour réagir au clic sur le bouton d’action. L’output `click` reste disponible pour compatibilité, mais il est déprécié. Pour éviter un double déclenchement, le clic natif du bouton d’action ne remonte pas dans le DOM.
 
 ## Position Overlay
 
