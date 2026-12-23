@@ -16,13 +16,13 @@ const DATEPICKER_MENU_GRID_SELECTORS = {
   notDisabled: ":not([disabled])",
 } as const;
 
-function buildActiveDatepickerCellSelector(calendarType: DatepickerCalendarType): string {
+function buildActiveDatepickerCellSelector(activeView: DatepickerCalendarType): string {
   const { dayGrid, dayCell, monthGrid, monthCell, yearGrid, yearCell, activeCell, notDisabled } =
     DATEPICKER_MENU_GRID_SELECTORS;
-  if (calendarType === "day") {
+  if (activeView === "day") {
     return `${dayGrid} ${dayCell}${activeCell}${notDisabled}`;
   }
-  if (calendarType === "month") {
+  if (activeView === "month") {
     return `${monthGrid} ${monthCell}${activeCell}${notDisabled}`;
   }
   return `${yearGrid} ${yearCell}${activeCell}${notDisabled}`;
@@ -30,17 +30,17 @@ function buildActiveDatepickerCellSelector(calendarType: DatepickerCalendarType)
 
 @Injectable()
 export class DatepickerMenuService {
-  collectDatepickerMenuTabOrder(menuHost: HTMLElement, calendarType: DatepickerCalendarType): HTMLElement[] {
-    const activeCell = menuHost.querySelector(buildActiveDatepickerCellSelector(calendarType)) as HTMLElement | null;
-    return collectDatepickerMenuTabOrderCore(menuHost, calendarType, activeCell);
+  collectDatepickerMenuTabOrder(menuHost: HTMLElement, activeView: DatepickerCalendarType): HTMLElement[] {
+    const activeCell = menuHost.querySelector(buildActiveDatepickerCellSelector(activeView)) as HTMLElement | null;
+    return collectDatepickerMenuTabOrderCore(menuHost, activeView, activeCell);
   }
 
   getInitialFocusIndexForMenu(
     menuHost: HTMLElement,
-    calendarType: DatepickerCalendarType,
+    activeView: DatepickerCalendarType,
     orderedFocusables: HTMLElement[],
   ): number {
-    const activeCell = menuHost.querySelector(buildActiveDatepickerCellSelector(calendarType)) as HTMLElement | null;
-    return getDatepickerMenuInitialFocusIndex(calendarType, orderedFocusables, activeCell);
+    const activeCell = menuHost.querySelector(buildActiveDatepickerCellSelector(activeView)) as HTMLElement | null;
+    return getDatepickerMenuInitialFocusIndex(activeView, orderedFocusables, activeCell);
   }
 }

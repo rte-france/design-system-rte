@@ -10,15 +10,18 @@ import {
   buildMonthGrid,
   buildYearGrid,
   capitalize,
+  createDatepickerYearDate,
   DATEPICKER_TAB_DATA,
   DatepickerCalendarType,
   DatepickerCompactNavStep,
   DatepickerDayNavAction,
   DatepickerDisabledConstraints,
+  DatepickerSelectionType,
   DateSegmentEnum,
   ENTER_KEY,
   findClosestEnabledDate,
   getDatepickerGridArrowDelta,
+  getDatepickerMenuAriaLabel,
   getDayCellIndexForDate,
   getDayLabel,
   getDecadeRangeLabel,
@@ -28,13 +31,16 @@ import {
   getWeekdayLongLabels,
   getYearLabel,
   isDateDisabled,
+  isYearDisabled,
   isSameDay,
   isSameMonth,
+  navigateViewDate,
   normalizeDatepickerMenuSelectionDate,
   resolveDatepickerMenuKeyboardDayNavigation,
   resolveDatepickerMenuKeyboardMonthNavigation,
   resolveDatepickerMenuKeyboardYearNavigation,
   resolveDatepickerMenuOpenState,
+  resolveYearAtSameDecadePosition,
   SPACE_KEY,
   startOfDay,
   tryProjectPendingDateToViewMonth,
@@ -68,6 +74,7 @@ interface DatePickerMenuProps {
   onChange?: (date: Date | null) => void;
   hasTodayButton?: boolean;
   todayText: string;
+  selectionType?: DatepickerSelectionType;
 }
 
 const DatePickerMenu = ({
@@ -87,22 +94,30 @@ const DatePickerMenu = ({
   onChange,
   hasTodayButton,
   todayText,
+  selectionType = "date",
 }: DatePickerMenuProps) => {
-  const [calendarType, setCalendarType] = useState<DateSegmentEnum>(DateSegmentEnum.DAY);
+  const isYearMode = selectionType === "year";
+  const [activeView, setActiveView] = useState<DateSegmentEnum>(
+    isYearMode ? DateSegmentEnum.YEAR : DateSegmentEnum.DAY,
+  );
   const datePickerMenuRef = useRef<HTMLDivElement>(null);
   const [validatedDate, setValidatedDate] = useState<Date | null>(null);
   const [monthNavigationAnchorDay, setMonthNavigationAnchorDay] = useState<number | null>(null);
 
-  useDatepickerMenuFocusTrap(datePickerMenuRef, isOpen, calendarType);
+  useDatepickerMenuFocusTrap(datePickerMenuRef, isOpen, activeView);
   const { viewDate, setViewDate, getNextDateForDayNavigation, getNextDateForCompactNavigation } =
     useActiveDate(currentValue);
 
   const [pendingDate, setPendingDate] = useState<Date | null>(null);
   const [activeDate, setActiveDate] = useState<Date>(currentValue ?? viewDate);
   const [initialDate] = useState<Date | null>(currentValue);
+  const wasOpen = useRef(false);
   const weekdayLongLabels = useMemo(() => getWeekdayLongLabels(), []);
 
-  const isTodayButtonDisabled = isDateDisabled({ date: new Date(), minDate, maxDate, disabledDates });
+  const today = new Date();
+  const isTodayButtonDisabled = isYearMode
+    ? isYearDisabled({ year: today.getFullYear(), minDate, maxDate, disabledDates })
+    : isDateDisabled({ date: today, minDate, maxDate, disabledDates });
 
   const pickerConstraints: DatepickerDisabledConstraints = useMemo(
     () => ({
@@ -118,8 +133,21 @@ const DatePickerMenu = ({
     syncPendingDateToViewMonthProjection(newDate);
   };
 
-  const handleNavigateCompact = (step: DatepickerCompactNavStep, calendarType: DatepickerCalendarType) => {
-    const newDate = getNextDateForCompactNavigation(step, calendarType);
+  const handleNavigateCompact = (step: DatepickerCompactNavStep, activeView: DatepickerCalendarType) => {
+    if (isYearMode) {
+      const nextViewDate = navigateViewDate({ viewDate, calendarType: "year", compactStep: step, selectionType });
+      const target = resolveYearAtSameDecadePosition({
+        activeYear: activeDate.getFullYear(),
+        targetViewYear: nextViewDate.getFullYear(),
+        constraints: pickerConstraints,
+      });
+      setViewDate(nextViewDate);
+      if (target) {
+        setActiveDate(target);
+      }
+      return;
+    }
+    const newDate = getNextDateForCompactNavigation(step, activeView);
     syncPendingDateToViewMonthProjection(newDate);
   };
 
@@ -143,26 +171,32 @@ const DatePickerMenu = ({
       constraints: pickerConstraints,
       pendingDate: pendingDate,
       selectedDate: currentValue,
+      selectionType,
     });
 
     setViewDate(openState.viewDate);
+    if (isYearMode) {
+      setActiveDate(openState.menuInitialActiveDate);
+    }
     setMonthNavigationAnchorDay(openState.monthNavigationAnchorDay);
-  }, [displayValue, pendingDate, currentValue, pickerConstraints, setViewDate]);
+  }, [displayValue, pendingDate, currentValue, pickerConstraints, setViewDate, selectionType, isYearMode]);
 
   const headerTitle = useMemo(() => {
     const currentViewedDate = viewDate ?? currentValue ?? new Date();
-    const currentCalendarType = calendarType;
 
-    if (calendarType === DateSegmentEnum.DAY) {
+    if (activeView === DateSegmentEnum.DAY) {
       return capitalize(getMonthLabel(currentViewedDate));
-    } else if (currentCalendarType === DateSegmentEnum.MONTH) {
+    } else if (activeView === DateSegmentEnum.MONTH) {
       return getYearLabel(currentViewedDate);
     } else {
       return getDecadeRangeLabel(currentViewedDate);
     }
-  }, [calendarType, viewDate, currentValue]);
+  }, [activeView, viewDate, currentValue]);
 
   const dayCells = useMemo(() => {
+    if (isYearMode) {
+      return [];
+    }
     return buildDayGrid({
       viewDate: viewDate,
       selectedDate: pendingDate ?? currentValue,
@@ -170,9 +204,12 @@ const DatePickerMenu = ({
       maxDate: maxDate,
       disabledDates: disabledDates,
     });
-  }, [pendingDate, currentValue, viewDate, minDate, maxDate, disabledDates]);
+  }, [pendingDate, currentValue, viewDate, minDate, maxDate, disabledDates, isYearMode]);
 
   const monthCells = useMemo(() => {
+    if (isYearMode) {
+      return [];
+    }
     return buildMonthGrid({
       viewDate: viewDate,
       selectedDate: pendingDate ?? currentValue,
@@ -180,7 +217,7 @@ const DatePickerMenu = ({
       maxDate: maxDate,
       disabledDates: disabledDates,
     });
-  }, [pendingDate, currentValue, viewDate, minDate, maxDate, disabledDates]);
+  }, [pendingDate, currentValue, viewDate, minDate, maxDate, disabledDates, isYearMode]);
 
   const yearCells = useMemo(() => {
     return buildYearGrid({
@@ -189,18 +226,24 @@ const DatePickerMenu = ({
       minDate: minDate,
       maxDate: maxDate,
       disabledDates: disabledDates,
+      selectionType,
     });
-  }, [pendingDate, currentValue, viewDate, minDate, maxDate, disabledDates]);
+  }, [pendingDate, currentValue, viewDate, minDate, maxDate, disabledDates, selectionType]);
+
+  const getYearCellDate = useCallback(
+    (year: number) => (isYearMode ? createDatepickerYearDate(year) : new Date(year, 0, 1)),
+    [isYearMode],
+  );
 
   const handleOnClickHeaderLabel = () => {
-    if (calendarType === DateSegmentEnum.DAY) {
-      setCalendarType(DateSegmentEnum.MONTH);
+    if (activeView === DateSegmentEnum.DAY) {
+      setActiveView(DateSegmentEnum.MONTH);
       queueFocusActiveMonthCell();
-    } else if (calendarType === DateSegmentEnum.MONTH) {
-      setCalendarType(DateSegmentEnum.YEAR);
+    } else if (activeView === DateSegmentEnum.MONTH) {
+      setActiveView(DateSegmentEnum.YEAR);
       queueFocusActiveYearCell();
     } else {
-      setCalendarType(DateSegmentEnum.DAY);
+      setActiveView(DateSegmentEnum.DAY);
       queueFocusActiveDayCell();
     }
   };
@@ -229,16 +272,48 @@ const DatePickerMenu = ({
     const newDate = new Date(viewDate.getFullYear(), monthIndex, 1);
     setViewDate(newDate);
     setActiveDate(newDate);
-    setCalendarType(DateSegmentEnum.DAY);
+    setActiveView(DateSegmentEnum.DAY);
     queueFocusActiveDayCell();
   };
 
   const handleOnClickYearCell = (year: number) => {
+    if (isYearMode) {
+      handleSelectYear(year);
+      return;
+    }
     const newDate = new Date(year, viewDate.getMonth(), 1);
     setViewDate(newDate);
     setActiveDate(newDate);
-    setCalendarType(DateSegmentEnum.MONTH);
+    setActiveView(DateSegmentEnum.MONTH);
     queueFocusActiveMonthCell();
+  };
+
+  const handleYearCellFocus = (year: number) => {
+    const date = getYearCellDate(year);
+    if (date && date.getFullYear() !== activeDate.getFullYear()) {
+      setActiveDate(date);
+    }
+  };
+
+  const handleSelectYear = (year: number) => {
+    const date = getYearCellDate(year);
+    const normalized =
+      date && normalizeDatepickerMenuSelectionDate({ date, constraints: pickerConstraints, selectionType });
+    if (!normalized) {
+      return;
+    }
+    if (!hasActions) {
+      setValidatedDate(normalized);
+      updateFullDate(normalized);
+      updateDisplayedDate(normalized);
+      onChange?.(normalized);
+      onValidate?.();
+      return;
+    }
+    setPendingDate(normalized);
+    setViewDate(normalized);
+    setActiveDate(normalized);
+    updateDisplayedDate(normalized);
   };
 
   const isDayCellSelected = (date: Date): boolean => {
@@ -247,13 +322,21 @@ const DatePickerMenu = ({
   };
 
   const handleTodayButtonClick = () => {
-    const today = new Date();
+    if (isYearMode) {
+      if (!isTodayButtonDisabled) {
+        handleSelectYear(today.getFullYear());
+        if (hasActions) {
+          queueFocusActiveYearCell();
+        }
+      }
+      return;
+    }
     if (isDayDisabledInCalendar(today)) {
       return;
     }
 
     handleOnClickDayCell(today);
-    setCalendarType(DateSegmentEnum.DAY);
+    setActiveView(DateSegmentEnum.DAY);
     if (hasActions) {
       queueFocusActiveDayCell();
     }
@@ -265,7 +348,7 @@ const DatePickerMenu = ({
       return;
     }
 
-    const mode = calendarType;
+    const mode = activeView;
 
     if (mode === DateSegmentEnum.DAY) {
       handleDayGridKeyDown(event);
@@ -469,8 +552,11 @@ const DatePickerMenu = ({
 
     const visibleYears = cells.map((cell) => cell.year);
     if (!visibleYears.includes(targetYear)) {
-      navigateToNewInvisibleTarget(new Date(targetYear, 0, 1));
-      queueFocusActiveYearCell();
+      const date = getYearCellDate(targetYear);
+      if (date) {
+        navigateToNewInvisibleTarget(date);
+        queueFocusActiveYearCell();
+      }
       return;
     }
 
@@ -500,8 +586,11 @@ const DatePickerMenu = ({
     }
 
     const nextYear = cells[nextIndex].year;
-    setActiveDate(new Date(nextYear, 0, 1));
-    queueFocusActiveYearCell();
+    const date = getYearCellDate(nextYear);
+    if (date) {
+      setActiveDate(date);
+      queueFocusActiveYearCell();
+    }
   };
 
   const isDayDisabledInCalendar = (date: Date): boolean => {
@@ -542,11 +631,29 @@ const DatePickerMenu = ({
   };
 
   const handleOnClickValidate = () => {
-    onValidate?.();
-    const nextValidatedDate = pendingDate ?? currentValue;
+    const date = pendingDate ?? currentValue;
+    const nextValidatedDate =
+      isYearMode && date
+        ? normalizeDatepickerMenuSelectionDate({ date, constraints: pickerConstraints, selectionType })
+        : date;
+    if (date && !nextValidatedDate) {
+      setPendingDate(null);
+      setValidatedDate(currentValue);
+      updateFullDate(currentValue);
+      updateDisplayedDate(currentValue);
+      onCancel?.();
+      return;
+    }
+    if (!isYearMode) {
+      onValidate?.();
+    }
     setValidatedDate(nextValidatedDate);
     setPendingDate(null);
     updateFullDate(nextValidatedDate);
+    onChange?.(nextValidatedDate);
+    if (isYearMode) {
+      onValidate?.();
+    }
   };
 
   const tabIndexForDayCell = (cellDate: Date, activeDate: Date): number => {
@@ -576,12 +683,12 @@ const DatePickerMenu = ({
   const navigateToNewInvisibleTarget = (focusTarget: Date): void => {
     const constraints = pickerConstraints;
     let navigation: { viewDate: Date; menuInitialActiveDate: Date } | null = null;
-    if (calendarType === DateSegmentEnum.DAY) {
+    if (activeView === DateSegmentEnum.DAY) {
       navigation = resolveDatepickerMenuKeyboardDayNavigation({
         focusTargetDay: focusTarget,
         constraints,
       });
-    } else if (calendarType === DateSegmentEnum.MONTH) {
+    } else if (activeView === DateSegmentEnum.MONTH) {
       navigation = resolveDatepickerMenuKeyboardMonthNavigation({
         focusTargetMonthStart: focusTarget,
         constraints,
@@ -590,6 +697,7 @@ const DatePickerMenu = ({
       navigation = resolveDatepickerMenuKeyboardYearNavigation({
         focusTargetYear: focusTarget.getFullYear(),
         constraints,
+        selectionType,
       });
     }
     if (navigation === null) {
@@ -600,6 +708,21 @@ const DatePickerMenu = ({
   };
 
   useEffect(() => {
+    if (isYearMode) {
+      if (isOpen && !wasOpen.current) {
+        applyStateWhenMenuOpens();
+        queueFocusActiveYearCell();
+      } else if (!isOpen && wasOpen.current) {
+        if (!validatedDate) {
+          updateFullDate(currentValue);
+          updateDisplayedDate(currentValue);
+        }
+        setPendingDate(null);
+        setValidatedDate(null);
+      }
+      wasOpen.current = isOpen;
+      return;
+    }
     if (isOpen) {
       applyStateWhenMenuOpens();
       queueFocusActiveDayCell();
@@ -633,11 +756,12 @@ const DatePickerMenu = ({
     disabledDates,
     updateFullDate,
     pickerConstraints,
+    isYearMode,
   ]);
 
   useEffect(() => {
     const synchronizeActiveDateWithDayGrid = () => {
-      if (calendarType === DateSegmentEnum.DAY) {
+      if (activeView === DateSegmentEnum.DAY) {
         const cells = dayCells;
         const currentActive = activeDate;
         if (getDayCellIndexForDate(cells, currentActive) >= 0) {
@@ -647,7 +771,7 @@ const DatePickerMenu = ({
         if (firstEnabled) {
           setActiveDate(firstEnabled.date);
         }
-      } else if (calendarType === DateSegmentEnum.MONTH) {
+      } else if (activeView === DateSegmentEnum.MONTH) {
         const cells = monthCells;
         const currentActiveMonth = activeDate.getMonth();
         if (
@@ -672,12 +796,15 @@ const DatePickerMenu = ({
         }
         const firstEnabled = cells.find((cell) => !cell.isDisabled);
         if (firstEnabled) {
-          setActiveDate(new Date(firstEnabled.year, 0, 1));
+          const date = getYearCellDate(firstEnabled.year);
+          if (date) {
+            setActiveDate(date);
+          }
         }
       }
     };
     synchronizeActiveDateWithDayGrid();
-  }, [viewDate, activeDate, calendarType, dayCells, monthCells, yearCells]);
+  }, [viewDate, activeDate, activeView, dayCells, monthCells, yearCells, getYearCellDate]);
 
   return (
     <>
@@ -686,12 +813,12 @@ const DatePickerMenu = ({
         className={styles["rte-datepicker-dropdown"]}
         role="dialog"
         aria-modal="true"
-        aria-label="Choisir une date"
+        aria-label={getDatepickerMenuAriaLabel(selectionType)}
         onKeyDown={handleOnKeyDown}
       >
         <div className={styles["rte-datepicker-dropdown-header"]}>
           <div className={styles["nav-left"]}>
-            {calendarType === DateSegmentEnum.DAY ? (
+            {activeView === DateSegmentEnum.DAY ? (
               <>
                 <IconButton
                   name="arrow-double-left"
@@ -712,7 +839,7 @@ const DatePickerMenu = ({
                   onClick={() => handleNavigateDay("prevMonth")}
                 />
               </>
-            ) : calendarType === DateSegmentEnum.MONTH ? (
+            ) : activeView === DateSegmentEnum.MONTH ? (
               <IconButton
                 name="arrow-chevron-left"
                 appearance="neutral"
@@ -735,13 +862,13 @@ const DatePickerMenu = ({
             )}
           </div>
 
-          {calendarType === DateSegmentEnum.YEAR ? (
+          {activeView === DateSegmentEnum.YEAR ? (
             <span className={concatClassNames(styles["month-label"], "month-label-static")}>{headerTitle}</span>
           ) : (
             <button
               className={styles["month-label"]}
               onClick={handleOnClickHeaderLabel}
-              aria-label={`${headerTitle}, afficher les ${calendarType === DateSegmentEnum.DAY ? "mois" : "années"}`}
+              aria-label={`${headerTitle}, afficher les ${activeView === DateSegmentEnum.DAY ? "mois" : "années"}`}
               data-datepicker-tab={DATEPICKER_TAB_DATA.monthLabel}
             >
               {headerTitle}
@@ -752,7 +879,7 @@ const DatePickerMenu = ({
           </span>
 
           <div className={styles["nav-right"]}>
-            {calendarType === DateSegmentEnum.DAY ? (
+            {activeView === DateSegmentEnum.DAY ? (
               <>
                 <IconButton
                   name="arrow-chevron-right"
@@ -773,7 +900,7 @@ const DatePickerMenu = ({
                   onClick={() => handleNavigateDay("nextYear")}
                 />
               </>
-            ) : calendarType === DateSegmentEnum.MONTH ? (
+            ) : activeView === DateSegmentEnum.MONTH ? (
               <IconButton
                 name="arrow-chevron-right"
                 appearance="neutral"
@@ -809,7 +936,7 @@ const DatePickerMenu = ({
             />
           </div>
         )}
-        {calendarType === DateSegmentEnum.DAY ? (
+        {activeView === DateSegmentEnum.DAY ? (
           <div
             className={concatClassNames(styles["rte-datepicker-day-grid"], "rte-datepicker-day-grid")}
             role="grid"
@@ -863,7 +990,7 @@ const DatePickerMenu = ({
               </div>
             ))}
           </div>
-        ) : calendarType === DateSegmentEnum.MONTH ? (
+        ) : activeView === DateSegmentEnum.MONTH ? (
           <>
             <Divider appearance="brand" />
             <p className={styles["rte-datepicker-view-instruction"]} id="rte-datepicker-month-instruction">
@@ -932,6 +1059,7 @@ const DatePickerMenu = ({
                       aria-selected={cell.isSelected}
                       disabled={cell.isDisabled}
                       onClick={() => handleOnClickYearCell(cell.year)}
+                      onFocus={isYearMode ? () => handleYearCellFocus(cell.year) : undefined}
                     >
                       {cell.label}
                     </button>

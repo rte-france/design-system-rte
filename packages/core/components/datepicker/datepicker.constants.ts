@@ -1,16 +1,24 @@
-import type { DatepickerCalendarType } from "./datepicker.interface";
+import type { DatepickerCalendarType, DatepickerSelectionType } from "./datepicker.interface";
 
 export const DATEPICKER_DEFAULT_WIDTH = "248px";
 
 export const DATEPICKER_DEFAULT_LOCALE = "fr-FR";
 
 export const DATEPICKER_DEFAULT_PLACEHOLDER = "jj / mm / aaaa";
+export const DATEPICKER_YEAR_PLACEHOLDER = "aaaa";
+export const DATEPICKER_MIN_YEAR = 1;
+export const DATEPICKER_MAX_YEAR = 275760;
+export const DATEPICKER_YEAR_MAX_DIGITS = 6;
+export const DATEPICKER_ARIA_MENU_LABEL_DATE = "Choisir une date";
+export const DATEPICKER_ARIA_MENU_LABEL_YEAR = "Choisir une année";
+export const DATEPICKER_DEFAULT_SELECTION_TYPE = "date" as const satisfies DatepickerSelectionType;
 
 export const DATEPICKER_DEFAULT_CALENDAR_TYPE = "day" as const satisfies DatepickerCalendarType;
 
 export const DATEPICKER_ARIA_OPEN_CALENDAR = "Ouvrir le calendrier";
 
 export const DATEPICKER_ARIA_CHANGE_DATE_PREFIX = "Changer la date, ";
+export const DATEPICKER_ARIA_CHANGE_YEAR_PREFIX = "Changer l'année, ";
 
 export const DATEPICKER_YEAR_GRID_PAGE_SIZE = 11;
 

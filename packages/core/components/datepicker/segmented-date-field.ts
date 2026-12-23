@@ -7,14 +7,20 @@ import {
   DELETE_KEY,
 } from "../../constants/keyboard/keyboard.constants";
 
+import { DATEPICKER_YEAR_MAX_DIGITS } from "./datepicker.constants";
+import type { DatepickerDisabledConstraints } from "./datepicker.interface";
 import {
   buildMaskedDdMmYyyyFromDigitParts,
+  formatYear,
+  getLastDayOfMonth,
+  getNextSelectableDatepickerYear,
   parseDate,
   parseDdMmYyyyMaskedString,
-  getLastDayOfMonth,
+  parseYear,
 } from "./datepicker.utils";
 
 export type SegmentedDateActiveSegment = "day" | "month" | "year";
+export type SegmentedDateFieldFormat = "date" | "year";
 
 export const SEGMENT_ORDER: readonly SegmentedDateActiveSegment[] = ["day", "month", "year"];
 
@@ -68,12 +74,12 @@ export function getSegmentDisplayText(
   return digits;
 }
 
-export function createEmptySegmentedDateFieldState(): SegmentedDateFieldState {
+export function createEmptySegmentedDateFieldState(format: SegmentedDateFieldFormat = "date"): SegmentedDateFieldState {
   return {
     dayDigits: "",
     monthDigits: "",
     yearDigits: "",
-    activeSegment: "day",
+    activeSegment: format === "year" ? "year" : "day",
   };
 }
 
@@ -110,6 +116,18 @@ export function buildMaskedDdMmYyyyFromState(state: SegmentedDateFieldState): st
 
 export function getParsedDateFromState(state: SegmentedDateFieldState): Date | null {
   return parseDate(buildMaskedDdMmYyyyFromState(state));
+}
+
+export function segmentedStateFromYearString(value: string): SegmentedDateFieldState {
+  return { ...createEmptySegmentedDateFieldState("year"), yearDigits: clampDigits(value, DATEPICKER_YEAR_MAX_DIGITS) };
+}
+
+export function buildYearStringFromState(state: SegmentedDateFieldState): string {
+  return state.yearDigits;
+}
+
+export function getParsedYearFromState(state: SegmentedDateFieldState): Date | null {
+  return parseYear(buildYearStringFromState(state));
 }
 
 function segmentToIndex(segment: SegmentedDateActiveSegment): number {
@@ -221,7 +239,13 @@ export function applySegmentLeaveWhenChangingActiveSegment(
   return { ...nextState, activeSegment: nextActiveSegment };
 }
 
-export function resetIncompleteSegmentsOnBlur(state: SegmentedDateFieldState): SegmentedDateFieldState {
+export function resetIncompleteSegmentsOnBlur(
+  state: SegmentedDateFieldState,
+  format: SegmentedDateFieldFormat = "date",
+): SegmentedDateFieldState {
+  if (format === "year") {
+    return getParsedYearFromState(state) ? state : clearSegmentDigits(state, "year");
+  }
   let next: SegmentedDateFieldState = {
     ...state,
     dayDigits: padSegmentDigitsToWidth(state.dayDigits, "day"),
@@ -240,7 +264,13 @@ export function resetIncompleteSegmentsOnBlur(state: SegmentedDateFieldState): S
   return next;
 }
 
-export function firstIncompleteSegmentForState(state: SegmentedDateFieldState): SegmentedDateActiveSegment {
+export function firstIncompleteSegmentForState(
+  state: SegmentedDateFieldState,
+  format: SegmentedDateFieldFormat = "date",
+): SegmentedDateActiveSegment {
+  if (format === "year") {
+    return "year";
+  }
   if (state.dayDigits.length < SEGMENT_LENGTH.day) {
     return "day";
   }
@@ -362,12 +392,44 @@ export interface ReduceSegmentedDateFieldKeyParams {
   state: SegmentedDateFieldState;
   key: string;
   isComposing: boolean;
+  format?: SegmentedDateFieldFormat;
+  constraints?: DatepickerDisabledConstraints;
+  replaceDigits?: boolean;
+}
+
+function reduceYearFieldKey(params: ReduceSegmentedDateFieldKeyParams): SegmentedDateFieldState | null {
+  const { state, key, constraints = {}, replaceDigits } = params;
+  const withYearDigits = (yearDigits: string): SegmentedDateFieldState => ({
+    ...state,
+    yearDigits,
+    activeSegment: "year",
+  });
+
+  if (key === ARROW_LEFT_KEY || key === ARROW_RIGHT_KEY) {
+    return withYearDigits(state.yearDigits);
+  }
+  if (key === ARROW_UP_KEY || key === ARROW_DOWN_KEY) {
+    const year = getParsedYearFromState(state)?.getFullYear() ?? null;
+    const next = getNextSelectableDatepickerYear(year, key === ARROW_UP_KEY ? 1 : -1, constraints);
+    return withYearDigits(next ? formatYear(next) : state.yearDigits);
+  }
+  if (key === BACKSPACE_KEY || key === DELETE_KEY) {
+    return withYearDigits("");
+  }
+  if (/^\d$/.test(key)) {
+    const isReplacing = replaceDigits || state.yearDigits.length >= DATEPICKER_YEAR_MAX_DIGITS;
+    return withYearDigits(isReplacing ? key : state.yearDigits + key);
+  }
+  return null;
 }
 
 export function reduceSegmentedDateFieldKey(params: ReduceSegmentedDateFieldKeyParams): SegmentedDateFieldState | null {
   const { state, key, isComposing } = params;
   if (isComposing) {
     return null;
+  }
+  if (params.format === "year") {
+    return reduceYearFieldKey(params);
   }
 
   if (key === ARROW_LEFT_KEY) {
