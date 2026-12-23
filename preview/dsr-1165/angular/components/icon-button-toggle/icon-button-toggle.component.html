@@ -1,0 +1,15 @@
+<rte-icon-button
+  [size]="size()"
+  [name]="name()"
+  [compactSpacing]="compactSpacing()"
+  [disabled]="disabled()"
+  [ariaLabel]="ariaLabel()"
+  [ariaLabelledBy]="ariaLabelledBy()"
+  [type]="type()"
+  [appearance]="appearance()"
+  [hierarchy]="hierarchy()"
+  [isCritical]="isCritical()"
+  [isReversed]="isReversed()"
+  [iconAppearance]="isSelected() ? 'filled' : 'outlined'"
+  (clickEvent)="onClick($event)"
+/>
