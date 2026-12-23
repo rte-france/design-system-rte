@@ -1,0 +1,77 @@
+<div
+  class="rte-datepicker"
+  rteDropdown
+  [rteDropdownAutoOpen]="false"
+  [rteDropdownIsOpen]="isOpen() && !isDisabled()"
+  [rteDropdownWidth]="dropdownWidth()"
+  [rteDropdownOverlayLevel]="'high'"
+  [rteDropdownOffset]="8"
+  [style.width]="computedWidth()"
+  (clickedOutside)="onClickedOutside()"
+  (closedDropdown)="onClosedDropdown()"
+>
+  <rte-datepicker-segmented-field
+    rteDropdownTrigger
+    [id]="id()"
+    [hasLabel]="hasLabel()"
+    [label]="labelText()"
+    [labelPosition]="labelPosition()"
+    [required]="required()"
+    [showLabelRequirement]="showLabelRequirement()"
+    [hasAssistiveText]="hasAssistiveText() && !!computedAssistiveTextLabel()"
+    [assistiveTextLabel]="computedAssistiveTextLabel()"
+    [assistiveAppearance]="isError() ? 'error' : assistiveTextAppearance()"
+    [showAssistiveIcon]="showAssistiveIcon()"
+    [ariaLabel]="fieldAriaLabel()"
+    [ariaLabelledby]="segmentedFieldAriaLabelledby()"
+    [ariaRequired]="required()"
+    [locale]="locale()"
+    [value]="textValue()"
+    [format]="calendarType()"
+    [placeholder]="effectivePlaceholder()"
+    [yearConstraints]="pickerConstraints()"
+    [showResetIcon]="showResetIcon()"
+    [error]="isError()"
+    [disabled]="isDisabled()"
+    [readOnly]="readOnly()"
+    [highlighted]="isOpen()"
+    [isCompact]="isCompact()"
+    [rightIconAriaLabel]="calendarButtonAriaLabel()"
+    (valueChange)="onInputValueChange($event)"
+    (rightIconClick)="onCalendarIconTriggered($event)"
+    (rightIconKeydown)="onCalendarIconTriggered($event)"
+    (segmentedControlClick)="onSegmentedControlClicked()"
+    (inputBlur)="onInputBlurred()"
+    (commitRequest)="commitYearText()"
+    (resetClick)="onResetClicked()"
+  />
+
+  <rte-dropdown-menu>
+    <ng-template rteDropdownMenuBody>
+      <rte-datepicker-menu
+        [activeView]="activeView()"
+        [selectionType]="calendarType()"
+        [viewDate]="viewDate()"
+        [selectedDate]="selectedDate()"
+        [pendingDate]="pendingDate()"
+        [minDate]="minDate()"
+        [maxDate]="maxDate()"
+        [disabledDates]="disabledDates()"
+        [locale]="locale()"
+        [hasActions]="hasActions()"
+        [hasTodayButton]="hasTodayButton()"
+        [todayText]="todayText()"
+        [focusSessionId]="menuFocusSessionId()"
+        [initialActiveDate]="menuInitialActiveDate()"
+        (dismiss)="onDismiss()"
+        (dateSelected)="onMenuDateSelected($event)"
+        (navigateViewFromHeaderControls)="onMenuNavigateViewFromHeaderControls($event)"
+        (navigateViewFromStructurePick)="onMenuNavigateViewFromStructurePick($event)"
+        (dateKeyboardNavigate)="onMenuKeyboardNavigate($event)"
+        (activeViewChange)="onMenuActiveViewChange($event)"
+        (cancel)="onCancel()"
+        (confirm)="onConfirm()"
+      />
+    </ng-template>
+  </rte-dropdown-menu>
+</div>
