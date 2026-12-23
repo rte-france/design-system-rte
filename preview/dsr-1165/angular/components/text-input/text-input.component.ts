@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from "@angular/core";
 import { NG_VALUE_ACCESSOR } from "@angular/forms";
 import { ButtonSize } from "@design-system-rte/core";
 import {
@@ -75,7 +75,7 @@ export class TextInputComponent extends BaseValueAccessor<string> {
   /** @deprecated Never emitted by TextInput. Will be removed in the next major version. */
   readonly rightIconKeydown = output<KeyboardEvent>();
 
-  readonly internalValue = signal<string>(this.value());
+  readonly internalValue = linkedSignal<string>(() => this.value());
 
   readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
 
@@ -86,19 +86,6 @@ export class TextInputComponent extends BaseValueAccessor<string> {
     }
     return `${width}px`;
   });
-
-  private lastParentValue = this.value();
-
-  constructor() {
-    super();
-    effect(() => {
-      const parentValue = this.value();
-      if (parentValue !== this.lastParentValue) {
-        this.lastParentValue = parentValue;
-        this.internalValue.set(parentValue);
-      }
-    });
-  }
 
   writeValue(value: string): void {
     this.internalValue.set(value ?? "");
