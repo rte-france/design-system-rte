@@ -1,14 +1,20 @@
 import {
   DATE_SEGMENT_MAX_VALUE,
   DATE_SEGMENTS_ORDER,
+  DATEPICKER_YEAR_PLACEHOLDER,
   DatepickerDisabledConstraints,
+  DatepickerSelectionType,
   DateSegmentEnum,
   DdMmYyyyDigitParts,
   getLastDayOfMonth,
+  getNextSelectableDatepickerYear,
+  formatYear,
   isDateDisabled,
+  isYearDisabled,
   normalizeDate,
+  parseYear,
 } from "@design-system-rte/core";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   formatNumberToParseSegmentValue,
@@ -20,19 +26,37 @@ const [DAY, MONTH, YEAR] = DATE_SEGMENTS_ORDER;
 
 const placeholderDisplayValue = "jj / mm / aaaa";
 
-const buildDisplayValue = (dateState: DdMmYyyyDigitParts): string => {
+const buildDisplayValue = (dateState: DdMmYyyyDigitParts, selectionType: DatepickerSelectionType = "date"): string => {
+  if (selectionType === "year") {
+    return dateState.yearDigits || DATEPICKER_YEAR_PLACEHOLDER;
+  }
   const day = dateState.dayDigits || "jj";
   const month = dateState.monthDigits || "mm";
   const year = dateState.yearDigits || "aaaa";
   return `${day} / ${month} / ${year}`;
 };
 
+const buildDateState = (date: Date | null, selectionType: DatepickerSelectionType): DdMmYyyyDigitParts => ({
+  dayDigits: date && selectionType === "date" ? formatNumberToParseSegmentValue(date.getDate(), DAY) : "",
+  monthDigits: date && selectionType === "date" ? formatNumberToParseSegmentValue(date.getMonth() + 1, MONTH) : "",
+  yearDigits: date
+    ? selectionType === "year"
+      ? formatYear(date)
+      : formatNumberToParseSegmentValue(date.getFullYear(), YEAR)
+    : "",
+});
+
 const buildInternalValue = (
   dateState: DdMmYyyyDigitParts,
   minDate?: Date,
   maxDate?: Date,
   disabledDates?: readonly Date[],
+  selectionType: DatepickerSelectionType = "date",
 ): Date | null => {
+  if (selectionType === "year") {
+    const date = parseYear(dateState.yearDigits);
+    return date && !isYearDisabled({ year: date.getFullYear(), minDate, maxDate, disabledDates }) ? date : null;
+  }
   const day = dateState.dayDigits === "" || isNaN(Number(dateState.dayDigits)) ? null : Number(dateState.dayDigits);
   const month =
     dateState.monthDigits === "" || isNaN(Number(dateState.monthDigits)) ? null : Number(dateState.monthDigits);
@@ -77,25 +101,32 @@ const buildDateFromState = (dateState: DdMmYyyyDigitParts): Date | null => {
 
 const useDatePickerInternalValue = (
   value: Date | null,
-  { minDate, maxDate, disabledDates }: DatepickerDisabledConstraints,
+  {
+    minDate,
+    maxDate,
+    disabledDates,
+    selectionType = "date",
+  }: DatepickerDisabledConstraints & {
+    selectionType?: DatepickerSelectionType;
+  },
 ) => {
-  const [dateState, setDateState] = useState<DdMmYyyyDigitParts>({
-    dayDigits: value ? formatNumberToParseSegmentValue(value.getDate(), DateSegmentEnum.DAY) : "",
-    monthDigits: value ? formatNumberToParseSegmentValue(value.getMonth() + 1, DateSegmentEnum.MONTH) : "",
-    yearDigits: value ? formatNumberToParseSegmentValue(value.getFullYear(), DateSegmentEnum.YEAR) : "",
-  });
+  const [dateState, setDateState] = useState<DdMmYyyyDigitParts>(() => buildDateState(value, selectionType));
 
-  const [displayValue, setDisplayValue] = useState<string>(placeholderDisplayValue);
+  const [displayValue, setDisplayValue] = useState<string>(() =>
+    selectionType === "year"
+      ? buildDisplayValue(buildDateState(value, selectionType), selectionType)
+      : placeholderDisplayValue,
+  );
+  const preservedYearDraft = useRef<string | undefined>(undefined);
 
   useEffect(() => {
+    const retainedDraft = selectionType === "year" && value === null ? preservedYearDraft.current : undefined;
+    preservedYearDraft.current = undefined;
     setDateState((prev) => {
-      const nextDateState: DdMmYyyyDigitParts = value
-        ? {
-            dayDigits: formatNumberToParseSegmentValue(value.getDate(), DateSegmentEnum.DAY),
-            monthDigits: formatNumberToParseSegmentValue(value.getMonth() + 1, DateSegmentEnum.MONTH),
-            yearDigits: formatNumberToParseSegmentValue(value.getFullYear(), DateSegmentEnum.YEAR),
-          }
-        : { dayDigits: "", monthDigits: "", yearDigits: "" };
+      if (retainedDraft !== undefined && prev.yearDigits === retainedDraft) {
+        return prev;
+      }
+      const nextDateState = buildDateState(value, selectionType);
 
       const isSame =
         prev.dayDigits === nextDateState.dayDigits &&
@@ -104,11 +135,11 @@ const useDatePickerInternalValue = (
 
       return isSame ? prev : nextDateState;
     });
-  }, [value]);
+  }, [value, selectionType]);
 
   const internalDate = useMemo(
-    () => buildInternalValue(dateState, minDate, maxDate, disabledDates),
-    [dateState, minDate, maxDate, disabledDates],
+    () => buildInternalValue(dateState, minDate, maxDate, disabledDates, selectionType),
+    [dateState, minDate, maxDate, disabledDates, selectionType],
   );
 
   const updateDateSegment = (segment: DateSegmentEnum, val: string) => {
@@ -120,6 +151,18 @@ const useDatePickerInternalValue = (
   };
 
   const modifyActiveSegmentValue = (segment: DateSegmentEnum, direction: "increase" | "decrease") => {
+    if (selectionType === "year") {
+      const year = parseYear(dateState.yearDigits)?.getFullYear() ?? null;
+      const next = getNextSelectableDatepickerYear(year, direction === "increase" ? 1 : -1, {
+        minDate,
+        maxDate,
+        disabledDates,
+      });
+      if (next) {
+        updateDateSegment(YEAR, formatYear(next));
+      }
+      return;
+    }
     const max = getMaxDayForSegment(segment);
     const segmentName = segment === DAY ? "day" : segment === MONTH ? "month" : "year";
     const initialValue = getInitialSegmentValue(segment);
@@ -161,51 +204,44 @@ const useDatePickerInternalValue = (
     setDateState(newDateState);
   };
 
-  const updateFullDate = useCallback((date: Date | null) => {
-    if (date) {
-      const day = date.getDate();
-      const month = date.getMonth() + 1;
-      const year = date.getFullYear();
-      const nextDateState = {
-        dayDigits: formatNumberToParseSegmentValue(day, DateSegmentEnum.DAY),
-        monthDigits: formatNumberToParseSegmentValue(month, DateSegmentEnum.MONTH),
-        yearDigits: formatNumberToParseSegmentValue(year, DateSegmentEnum.YEAR),
-      } as DdMmYyyyDigitParts;
+  const updateFullDate = useCallback(
+    (date: Date | null, retainedYearDigits?: string) => {
+      // Keep rejected text when the consumer reflects the null emitted for this draft.
+      preservedYearDraft.current = retainedYearDigits;
+      if (retainedYearDigits !== undefined) {
+        setDateState((prev) => ({ ...prev }));
+        return;
+      }
+      if (date) {
+        const nextDateState = buildDateState(date, selectionType);
 
-      setDateState((prev) => {
-        const isSameDateState =
-          prev.dayDigits === nextDateState.dayDigits &&
-          prev.monthDigits === nextDateState.monthDigits &&
-          prev.yearDigits === nextDateState.yearDigits;
+        setDateState((prev) => {
+          const isSameDateState =
+            prev.dayDigits === nextDateState.dayDigits &&
+            prev.monthDigits === nextDateState.monthDigits &&
+            prev.yearDigits === nextDateState.yearDigits;
 
-        return isSameDateState ? prev : nextDateState;
-      });
-    } else {
-      setDateState((prev) => {
-        const isAlreadyEmpty = prev.dayDigits === "" && prev.monthDigits === "" && prev.yearDigits === "";
-        if (isAlreadyEmpty) {
-          return prev;
-        }
-        return {
-          dayDigits: "",
-          monthDigits: "",
-          yearDigits: "",
-        };
-      });
-    }
-  }, []);
+          return isSameDateState ? prev : nextDateState;
+        });
+      } else {
+        setDateState((prev) => {
+          const isAlreadyEmpty = prev.dayDigits === "" && prev.monthDigits === "" && prev.yearDigits === "";
+          if (isAlreadyEmpty) {
+            return prev;
+          }
+          return {
+            dayDigits: "",
+            monthDigits: "",
+            yearDigits: "",
+          };
+        });
+      }
+    },
+    [selectionType],
+  );
 
   const updateDisplayedDate = (date: Date | null) => {
-    if (date) {
-      const state = {
-        dayDigits: formatNumberToParseSegmentValue(date.getDate(), DateSegmentEnum.DAY),
-        monthDigits: formatNumberToParseSegmentValue(date.getMonth() + 1, DateSegmentEnum.MONTH),
-        yearDigits: formatNumberToParseSegmentValue(date.getFullYear(), DateSegmentEnum.YEAR),
-      } as DdMmYyyyDigitParts;
-      setDisplayValue(buildDisplayValue(state));
-    } else {
-      setDisplayValue(placeholderDisplayValue);
-    }
+    setDisplayValue(buildDisplayValue(buildDateState(date, selectionType), selectionType));
   };
 
   const getMaxDayForSegment = (segment: DateSegmentEnum): number => {
@@ -233,9 +269,9 @@ const useDatePickerInternalValue = (
   };
 
   useEffect(() => {
-    const newDisplayValue = buildDisplayValue(dateState);
+    const newDisplayValue = buildDisplayValue(dateState, selectionType);
     setDisplayValue(newDisplayValue);
-  }, [dateState]);
+  }, [dateState, selectionType]);
 
   return {
     dateState,

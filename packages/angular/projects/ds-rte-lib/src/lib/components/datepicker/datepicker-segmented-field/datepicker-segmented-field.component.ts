@@ -15,17 +15,28 @@ import {
   applySegmentLeaveWhenChangingActiveSegment,
   buildDigitsOnlyFromState,
   buildMaskedDdMmYyyyFromState,
+  buildYearStringFromState,
   createEmptySegmentedDateFieldState,
   firstIncompleteSegmentForState,
+  formatYear,
   getParsedDateFromState,
+  getParsedYearFromState,
   getSegmentDisplayText,
   reduceSegmentedDateFieldKey,
   resetIncompleteSegmentsOnBlur,
   segmentedStateFromDdMmYyyyString,
+  segmentedStateFromYearString,
   shouldPreventDefaultSegmentedKey,
+  type DatepickerDisabledConstraints,
   type SegmentedDateActiveSegment,
+  type SegmentedDateFieldFormat,
   type SegmentedDateFieldState,
 } from "@design-system-rte/core/components/datepicker";
+import {
+  ARROW_LEFT_KEY,
+  ARROW_RIGHT_KEY,
+  ENTER_KEY,
+} from "@design-system-rte/core/constants/keyboard/keyboard.constants";
 
 import { IconButtonComponent } from "../../icon-button/icon-button.component";
 import { BaseInputComponent } from "../../input/base-input/base-input.component";
@@ -63,12 +74,15 @@ export class DatepickerSegmentedFieldComponent {
   readonly hideValueWhenDisabled = input(false);
 
   readonly value = input<string>("");
+  readonly format = input<SegmentedDateFieldFormat>("date");
+  readonly yearConstraints = input<DatepickerDisabledConstraints>({});
   readonly placeholder = input<string | undefined>("jj / mm / aaaa");
   readonly locale = input<string>("fr-FR");
   readonly rightIconAriaLabel = input<string>("");
 
   readonly valueChange = output<string>();
   readonly inputBlur = output<void>();
+  readonly commitRequest = output<void>();
   readonly rightIconClick = output<MouseEvent | KeyboardEvent>();
   readonly rightIconKeydown = output<KeyboardEvent>();
   readonly segmentedControlClick = output<void>();
@@ -78,6 +92,7 @@ export class DatepickerSegmentedFieldComponent {
 
   private readonly controlHasFocus = signal(false);
   private readonly segmentA11yInteractionStarted = signal(false);
+  private replaceOnNextDigit = true;
 
   readonly isEmpty = computed(() => buildDigitsOnlyFromState(this.segmentedState()).length === 0);
 
@@ -97,13 +112,21 @@ export class DatepickerSegmentedFieldComponent {
 
   readonly dayDisplay = computed(() => getSegmentDisplayText(this.segmentedState().dayDigits, "day", "jj"));
   readonly monthDisplay = computed(() => getSegmentDisplayText(this.segmentedState().monthDigits, "month", "mm"));
-  readonly yearDisplay = computed(() => getSegmentDisplayText(this.segmentedState().yearDigits, "year", "aaaa"));
+  readonly yearDisplay = computed(() =>
+    this.format() === "year"
+      ? this.segmentedState().yearDigits
+      : getSegmentDisplayText(this.segmentedState().yearDigits, "year", "aaaa"),
+  );
 
   readonly assistiveTextId = computed(() =>
     this.hasAssistiveText() && this.assistiveTextLabel() ? `assistive-${this.id() ?? "datepicker-field"}` : null,
   );
 
-  private readonly fulfilledParsedDate = computed(() => getParsedDateFromState(this.segmentedState()));
+  private readonly fulfilledParsedDate = computed(() =>
+    this.format() === "year"
+      ? getParsedYearFromState(this.segmentedState())
+      : getParsedDateFromState(this.segmentedState()),
+  );
 
   readonly isFulfilledDate = computed(() => this.fulfilledParsedDate() !== null);
 
@@ -119,7 +142,9 @@ export class DatepickerSegmentedFieldComponent {
     if (!date) {
       return null;
     }
-    return new Intl.DateTimeFormat(this.locale(), { dateStyle: "long" }).format(date);
+    return this.format() === "year"
+      ? formatYear(date)
+      : new Intl.DateTimeFormat(this.locale(), { dateStyle: "long" }).format(date);
   });
 
   readonly ariaActiveDescendantForSegmentedGroup = computed((): string | null => {
@@ -139,8 +164,17 @@ export class DatepickerSegmentedFieldComponent {
   constructor() {
     effect(() => {
       const externalValue = this.value();
+      const format = this.format();
       untracked(() => {
         const previous = this.segmentedState();
+        if (format === "year") {
+          if (previous.yearDigits !== externalValue) {
+            this.replaceOnNextDigit = true;
+            this.segmentedState.set(segmentedStateFromYearString(externalValue));
+            this.segmentA11yInteractionStarted.set(false);
+          }
+          return;
+        }
         const fromState = buildMaskedDdMmYyyyFromState(previous);
         if (externalValue === fromState) {
           return;
@@ -170,35 +204,48 @@ export class DatepickerSegmentedFieldComponent {
   }
 
   onSegmentedControlClick(): void {
+    if (this.format() === "year" && !this.readOnly() && !this.disabled()) {
+      this.replaceOnNextDigit = true;
+      this.scheduleNativeSelectionOfActiveSegment();
+    }
     this.segmentedControlClick.emit();
   }
 
   onControlFocus(): void {
+    this.replaceOnNextDigit = true;
     this.controlHasFocus.set(true);
     this.segmentedState.update((current) => {
       if (buildDigitsOnlyFromState(current).length > 0) {
         return current;
       }
-      return { ...current, activeSegment: "day" };
+      return { ...current, activeSegment: firstIncompleteSegmentForState(current, this.format()) };
     });
   }
 
   onControlBlur(event: FocusEvent): void {
+    const format = this.format();
     this.controlHasFocus.set(false);
     this.segmentA11yInteractionStarted.set(false);
     globalThis.getSelection()?.removeAllRanges();
     if (event.relatedTarget instanceof Node && this.controlRef()?.nativeElement.contains(event.relatedTarget)) {
-      this.inputBlur.emit();
+      if (format === "date") {
+        this.inputBlur.emit();
+      }
       return;
     }
-    const beforeMask = buildMaskedDdMmYyyyFromState(this.segmentedState());
-    const afterBlur = resetIncompleteSegmentsOnBlur(this.segmentedState());
-    this.segmentedState.set(afterBlur);
-    const afterMask = buildMaskedDdMmYyyyFromState(afterBlur);
-    if (beforeMask !== afterMask) {
-      this.valueChange.emit(afterMask);
+    this.finalizeFieldOnLeave();
+  }
+
+  onControlFocusOut(event: FocusEvent): void {
+    const control = this.controlRef()?.nativeElement;
+    const { target, relatedTarget } = event;
+    if (this.format() !== "year" || !control || target === control) {
+      return;
     }
-    this.inputBlur.emit();
+    if (relatedTarget instanceof Node && control.contains(relatedTarget)) {
+      return;
+    }
+    this.finalizeFieldOnLeave();
   }
 
   onResetClick(event: MouseEvent | KeyboardEvent): void {
@@ -206,7 +253,8 @@ export class DatepickerSegmentedFieldComponent {
     if (!this.showResetButton()) {
       return;
     }
-    this.segmentedState.set(createEmptySegmentedDateFieldState());
+    this.replaceOnNextDigit = true;
+    this.segmentedState.set(createEmptySegmentedDateFieldState(this.format()));
     this.segmentA11yInteractionStarted.set(false);
     this.resetClick.emit();
     this.controlRef()?.nativeElement.focus();
@@ -216,21 +264,42 @@ export class DatepickerSegmentedFieldComponent {
     if (this.readOnly() || this.disabled()) {
       return;
     }
+    const state = this.segmentedState();
+    const format = this.format();
+    const { key, isComposing } = event;
+    if (format === "year" && key === ENTER_KEY && !isComposing) {
+      this.replaceOnNextDigit = true;
+      this.scheduleNativeSelectionOfActiveSegment();
+      this.commitRequest.emit();
+      return;
+    }
     const next = reduceSegmentedDateFieldKey({
-      state: this.segmentedState(),
-      key: event.key,
-      isComposing: event.isComposing,
+      state,
+      key,
+      isComposing,
+      format,
+      constraints: this.yearConstraints(),
+      replaceDigits: this.replaceOnNextDigit,
     });
     if (next === null) {
       return;
     }
-    this.segmentA11yInteractionStarted.set(true);
-    if (shouldPreventDefaultSegmentedKey(event.key)) {
+    if (shouldPreventDefaultSegmentedKey(key)) {
       event.preventDefault();
     }
     event.stopPropagation();
+    if (format === "year") {
+      if (key !== ARROW_LEFT_KEY && key !== ARROW_RIGHT_KEY) {
+        this.replaceOnNextDigit = !(key.length === 1 && /\d/.test(key));
+      }
+      if (next.yearDigits === state.yearDigits) {
+        this.scheduleNativeSelectionOfActiveSegment();
+        return;
+      }
+    }
+    this.segmentA11yInteractionStarted.set(true);
     this.segmentedState.set(next);
-    this.valueChange.emit(buildMaskedDdMmYyyyFromState(next));
+    this.valueChange.emit(this.buildTextValue(next));
     this.scheduleFocusRestoreIfNeeded();
   }
 
@@ -240,16 +309,20 @@ export class DatepickerSegmentedFieldComponent {
     }
     event.preventDefault();
     event.stopPropagation();
+    this.replaceOnNextDigit = true;
     this.segmentA11yInteractionStarted.set(true);
     const pasted = event.clipboardData?.getData("text") ?? "";
-    const digitsOnly = pasted.replace(/\D/g, "").slice(0, 8);
-    const parsed = segmentedStateFromDdMmYyyyString(digitsOnly);
+    const format = this.format();
+    const parsed =
+      format === "year"
+        ? segmentedStateFromYearString(pasted)
+        : segmentedStateFromDdMmYyyyString(pasted.replace(/\D/g, "").slice(0, 8));
     const next: SegmentedDateFieldState = {
       ...parsed,
-      activeSegment: firstIncompleteSegmentForState(parsed),
+      activeSegment: firstIncompleteSegmentForState(parsed, format),
     };
     this.segmentedState.set(next);
-    this.valueChange.emit(buildMaskedDdMmYyyyFromState(next));
+    this.valueChange.emit(this.buildTextValue(next));
     this.scheduleFocusRestoreIfNeeded();
   }
 
@@ -257,10 +330,11 @@ export class DatepickerSegmentedFieldComponent {
     if (this.readOnly() || this.disabled()) {
       return;
     }
+    this.replaceOnNextDigit = true;
     this.segmentA11yInteractionStarted.set(true);
-    const beforeMask = buildMaskedDdMmYyyyFromState(this.segmentedState());
+    const beforeMask = this.buildTextValue(this.segmentedState());
     this.segmentedState.update((current) => applySegmentLeaveWhenChangingActiveSegment(current, segment));
-    const afterMask = buildMaskedDdMmYyyyFromState(this.segmentedState());
+    const afterMask = this.buildTextValue(this.segmentedState());
     if (beforeMask !== afterMask) {
       this.valueChange.emit(afterMask);
     }
@@ -302,6 +376,17 @@ export class DatepickerSegmentedFieldComponent {
     this.rightIconKeydown.emit(event);
   }
 
+  private finalizeFieldOnLeave(): void {
+    const beforeMask = this.buildTextValue(this.segmentedState());
+    const afterBlur = resetIncompleteSegmentsOnBlur(this.segmentedState(), this.format());
+    this.segmentedState.set(afterBlur);
+    const afterMask = this.buildTextValue(afterBlur);
+    if (beforeMask !== afterMask) {
+      this.valueChange.emit(afterMask);
+    }
+    this.inputBlur.emit();
+  }
+
   private scheduleFocusRestoreIfNeeded(): void {
     const host = this.controlRef()?.nativeElement;
     if (!host) {
@@ -326,6 +411,9 @@ export class DatepickerSegmentedFieldComponent {
   }
 
   private applyNativeSelectionToActiveSegment(): void {
+    if (this.format() === "year" && !this.controlHasFocus()) {
+      return;
+    }
     const host = this.getActiveSegmentHostElement();
     if (!host) {
       return;
@@ -341,6 +429,9 @@ export class DatepickerSegmentedFieldComponent {
   }
 
   private getActiveSegmentHostElement(): HTMLElement | null {
+    if (this.format() === "year") {
+      return this.yearSegmentRef()?.nativeElement ?? null;
+    }
     const activeSegment = this.segmentedState().activeSegment;
     if (activeSegment === "day") {
       return this.daySegmentRef()?.nativeElement ?? null;
@@ -349,5 +440,9 @@ export class DatepickerSegmentedFieldComponent {
       return this.monthSegmentRef()?.nativeElement ?? null;
     }
     return this.yearSegmentRef()?.nativeElement ?? null;
+  }
+
+  private buildTextValue(state: SegmentedDateFieldState): string {
+    return this.format() === "year" ? buildYearStringFromState(state) : buildMaskedDdMmYyyyFromState(state);
   }
 }

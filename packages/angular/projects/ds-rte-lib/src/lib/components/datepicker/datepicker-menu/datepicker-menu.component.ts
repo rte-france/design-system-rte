@@ -19,13 +19,16 @@ import {
   buildDatepickerGridRows,
   buildMonthGrid,
   buildYearGrid,
+  createDatepickerYearDate,
   type DatepickerCalendarType,
   type DatepickerCompactNavStep,
   type DatepickerDayNavAction,
+  type DatepickerSelectionType,
   DATEPICKER_TAB_DATA,
   DATEPICKER_YEAR_GRID_PAGE_SIZE,
   formatDate,
   getDatepickerGridArrowDelta,
+  getDatepickerMenuAriaLabel,
   getDayLabel,
   getDecadeRangeLabel,
   getDecadeStartYear,
@@ -35,7 +38,9 @@ import {
   getWeekdayLongLabels,
   getYearLabel,
   isDateDisabled,
+  isYearDisabled,
   navigateViewDate,
+  resolveYearAtSameDecadePosition,
   startOfDay,
 } from "@design-system-rte/core/components/datepicker";
 import {
@@ -62,7 +67,9 @@ import { IconButtonComponent } from "../../icon-button/icon-button.component";
 export class DatepickerMenuComponent {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
 
-  readonly calendarType = input<DatepickerCalendarType>("day");
+  readonly activeView = input<DatepickerCalendarType>("day");
+  readonly selectionType = input<DatepickerSelectionType>("date");
+  readonly menuAriaLabel = computed(() => getDatepickerMenuAriaLabel(this.selectionType()));
   readonly locale = input<string>("fr-FR");
 
   readonly viewDate = input<Date>(new Date());
@@ -83,7 +90,7 @@ export class DatepickerMenuComponent {
   readonly navigateViewFromStructurePick = output<Date>();
   readonly dateSelected = output<Date>();
   readonly dateKeyboardNavigate = output<Date>();
-  readonly calendarTypeChange = output<DatepickerCalendarType>();
+  readonly activeViewChange = output<DatepickerCalendarType>();
 
   readonly cancel = output<void>();
   readonly confirm = output<void>();
@@ -92,18 +99,21 @@ export class DatepickerMenuComponent {
   readonly weekdayLabels = computed(() => getWeekdayShortLabels(this.locale()));
   readonly weekdayLongLabels = computed(() => getWeekdayLongLabels(this.locale()));
 
-  readonly isTodayButtonDisabled = computed(() =>
-    isDateDisabled({
-      date: new Date(),
+  readonly isTodayButtonDisabled = computed(() => {
+    const today = new Date();
+    const constraints = {
       minDate: this.minDate(),
       maxDate: this.maxDate(),
       disabledDates: this.disabledDates(),
-    }),
-  );
+    };
+    return this.selectionType() === "year"
+      ? isYearDisabled({ year: today.getFullYear(), ...constraints })
+      : isDateDisabled({ date: today, ...constraints });
+  });
 
   readonly headerTitle = computed(() => {
     const view = this.viewDate();
-    const type = this.calendarType();
+    const type = this.activeView();
     if (type === "day") {
       return capitalize(getMonthLabel(view, this.locale()));
     }
@@ -114,7 +124,7 @@ export class DatepickerMenuComponent {
   });
 
   readonly headerAriaLabel = computed(() => {
-    const type = this.calendarType();
+    const type = this.activeView();
     if (type === "day") {
       return `${this.headerTitle()}, afficher les mois`;
     } else {
@@ -150,6 +160,7 @@ export class DatepickerMenuComponent {
       minDate: this.minDate(),
       maxDate: this.maxDate(),
       disabledDates: this.disabledDates(),
+      selectionType: this.selectionType(),
     }),
   );
 
@@ -179,7 +190,7 @@ export class DatepickerMenuComponent {
 
     effect(() => {
       const view = this.viewDate();
-      if (this.calendarType() !== "month") {
+      if (this.activeView() !== "month") {
         return;
       }
       const monthIndex = this.activeDate().getMonth();
@@ -191,7 +202,17 @@ export class DatepickerMenuComponent {
 
     effect(() => {
       const view = this.viewDate();
-      if (this.calendarType() !== "year") {
+      if (this.activeView() !== "year") {
+        return;
+      }
+      if (this.selectionType() === "year") {
+        const cells = this.yearCells();
+        if (!cells.some((cell) => cell.year === this.activeDate().getFullYear() && !cell.isDisabled)) {
+          const firstEnabled = cells.find((cell) => !cell.isDisabled);
+          if (firstEnabled) {
+            this.onYearCellFocused(firstEnabled.year);
+          }
+        }
         return;
       }
       const decadeStart = getDecadeStartYear(view.getFullYear());
@@ -202,7 +223,7 @@ export class DatepickerMenuComponent {
     });
 
     effect(() => {
-      if (this.calendarType() !== "day") {
+      if (this.activeView() !== "day") {
         return;
       }
       this.dayCells();
@@ -213,7 +234,7 @@ export class DatepickerMenuComponent {
   }
 
   private synchronizeActiveDateWithDayGrid(): void {
-    if (this.calendarType() !== "day") {
+    if (this.activeView() !== "day") {
       return;
     }
     const cells = this.dayCells();
@@ -247,14 +268,25 @@ export class DatepickerMenuComponent {
   goToCompactNavigation(step: DatepickerCompactNavStep): void {
     const nextDate = navigateViewDate({
       viewDate: this.viewDate(),
-      calendarType: this.calendarType(),
+      calendarType: this.activeView(),
       compactStep: step,
+      selectionType: this.selectionType(),
     });
+    if (this.selectionType() === "year") {
+      const target = resolveYearAtSameDecadePosition({
+        activeYear: this.activeDate().getFullYear(),
+        targetViewYear: nextDate.getFullYear(),
+        constraints: { minDate: this.minDate(), maxDate: this.maxDate(), disabledDates: this.disabledDates() },
+      });
+      if (target) {
+        this.activeDate.set(target);
+      }
+    }
     this.navigateViewFromHeaderControls.emit(nextDate);
   }
 
-  setCalendarType(type: DatepickerCalendarType): void {
-    this.calendarTypeChange.emit(type);
+  setActiveView(type: DatepickerCalendarType): void {
+    this.activeViewChange.emit(type);
   }
 
   isDayCellSelected(date: Date): boolean {
@@ -267,14 +299,14 @@ export class DatepickerMenuComponent {
   }
 
   onHeaderLabelClick(): void {
-    const type = this.calendarType();
+    const type = this.activeView();
     if (type === "day") {
       this.activeDate.set(new Date(this.viewDate().getFullYear(), this.viewDate().getMonth(), 1));
-      this.setCalendarType("month");
+      this.setActiveView("month");
       return;
     }
     if (type === "month") {
-      this.setCalendarType("year");
+      this.setActiveView("year");
       const view = this.viewDate();
       this.activeDate.set(new Date(getDecadeStartYear(view.getFullYear()), 0, 1));
     }
@@ -290,12 +322,19 @@ export class DatepickerMenuComponent {
 
   onTodayClick(): void {
     const today = new Date();
+    if (this.selectionType() === "year") {
+      this.onClickYear(today.getFullYear(), this.isTodayButtonDisabled());
+      if (this.hasActions() && !this.isTodayButtonDisabled()) {
+        this.queueFocusActiveYearCell();
+      }
+      return;
+    }
     if (this.isDayDisabledInCalendar(today)) {
       return;
     }
 
     this.onClickDay(today, false);
-    this.setCalendarType("day");
+    this.setActiveView("day");
     if (this.hasActions()) {
       this.queueFocusActiveDayCell();
     }
@@ -310,7 +349,14 @@ export class DatepickerMenuComponent {
   }
 
   onYearCellFocused(year: number): void {
-    this.setActiveDate(new Date(year, 0, 1));
+    const date = this.yearCellDate(year);
+    if (date && date.getTime() !== this.activeDate().getTime()) {
+      this.setActiveDate(date);
+    }
+  }
+
+  private yearCellDate(year: number): Date | null {
+    return this.selectionType() === "year" ? createDatepickerYearDate(year) : new Date(year, 0, 1);
   }
 
   onClickMonth(monthIndex: number, isDisabled: boolean): void {
@@ -320,18 +366,26 @@ export class DatepickerMenuComponent {
     const nextDate = new Date(this.viewDate().getFullYear(), monthIndex, 1);
     this.activeDate.set(nextDate);
     this.navigateViewFromStructurePick.emit(nextDate);
-    this.setCalendarType("day");
+    this.setActiveView("day");
   }
 
   onClickYear(year: number, isDisabled: boolean): void {
     if (isDisabled) {
       return;
     }
+    if (this.selectionType() === "year") {
+      const date = this.yearCellDate(year);
+      if (date) {
+        this.activeDate.set(date);
+        this.dateSelected.emit(date);
+      }
+      return;
+    }
     const reference = this.pendingDate() ?? this.selectedDate() ?? this.viewDate();
     const nextDate = new Date(year, reference.getMonth(), 1);
     this.activeDate.set(nextDate);
     this.navigateViewFromStructurePick.emit(nextDate);
-    this.setCalendarType("month");
+    this.setActiveView("month");
   }
 
   @HostListener("keydown", ["$event"])
@@ -347,7 +401,7 @@ export class DatepickerMenuComponent {
       return;
     }
 
-    const mode = this.calendarType();
+    const mode = this.activeView();
     if (mode === "day") {
       this.handleDayGridKeyDown(event);
       return;
@@ -566,8 +620,11 @@ export class DatepickerMenuComponent {
 
     const visibleYears = cells.map((cell) => cell.year);
     if (!visibleYears.includes(targetYear)) {
-      this.dateKeyboardNavigate.emit(new Date(targetYear, 0, 1));
-      this.queueFocusActiveYearCell();
+      const date = this.yearCellDate(targetYear);
+      if (date) {
+        this.dateKeyboardNavigate.emit(date);
+        this.queueFocusActiveYearCell();
+      }
       return;
     }
 
@@ -597,7 +654,7 @@ export class DatepickerMenuComponent {
     }
 
     const nextYear = cells[nextIndex].year;
-    this.activeDate.set(new Date(nextYear, 0, 1));
+    this.onYearCellFocused(nextYear);
     this.queueFocusActiveYearCell();
   }
 

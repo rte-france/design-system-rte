@@ -12,6 +12,7 @@ Le composant `<rte-datepicker>` constitue l'API publique. Il implémente `Contro
 
 | Nom                       | Type                         | Valeur par défaut | Description                                                                                                                                                                                      |
 | ------------------------- | ---------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| calendarType | "date" \| "year" | "date" | En mode `"year"`, accepte les années entières de 1 à 275760. La saisie se valide à la sortie du champ ou avec Entrée. `valueChange` et les formulaires reçoivent le 1er janvier à minuit, heure locale, ou `null` si la saisie est invalide ou désactivée. |
 | `id`                      | `string`                     | —                 | Identifiant unique du champ et du libellé associé.                                                                                                                                               |
 | `labelText`               | `string`                     | `"Label"`         | Texte du libellé visible.                                                                                                                                                                        |
 | `hasLabel`                | `boolean`                    | `true`            | Affiche ou masque le libellé.                                                                                                                                                                    |
@@ -20,7 +21,7 @@ Le composant `<rte-datepicker>` constitue l'API publique. Il implémente `Contro
 | `showLabelRequirement`    | `boolean`                    | `false`           | Affiche l'indicateur de champ requis lorsque `required` est `true`.                                                                                                                              |
 | `width`                   | `string`                     | `"248px"`         | Largeur du champ. Les valeurs sans unité sont interprétées en pixels.                                                                                                                            |
 | isCompact                 | boolean                      | false             | Active l'espacement compact du champ de date. |
-| placeholder               | string \| undefined          | "jj / mm / aaaa"  | Texte affiché tant que le champ est vide, y compris au focus. Les segments apparaissent uniquement à partir de la saisie. Masqué lorsque le champ est désactivé ou en lecture seule. Ne modifie pas le format de saisie. |
+| placeholder               | string \| undefined          | "jj / mm / aaaa"  | Texte affiché tant que le champ est vide, y compris au focus. En mode `"year"`, la valeur par défaut est `"aaaa"`. Toute valeur fournie est conservée. Masqué en mode désactivé ou en lecture seule. Ne modifie pas le format de saisie. |
 | `showResetIcon`           | `boolean`                    | `false`           | Affiche le bouton de réinitialisation lorsque le champ contient une date modifiable. |
 | `hasAssistiveText`        | `boolean`                    | `false`           | Affiche le texte d'aide sous le champ.                                                                                                                                                           |
 | `assistiveTextLabel`      | `string`                     | `""`              | Contenu du texte d'aide. Affiché uniquement lorsque `hasAssistiveText` est `true`.                                                                                                               |
@@ -48,6 +49,19 @@ Le composant `<rte-datepicker>` constitue l'API publique. Il implémente `Contro
 Le composant prend aussi en charge les formulaires Angular via `formControlName`, `formControl` ou `[(ngModel)]`. Le type de valeur du contrôle de formulaire est `Date | null`.
 
 ## Usage
+
+### Sélection d'une année
+
+```html
+<rte-datepicker labelText="Année" calendarType="year" [hasActions]="false" [hasTodayButton]="true"
+  (valueChange)="onDateChange($event)" />
+```
+
+Le champ affiche `aaaa` par défaut. Si un `placeholder` est fourni, il est conservé tel quel, même s'il vaut `jj / mm / aaaa`. Le premier chiffre tapé remplace l'année affichée, les suivants s'ajoutent jusqu'au sixième. Le septième démarre une nouvelle saisie. Revenir dans le champ, cliquer dedans, appuyer sur Entrée ou utiliser les flèches haut et bas fait à nouveau remplacer toute l'année par le prochain chiffre. Retour arrière et Suppr effacent la saisie. La saisie est validée à la sortie du champ ou avec Entrée. Les zéros de tête disparaissent à la validation (`0099` devient `99`). Cliquer sur le bouton calendrier valide la saisie avant d'ouvrir le menu.
+
+Le bouton « Aujourd'hui » sélectionne l'année courante. Avec les actions, Confirmer valide la sélection et Annuler restaure la valeur précédente.
+
+Une date comme `new Date(2025, 5, 15)` écrite via un `FormControl` affiche `2025` sans émettre `valueChange`. `calendarType` se définit une fois : le modifier pendant que le composant est affiché n'est pas pris en charge.
 
 Importez `DatepickerComponent` et utilisez `<rte-datepicker>` dans vos templates. Le composant fonctionne avec les formulaires réactifs, les formulaires template-driven, ou la liaison bidirectionnelle via `(valueChange)`.
 
@@ -108,6 +122,10 @@ N'utilisez pas `<rte-datepicker-menu>` ni `<rte-datepicker-segmented-field>` dan
 Affiche le champ en état d'erreur avec un texte d'aide et une icône d'erreur.
 
 ## Limitations
+
+En mode `"year"`, le 1er janvier représente l'année sélectionnée et peut être hors des bornes `minDate` ou `maxDate`. `disabledDates` ne désactive pas l'année tant qu'au moins un jour reste sélectionnable après application de toutes les contraintes. À la validation, une saisie invalide est effacée et une année désactivée reste affichée. Dans les deux cas, la valeur validée devient `null` si elle ne l'était pas déjà. Une année reçue hors bornes reste affichée et validée tant que l'utilisateur ne la modifie pas : quitter le champ ou appuyer sur Entrée sans changer le texte n'émet rien. Le mode `"month"` n'est pas proposé.
+
+Le collage d'une date complète n'est pas pris en charge en mode `"year"`. Le champ garde les six premiers chiffres : coller `15/06/2024` produit le brouillon `150620`, pas `2024`.
 
 ### Format de date
 

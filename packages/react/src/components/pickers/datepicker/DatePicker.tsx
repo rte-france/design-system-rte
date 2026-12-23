@@ -5,14 +5,21 @@ import {
   ARROW_UP_KEY,
   BACKSPACE_KEY,
   DATEPICKER_DEFAULT_PLACEHOLDER,
+  DATEPICKER_DEFAULT_SELECTION_TYPE,
+  DATEPICKER_YEAR_MAX_DIGITS,
+  DATEPICKER_YEAR_PLACEHOLDER,
   DATE_SEGMENT_MAX_FIRST_DIGIT,
   DATE_SEGMENT_MAX_VALUE,
   DATE_SEGMENTS_ORDER,
   DateSegmentEnum,
   DdMmYyyyDigitParts,
   DELETE_KEY,
+  ENTER_KEY,
+  formatYear,
   generateId,
   getDatepickerCalendarButtonAriaLabel,
+  isYearDisabled,
+  parseYear,
   waitForNextFrame,
 } from "@design-system-rte/core";
 import { DatepickerProps as CoreDatePickerProps } from "@design-system-rte/core/components/datepicker/datepicker.interface";
@@ -71,13 +78,18 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
       hasTodayButton = false,
       todayText = "Aujourd'hui",
       isCompact = false,
-      placeholder = DATEPICKER_DEFAULT_PLACEHOLDER,
+      placeholder,
       showResetIcon = false,
+      calendarType = DATEPICKER_DEFAULT_SELECTION_TYPE,
     }: DatepickerProps,
     ref,
   ) => {
     const [isFocused, setIsFocused] = useState(false);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const isYearMode = calendarType === "year";
+    const effectivePlaceholder =
+      placeholder ?? (isYearMode ? DATEPICKER_YEAR_PLACEHOLDER : DATEPICKER_DEFAULT_PLACEHOLDER);
+    const replaceOnNextDigitRef = useRef(true);
 
     const computedId = id ?? `datepicker-${generateId()}`;
 
@@ -86,8 +98,8 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
     const assistiveTextId = `${computedId}-assistive-text`;
 
     const isControlled = value !== undefined;
-    const initialValueRef = useRef<Date | null>(value ?? defaultValue ?? null);
-    const currentValue = isControlled ? (value ?? null) : initialValueRef.current;
+    const [uncontrolledValue, setUncontrolledValue] = useState<Date | null>(value ?? defaultValue ?? null);
+    const currentValue = isControlled ? (value ?? null) : uncontrolledValue;
 
     const {
       increaseActiveSegmentValue,
@@ -103,10 +115,11 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
       minDate,
       maxDate,
       disabledDates,
+      selectionType: calendarType,
     });
 
     const { moveToNextSegment, moveToPreviousSegment, setActiveDateSegment, activeDateSegment } =
-      useNavigateBetweenDateSegment();
+      useNavigateBetweenDateSegment(isYearMode ? YEAR : DAY);
 
     const onChangeRef = useRef(onChange);
     const lastEmittedValueRef = useRef<Date | null>(currentValue ?? null);
@@ -116,6 +129,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
     }, [onChange]);
 
     useEffect(() => {
+      replaceOnNextDigitRef.current = true;
       if (!disabled) {
         lastEmittedValueRef.current = currentValue ?? null;
       }
@@ -123,7 +137,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
 
     useEffect(() => {
       if (disabled) {
-        initialValueRef.current = null;
+        setUncontrolledValue(null);
         setIsFocused(false);
         setIsDropdownOpen(false);
         updateFullDate(null);
@@ -131,6 +145,10 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
           lastEmittedValueRef.current = null;
           onChangeRef.current?.(null);
         }
+        return;
+      }
+
+      if (isYearMode) {
         return;
       }
 
@@ -145,7 +163,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
 
       lastEmittedValueRef.current = internalValue;
       onChangeRef.current?.(internalValue);
-    }, [internalValue, dateState, disabled, updateFullDate]);
+    }, [internalValue, dateState, disabled, isYearMode, updateFullDate]);
 
     const dateInputRef = useRef<HTMLInputElement>(null);
     const pickerRef = useRef<HTMLDivElement>(null);
@@ -153,11 +171,17 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
     const overlayLayerLevel = useGetOverlayLayerLevel(dateInputRef.current);
 
     const handleOnFocus = () => {
+      if (isYearMode) {
+        replaceOnNextDigitRef.current = true;
+      }
       focusDatePicker();
       selectActiveSegment(activeDateSegment);
     };
 
     const handleOnBlur = (event: React.FocusEvent<HTMLInputElement>) => {
+      if (isYearMode && event.target === dateInputRef.current) {
+        commitTypedYear();
+      }
       if ((event.relatedTarget && pickerRef.current?.contains(event.relatedTarget as Node)) || isDropdownOpen) {
         return;
       }
@@ -184,8 +208,46 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
       }
     };
 
+    const commitYear = (date: Date | null) => {
+      if (!isControlled) {
+        setUncontrolledValue(date);
+      }
+      if (!areSameDate(lastEmittedValueRef.current, date)) {
+        lastEmittedValueRef.current = date;
+        onChangeRef.current?.(date);
+      }
+    };
+
+    const commitTypedYear = () => {
+      if (readonly || disabled) {
+        return;
+      }
+      const typed = parseYear(dateState.yearDigits);
+      const committed = lastEmittedValueRef.current;
+      updateFullDate(typed);
+
+      if (typed?.getFullYear() === committed?.getFullYear()) {
+        return;
+      }
+      const date =
+        typed && !isYearDisabled({ year: typed.getFullYear(), minDate, maxDate, disabledDates }) ? typed : null;
+      if (!date && !committed) {
+        return;
+      }
+      if (typed && !date) {
+        updateFullDate(null, formatYear(typed));
+      }
+      commitYear(date);
+    };
+
     const handleOnKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-      const key = e.key;
+      const { key, nativeEvent } = e;
+      if (isYearMode && key === ENTER_KEY && !nativeEvent.isComposing) {
+        replaceOnNextDigitRef.current = true;
+        commitTypedYear();
+        selectActiveSegment(YEAR);
+        return;
+      }
 
       e.stopPropagation();
       selectActiveSegment(activeDateSegment);
@@ -201,6 +263,22 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
     };
 
     const handleFunctionKey = (key: string) => {
+      if (isYearMode) {
+        if (key === ARROW_LEFT_KEY || key === ARROW_RIGHT_KEY) {
+          return;
+        }
+        replaceOnNextDigitRef.current = true;
+        if (key === BACKSPACE_KEY || key === DELETE_KEY) {
+          resetActiveSegmentValue(YEAR);
+          return;
+        }
+        if (key === ARROW_UP_KEY) {
+          increaseActiveSegmentValue(YEAR);
+        } else {
+          decreaseActiveSegmentValue(YEAR);
+        }
+        return;
+      }
       if (key === ARROW_RIGHT_KEY) {
         moveToNextSegment();
       } else if (key === ARROW_LEFT_KEY) {
@@ -217,6 +295,12 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
     };
 
     const handleDigitInput = (key: string) => {
+      if (isYearMode) {
+        const digits = replaceOnNextDigitRef.current ? "" : dateState.yearDigits;
+        replaceOnNextDigitRef.current = false;
+        updateDateSegment(YEAR, digits.length < DATEPICKER_YEAR_MAX_DIGITS ? digits + key : key);
+        return;
+      }
       const segmentName = activeDateSegment === DAY ? "day" : activeDateSegment === MONTH ? "month" : "year";
       const currentSegmentValue = dateState[`${segmentName}Digits`];
 
@@ -278,7 +362,16 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
 
     const handleOnMouseUp = () => {
       if (isDropdownOpen) {
+        if (isYearMode) {
+          updateDisplayedDate(currentValue);
+          updateFullDate(currentValue);
+        }
         setIsDropdownOpen(false);
+      }
+      if (isYearMode) {
+        replaceOnNextDigitRef.current = true;
+        selectActiveSegment(YEAR);
+        return;
       }
       const currentCursorPosition = dateInputRef.current?.selectionStart ?? 0;
       const ranges = computeDateSegmentRanges();
@@ -297,13 +390,17 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
         setActiveDateSegment(segment);
         const dividerLength = 3;
         const rangeStart =
-          segment === DAY ? 0 : segment === MONTH ? 0 + 2 + dividerLength : 0 + 2 * (2 + dividerLength);
+          isYearMode || segment === DAY ? 0 : segment === MONTH ? 0 + 2 + dividerLength : 0 + 2 * (2 + dividerLength);
         const rangeEnd = segment === YEAR ? rangeStart + 4 : rangeStart + 2;
         waitForNextFrame(() => {
-          dateInputRef.current?.setSelectionRange(rangeStart, rangeEnd);
+          const input = dateInputRef.current;
+          if (!input) {
+            return;
+          }
+          input.setSelectionRange(rangeStart, isYearMode ? input.value.length : rangeEnd);
         });
       },
-      [setActiveDateSegment],
+      [isYearMode, setActiveDateSegment],
     );
 
     const handleOnCancel = () => {
@@ -318,21 +415,23 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
 
     const handleOnClickReset = (event: React.MouseEvent<HTMLButtonElement>) => {
       event.stopPropagation();
-      initialValueRef.current = null;
+      replaceOnNextDigitRef.current = true;
+      setUncontrolledValue(null);
       lastEmittedValueRef.current = null;
       updateFullDate(null);
       updateDisplayedDate(null);
-      setActiveDateSegment(DAY);
+      setActiveDateSegment(isYearMode ? YEAR : DAY);
       onChangeRef.current?.(null);
       handleOnClose(true);
     };
 
+    const yearSelectionValue = isYearMode ? currentValue : null;
     useEffect(() => {
       selectActiveSegment(activeDateSegment);
-    }, [activeDateSegment, selectActiveSegment]);
+    }, [activeDateSegment, selectActiveSegment, yearSelectionValue]);
 
     const isEmpty = isDateStateEmpty(dateState) && !/\d/.test(displayValue);
-    const shouldDisplayPlaceholder = !!placeholder && !disabled && !readonly && isEmpty;
+    const shouldDisplayPlaceholder = !!effectivePlaceholder && !disabled && !readonly && isEmpty;
 
     return (
       <div className={styles["rte-date-picker"]} style={{ minWidth: "248px", width }} ref={ref}>
@@ -356,14 +455,17 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
               pickerInputRef={dateInputRef}
               onOpenPicker={handleOpenDatePicker}
               value={isEmpty || disabled ? "" : displayValue}
-              placeholder={shouldDisplayPlaceholder ? placeholder : undefined}
+              placeholder={shouldDisplayPlaceholder ? effectivePlaceholder : undefined}
               onKeyDown={handleOnKeyDown}
               onMouseUp={handleOnMouseUp}
               onChange={() => {}}
               fixedWidth={false}
               pickerRef={pickerRef}
               openButtonRef={calendarButtonRef}
-              openButtonAriaLabel={getDatepickerCalendarButtonAriaLabel(internalValue)}
+              openButtonAriaLabel={getDatepickerCalendarButtonAriaLabel(
+                isYearMode ? currentValue : internalValue,
+                calendarType,
+              )}
               isError={isError}
               disabled={disabled}
               readOnly={readonly}
@@ -378,12 +480,14 @@ const DatePicker = forwardRef<HTMLDivElement, DatepickerProps>(
           {!disabled && (
             <DatePickerMenu
               isOpen={isDropdownOpen}
-              currentValue={internalValue}
+              currentValue={isYearMode ? currentValue : internalValue}
+              selectionType={calendarType}
               hasActions={hasActions}
               onValidate={handleOnValidate}
               onCancel={handleOnCancel}
               updateDisplayedDate={updateDisplayedDate}
               updateFullDate={updateFullDate}
+              onChange={isYearMode ? commitYear : undefined}
               displayValue={displayValue}
               minDate={minDate}
               maxDate={maxDate}

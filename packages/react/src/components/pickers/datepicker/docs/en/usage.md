@@ -13,6 +13,18 @@ function Example() {
 
 The calendar overlay is portaled to `#overlay-root`. Ensure the overlay root exists in the application shell.
 
+#### Selecting a year
+
+```tsx
+<DatePicker label="Année" calendarType="year" hasActions={false} hasTodayButton onChange={setDate} />
+```
+
+Type a year from 1 to 275760, then press Enter or leave the field to commit it. The first digit replaces the displayed year and the following digits append up to six characters. The seventh digit starts a new draft. Focusing or clicking the field, pressing Enter or using the up or down arrow makes the next digit replace the whole year again. Backspace and Delete clear the draft. On commit, `0099` displays as `99`. Moving focus to the calendar button commits the draft before opening the menu. In a controlled form, read the committed year through `onChange`, which runs before the native Enter submit.
+
+With `hasActions={false}`, selecting a year in the grid commits immediately. With actions enabled, Confirm commits the pending year and Cancel restores the previous value. The Today button selects the current year.
+
+An incoming date such as `new Date(2025, 5, 15)` displays `2025` without calling `onChange`. Set `calendarType` once: changing it while the component is displayed is not supported.
+
 #### Disabled
 
 ```tsx

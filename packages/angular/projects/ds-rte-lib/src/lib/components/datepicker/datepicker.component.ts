@@ -18,22 +18,30 @@ import {
   alignViewDateToSelectedMonthIfNeeded,
   applyDatepickerTextInputChange,
   buildRestoreCommittedDatepickerFieldState,
-  DATEPICKER_DEFAULT_CALENDAR_TYPE,
   DATEPICKER_DEFAULT_LOCALE,
   DATEPICKER_DEFAULT_PLACEHOLDER,
+  DATEPICKER_DEFAULT_SELECTION_TYPE,
   DATEPICKER_DEFAULT_WIDTH,
+  DATEPICKER_YEAR_PLACEHOLDER,
   formatDate,
+  formatDatepickerValue,
+  formatYear,
   getDatepickerCalendarButtonAriaLabel,
   getDayOfMonthOrNull,
+  getDatepickerInitialView,
+  normalizeDateToYear,
+  parseYear,
   normalizeDatepickerMenuSelectionDate,
   resolveDatepickerMenuKeyboardDayNavigation,
   resolveDatepickerMenuKeyboardMonthNavigation,
   resolveDatepickerMenuKeyboardYearNavigation,
   resolveDatepickerMenuOpenState,
+  isYearDisabled,
   startOfMonth,
   tryProjectPendingDateToViewMonth,
   type DatepickerCalendarType,
   type DatepickerDisabledConstraints,
+  type DatepickerSelectionType,
 } from "@design-system-rte/core/components/datepicker";
 import { ENTER_KEY, SPACE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
 
@@ -68,7 +76,7 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   readonly showLabelRequirement = input<boolean>(false);
 
   readonly width = input<string>(DATEPICKER_DEFAULT_WIDTH);
-  readonly placeholder = input<string | undefined>(DATEPICKER_DEFAULT_PLACEHOLDER);
+  readonly placeholder = input<string>();
   readonly showResetIcon = input<boolean>(false);
 
   readonly hasAssistiveText = input<boolean>(false);
@@ -92,6 +100,17 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   readonly hasTodayButton = input(false);
   readonly todayText = input("Aujourd'hui");
   readonly isCompact = input<boolean>(false);
+  readonly calendarType = input<DatepickerSelectionType>(DATEPICKER_DEFAULT_SELECTION_TYPE);
+  readonly isYearMode = computed(() => this.calendarType() === "year");
+  readonly initialView = computed(() => getDatepickerInitialView(this.calendarType()));
+  readonly pickerConstraints = computed<DatepickerDisabledConstraints>(() => ({
+    minDate: this.minDate(),
+    maxDate: this.maxDate(),
+    disabledDates: this.disabledDates(),
+  }));
+  readonly effectivePlaceholder = computed(
+    () => this.placeholder() ?? (this.isYearMode() ? DATEPICKER_YEAR_PLACEHOLDER : DATEPICKER_DEFAULT_PLACEHOLDER),
+  );
 
   readonly valueChange = output<Date | null>();
   readonly openedChange = output<boolean>();
@@ -99,7 +118,7 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   readonly dropdownWidth = signal<number | null>(null);
 
   readonly isOpen = signal(false);
-  readonly calendarType = signal<DatepickerCalendarType>(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+  readonly activeView = signal<DatepickerCalendarType>(getDatepickerInitialView(DATEPICKER_DEFAULT_SELECTION_TYPE));
 
   readonly selectedDate = signal<Date | null>(null);
   readonly pendingDate = signal<Date | null>(null);
@@ -122,7 +141,9 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
     this.isError() ? this.errorMessage() || this.assistiveTextLabel() : this.assistiveTextLabel(),
   );
 
-  readonly calendarButtonAriaLabel = computed(() => getDatepickerCalendarButtonAriaLabel(this.selectedDate()));
+  readonly calendarButtonAriaLabel = computed(() =>
+    getDatepickerCalendarButtonAriaLabel(this.selectedDate(), this.calendarType()),
+  );
 
   readonly segmentedFieldAriaLabelledby = computed(() => {
     const explicit = this.fieldAriaLabelledby();
@@ -150,13 +171,17 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
 
   constructor() {
     effect(() => {
+      this.activeView.set(this.initialView());
+    });
+
+    effect(() => {
       if (!this.isDisabled()) {
         return;
       }
       const hasValue = this.selectedDate() !== null || this.pendingDate() !== null || this.textValue() !== "";
       untracked(() => {
         this.isOpen.set(false);
-        this.calendarType.set(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+        this.activeView.set(this.initialView());
         this.menuInitialActiveDate.set(null);
         if (hasValue) {
           this.writeValue(null);
@@ -180,7 +205,7 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
 
     effect(() => {
       const open = this.isOpen();
-      const calendarType = this.calendarType();
+      const activeView = this.activeView();
 
       if (!open) {
         this.focusTrapService.deactivate();
@@ -197,14 +222,14 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
         }
 
         this.focusTrapService.deactivate();
-        const orderedFocusables = this.datepickerMenuService.collectDatepickerMenuTabOrder(menuHost, calendarType);
+        const orderedFocusables = this.datepickerMenuService.collectDatepickerMenuTabOrder(menuHost, activeView);
         const initialFocusIndex = this.datepickerMenuService.getInitialFocusIndexForMenu(
           menuHost,
-          calendarType,
+          activeView,
           orderedFocusables,
         );
         this.focusTrapService.activate(menuHost, {
-          getOrderedFocusables: () => this.datepickerMenuService.collectDatepickerMenuTabOrder(menuHost, calendarType),
+          getOrderedFocusables: () => this.datepickerMenuService.collectDatepickerMenuTabOrder(menuHost, activeView),
           initialFocusIndex,
         });
       });
@@ -251,17 +276,10 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
     this.dropdownWidth.set(Math.round(inputBarElement.getBoundingClientRect().width));
   }
 
-  private pickerConstraints(): DatepickerDisabledConstraints {
-    return {
-      minDate: this.minDate(),
-      maxDate: this.maxDate(),
-      disabledDates: this.disabledDates(),
-    };
-  }
-
   private restoreCommittedDateToFieldAndPending(): void {
     const fieldState = buildRestoreCommittedDatepickerFieldState({
       selectedDate: this.selectedDate(),
+      selectionType: this.calendarType(),
     });
     this.pendingDate.set(fieldState.pendingDate);
     this.textValue.set(fieldState.textValue);
@@ -273,6 +291,7 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
       constraints: this.pickerConstraints(),
       pendingDate: this.pendingDate(),
       selectedDate: this.selectedDate(),
+      selectionType: this.calendarType(),
     });
     this.viewDate.set(openState.viewDate);
     this.menuInitialActiveDate.set(openState.menuInitialActiveDate);
@@ -281,6 +300,9 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   }
 
   private syncPendingDateToViewMonthProjection(viewDate: Date): void {
+    if (this.isYearMode()) {
+      return;
+    }
     const projectedDate = tryProjectPendingDateToViewMonth({
       anchorDay: this.monthNavigationAnchorDay(),
       viewDate,
@@ -300,8 +322,9 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   writeValue(value: Date | null): void {
     this.selectedDate.set(value);
     this.pendingDate.set(value);
-    this.viewDate.set(value ?? new Date());
-    this.textValue.set(value ? formatDate(value) : "");
+    const viewDate = value ?? new Date();
+    this.viewDate.set(this.isYearMode() ? normalizeDateToYear(viewDate) : viewDate);
+    this.textValue.set(value ? formatDatepickerValue(value, this.calendarType()) : "");
     this.monthNavigationAnchorDay.set(getDayOfMonthOrNull(value));
   }
 
@@ -321,7 +344,31 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   }
 
   onInputBlurred(): void {
+    if (this.isYearMode()) {
+      this.commitYearText();
+    }
     this.onTouched();
+  }
+
+  commitYearText(): void {
+    if (this.readOnly() || this.isDisabled()) {
+      return;
+    }
+    const typed = parseYear(this.textValue());
+    const committed = this.selectedDate();
+    this.textValue.set(typed ? formatYear(typed) : "");
+
+    if (typed?.getFullYear() === committed?.getFullYear()) {
+      return;
+    }
+    const date = typed && !isYearDisabled({ year: typed.getFullYear(), ...this.pickerConstraints() }) ? typed : null;
+    if (!date && !committed) {
+      return;
+    }
+    this.selectedDate.set(date);
+    this.pendingDate.set(date);
+    this.onChange(date);
+    this.valueChange.emit(date);
   }
 
   onResetClicked(): void {
@@ -338,6 +385,11 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
 
   onInputValueChange(value: string): void {
     if (this.readOnly() || this.isDisabled()) {
+      return;
+    }
+
+    if (this.isYearMode()) {
+      this.textValue.set(value);
       return;
     }
 
@@ -388,24 +440,24 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
       return;
     }
     this.restoreCommittedDateToFieldAndPending();
-    this.calendarType.set(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+    this.activeView.set(this.initialView());
     this.isOpen.set(false);
   }
 
   onClickedOutside(): void {
     this.restoreCommittedDateToFieldAndPending();
-    this.calendarType.set(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+    this.activeView.set(this.initialView());
     this.isOpen.set(false);
   }
 
   onClosedDropdown(): void {
     this.isOpen.set(false);
-    this.calendarType.set(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+    this.activeView.set(this.initialView());
   }
 
   onDismiss(): void {
     this.restoreCommittedDateToFieldAndPending();
-    this.calendarType.set(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+    this.activeView.set(this.initialView());
     this.isOpen.set(false);
   }
 
@@ -416,30 +468,35 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
     const normalized = normalizeDatepickerMenuSelectionDate({
       date,
       constraints: this.pickerConstraints(),
+      selectionType: this.calendarType(),
     });
     if (normalized === null) {
       return;
     }
     this.monthNavigationAnchorDay.set(normalized.getDate());
-    this.viewDate.set(alignViewDateToSelectedMonthIfNeeded({ viewDate: this.viewDate(), selectedDate: normalized }));
+    this.viewDate.set(
+      this.isYearMode()
+        ? normalized
+        : alignViewDateToSelectedMonthIfNeeded({ viewDate: this.viewDate(), selectedDate: normalized }),
+    );
 
     if (!this.hasActions()) {
       this.pendingDate.set(normalized);
       this.selectedDate.set(normalized);
-      this.textValue.set(formatDate(normalized));
+      this.textValue.set(formatDatepickerValue(normalized, this.calendarType()));
       this.onChange(normalized);
       this.valueChange.emit(normalized);
-      this.calendarType.set(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+      this.activeView.set(this.initialView());
       this.isOpen.set(false);
       return;
     }
 
     this.pendingDate.set(normalized);
-    this.textValue.set(formatDate(normalized));
+    this.textValue.set(formatDatepickerValue(normalized, this.calendarType()));
   }
 
   onMenuNavigateViewFromHeaderControls(date: Date): void {
-    const monthStart = startOfMonth(date);
+    const monthStart = this.isYearMode() ? date : startOfMonth(date);
     this.viewDate.set(monthStart);
     this.syncPendingDateToViewMonthProjection(monthStart);
   }
@@ -450,14 +507,14 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
 
   onMenuKeyboardNavigate(focusTarget: Date): void {
     const constraints = this.pickerConstraints();
-    const calendarType = this.calendarType();
+    const activeView = this.activeView();
     let navigation: { viewDate: Date; menuInitialActiveDate: Date } | null = null;
-    if (calendarType === DATEPICKER_DEFAULT_CALENDAR_TYPE) {
+    if (activeView === "day") {
       navigation = resolveDatepickerMenuKeyboardDayNavigation({
         focusTargetDay: focusTarget,
         constraints,
       });
-    } else if (calendarType === "month") {
+    } else if (activeView === "month") {
       navigation = resolveDatepickerMenuKeyboardMonthNavigation({
         focusTargetMonthStart: focusTarget,
         constraints,
@@ -466,6 +523,7 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
       navigation = resolveDatepickerMenuKeyboardYearNavigation({
         focusTargetYear: focusTarget.getFullYear(),
         constraints,
+        selectionType: this.calendarType(),
       });
     }
     if (navigation === null) {
@@ -476,13 +534,13 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
     this.menuFocusSessionId.update((sessionId) => sessionId + 1);
   }
 
-  onMenuCalendarTypeChange(type: DatepickerCalendarType): void {
-    this.calendarType.set(type);
+  onMenuActiveViewChange(type: DatepickerCalendarType): void {
+    this.activeView.set(type);
   }
 
   onCancel(): void {
     this.restoreCommittedDateToFieldAndPending();
-    this.calendarType.set(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+    this.activeView.set(this.initialView());
     this.isOpen.set(false);
   }
 
@@ -490,13 +548,26 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
     if (this.isDisabled()) {
       return;
     }
-    const confirmedDate = this.pendingDate();
+    const pending = this.pendingDate();
+    const confirmedDate =
+      this.isYearMode() && pending
+        ? normalizeDatepickerMenuSelectionDate({
+            date: pending,
+            constraints: this.pickerConstraints(),
+            selectionType: this.calendarType(),
+          })
+        : pending;
+    if (pending && !confirmedDate) {
+      this.onCancel();
+      return;
+    }
+    this.pendingDate.set(confirmedDate);
     this.selectedDate.set(confirmedDate);
-    this.textValue.set(confirmedDate ? formatDate(confirmedDate) : "");
+    this.textValue.set(confirmedDate ? formatDatepickerValue(confirmedDate, this.calendarType()) : "");
     this.monthNavigationAnchorDay.set(getDayOfMonthOrNull(confirmedDate));
     this.onChange(confirmedDate);
     this.valueChange.emit(confirmedDate);
-    this.calendarType.set(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+    this.activeView.set(this.initialView());
     this.isOpen.set(false);
   }
 }

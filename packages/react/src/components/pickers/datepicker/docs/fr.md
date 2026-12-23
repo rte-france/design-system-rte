@@ -14,6 +14,7 @@ Le composant `DatePicker` constitue l'API publique. Contrôlez la date sélectio
 
 | Nom                    | Type                                                    | Valeur par défaut | Description                                                                                                                                                                                 |
 | ---------------------- | ------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| calendarType | "date" \| "year" | "date" | En mode `"year"`, accepte les années entières de 1 à 275760. La saisie se valide à la sortie du champ ou avec Entrée. `onChange` reçoit le 1er janvier à minuit, heure locale, ou `null` si la saisie est invalide ou désactivée. |
 | `id`                   | `string`                                                | — (requis)        | Identifiant unique de l'élément input.                                                                                                                                                      |
 | `label`                | `string`                                                | — (requis)        | Texte du libellé visible.                                                                                                                                                                   |
 | `required`             | `boolean`                                               | `false`           | Marque le champ comme requis sur le libellé.                                                                                                                                                |
@@ -43,6 +44,18 @@ Le composant `DatePicker` constitue l'API publique. Contrôlez la date sélectio
 | `onValidate`           | `() => void`                                            | —                 | Appelé lorsque l'utilisateur clique sur Confirmer dans le calendrier.                                                                                                                       |
 
 ## Usage
+
+### Sélection d'une année
+
+```tsx
+<DatePicker label="Année" calendarType="year" hasActions={false} hasTodayButton onChange={setDate} />
+```
+
+Le champ affiche `aaaa` par défaut, sauf si un `placeholder` est fourni. Le premier chiffre tapé remplace l'année affichée, les suivants s'ajoutent jusqu'au sixième. Le septième démarre une nouvelle saisie. Revenir dans le champ, cliquer dedans, appuyer sur Entrée ou utiliser les flèches haut et bas fait à nouveau remplacer toute l'année par le prochain chiffre. Retour arrière et Suppr effacent la saisie. La saisie est validée à la sortie du champ ou avec Entrée. Les zéros de tête disparaissent à la validation (`0099` devient `99`). Cliquer sur le bouton calendrier valide la saisie avant d'ouvrir le menu. Dans un formulaire contrôlé, lisez la valeur via `onChange`, appelé avant la soumission par Entrée.
+
+Le bouton « Aujourd'hui » sélectionne l'année courante. Avec les actions, Confirmer valide la sélection et Annuler restaure la valeur précédente.
+
+Une valeur entrante comme `new Date(2025, 5, 15)` affiche `2025` sans appeler `onChange`. `calendarType` se définit une fois : le modifier pendant que le composant est affiché n'est pas pris en charge.
 
 Importez `DatePicker` depuis `@design-system-rte/react` et gérez la date sélectionnée dans l'état du composant. Passez `value` et `onChange` pour un usage contrôlé.
 
@@ -104,6 +117,8 @@ return (
 La date affichée suit les mises à jour externes de `value` depuis l'état parent.
 
 ## Limitations
+
+En mode `"year"`, le 1er janvier représente l'année sélectionnée et peut être hors des bornes `minDate` ou `maxDate`. `disabledDates` ne désactive pas l'année tant qu'au moins un jour reste sélectionnable après application de toutes les contraintes. À la validation, une saisie invalide est effacée et une année désactivée reste affichée. Dans les deux cas, la valeur validée devient `null` si elle ne l'était pas déjà. Une année reçue hors bornes reste affichée et validée tant que l'utilisateur ne la modifie pas : quitter le champ ou appuyer sur Entrée sans changer le texte n'émet rien. Le mode `"month"` n'est pas proposé.
 
 ### Format de date
 

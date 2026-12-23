@@ -27,7 +27,9 @@
     [ariaRequired]="required()"
     [locale]="locale()"
     [value]="textValue()"
-    [placeholder]="placeholder()"
+    [format]="calendarType()"
+    [placeholder]="effectivePlaceholder()"
+    [yearConstraints]="pickerConstraints()"
     [showResetIcon]="showResetIcon()"
     [error]="isError()"
     [disabled]="isDisabled()"
@@ -40,13 +42,15 @@
     (rightIconKeydown)="onCalendarIconTriggered($event)"
     (segmentedControlClick)="onSegmentedControlClicked()"
     (inputBlur)="onInputBlurred()"
+    (commitRequest)="commitYearText()"
     (resetClick)="onResetClicked()"
   />
 
   <rte-dropdown-menu>
     <ng-template rteDropdownMenuBody>
       <rte-datepicker-menu
-        [calendarType]="calendarType()"
+        [activeView]="activeView()"
+        [selectionType]="calendarType()"
         [viewDate]="viewDate()"
         [selectedDate]="selectedDate()"
         [pendingDate]="pendingDate()"
@@ -64,7 +68,7 @@
         (navigateViewFromHeaderControls)="onMenuNavigateViewFromHeaderControls($event)"
         (navigateViewFromStructurePick)="onMenuNavigateViewFromStructurePick($event)"
         (dateKeyboardNavigate)="onMenuKeyboardNavigate($event)"
-        (calendarTypeChange)="onMenuCalendarTypeChange($event)"
+        (activeViewChange)="onMenuActiveViewChange($event)"
         (cancel)="onCancel()"
         (confirm)="onConfirm()"
       />

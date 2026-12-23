@@ -3,7 +3,9 @@ import { useCallback, useState } from "react";
 
 import { getNextSegment, getPrevSegment } from "../picker.utils";
 
-export const useNavigateBetweenDateSegment = (): {
+export const useNavigateBetweenDateSegment = (
+  initialSegment = DateSegmentEnum.DAY,
+): {
   moveToNextSegment: () => void;
   moveToPreviousSegment: () => void;
   setActiveDateSegment: (segment: DateSegmentEnum) => void;
@@ -11,7 +13,7 @@ export const useNavigateBetweenDateSegment = (): {
   prevSegment: DateSegmentEnum;
   nextSegment: DateSegmentEnum;
 } => {
-  const [activeDateSegment, setActiveDateSegment] = useState<DateSegmentEnum>(DateSegmentEnum.DAY);
+  const [activeDateSegment, setActiveDateSegment] = useState<DateSegmentEnum>(initialSegment);
 
   const nextSegment = getNextSegment(activeDateSegment);
   const prevSegment = getPrevSegment(activeDateSegment);

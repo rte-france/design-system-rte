@@ -1,10 +1,13 @@
+import { Component } from "@angular/core";
+import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import {
+  createDatepickerYearDate,
   DATEPICKER_DEFAULT_PLACEHOLDER,
   DATEPICKER_DEFAULT_WIDTH,
   formatDate,
 } from "@design-system-rte/core/components/datepicker";
 import type { Meta, StoryObj } from "@storybook/angular";
-import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
+import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../../../.storybook/testing/testing.utils";
 import { DatepickerComponent } from "../datepicker.component";
@@ -38,6 +41,7 @@ const meta: Meta<DatepickerComponent> = {
   component: DatepickerComponent,
   tags: ["autodocs"],
   argTypes: {
+    calendarType: { control: "inline-radio", options: ["date", "year"] },
     labelPosition: { control: "select", options: ["top", "side"] },
     isCompact: { control: "boolean" },
     placeholder: { control: "text" },
@@ -46,6 +50,7 @@ const meta: Meta<DatepickerComponent> = {
     openedChange: { action: "opened changed" },
   },
   args: {
+    calendarType: "date",
     id: "datepicker",
     hasLabel: true,
     labelText: "Label",
@@ -66,7 +71,7 @@ const meta: Meta<DatepickerComponent> = {
     todayText: "Aujourd'hui",
     width: DATEPICKER_DEFAULT_WIDTH,
     isCompact: false,
-    placeholder: DATEPICKER_DEFAULT_PLACEHOLDER,
+    placeholder: undefined,
     showResetIcon: false,
   },
 };
@@ -90,6 +95,7 @@ const datepickerStoryFieldBindings = `
           [locale]="locale"
           [width]="width"
           [isCompact]="isCompact"
+          [calendarType]="calendarType"
           [placeholder]="placeholder"
           [showResetIcon]="showResetIcon"
           (valueChange)="valueChange($event)"
@@ -199,6 +205,274 @@ export const Default: Story = {
       </div>
     `,
   }),
+};
+
+export const YearOnly: Story = {
+  args: { labelText: "Année", calendarType: "year", hasActions: false, valueChange: fn(), hasTodayButton: true },
+  render: Default.render,
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const field = await canvas.findByRole("group");
+    const year = new Date().getFullYear();
+    expect(normalizedSegmentedDateText(field)).toBe("aaaa");
+    const menu = within(await openDayPickerOverlay(canvasElement));
+    await waitFor(() => expect(menu.getByRole("dialog", { name: "Choisir une année" })).toBeVisible());
+    const currentCell = menu.getByRole("gridcell", { name: String(year) });
+    const cell = menu.getByRole("gridcell", { name: String(year + 1) });
+    expect(menu.getAllByRole("gridcell")).toHaveLength(11);
+    expect(menu.queryByRole("button", { name: /afficher les/i })).not.toBeInTheDocument();
+    await waitFor(() => expect(currentCell).toHaveFocus());
+    await userEvent.click(cell);
+    const trigger = await canvas.findByRole("button", { name: `Changer l'année, ${year + 1}` });
+    expect(normalizedSegmentedDateText(field)).toBe(String(year + 1));
+    expect(args.valueChange).toHaveBeenCalledTimes(1);
+    expect(args.valueChange).toHaveBeenLastCalledWith(new Date(year + 1, 0, 1));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    const reopened = within(await openDayPickerOverlay(canvasElement));
+    await userEvent.click(reopened.getByRole("button", { name: "Aujourd'hui" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(args.valueChange).toHaveBeenLastCalledWith(new Date(year, 0, 1));
+  },
+};
+
+export const YearOnlyWithActions: Story = {
+  args: { labelText: "Année", calendarType: "year", valueChange: fn() },
+  render: Default.render,
+  play: async ({ canvasElement, args }) => {
+    const field = await within(canvasElement).findByRole("group");
+    await userEvent.click(field);
+    await userEvent.keyboard("2024");
+    await userEvent.keyboard("{Enter}");
+    let menu = within(await openDayPickerOverlay(canvasElement));
+    await userEvent.click(menu.getByRole("gridcell", { name: "2026" }));
+    expect(normalizedSegmentedDateText(field)).toBe("2026");
+    expect(args.valueChange).toHaveBeenCalledTimes(1);
+    await userEvent.click(menu.getByRole("button", { name: "Annuler" }));
+    expect(normalizedSegmentedDateText(field)).toBe("2024");
+    menu = within(await openDayPickerOverlay(canvasElement));
+    await userEvent.click(menu.getByRole("gridcell", { name: "2026" }));
+    await userEvent.click(menu.getByRole("button", { name: "Confirmer" }));
+    expect(args.valueChange).toHaveBeenCalledTimes(2);
+    expect(args.valueChange).toHaveBeenLastCalledWith(new Date(2026, 0, 1));
+  },
+};
+
+export const YearOnlyKeyboard: Story = {
+  tags: ["!autodocs"],
+  args: { labelText: "Année", calendarType: "year", hasActions: false, valueChange: fn() },
+  render: Default.render,
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const field = await canvas.findByRole("group");
+    await userEvent.click(field);
+    await userEvent.keyboard("{ArrowUp}");
+    expect(normalizedSegmentedDateText(field)).toBe(String(new Date().getFullYear()));
+    await userEvent.keyboard("2024{ArrowLeft}");
+    expect(normalizedSegmentedDateText(field)).toBe("2024");
+    expect(args.valueChange).not.toHaveBeenCalled();
+    await userEvent.keyboard("{Enter}");
+    expect(args.valueChange).toHaveBeenCalledTimes(1);
+    expect(args.valueChange).toHaveBeenLastCalledWith(new Date(2024, 0, 1));
+
+    await userEvent.keyboard("{ArrowUp}");
+    expect(normalizedSegmentedDateText(field)).toBe("2025");
+    await userEvent.keyboard("{ArrowDown}");
+    expect(normalizedSegmentedDateText(field)).toBe("2024");
+    await userEvent.keyboard("1999");
+    expect(normalizedSegmentedDateText(field)).toBe("1999");
+    expect(args.valueChange).toHaveBeenCalledTimes(1);
+    await userEvent.tab();
+    expect(args.valueChange).toHaveBeenLastCalledWith(new Date(1999, 0, 1));
+
+    await userEvent.click(field);
+    await userEvent.keyboard("0099{Enter}");
+    expect(normalizedSegmentedDateText(field)).toBe("99");
+    expect(args.valueChange).toHaveBeenLastCalledWith(createDatepickerYearDate(99));
+    await userEvent.keyboard("275760{Enter}");
+    expect(args.valueChange).toHaveBeenLastCalledWith(new Date(275760, 0, 1));
+    await userEvent.keyboard("999999{Enter}");
+    expect(normalizedSegmentedDateText(field)).toBe("aaaa");
+    expect(args.valueChange).toHaveBeenLastCalledWith(null);
+
+    await userEvent.keyboard("2024");
+    const menu = within(await openDayPickerOverlay(canvasElement));
+    expect(args.valueChange).toHaveBeenLastCalledWith(new Date(2024, 0, 1));
+    await waitFor(() => expect(menu.getByRole("gridcell", { name: "2024" })).toHaveFocus());
+    await userEvent.keyboard("{ArrowRight}");
+    await waitFor(() => expect(menu.getByRole("gridcell", { name: "2025" })).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    expect(args.valueChange).toHaveBeenLastCalledWith(new Date(2025, 0, 1));
+    expect(args.valueChange).toHaveBeenCalledTimes(7);
+  },
+};
+
+export const YearOnlyConstraints: Story = {
+  tags: ["!autodocs"],
+  args: {
+    labelText: "Année",
+    calendarType: "year",
+    minDate: new Date(2023, 11, 31),
+    maxDate: new Date(2031, 0, 1),
+    disabledDates: [new Date(2031, 0, 1)],
+    valueChange: fn(),
+  },
+  render: Default.render,
+  play: async ({ canvasElement, args }) => {
+    const field = await within(canvasElement).findByRole("group");
+    await userEvent.click(field);
+    await userEvent.keyboard("2022{Enter}");
+    expect(normalizedSegmentedDateText(field)).toBe("2022");
+    expect(args.valueChange).not.toHaveBeenCalled();
+    await userEvent.keyboard("2023{Enter}");
+    expect(args.valueChange).toHaveBeenLastCalledWith(new Date(2023, 0, 1));
+
+    const menu = within(await openDayPickerOverlay(canvasElement));
+    await waitFor(() => expect(menu.getByRole("gridcell", { name: "2023" })).toHaveFocus());
+    expect(menu.getByRole("gridcell", { name: "2022" })).toBeDisabled();
+    const nextDecade = menu.getByRole("button", { name: "Décennie suivante" });
+    await userEvent.click(nextDecade);
+    await waitFor(() =>
+      expect(menu.getByRole("gridcell", { name: "2030" })).toHaveAttribute("data-datepicker-active", "true"),
+    );
+    expect(menu.getByRole("gridcell", { name: "2031" })).toBeDisabled();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(menu.getByRole("gridcell", { name: "2050" })).toBeDisabled());
+    expect(nextDecade).toHaveFocus();
+    await ensureDatepickerMenuClosed(canvasElement);
+
+    await userEvent.click(field);
+    await userEvent.keyboard("2022");
+    await userEvent.tab();
+    expect(normalizedSegmentedDateText(field)).toBe("2022");
+    expect(args.valueChange).toHaveBeenLastCalledWith(null);
+    expect(args.valueChange).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const YearOnlyOutOfBoundsValue: Story = {
+  tags: ["!autodocs"],
+  args: { minDate: new Date(2000, 0, 1), valueChange: fn() },
+  render: (args) => ({
+    moduleMetadata: { imports: [ReactiveFormsModule] },
+    props: { ...args, control: new FormControl<Date | null>(new Date(1999, 0, 1)) },
+    template: `
+      <rte-datepicker
+        labelText="Année"
+        calendarType="year"
+        [minDate]="minDate"
+        [formControl]="control"
+        (valueChange)="valueChange($event)"
+      />
+    `,
+  }),
+  play: async ({ canvasElement, args }) => {
+    const field = await within(canvasElement).findByRole("group");
+    const menu = within(await openDayPickerOverlay(canvasElement));
+    await userEvent.click(menu.getByRole("button", { name: "Annuler" }));
+    expect(normalizedSegmentedDateText(field)).toBe("1999");
+
+    await userEvent.click(field);
+    await userEvent.tab();
+    await userEvent.click(field);
+    await userEvent.keyboard("01999{Enter}");
+    expect(normalizedSegmentedDateText(field)).toBe("1999");
+    expect(args.valueChange).not.toHaveBeenCalled();
+  },
+};
+
+export const YearOnlyReset: Story = {
+  tags: ["!autodocs"],
+  args: { valueChange: fn() },
+  render: (args) => ({
+    moduleMetadata: { imports: [ReactiveFormsModule] },
+    props: { ...args, control: new FormControl<Date | null>(null) },
+    template: `
+      <rte-datepicker
+        labelText="Année"
+        calendarType="year"
+        [showResetIcon]="true"
+        [formControl]="control"
+        (valueChange)="valueChange($event)"
+      />
+      <output aria-label="État du contrôle">{{ control.touched ? "touched" : "untouched" }}</output>
+    `,
+  }),
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const field = await canvas.findByRole("group");
+    const status = canvas.getByRole("status", { name: "État du contrôle" });
+    await userEvent.click(field);
+    await userEvent.keyboard("2030");
+    await userEvent.tab();
+    expect(canvas.getByRole("button", { name: "Réinitialiser la valeur" })).toHaveFocus();
+    expect(args.valueChange).not.toHaveBeenCalled();
+    expect(status).toHaveTextContent(/^untouched$/);
+    await userEvent.tab();
+    expect(args.valueChange).toHaveBeenCalledTimes(1);
+    expect(args.valueChange).toHaveBeenLastCalledWith(new Date(2030, 0, 1));
+    expect(status).toHaveTextContent(/^touched$/);
+
+    await userEvent.click(field);
+    await userEvent.keyboard("2040");
+    await userEvent.click(canvas.getByRole("button", { name: "Réinitialiser la valeur" }));
+    expect(args.valueChange).toHaveBeenCalledTimes(2);
+    expect(args.valueChange).toHaveBeenLastCalledWith(null);
+    expect(normalizedSegmentedDateText(field)).toBe("aaaa");
+  },
+};
+
+@Component({
+  selector: "datepicker-year-form-host",
+  imports: [DatepickerComponent, ReactiveFormsModule],
+  template: `
+    <rte-datepicker
+      id="datepicker-year-form"
+      labelText="Année"
+      calendarType="year"
+      [maxDate]="maxDate"
+      [formControl]="control"
+      (valueChange)="emissions = emissions + 1"
+    />
+    <button type="button" (click)="control.setValue(newDate)">Écrire la date</button>
+    <button type="button" (click)="maxDate = newDate">Restreindre la période</button>
+    <button type="button" (click)="control.disable()">Désactiver</button>
+    <output aria-label="Émissions">{{ emissions }}</output>
+  `,
+})
+class DatepickerYearFormHostComponent {
+  readonly control = new FormControl<Date | null>(new Date(2025, 5, 15));
+  readonly newDate = new Date(2024, 5, 15);
+  maxDate?: Date;
+  emissions = 0;
+}
+
+export const YearOnlyReactiveForm: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [DatepickerYearFormHostComponent] },
+    template: `<datepicker-year-form-host />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const field = await canvas.findByRole("group");
+    const emissions = canvas.getByRole("status", { name: "Émissions" });
+    expect(normalizedSegmentedDateText(field)).toBe("2025");
+    await userEvent.click(canvas.getByRole("button", { name: "Écrire la date" }));
+    expect(normalizedSegmentedDateText(field)).toBe("2024");
+    expect(emissions).toHaveTextContent("0");
+    const menu = within(await openDayPickerOverlay(canvasElement));
+    await userEvent.click(menu.getByRole("gridcell", { name: "2026" }));
+    fireEvent.click(canvas.getByRole("button", { name: "Restreindre la période" }));
+    await waitFor(() => expect(menu.getByRole("gridcell", { name: "2026" })).toBeDisabled());
+    await userEvent.click(menu.getByRole("button", { name: "Confirmer" }));
+    await waitFor(() => {
+      expect(normalizedSegmentedDateText(field)).toBe("2024");
+      expect(menu.queryByRole("dialog", { name: "Choisir une année" })).not.toBeInTheDocument();
+    });
+    expect(emissions).toHaveTextContent("0");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Désactiver" }));
+    expect(field).toHaveAttribute("aria-disabled", "true");
+  },
 };
 
 export const ResetButton: Story = {

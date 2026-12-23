@@ -1,5 +1,20 @@
 Import `DatepickerComponent` and use `<rte-datepicker>` in templates. The component works with reactive forms, template-driven forms, or standalone two-way binding through `(valueChange)`.
 
+#### Selecting a year
+
+```html
+<rte-datepicker labelText="Année" calendarType="year" [hasActions]="false" [hasTodayButton]="true"
+  (valueChange)="onDateChange($event)" />
+```
+
+Type a year from 1 to 275760, then press Enter or leave the field to commit it. The first digit replaces the displayed year and the following digits append up to six characters. The seventh digit starts a new draft. Focusing or clicking the field, pressing Enter or using the up or down arrow makes the next digit replace the whole year again. Backspace and Delete clear the draft. On commit, `0099` displays as `99`. Moving focus to the calendar button commits the draft before opening the menu.
+
+With `[hasActions]="false"`, selecting a year in the grid commits immediately. With actions enabled, Confirm commits the pending year and Cancel restores the previous value. The Today button selects the current year.
+
+Writing a date such as `new Date(2025, 5, 15)` through a `FormControl` displays `2025` without emitting `valueChange`. Set `calendarType` once: changing it while the component is displayed is not supported.
+
+#### Reactive forms
+
 ```typescript
 import { Component } from "@angular/core";
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";

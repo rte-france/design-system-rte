@@ -1,6 +1,7 @@
 import type { InputProps } from "../common/input/input.interface";
 
 export type DatepickerCalendarType = "day" | "month" | "year";
+export type DatepickerSelectionType = "date" | "year";
 
 export type DatepickerDayNavAction = "prevYear" | "prevMonth" | "nextMonth" | "nextYear";
 
@@ -37,6 +38,7 @@ export interface NavigateViewDateParams {
   calendarType: DatepickerCalendarType;
   dayAction?: DatepickerDayNavAction;
   compactStep?: DatepickerCompactNavStep;
+  selectionType?: DatepickerSelectionType;
 }
 
 export interface DatepickerDisabledConstraints {
@@ -74,4 +76,5 @@ export interface DatepickerProps extends DatepickerDisabledConstraints, InputPro
   isCompact?: boolean;
   placeholder?: string;
   isDisabled?: boolean;
+  calendarType?: DatepickerSelectionType;
 }

@@ -1,4 +1,5 @@
 import {
+  createDatepickerYearDate,
   formatDate,
   DATEPICKER_DEFAULT_PLACEHOLDER,
   TESTING_ARROW_DOWN_KEY,
@@ -10,7 +11,7 @@ import {
 } from "@design-system-rte/core";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { userEvent, expect, within, waitFor } from "storybook/test";
+import { userEvent, expect, fireEvent, fn, within, waitFor } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../../.storybook/testing/testing.utils";
 import DatePicker from "../DatePicker";
@@ -27,6 +28,10 @@ const meta = {
   title: "Composants/DatePicker/DatePicker",
   component: DatePicker,
   tags: ["autodocs"],
+  argTypes: {
+    calendarType: { control: "inline-radio", options: ["date", "year"] },
+  },
+  args: { calendarType: "date" },
 } satisfies Meta<typeof DatePicker>;
 
 export default meta;
@@ -784,5 +789,240 @@ export const DisabledDates: Story = {
 
     const disabledDayCells = dropdown.querySelectorAll(".day-cell[disabled]");
     expect(disabledDayCells.length).toBe(2);
+  },
+};
+
+export const YearOnly: Story = {
+  args: {
+    ...Default.args,
+    value: undefined,
+    label: "Année",
+    calendarType: "year",
+    hasActions: false,
+    onChange: fn(),
+    hasTodayButton: true,
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox");
+    const trigger = canvas.getByRole("button", { name: "Ouvrir le calendrier" });
+    const year = new Date().getFullYear();
+    expect(input).toHaveAttribute("placeholder", "aaaa");
+    await userEvent.click(trigger);
+    const menu = within(await getDropdown());
+    await waitFor(() => expect(menu.getByRole("dialog", { name: "Choisir une année" })).toBeVisible());
+    const currentCell = menu.getByRole("gridcell", { name: String(year) });
+    const cell = menu.getByRole("gridcell", { name: String(year + 1) });
+    expect(menu.getAllByRole("gridcell")).toHaveLength(11);
+    expect(menu.queryByRole("button", { name: /afficher les/i })).not.toBeInTheDocument();
+    await waitFor(() => expect(currentCell).toHaveFocus());
+    await userEvent.click(cell);
+    await waitFor(() => expect(input).toHaveValue(String(year + 1)));
+    expect(args.onChange).toHaveBeenCalledTimes(1);
+    expect(args.onChange).toHaveBeenLastCalledWith(new Date(year + 1, 0, 1));
+    expect(trigger).toHaveAccessibleName(`Changer l'année, ${year + 1}`);
+    expect(trigger).toHaveFocus();
+    await userEvent.click(trigger);
+    await userEvent.click(within(await getDropdown()).getByRole("button", { name: "Aujourd'hui" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(args.onChange).toHaveBeenLastCalledWith(new Date(year, 0, 1));
+  },
+};
+
+export const YearOnlyWithActions: Story = {
+  args: {
+    ...Default.args,
+    value: undefined,
+    label: "Année",
+    calendarType: "year",
+    defaultValue: new Date(2024, 5, 15),
+    onChange: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox");
+    const trigger = canvas.getByRole("button", { name: /changer l'année/i });
+    await userEvent.click(trigger);
+    let menu = within(await getDropdown());
+    await userEvent.click(menu.getByRole("gridcell", { name: "2026" }));
+    expect(input).toHaveValue("2026");
+    expect(args.onChange).not.toHaveBeenCalled();
+    await userEvent.click(menu.getByRole("button", { name: "Annuler" }));
+    await waitFor(() => expect(input).toHaveValue("2024"));
+    await userEvent.click(trigger);
+    menu = within(await getDropdown());
+    await userEvent.click(menu.getByRole("gridcell", { name: "2026" }));
+    await userEvent.click(menu.getByRole("button", { name: "Confirmer" }));
+    expect(args.onChange).toHaveBeenCalledTimes(1);
+    expect(args.onChange).toHaveBeenLastCalledWith(new Date(2026, 0, 1));
+  },
+};
+
+export const YearOnlyKeyboard: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    value: undefined,
+    label: "Année",
+    calendarType: "year",
+    hasActions: false,
+    onChange: fn(),
+    showResetIcon: true,
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox");
+    await userEvent.click(input);
+    await userEvent.keyboard("{ArrowUp}");
+    expect(input).toHaveValue(String(new Date().getFullYear()));
+    await userEvent.keyboard("2024{ArrowLeft}");
+    expect(input).toHaveValue("2024");
+    expect(args.onChange).not.toHaveBeenCalled();
+    await userEvent.keyboard("{Enter}");
+    expect(args.onChange).toHaveBeenCalledTimes(1);
+    expect(args.onChange).toHaveBeenLastCalledWith(new Date(2024, 0, 1));
+    expect(canvas.getByRole("button", { name: "Changer l'année, 2024" })).toBeInTheDocument();
+
+    await userEvent.keyboard("{ArrowUp}");
+    expect(input).toHaveValue("2025");
+    await userEvent.keyboard("{ArrowDown}");
+    expect(input).toHaveValue("2024");
+    await userEvent.keyboard("1999");
+    expect(input).toHaveValue("1999");
+    expect(args.onChange).toHaveBeenCalledTimes(1);
+    await userEvent.tab();
+    expect(args.onChange).toHaveBeenLastCalledWith(new Date(1999, 0, 1));
+
+    await userEvent.click(input);
+    await userEvent.keyboard("0099{Enter}");
+    expect(input).toHaveValue("99");
+    expect(args.onChange).toHaveBeenLastCalledWith(createDatepickerYearDate(99));
+    await userEvent.keyboard("275760{Enter}");
+    expect(args.onChange).toHaveBeenLastCalledWith(new Date(275760, 0, 1));
+    await userEvent.keyboard("999999{Enter}");
+    expect(input).toHaveValue("");
+    expect(args.onChange).toHaveBeenLastCalledWith(null);
+
+    await userEvent.keyboard("2024");
+    await userEvent.click(canvas.getByRole("button", { name: "Ouvrir le calendrier" }));
+    expect(args.onChange).toHaveBeenLastCalledWith(new Date(2024, 0, 1));
+    const menu = within(await getDropdown());
+    await waitFor(() => expect(menu.getByRole("gridcell", { name: "2024" })).toHaveFocus());
+    await userEvent.keyboard("{ArrowRight}");
+    await waitFor(() => expect(menu.getByRole("gridcell", { name: "2025" })).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    expect(args.onChange).toHaveBeenLastCalledWith(new Date(2025, 0, 1));
+
+    await userEvent.click(canvas.getByRole("button", { name: "Réinitialiser la valeur" }));
+    expect(input).toHaveValue("");
+    expect(args.onChange).toHaveBeenLastCalledWith(null);
+    expect(args.onChange).toHaveBeenCalledTimes(8);
+  },
+};
+
+export const YearOnlyConstraints: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    value: undefined,
+    label: "Année",
+    calendarType: "year",
+    minDate: new Date(2023, 11, 31),
+    maxDate: new Date(2031, 0, 1),
+    disabledDates: [new Date(2031, 0, 1)],
+    onChange: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox");
+    await userEvent.click(input);
+    await userEvent.keyboard("2022{Enter}");
+    expect(input).toHaveValue("2022");
+    expect(args.onChange).not.toHaveBeenCalled();
+    await userEvent.keyboard("2023{Enter}");
+    expect(args.onChange).toHaveBeenLastCalledWith(new Date(2023, 0, 1));
+
+    await userEvent.click(canvas.getByRole("button", { name: "Changer l'année, 2023" }));
+    const menu = within(await getDropdown());
+    await waitFor(() => expect(menu.getByRole("gridcell", { name: "2023" })).toHaveFocus());
+    expect(menu.getByRole("gridcell", { name: "2022" })).toBeDisabled();
+    const nextDecade = menu.getByRole("button", { name: "Décennie suivante" });
+    await userEvent.click(nextDecade);
+    await waitFor(() =>
+      expect(menu.getByRole("gridcell", { name: "2030" })).toHaveAttribute("data-datepicker-active", "true"),
+    );
+    expect(menu.getByRole("gridcell", { name: "2031" })).toBeDisabled();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(menu.getByRole("gridcell", { name: "2050" })).toBeDisabled());
+    expect(nextDecade).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+
+    await userEvent.click(input);
+    await userEvent.keyboard("2022");
+    await userEvent.tab();
+    expect(input).toHaveValue("2022");
+    expect(args.onChange).toHaveBeenLastCalledWith(null);
+    expect(args.onChange).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const YearOnlyOutOfBoundsValue: Story = {
+  tags: ["!autodocs"],
+  args: {
+    ...Default.args,
+    value: undefined,
+    label: "Année",
+    calendarType: "year",
+    defaultValue: new Date(1999, 0, 1),
+    minDate: new Date(2000, 0, 1),
+    onChange: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox");
+    await userEvent.click(canvas.getByRole("button", { name: "Changer l'année, 1999" }));
+    const menu = await getDropdown();
+    await userEvent.click(within(menu).getByRole("button", { name: "Annuler" }));
+    await waitFor(() => expect(menu).not.toBeInTheDocument());
+    expect(input).toHaveValue("1999");
+
+    await userEvent.click(input);
+    await userEvent.tab();
+    await userEvent.click(input);
+    await userEvent.keyboard("01999{Enter}");
+    expect(input).toHaveValue("1999");
+    expect(args.onChange).not.toHaveBeenCalled();
+  },
+};
+
+export const YearOnlyControlled: Story = {
+  args: { ...Default.args, label: "Date", calendarType: "year", value: new Date(2025, 5, 15), onChange: fn() },
+  render: (args) => {
+    const [maxDate, setMaxDate] = useState<Date>();
+    const restrictYear = () => setMaxDate(new Date(2025, 11, 31));
+    return (
+      <>
+        <button type="button" onClick={restrictYear}>
+          Restreindre la période
+        </button>
+        <DatePicker {...args} maxDate={maxDate} />
+      </>
+    );
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox");
+    expect(input).toHaveValue("2025");
+    await userEvent.click(canvas.getByRole("button", { name: "Changer l'année, 2025" }));
+    const menu = await getDropdown();
+    await userEvent.click(within(menu).getByRole("gridcell", { name: "2026" }));
+    fireEvent.click(canvas.getByRole("button", { name: "Restreindre la période" }));
+    await waitFor(() => expect(within(menu).getByRole("gridcell", { name: "2026" })).toBeDisabled());
+    await userEvent.click(within(menu).getByRole("button", { name: "Confirmer" }));
+    await waitFor(() => {
+      expect(menu).not.toBeInTheDocument();
+      expect(input).toHaveValue("2025");
+    });
+    expect(args.onChange).not.toHaveBeenCalled();
   },
 };

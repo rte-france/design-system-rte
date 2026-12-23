@@ -8,8 +8,13 @@ import { getMondayBasedWeekdayIndex, isSameDay, isSameMonth, normalizeDate } fro
 
 import {
   DATEPICKER_ARIA_CHANGE_DATE_PREFIX,
+  DATEPICKER_ARIA_CHANGE_YEAR_PREFIX,
+  DATEPICKER_ARIA_MENU_LABEL_DATE,
+  DATEPICKER_ARIA_MENU_LABEL_YEAR,
   DATEPICKER_ARIA_OPEN_CALENDAR,
   DATEPICKER_DEFAULT_LOCALE,
+  DATEPICKER_MAX_YEAR,
+  DATEPICKER_MIN_YEAR,
   DATEPICKER_MENU_REST_TAB_KEYS_COMPACT,
   DATEPICKER_MENU_REST_TAB_KEYS_DAY,
   DATEPICKER_YEAR_GRID_PAGE_SIZE,
@@ -21,6 +26,7 @@ import type {
   DatepickerDayCellType,
   DatepickerDisabledConstraints,
   DatepickerMonthCell,
+  DatepickerSelectionType,
   DatepickerTextInputApplyResult,
   DatepickerYearCell,
   NavigateViewDateParams,
@@ -185,11 +191,120 @@ export function formatDate(date: Date): string {
   return `${day}/${month}/${year}`;
 }
 
-export function getDatepickerCalendarButtonAriaLabel(selectedDate: Date | null): string {
+export function getDatepickerInitialView(selectionType: DatepickerSelectionType): DatepickerCalendarType {
+  return selectionType === "year" ? "year" : "day";
+}
+
+export function normalizeDateToYear(date: Date): Date {
+  return startOfYear(date.getFullYear());
+}
+
+function startOfYear(year: number): Date {
+  const firstDay = new Date(2000, 0, 1);
+  firstDay.setFullYear(year);
+  return firstDay;
+}
+
+export function formatYear(date: Date): string {
+  return String(date.getFullYear());
+}
+
+export function parseYear(value: string): Date | null {
+  return /^\d+$/.test(value) ? createDatepickerYearDate(Number(value)) : null;
+}
+
+export function createDatepickerYearDate(year: number): Date | null {
+  if (!Number.isSafeInteger(year) || year < DATEPICKER_MIN_YEAR || year > DATEPICKER_MAX_YEAR) {
+    return null;
+  }
+  return startOfYear(year);
+}
+
+export function getDatepickerMenuAriaLabel(selectionType: DatepickerSelectionType = "date"): string {
+  return selectionType === "year" ? DATEPICKER_ARIA_MENU_LABEL_YEAR : DATEPICKER_ARIA_MENU_LABEL_DATE;
+}
+
+export function isYearDisabled(params: { year: number } & DatepickerDisabledConstraints): boolean {
+  const { year, minDate, maxDate, disabledDates } = params;
+  if (
+    !Number.isSafeInteger(year) ||
+    year < DATEPICKER_MIN_YEAR ||
+    year > DATEPICKER_MAX_YEAR ||
+    (minDate && year < minDate.getFullYear()) ||
+    (maxDate && year > maxDate.getFullYear())
+  ) {
+    return true;
+  }
+  for (let date = startOfYear(year); date.getFullYear() === year; date = addDays(date, 1)) {
+    if (
+      (!minDate || date >= minDate || isSameDay(date, minDate)) &&
+      (!maxDate || date <= maxDate || isSameDay(date, maxDate)) &&
+      !disabledDates?.some((disabled) => isSameDay(date, disabled))
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export function getNextSelectableDatepickerYear(
+  year: number | null,
+  delta: -1 | 1,
+  constraints: DatepickerDisabledConstraints,
+): Date | null {
+  const minYear = Math.max(DATEPICKER_MIN_YEAR, constraints.minDate?.getFullYear() ?? DATEPICKER_MIN_YEAR);
+  const maxYear = Math.min(DATEPICKER_MAX_YEAR, constraints.maxDate?.getFullYear() ?? DATEPICKER_MAX_YEAR);
+  if (minYear > maxYear) {
+    return null;
+  }
+  const start = year === null ? new Date().getFullYear() : year + delta;
+  let next = delta === 1 ? Math.max(start, minYear) : Math.min(start, maxYear);
+  for (; next >= minYear && next <= maxYear; next += delta) {
+    if (!isYearDisabled({ year: next, ...constraints })) {
+      return startOfYear(next);
+    }
+  }
+  return null;
+}
+
+export function resolveYearAtSameDecadePosition(params: {
+  activeYear: number;
+  targetViewYear: number;
+  constraints: DatepickerDisabledConstraints;
+}): Date | null {
+  const { activeYear, targetViewYear, constraints } = params;
+  const targetYear = getDecadeStartYear(targetViewYear) + activeYear - getDecadeStartYear(activeYear);
+  const enabledYears = buildYearGrid({
+    viewDate: startOfYear(targetViewYear),
+    selectedDate: null,
+    selectionType: "year",
+    ...constraints,
+  })
+    .filter((cell) => !cell.isDisabled)
+    .map((cell) => cell.year);
+  if (enabledYears.length === 0) {
+    return null;
+  }
+  return startOfYear(
+    enabledYears.reduce((closest, year) =>
+      Math.abs(year - targetYear) < Math.abs(closest - targetYear) ? year : closest,
+    ),
+  );
+}
+
+export function formatDatepickerValue(date: Date, selectionType: DatepickerSelectionType): string {
+  return selectionType === "year" ? formatYear(date) : formatDate(date);
+}
+
+export function getDatepickerCalendarButtonAriaLabel(
+  selectedDate: Date | null,
+  selectionType: DatepickerSelectionType = "date",
+): string {
   if (selectedDate === null) {
     return DATEPICKER_ARIA_OPEN_CALENDAR;
   }
-  return `${DATEPICKER_ARIA_CHANGE_DATE_PREFIX}${formatDate(selectedDate)}`;
+  const prefix = selectionType === "year" ? DATEPICKER_ARIA_CHANGE_YEAR_PREFIX : DATEPICKER_ARIA_CHANGE_DATE_PREFIX;
+  return `${prefix}${formatDatepickerValue(selectedDate, selectionType)}`;
 }
 
 export function parseDate(value: string): Date | null {
@@ -284,6 +399,10 @@ export function navigateViewDate(params: NavigateViewDateParams): Date {
     const step = params.compactStep;
     if (!step) {
       return viewDate;
+    }
+    if (params.selectionType === "year") {
+      const target = viewDate.getFullYear() + (step === "previous" ? -10 : 10);
+      return startOfYear(Math.max(DATEPICKER_MIN_YEAR, Math.min(DATEPICKER_MAX_YEAR, target)));
     }
     const yearStep = DATEPICKER_YEAR_GRID_PAGE_SIZE;
     return addYears(viewDate, step === "previous" ? -yearStep : yearStep);
@@ -490,6 +609,7 @@ export function buildYearGrid(params: {
   minDate?: Date;
   maxDate?: Date;
   disabledDates?: readonly Date[];
+  selectionType?: DatepickerSelectionType;
 }): DatepickerYearCell[] {
   const { viewDate, selectedDate, minDate, maxDate, disabledDates } = params;
   const currentYear = new Date().getFullYear();
@@ -501,7 +621,10 @@ export function buildYearGrid(params: {
     return {
       year,
       label: `${year}`,
-      isDisabled: !yearHasSelectableDay({ year, minDate, maxDate, disabledDates }),
+      isDisabled:
+        params.selectionType === "year"
+          ? isYearDisabled({ year, minDate, maxDate, disabledDates })
+          : !yearHasSelectableDay({ year, minDate, maxDate, disabledDates }),
       isCurrent: year === currentYear,
       isSelected: selectedYear === year,
     };
@@ -564,15 +687,29 @@ export function resolveDatepickerMenuOpenState(params: {
   pendingDate: Date | null;
   selectedDate: Date | null;
   fallbackViewDate?: Date;
+  selectionType?: DatepickerSelectionType;
 }): {
   viewDate: Date;
   pendingForMenu: Date | null;
   menuInitialActiveDate: Date;
   monthNavigationAnchorDay: number | null;
 } {
-  const { textValue, constraints, pendingDate, selectedDate } = params;
+  const { textValue, constraints, pendingDate, selectedDate, selectionType } = params;
   const fallbackViewDate = params.fallbackViewDate ?? new Date();
   const trimmedText = textValue.trim();
+  if (selectionType === "year") {
+    const parsed = parseYear(trimmedText);
+    const preferred = parsed ?? selectedDate ?? fallbackViewDate;
+    const viewDate = normalizeDateToYear(preferred);
+    const cells = buildYearGrid({ viewDate, selectedDate, selectionType, ...constraints });
+    const firstEnabled = cells.find((cell) => !cell.isDisabled);
+    const menuInitialActiveDate = cells.some((cell) => cell.year === viewDate.getFullYear() && !cell.isDisabled)
+      ? viewDate
+      : firstEnabled
+        ? startOfYear(firstEnabled.year)
+        : viewDate;
+    return { viewDate, pendingForMenu: null, menuInitialActiveDate, monthNavigationAnchorDay: null };
+  }
   const parsedFromField = trimmedText.length > 0 ? parseDate(trimmedText) : null;
   const parsedNormalized = parsedFromField ? startOfDay(parsedFromField) : null;
   const isParsedUsable = parsedNormalized !== null && !isDateDisabled({ date: parsedNormalized, ...constraints });
@@ -656,7 +793,13 @@ export function tryProjectPendingDateToViewMonth(params: {
 export function normalizeDatepickerMenuSelectionDate(params: {
   date: Date;
   constraints: DatepickerDisabledConstraints;
+  selectionType?: DatepickerSelectionType;
 }): Date | null {
+  if (params.selectionType === "year") {
+    const { constraints, date } = params;
+    const year = params.date.getFullYear();
+    return isYearDisabled({ year, ...constraints }) ? null : normalizeDateToYear(date);
+  }
   const normalized = startOfDay(params.date);
   if (isDateDisabled({ date: normalized, ...params.constraints })) {
     return null;
@@ -701,7 +844,14 @@ export function resolveDatepickerMenuKeyboardMonthNavigation(params: {
 export function resolveDatepickerMenuKeyboardYearNavigation(params: {
   focusTargetYear: number;
   constraints: DatepickerDisabledConstraints;
+  selectionType?: DatepickerSelectionType;
 }): { viewDate: Date; menuInitialActiveDate: Date } | null {
+  if (params.selectionType === "year") {
+    const date = createDatepickerYearDate(params.focusTargetYear);
+    return date && !isYearDisabled({ year: params.focusTargetYear, ...params.constraints })
+      ? { viewDate: date, menuInitialActiveDate: date }
+      : null;
+  }
   if (
     !yearHasSelectableDay({
       year: params.focusTargetYear,
@@ -717,14 +867,17 @@ export function resolveDatepickerMenuKeyboardYearNavigation(params: {
   };
 }
 
-export function buildRestoreCommittedDatepickerFieldState(params: { selectedDate: Date | null }): {
+export function buildRestoreCommittedDatepickerFieldState(params: {
+  selectedDate: Date | null;
+  selectionType?: DatepickerSelectionType;
+}): {
   pendingDate: Date | null;
   textValue: string;
 } {
-  const { selectedDate } = params;
+  const { selectedDate, selectionType = "date" } = params;
   return {
     pendingDate: selectedDate,
-    textValue: selectedDate ? formatDate(selectedDate) : "",
+    textValue: selectedDate ? formatDatepickerValue(selectedDate, selectionType) : "",
   };
 }
 
