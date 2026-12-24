@@ -1,0 +1,37 @@
+@if (isValid()) {
+  <div
+    class="rte-icon-button-group"
+    role="group"
+    [attr.aria-label]="ariaLabel()"
+    [attr.data-is-disabled]="isDisabled()"
+    [attr.data-orientation]="orientation()"
+    [attr.data-compact-spacing]="isCompact()"
+    [attr.data-appearance]="appearance()"
+  >
+    @for (item of items(); track item.id) {
+      <button
+        type="button"
+        class="rte-icon-button-group__item"
+        [rteTooltip]="item.label"
+        [rteTooltipPosition]="computedTooltipPosition()"
+        [rteTooltipPreventOpening]="item.isDisabled"
+        [disabled]="item.isDisabled"
+        [attr.aria-label]="item.label"
+        [attr.aria-pressed]="item.isActive"
+        [attr.data-active]="item.isActive"
+        [attr.data-first]="$first"
+        [attr.data-last]="$last"
+        [attr.data-orientation]="orientation()"
+        [attr.data-compact-spacing]="isCompact()"
+        [attr.data-appearance]="appearance()"
+        [attr.data-is-all-disabled]="isDisabled()"
+        (click)="onItemClick(item.id)"
+      >
+        <rte-icon [name]="item.name" [size]="iconSize()" [appearance]="item.isActive ? 'filled' : 'outlined'" />
+      </button>
+      @if (!$last) {
+        <div [ngStyle]="item.dividerStyle"></div>
+      }
+    }
+  </div>
+}
