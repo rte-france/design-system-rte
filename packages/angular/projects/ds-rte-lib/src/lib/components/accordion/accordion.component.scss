@@ -110,6 +110,10 @@
     transition: none;
   }
 
+  &:not([aria-hidden="false"]) {
+    visibility: hidden;
+  }
+
   &.animating {
     padding: $positive-spacing_200 $positive-spacing_050;
     opacity: 1;

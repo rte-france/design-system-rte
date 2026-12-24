@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { userEvent, within, expect } from "storybook/test";
+import { userEvent, waitFor, within, expect } from "storybook/test";
 
 import { focusElementBeforeComponent } from "../../../../.storybook/testing/testing.utils";
 import Accordion from "../Accordion";
@@ -37,6 +37,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const secondTitle = "Second accordion title";
+const panelLinkLabel = "Link inside the panel";
+const nextButtonLabel = "Button after the accordion";
 
 export const Default: Story = {
   tags: ["!autodocs"],
@@ -366,5 +368,52 @@ export const Exclusive: Story = {
         </Accordion>
       </div>
     );
+  },
+};
+
+export const ClosedPanelKeyboardNavigation: Story = {
+  tags: ["!autodocs"],
+  args: { title: "Accordion title" },
+  render: (args) => (
+    <>
+      <Accordion {...args}>
+        <a href="#">{panelLinkLabel}</a>
+      </Accordion>
+      <button type="button">{nextButtonLabel}</button>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const accordionButton = canvas.getByRole("button", { name: "Accordion title" });
+    const nextButton = canvas.getByRole("button", { name: nextButtonLabel });
+
+    accordionButton.focus();
+    await userEvent.tab();
+
+    await expect(nextButton).toHaveFocus();
+  },
+};
+
+export const ReclosedPanelKeyboardNavigation: Story = {
+  ...ClosedPanelKeyboardNavigation,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const accordionButton = canvas.getByRole("button", { name: "Accordion title" });
+    const nextButton = canvas.getByRole("button", { name: nextButtonLabel });
+    const panelLink = canvas.getByText(panelLinkLabel);
+
+    accordionButton.focus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(panelLink).toBeVisible());
+    await userEvent.tab();
+    await expect(panelLink).toHaveFocus();
+
+    await userEvent.tab({ shift: true });
+    await expect(accordionButton).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(panelLink).not.toBeVisible());
+    await userEvent.tab();
+
+    await expect(nextButton).toHaveFocus();
   },
 };
