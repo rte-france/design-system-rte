@@ -1,13 +1,13 @@
 @use '@design-system-rte/core/design-tokens/main-internal.scss' as *;
 
 @mixin disabled {
-  background: var(--background-disabled);
+  background: linear-gradient(var(--elevation-surface-shadow-2), var(--elevation-surface-shadow-2)), var(--background-disabled);
   color: var(--content-disabled);
   cursor: not-allowed;
 }
 
 .accordion {
-  background: var(--background-default);
+  background: linear-gradient(var(--elevation-surface-shadow-2), var(--elevation-surface-shadow-2)), var(--background-default);
   width: 100%;
   inline-size: 100%;
 }
@@ -32,7 +32,6 @@
 
   &:hover {
     color: var(--content-brand-hover);
-    background: var(--background-default);
     cursor: pointer;
   }
 
@@ -124,7 +123,7 @@
   }
 
   &[data-disabled='true'] {
-    background: var(--background-disabled);
+    background: linear-gradient(var(--elevation-surface-shadow-2), var(--elevation-surface-shadow-2)), var(--background-disabled);
     color: var(--content-disabled);
   }
 }

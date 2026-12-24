@@ -4,12 +4,11 @@
   display: block;
   width: 100%;
   inline-size: 100%;
-  background: linear-gradient(0deg, var(--elevation-surface-shadow-2) 0%, var(--elevation-surface-shadow-2) 100%);
-  background: var(--background-default);
+  background: linear-gradient(var(--elevation-surface-shadow-2), var(--elevation-surface-shadow-2)), var(--background-default);
 }
 
 @mixin disabled {
-  background: var(--background-disabled);
+  background: linear-gradient(var(--elevation-surface-shadow-2), var(--elevation-surface-shadow-2)), var(--background-disabled);
   color: var(--content-disabled);
   cursor: not-allowed;
 }
@@ -33,7 +32,6 @@
 
   &:hover {
     color: var(--content-brand-hover);
-    background: var(--background-default);
     cursor: pointer;
   }
 
@@ -121,7 +119,7 @@
   }
 
   &.is-disabled {
-    background: var(--background-disabled);
+    background: linear-gradient(var(--elevation-surface-shadow-2), var(--elevation-surface-shadow-2)), var(--background-disabled);
     color: var(--content-disabled);
   }
 }
