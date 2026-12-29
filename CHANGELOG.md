@@ -2,6 +2,21 @@
 
 # Angular
 
+## 6.0.0
+
+### Tokens
+
+#### Minor Changes
+
+- update tokens add content/brand-disabled change chart/category-4 to vert-foret/500 rename decorative/rouge-indication to decorative/rouge-indications rename decorative/rouge-indication-bold to decorative/rouge-indications-bold add primitive vert-digital/750 reassign success tokens to vert-digital/750 in light mode
+
+### Other
+
+#### Patch Changes
+
+- Updated dependencies [3155e03]
+- @design-system-rte/core@2.3.0
+
 ## 5.2.0
 
 ### Datepicker
@@ -140,73 +155,22 @@
 - Updated dependencies [8b2d1bf]
 - Updated dependencies [9438bd7]
 - @design-system-rte/core@2.1.0
+# React
 
-## 5.0.0
+## 3.3.0
 
-### Header & Dropdown
-
-#### Major Changes
-
-- replace link with routerLink/href in HeaderSubHeaderConfig items and DropdownItemConfig
-
-### Breadcrumbs
-
-#### Major Changes
-
-- expose new BreadcrumbItem type
-- use RouterLink properly instead of delegating to deprecated link property
-
-### Side Navigation
-
-#### Major Changes
-
-- correct Navigation Item extra tabIndex due to legacy link property deletion
-
-### Overlay
-
-#### Major Changes
-
-- correct lingering overlayRoot reference
-
-### Angular
-
-#### Major Changes
-
-- replace builder for the updated one
-- use new Angular 20 control flow instead of the deprecated one
-- correct common imports no longer compatible with Angular20 bundler
-
-### Storybook
-
-#### Major Changes
-
-- update to Storybook 9 to support Angular 20
-
-### Datepicker
+### Tokens
 
 #### Minor Changes
 
-- add placeholder + compactSpacing + handle disabled state
-
-### Select & SegmentedControl
-
-#### Minor Changes
-
-- add optional generic to narrow type of selections
+- update tokens add content/brand-disabled change chart/category-4 to vert-foret/500 rename decorative/rouge-indication to decorative/rouge-indications rename decorative/rouge-indication-bold to decorative/rouge-indications-bold add primitive vert-digital/750 reassign success tokens to vert-digital/750 in light mode
 
 ### Other
 
-#### Major Changes
-
-- delete deprecated symbols
-
 #### Patch Changes
 
-- Updated dependencies [83825a4]
-- Updated dependencies [ec04880]
-- Updated dependencies [94cf1f8]
-- @design-system-rte/core@2.0.0
-# React
+- Updated dependencies [3155e03]
+- @design-system-rte/core@2.3.0
 
 ## 3.2.0
 
@@ -328,46 +292,18 @@
 - Updated dependencies [8b2d1bf]
 - Updated dependencies [9438bd7]
 - @design-system-rte/core@2.1.0
+# Core
 
-## 3.0.0
+## 2.3.0
 
-### Routing
-
-#### Major Changes
-
-- fix navigation after link legacy property deletion
-
-### Storybook
-
-#### Major Changes
-
-- update to Storybook 9
-
-### Datepicker
+### Tokens
 
 #### Minor Changes
 
-- add placeholder + compactSpacing + handle disabled state
-
-### Select & SegmentedControl
-
-#### Minor Changes
-
-- add optional generic to narrow type of selections
+- update tokens add content/brand-disabled change chart/category-4 to vert-foret/500 rename decorative/rouge-indication to decorative/rouge-indications rename decorative/rouge-indication-bold to decorative/rouge-indications-bold add primitive vert-digital/750 reassign success tokens to vert-digital/750 in light mode
 
 ### Other
 
-#### Major Changes
-
-- delete deprecated symbols
-
-#### Patch Changes
-
-- Updated dependencies [83825a4]
-- Updated dependencies [ec04880]
-- Updated dependencies [94cf1f8]
-- @design-system-rte/core@2.0.0
-# Core
 
 ## 2.2.0
 
@@ -423,35 +359,3 @@
 
 ### Other
 
-
-## 2.0.0
-
-### Breadcrumbs
-
-#### Major Changes
-
-- use RouterLink properly instead of delegating to deprecated link property
-
-### Side Navigation
-
-#### Major Changes
-
-- correct Navigation Item extra tabIndex due to legacy link property deletion
-
-### Datepicker
-
-#### Minor Changes
-
-- add placeholder + compactSpacing + handle disabled state
-
-### Select & SegmentedControl
-
-#### Minor Changes
-
-- add optional generic to narrow type of selections
-
-### Other
-
-#### Major Changes
-
-- delete deprecated symbols
