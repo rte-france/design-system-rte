@@ -1,0 +1,1 @@
+const t=" ",c="Enter",A="Tab",_="Backspace",n="Delete",s="ArrowLeft",E="ArrowRight",o="ArrowUp",a="ArrowDown",R="Escape",K=[s,E,o,a];export{E as A,_ as B,n as D,c as E,t as S,A as T,s as a,R as b,o as c,a as d,K as e};

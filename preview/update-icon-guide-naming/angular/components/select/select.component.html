@@ -1,0 +1,171 @@
+<div class="rte-select-container" [attr.data-label-position]="labelPosition()" [style.width]="computedWidth()">
+  @if (label() && labelPosition() === "side") {
+    <div
+      #labelContainerRef
+      class="rte-select-label-container"
+      [attr.data-label-position]="labelPosition()"
+      [attr.data-show-label-requirement]="showLabelRequirement()"
+    >
+      <label class="rte-select-label" [attr.id]="labelId()" [attr.for]="id()">{{ label() }}</label>
+      @if (label() && labelPosition() === "side" && (required() || showLabelRequirement())) {
+        <rte-required-indicator [required]="required()" [showLabelRequirement]="showLabelRequirement()" />
+      }
+    </div>
+  }
+
+  @if (label() && labelPosition() === "top") {
+    <div
+      class="rte-select-header"
+      [attr.data-label-position]="labelPosition()"
+      [attr.data-show-label-requirement]="showLabelRequirement()"
+    >
+      @if (label() && labelPosition() === "top") {
+        <label class="rte-select-label" [attr.id]="labelId()" [attr.for]="id()">{{ label() }} </label>
+      }
+      @if (label() && labelPosition() === "top" && (required() || showLabelRequirement())) {
+        <rte-required-indicator [required]="required()" [showLabelRequirement]="showLabelRequirement()" />
+      }
+    </div>
+  }
+  <div
+    rteDropdown
+    class="rte-select-dropdown"
+    [rteDropdownAutoOpen]="false"
+    [rteDropdownId]="'dropdown_select_' + id()"
+    [rteDropdownPosition]="dropdownPosition()"
+    [rteDropdownOffset]="selectDropdownOffset"
+    [rteDropdownWidth]="dropdownWidth()"
+    [rteCloseOnItemClick]="multiple() ? false : true"
+    [rteDropdownAutoOpen]="false"
+    (menuEvent)="handleOnClickItem($event.id)"
+    (menuChangeEvent)="handleOnClickItem($event.id)"
+    (clickedOutside)="handleOnClickOutside()"
+    (closedDropdown)="handleOnClosingDropdown()"
+  >
+    <div
+      #selectRef
+      rteDropdownTrigger
+      class="rte-select-wrapper"
+      [attr.tabIndex]="isDisabled() || readOnly() ? -1 : 0"
+      [attr.role]="'combobox'"
+      [attr.data-error]="isError()"
+      [attr.data-disabled]="isDisabled()"
+      [attr.data-read-only]="readOnly()"
+      [attr.aria-disabled]="isDisabled()"
+      [attr.aria-readonly]="readOnly()"
+      [attr.aria-labelledby]="labelId()"
+      [attr.aria-describedby]="computedAssistiveTextLabel() ? assistiveTextId() : null"
+      [attr.aria-expanded]="isActive()"
+      [attr.data-active]="isActive()"
+      [attr.data-variant]="variant()"
+      [attr.data-compact-spacing]="compactSpacing()"
+      [attr.data-has-value]="!!internalValue()"
+      (dropdownTriggered)="handleOnClickTrigger()"
+      (dropdownKeyDown)="handleOnKeyDownTrigger($event)"
+    >
+      <div class="rte-select-content">
+        @if (shouldDisplayErrorIcon()) {
+          <rte-icon name="error" class="rte-error-icon" [size]="iconSize()" />
+        }
+        @if (shouldDisplaySelectedIcon()) {
+          <rte-icon name="check-circle" class="rte-selected-icon" appearance="filled" [size]="iconSize()" />
+        }
+
+        <div class="rte-select-value">
+          @if (currentDisplayedOption()) {
+            @if (multiple()) {
+              <div class="rte-select-multiple-values">
+                <rte-chip
+                  type="input"
+                  [label]="currentDisplayedOption()!.label"
+                  (close)="handleOnCloseChip($event, currentDisplayedOption()!.value)"
+                />
+                @if (internalValue()!.length > 1) {
+                  <rte-badge
+                    content="number"
+                    badgeType="brand"
+                    size="m"
+                    [count]="internalValue()!.length - 1"
+                    [withPlusSign]="true"
+                    [simpleBadge]="true"
+                  />
+                }
+              </div>
+            } @else {
+              <div class="rte-select-single-value-wrapper" [attr.data-variant]="variant()">
+                <span class="rte-select-single-value" [attr.data-variant]="variant()" [attr.data-active]="isActive()">
+                  {{ currentDisplayedOption()!.label }}
+                </span>
+              </div>
+            }
+          } @else {
+            @if (shouldDisplayPlaceholder()) {
+              <span class="rte-select-placeholder">{{ placeholder() }}</span>
+            }
+          }
+        </div>
+        <div #buttonsContainerRef class="rte-select-right-icons">
+          @if (shouldDisplayClearButton()) {
+            <rte-icon-button
+              name="cancel"
+              class="rte-select-icon-button clear-icon"
+              size="s"
+              hierarchy="transparent"
+              [appearance]="clearButtonAppearance()"
+              [isReversed]="isClearButtonReversed()"
+              [disabled]="isDisabled()"
+              [attr.data-active]="isActive()"
+              (clickEvent)="handleOnClickClearButton($event)"
+            />
+          }
+          <rte-icon
+            class="rte-select-icon-button trigger-icon trigger-icon-{{ isActive() ? 'up' : 'down' }}"
+            [name]="isActive() ? 'arrow-chevron-up' : 'arrow-chevron-down'"
+            [attr.data-active]="isActive()"
+          />
+        </div>
+      </div>
+    </div>
+    <rte-dropdown-menu [items]="optionsFormatted()" [maxHeight]="maxHeight()">
+      @if (hasHeaderContent()) {
+        <ng-template rteDropdownMenuHeader>
+          <div #headerContent>
+            @if (headerTemplate() || headerDirective()?.templateRef) {
+              <ng-container
+                [ngTemplateOutlet]="(headerTemplate() || headerDirective()?.templateRef) ?? null"
+              ></ng-container>
+            } @else {
+              <div #headerContent>
+                <ng-content select="[select-header]"></ng-content>
+              </div>
+            }
+          </div>
+        </ng-template>
+      }
+      @if (hasFooterContent()) {
+        <ng-template rteDropdownMenuFooter>
+          <div #footerContent>
+            @if (footerTemplate() || footerDirective()?.templateRef) {
+              <ng-container
+                [ngTemplateOutlet]="(footerTemplate() || footerDirective()?.templateRef) ?? null"
+              ></ng-container>
+            } @else {
+              <div #footerContent>
+                <ng-content select="[select-footer]"></ng-content>
+              </div>
+            }
+          </div>
+        </ng-template>
+      }
+    </rte-dropdown-menu>
+    @if (computedAssistiveTextLabel()) {
+      <rte-assistive-text
+        [attr.id]="assistiveTextId()"
+        [label]="computedAssistiveTextLabel()"
+        [appearance]="isError() ? 'error' : assistiveTextAppearance()!"
+        [showIcon]="showAssistiveIcon()"
+        [href]="assistiveTextLink()"
+      />
+    }
+  </div>
+</div>
