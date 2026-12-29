@@ -17,7 +17,7 @@ This guide describes how to bring design token changes made in Figma (**adding**
    - [Step 2 — Generate the token files](#step-2--generate-the-token-files)
    - [Step 3 — Review the changes](#step-3--review-the-changes)
    - [Step 4 — Update the code that uses the tokens](#step-4--update-the-code-that-uses-the-tokens)
-   - [Step 5 — Check the result](#step-5--check-the-result)
+   - [Step 5 — Check the components visually (optional)](#step-5--check-the-components-visually-optional)
    - [Step 6 — Commit your changes](#step-6--commit-your-changes)
    - [Step 7 — Generate the changesets and push the branch](#step-7--generate-the-changesets-and-push-the-branch)
    - [Last step — Open a Pull Request on GitHub](#last-step--open-a-pull-request-on-github)
@@ -137,15 +137,7 @@ git switch -c feat/update-tokens
 
 The branch name can be more descriptive or refer to the ticket number, e.g. `feat/dsr-190`. Write down the branch name: you will need it later to push your work.
 
-#### 5. Install the dependencies
-
-Install the tools used by the project's commands:
-
-```bash
-npm install
-```
-
-If it is the first time you use the project on your computer, also run `npm run generate:icons`, which creates the icon files needed in step 5.
+> **First time on this computer?** Run `npm install` once to install the tools used by the project's commands. You don't need to run it again for each update, unless a command fails because something is missing.
 
 ---
 
@@ -236,38 +228,30 @@ Do not modify the results found in:
 
 ---
 
-### Step 5 — Check the result
+### Step 5 — Check the components visually (optional)
 
-1. **Build the packages.** This checks that the styles are valid:
+> Recommended if a **color token was renamed or deleted**. Otherwise, you can go straight to step 6.
+
+If a component still uses the old name of a color, no error is displayed: the color is simply missing on screen. To check this, look at the components in Storybook, the site that displays all of them:
+
+1. Apply the new tokens to the components:
 
    ```bash
    npm run build:core
-   npm run build:all
    ```
 
-   If the terminal displays `Undefined variable`, a token or primitive is used but no longer exists: see [Troubleshooting](#3-troubleshooting).
-
-   > The build does **not** detect an old color name written as `var(--old-name)`: the color is simply missing on screen. This is why the search in step 4 and the visual check below matter.
-
-2. **Check the components visually.** Start Storybook, the site that displays all the components:
+2. Start Storybook:
 
    ```bash
    npm --prefix packages/react run storybook
    ```
 
-   Open http://localhost:7008 and look at the components using the modified tokens, in the themes concerned and in light and dark mode. To stop Storybook, press `Ctrl+C` in the terminal.
+   For Angular, use `npm --prefix packages/angular run storybook`.
 
-   For Angular, use `npm --prefix packages/angular run storybook` and open http://localhost:7007.
+3. Open http://localhost:7008 (React) or http://localhost:7007 (Angular) and look at the components using the modified tokens, in light and dark mode.
+4. To stop Storybook, press `Ctrl+C` in the terminal.
 
-   > Run `npm run build:core` again whenever the tokens change, otherwise Storybook displays the old values.
-
-3. **Run the linter**, which automatically fixes the formatting of the code:
-
-   ```bash
-   npm run lint:fix
-   ```
-
-   If the terminal displays errors that were not fixed automatically, ask a developer for help.
+> The first time, run `npm run generate:icons` before starting Storybook: it creates the icon files used by the components.
 
 ---
 
@@ -302,7 +286,7 @@ A commit saves a snapshot of your changes in the branch, with a message describi
    reassign success tokens to vert-digital/750 in light mode
    ```
 
-4. Click **Commit**.
+4. Click **Commit**. The formatting of the code is checked automatically, so this can take a moment. If an error is displayed, ask a developer for help.
 
 > **Renamed or deleted tokens** can break the applications that use them. Ask a developer whether the change must be published as a breaking change (a new major version). If so, the first line becomes `feat(tokens)!: update tokens`, with no space between `!` and `:`.
 
@@ -355,7 +339,7 @@ A Pull Request (PR) asks the team to review your branch and merge it into `main`
 |---|---|---|
 | No file appears in **Changes** after the export | The JSON file was saved in the wrong folder or under another name | Check the folder and the exact file name ([step 1](#step-1--export-the-tokens-from-figma)) |
 | `generate:tokens` displays an error | The JSON file has the wrong format, or contains both the primitives and the semantic tokens | Export again with the legacy format option, one Figma file at a time |
-| The build displays `Undefined variable` with a primitive, e.g. `$vert-digital-750` | A token uses a primitive that is missing from `primitives.json` | Export the primitives too, then run `npm run generate:tokens` again |
-| The build displays `Undefined variable` with another token, e.g. `$radius-s` | The token was renamed or deleted but is still used | Replace the old name ([step 4](#step-4--update-the-code-that-uses-the-tokens)) |
+| `build:core` or the PR checks display `Undefined variable` with a primitive, e.g. `$vert-digital-750` | A token uses a primitive that is missing from `primitives.json` | Export the primitives too, then run `npm run generate:tokens` again |
+| `build:core` or the PR checks display `Undefined variable` with another token, e.g. `$radius-s` | The token was renamed or deleted but is still used | Replace the old name ([step 4](#step-4--update-the-code-that-uses-the-tokens)) |
 | A color is missing in Storybook | A component still uses the old name of a color token | Search for the old name ([step 4](#step-4--update-the-code-that-uses-the-tokens)) |
 | An unknown theme file appears in `packages/core/design-tokens/tokens/public/themes/base/` | A theme or mode exists in Figma but is not declared in the generation script, so it has no effect in the code | Do not commit yet: the repository is public, and the theme is also included in `tokens.json`. Ask a developer to remove it from the export, or to add it to the script if it is ready to be published |
