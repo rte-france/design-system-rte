@@ -1,7 +1,7 @@
-<div class="rte-datepicker-menu" role="dialog" aria-modal="true" aria-label="Choisir une date">
+<div class="rte-datepicker-menu" role="dialog" aria-modal="true" [attr.aria-label]="menuAriaLabel()">
   <div class="rte-datepicker-menu-header">
     <div class="nav-left">
-      @if (calendarType() === "day") {
+      @if (activeView() === "day") {
         <rte-icon-button
           class="nav-button"
           appearance="neutral"
@@ -26,7 +26,7 @@
           [attr.data-datepicker-tab]="datepickerTabData.navPrevMonth"
           (clickEvent)="goToDayNavigation('prevMonth')"
         />
-      } @else if (calendarType() === "month") {
+      } @else if (activeView() === "month") {
         <rte-icon-button
           class="nav-button"
           appearance="neutral"
@@ -56,7 +56,7 @@
     </div>
 
     <div class="period-label">
-      @if (calendarType() === "year") {
+      @if (activeView() === "year") {
         <span class="month-label month-label-static" [attr.aria-label]="headerTitle()">{{ headerTitle() }}</span>
       } @else {
         <button
@@ -74,7 +74,7 @@
     <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">{{ headerTitle() }}</span>
 
     <div class="nav-right">
-      @if (calendarType() === "day") {
+      @if (activeView() === "day") {
         <rte-icon-button
           class="nav-button"
           appearance="neutral"
@@ -99,7 +99,7 @@
           [attr.data-datepicker-tab]="datepickerTabData.navNextYear"
           (clickEvent)="goToDayNavigation('nextYear')"
         />
-      } @else if (calendarType() === "month") {
+      } @else if (activeView() === "month") {
         <rte-icon-button
           class="nav-button"
           appearance="neutral"
@@ -147,7 +147,7 @@
     </div>
   }
 
-  @if (calendarType() === "day") {
+  @if (activeView() === "day") {
     <div class="rte-datepicker-day-grid" role="grid" aria-label="Calendrier">
       <div class="rte-datepicker-weekdays" role="row">
         @for (weekdayLabel of weekdayLabels(); track $index) {
@@ -170,7 +170,7 @@
               [attr.aria-current]="cell.isCurrent ? 'date' : null"
               [attr.data-cell-type]="cell.cellType"
               [attr.data-datepicker-active]="
-                calendarType() === 'day' && cell.date.toDateString() === activeDate().toDateString() ? 'true' : null
+                activeView() === 'day' && cell.date.toDateString() === activeDate().toDateString() ? 'true' : null
               "
               [attr.tabindex]="tabIndexForKeyboardOrder()"
               [disabled]="cell.isDisabled"
@@ -185,7 +185,7 @@
         </div>
       }
     </div>
-  } @else if (calendarType() === "month") {
+  } @else if (activeView() === "month") {
     <rte-divider appearance="brand" />
 
     <p class="rte-datepicker-view-instruction" id="rte-datepicker-month-instruction">Sélectionner un mois</p>

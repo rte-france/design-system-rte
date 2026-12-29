@@ -45,6 +45,7 @@
     (click)="onSegmentedControlClick()"
     (focus)="onControlFocus()"
     (blur)="onControlBlur($event)"
+    (focusout)="onControlFocusOut($event)"
     (paste)="onPaste($event)"
   >
     <div class="date-text">
@@ -53,28 +54,30 @@
           <span class="placeholder">{{ placeholder() }}</span>
         }
       } @else {
-        <span
-          #daySegment
-          class="segment"
-          [attr.id]="segmentElementId('day')"
-          [attr.aria-hidden]="segmentAriaHidden('day') ? true : null"
-          [class.segment--active]="isSegmentActive('day')"
-          (click)="selectSegment('day')"
-        >
-          {{ dayDisplay() }}
-        </span>
-        <span class="segment-separator" aria-hidden="true">/</span>
-        <span
-          #monthSegment
-          class="segment"
-          [attr.id]="segmentElementId('month')"
-          [attr.aria-hidden]="segmentAriaHidden('month') ? true : null"
-          [class.segment--active]="isSegmentActive('month')"
-          (click)="selectSegment('month')"
-        >
-          {{ monthDisplay() }}
-        </span>
-        <span class="segment-separator" aria-hidden="true">/</span>
+        @if (format() === "date") {
+          <span
+            #daySegment
+            class="segment"
+            [attr.id]="segmentElementId('day')"
+            [attr.aria-hidden]="segmentAriaHidden('day') ? true : null"
+            [class.segment--active]="isSegmentActive('day')"
+            (click)="selectSegment('day')"
+          >
+            {{ dayDisplay() }}
+          </span>
+          <span class="segment-separator" aria-hidden="true">/</span>
+          <span
+            #monthSegment
+            class="segment"
+            [attr.id]="segmentElementId('month')"
+            [attr.aria-hidden]="segmentAriaHidden('month') ? true : null"
+            [class.segment--active]="isSegmentActive('month')"
+            (click)="selectSegment('month')"
+          >
+            {{ monthDisplay() }}
+          </span>
+          <span class="segment-separator" aria-hidden="true">/</span>
+        }
         <span
           #yearSegment
           class="segment"
