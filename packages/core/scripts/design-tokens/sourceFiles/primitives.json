@@ -1154,6 +1154,14 @@
           "$description": "",
           "$value": "#0b8a4d"
         },
+        "750": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#0a8148"
+        },
         "800": {
           "$type": "COLOR",
           "$scopes": [
@@ -2059,6 +2067,594 @@
           ],
           "$description": "",
           "$value": "#2b1a38"
+        }
+      },
+      "bleu-digital-externe": {
+        "0": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fafcff"
+        },
+        "50": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#e1eefe"
+        },
+        "100": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#c9dffd"
+        },
+        "200": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#98c2fb"
+        },
+        "300": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#66a6f9"
+        },
+        "400": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#3589f8"
+        },
+        "500": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#096df1"
+        },
+        "600": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#0756c0"
+        },
+        "700": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#054191"
+        },
+        "800": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#042c62"
+        },
+        "900": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#021631"
+        },
+        "950": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#010b18"
+        }
+      },
+      "bleu-rte-externe": {
+        "0": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#f8fdff"
+        },
+        "50": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#f0fbff"
+        },
+        "100": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#dbf7ff"
+        },
+        "200": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#a8ebff"
+        },
+        "300": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#75dfff"
+        },
+        "400": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#42d3ff"
+        },
+        "500": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#0fc7ff"
+        },
+        "600": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#00a6d9"
+        },
+        "700": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#0081a8"
+        },
+        "800": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#005a75"
+        },
+        "900": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#003342"
+        },
+        "950": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#00232e"
+        }
+      },
+      "vert-foret-externe": {
+        "0": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fbfefd"
+        },
+        "50": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#f0f9f8"
+        },
+        "100": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#def2ef"
+        },
+        "200": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#b9e4de"
+        },
+        "300": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#95d6cd"
+        },
+        "400": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#70c7bc"
+        },
+        "500": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#4bb9aa"
+        },
+        "600": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#3b978a"
+        },
+        "700": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#2c7269"
+        },
+        "800": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#1e4d47"
+        },
+        "900": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#102825"
+        },
+        "950": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#0a1a18"
+        }
+      },
+      "jaune-ocre-externe": {
+        "0": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fffdfa"
+        },
+        "50": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fffaf0"
+        },
+        "100": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fde9be"
+        },
+        "200": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fcd98d"
+        },
+        "300": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fbc85b"
+        },
+        "400": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fab928"
+        },
+        "500": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#eaa206"
+        },
+        "600": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#b87f05"
+        },
+        "700": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#865d03"
+        },
+        "800": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#553a02"
+        },
+        "900": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#281c01"
+        },
+        "950": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#140e01"
+        }
+      },
+      "violet-externe": {
+        "0": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fcfcfd"
+        },
+        "50": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#efecf4"
+        },
+        "100": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#dfd8e9"
+        },
+        "200": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#c4b8d6"
+        },
+        "300": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#aa96c3"
+        },
+        "400": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#8f77b1"
+        },
+        "500": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#75599b"
+        },
+        "600": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#5d477b"
+        },
+        "700": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#44345b"
+        },
+        "800": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#2c223a"
+        },
+        "900": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#1d1627"
+        },
+        "950": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#0a070d"
+        }
+      },
+      "saumon-externe": {
+        "0": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fefbfb"
+        },
+        "50": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#fbf1ef"
+        },
+        "100": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#f7e3df"
+        },
+        "200": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#ecbfb6"
+        },
+        "300": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#e29c8e"
+        },
+        "400": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#d77864"
+        },
+        "500": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#cd553d"
+        },
+        "600": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#aa412c"
+        },
+        "700": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#823222"
+        },
+        "800": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#592217"
+        },
+        "900": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#31130d"
+        },
+        "950": {
+          "$type": "COLOR",
+          "$scopes": [
+            "ALL_SCOPES"
+          ],
+          "$description": "",
+          "$value": "#180906"
         }
       }
     }
