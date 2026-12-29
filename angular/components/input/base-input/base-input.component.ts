@@ -34,14 +34,16 @@ import { RteBaseInputControlDirective } from "../rte-base-input-control.directiv
   styleUrl: "./base-input.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BaseInputComponent {
+export class BaseInputComponent<T extends string | number | null = string> {
   readonly id = input<string>("");
   readonly label = input<string>("");
   readonly labelPosition = input<"top" | "side">("top");
   readonly placeholder = input<string | undefined>("");
   readonly required = input<boolean>(false);
   readonly showCounter = input<boolean>(false);
-  readonly value = input<string>("");
+  readonly value = input<string, T>("", {
+    transform: (value: T) => String(value ?? ""),
+  });
   readonly internalValue = signal<string>(this.value());
   readonly leftIcon = input<RegularIconIdKey | TogglableIconIdKey | null>(null);
 
@@ -193,6 +195,27 @@ export class BaseInputComponent {
     }
   }
 
+  protected focusInputFromWrapper(event: MouseEvent): void {
+    const { target, currentTarget } = event;
+    if (
+      this.disabled() ||
+      event.defaultPrevented ||
+      !(target instanceof Element) ||
+      !(currentTarget instanceof Element)
+    ) {
+      return;
+    }
+
+    const interactiveTarget = target.closest(
+      "input, button, a, label, select, textarea, [contenteditable], [tabindex]",
+    );
+    if (interactiveTarget && currentTarget.contains(interactiveTarget)) {
+      return;
+    }
+
+    this.focusControl();
+  }
+
   onLabelClick(event: MouseEvent): void {
     if (this.disabled()) {
       return;
@@ -205,10 +228,25 @@ export class BaseInputComponent {
 
     event.preventDefault();
 
-    const focusTarget = this.showProjectedShell()
-      ? this.projectedControlElementRef()?.nativeElement
-      : this.inputRef()?.nativeElement;
+    this.focusControl();
+  }
 
-    focusTarget?.focus();
+  private focusControl(): void {
+    const input = this.inputRef()?.nativeElement;
+    if (input) {
+      input.focus();
+      return;
+    }
+
+    const control = this.projectedControlElementRef()?.nativeElement;
+    if (!(control instanceof HTMLElement)) {
+      return;
+    }
+
+    if (control.matches("input, select, textarea, [tabindex], [contenteditable]")) {
+      control.focus();
+    } else {
+      control.querySelector<HTMLElement>("input:enabled, select:enabled, textarea:enabled")?.focus();
+    }
   }
 }

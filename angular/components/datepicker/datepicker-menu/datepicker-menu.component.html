@@ -270,7 +270,7 @@
         [attr.data-datepicker-tab]="datepickerTabData.cancel"
         (click)="cancel.emit()"
       >
-        Annuler
+        {{ cancelText() }}
       </button>
       <button
         type="button"
@@ -281,7 +281,7 @@
         [attr.data-datepicker-tab]="datepickerTabData.confirm"
         (click)="confirm.emit()"
       >
-        Confirmer
+        {{ confirmText() }}
       </button>
     </div>
   }

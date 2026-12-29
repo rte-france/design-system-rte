@@ -61,6 +61,10 @@ $daterangepicker-min-width: 320px;
   align-items: center;
   width: 100%;
 
+  &[data-disabled='true'] {
+    user-select: none;
+  }
+
   rte-datepicker-segmented-field {
     flex: 1 1 0;
     min-width: 0;

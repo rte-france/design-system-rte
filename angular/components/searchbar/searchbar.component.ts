@@ -6,7 +6,6 @@ import {
   SEARCHBAR_BORDER_RADIUS,
   SEARCHBAR_BUTTON_HEIGHT_COMPACT,
   SEARCHBAR_BUTTON_WIDTH,
-  SEARCHBAR_PADDING_LEFT,
 } from "@design-system-rte/core/components/searchbar/searchbar.constants";
 import { SearchBarAppearance } from "@design-system-rte/core/components/searchbar/searchbar.interface";
 import { ENTER_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
@@ -71,23 +70,6 @@ export class SearchbarComponent extends BaseValueAccessor<string> {
     this.internalValue.set(value ?? "");
   }
 
-  readonly textInputStyles = computed(() => {
-    const styles: Record<string, string> = {};
-    const hasLeftIcon = this.appearanceConfig().showLeftIcon;
-
-    if (this.appearance() === "primary") {
-      styles["border-right"] = "none";
-      styles["border-radius"] = `${SEARCHBAR_BORDER_RADIUS} 0 0 ${SEARCHBAR_BORDER_RADIUS}`;
-      if (!hasLeftIcon) {
-        styles["padding-left"] = SEARCHBAR_PADDING_LEFT;
-      }
-    } else if (this.appearance() === "secondary") {
-      styles["border-radius"] = SEARCHBAR_BORDER_RADIUS;
-    }
-
-    return styles;
-  });
-
   readonly searchButtonStyles = computed(() => {
     const styles: Record<string, string> = {
       width: SEARCHBAR_BUTTON_WIDTH,
@@ -97,10 +79,6 @@ export class SearchbarComponent extends BaseValueAccessor<string> {
     };
     if (this.compactSpacing()) {
       styles["height"] = SEARCHBAR_BUTTON_HEIGHT_COMPACT;
-    }
-    if (this.hasFocusWithin()) {
-      styles["outline"] = "1px solid var(--border-brand-default)";
-      styles["outline-offset"] = "0";
     }
     return styles;
   });

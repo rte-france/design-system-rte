@@ -1,4 +1,9 @@
-<div class="rte-assistive-text {{ appearance() }}" [ngStyle]="{ width: widthStyle() }">
+<div
+  class="rte-assistive-text {{ appearance() }}"
+  [ngStyle]="{ width: widthStyle() }"
+  [attr.data-isCompact]="isCompact() ? true : null"
+  [attr.data-disabled]="isDisabled() ? true : null"
+>
   @if (showIcon() && iconName()) {
     <rte-icon class="assistive-icon-{{ appearance() }}" [name]="iconName()!" [size]="assistiveTextIconSize"></rte-icon>
   }

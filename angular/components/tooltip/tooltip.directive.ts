@@ -32,6 +32,7 @@ export class TooltipDirective implements AfterViewInit, OnDestroy {
   readonly rteTooltipShouldFocusTrigger = input(true);
   readonly rteTooltipGap = input<number>(TOOLTIP_GAP);
   readonly rteTooltipShowOnEllipsis = input(false);
+  readonly rteTooltipPreventOpening = input(false);
 
   private tooltipRef: ComponentRef<TooltipComponent> | null = null;
   private hideTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -100,6 +101,10 @@ export class TooltipDirective implements AfterViewInit, OnDestroy {
   }
 
   showTooltip(): void {
+    if (this.rteTooltipPreventOpening()) {
+      return;
+    }
+
     if (this.rteTooltipShowOnEllipsis() && !hasEllipsisInSubtree(this.hostElement)) {
       return;
     }

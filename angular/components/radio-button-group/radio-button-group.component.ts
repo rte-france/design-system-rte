@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from "@angular/core";
 import { generateId } from "@design-system-rte/core";
+import type { RadioButtonGroupProps } from "@design-system-rte/core/components/radio-button-group/radio-button-group.interface";
 
 import { RequiredIndicatorComponent } from "../input/required-indicator/required-indicator.component";
 import { RadioButtonComponent } from "../radio-button/radio-button.component";
@@ -14,7 +15,7 @@ import { RadioButtonComponent } from "../radio-button/radio-button.component";
 })
 export class RadioButtonGroupComponent {
   readonly groupName = input("");
-  readonly items = input<{ label: string; value: string; ariaLabel?: string; ariaLabelledBy?: string }[]>([]);
+  readonly items = input<RadioButtonGroupProps["items"]>([]);
   readonly direction = input("horizontal");
   readonly showItemsLabel = input(true);
   readonly groupTitleText = input("");

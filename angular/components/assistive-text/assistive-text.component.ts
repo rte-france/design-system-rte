@@ -21,6 +21,8 @@ export class AssistiveTextComponent {
   readonly showIcon = input<boolean>(false);
   readonly href = input<string>();
   readonly width = input<number>();
+  readonly isCompact = input<boolean>(false);
+  readonly isDisabled = input<boolean>(false);
 
   readonly isLink = computed(() => {
     return this.appearance() === "link" && this.href() !== undefined;

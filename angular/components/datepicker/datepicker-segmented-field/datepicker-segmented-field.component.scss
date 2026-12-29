@@ -4,6 +4,37 @@
     display: block;
     box-sizing: border-box;
     width: 100%;
+
+    ::ng-deep rte-base-input .input-bar {
+        &[data-disabled="true"] {
+            .right-icon button.rte-icon-button[data-appearance="neutral"] {
+                .rte-icon-container {
+                    color: var(--content-disabled);
+                }
+            }
+        }
+
+        .right-icon button.rte-icon-button[data-appearance="neutral"] {
+
+            &:focus-within {
+                outline-offset: 2px;
+            }
+
+            .rte-icon-container {
+                color: var(--content-tertiary);
+            }
+        }
+
+        &:not([data-read-only="true"]):not([data-disabled="true"]):not(.error) {
+
+            &:focus-within,
+            &.highlighted {
+                .right-icon button.rte-icon-button[data-appearance="neutral"]:not(:disabled) .rte-icon-container {
+                    color: var(--content-brand-default);
+                }
+            }
+        }
+    }
 }
 
 .segmented-date-field {
@@ -16,11 +47,8 @@
     width: 100%;
     cursor: text;
     @include typography-text-m-regular;
+    height: $text-m-regular-font-size;
     outline: none;
-
-    &:focus-visible {
-        outline: none;
-    }
 
     &.segmented-date-field--read-only {
         cursor: default;

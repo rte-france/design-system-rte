@@ -187,7 +187,7 @@ export const WithAction: Story = {
           [type]="type"
           [isOpen]="isOpen"
           [actionLabel]="actionLabel"
-          (click)="actionCallback()"
+          (actionClick)="actionCallback()"
           />
     </div>
     `,

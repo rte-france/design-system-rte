@@ -76,7 +76,10 @@ import { RteBaseInputControlDirective } from "../input/rte-base-input-control.di
     "[attr.data-compact-spacing]": "compactSpacing()",
   },
 })
-export class NumberInputComponent extends BaseInputComponent implements ControlValueAccessor, AfterViewInit, OnInit {
+export class NumberInputComponent
+  extends BaseInputComponent<string | number | null>
+  implements ControlValueAccessor, AfterViewInit, OnInit
+{
   override readonly id = input.required<string>();
   override readonly label = input<string>("Label");
   override readonly width = input<string>("184px");
@@ -87,7 +90,9 @@ export class NumberInputComponent extends BaseInputComponent implements ControlV
   readonly unit = input<string>("");
   readonly assistiveText = input<string>("");
 
-  readonly min = input<number>(NUMBER_INPUT_DEFAULT_MIN);
+  readonly min = input(NUMBER_INPUT_DEFAULT_MIN, {
+    transform: (value: number | undefined) => value ?? NUMBER_INPUT_DEFAULT_MIN,
+  });
   readonly max = input<number | undefined>(undefined);
   readonly step = input(NUMBER_INPUT_DEFAULT_STEP, {
     transform: (value: number | null | undefined) => resolveNumberInputStep(value),

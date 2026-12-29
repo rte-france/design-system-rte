@@ -12,7 +12,7 @@ export interface BaseInputPickerProps extends BaseInputProps<string> {
     onMouseUp?: (event: React.MouseEvent<HTMLInputElement>) => void;
     onMouseDown?: () => void;
     onOpenPicker?: () => void;
-    onBlur?: () => void;
+    onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
     ariaLabelledBy?: string;
     ariaDescribedBy?: string;
     openButtonAriaLabel?: string;

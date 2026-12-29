@@ -10,6 +10,7 @@ import {
   input,
   output,
   signal,
+  untracked,
 } from "@angular/core";
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
 import { waitForNextFrame } from "@design-system-rte/core/common/animation";
@@ -81,6 +82,9 @@ export class DaterangepickerComponent implements ControlValueAccessor, AfterView
   readonly showLabelRequirement = input<boolean>(false);
 
   readonly width = input<string>(DATERANGEPICKER_DEFAULT_WIDTH);
+  readonly isCompact = input(false);
+  readonly showResetIcon = input<boolean>(false);
+  readonly placeholder = input("jj / mm / aaaa");
 
   readonly hasAssistiveText = input<boolean>(false);
   readonly assistiveTextLabel = input<string>("");
@@ -99,6 +103,8 @@ export class DaterangepickerComponent implements ControlValueAccessor, AfterView
   readonly disabledDates = input<readonly Date[]>([]);
   readonly locale = input<string>(DATEPICKER_DEFAULT_LOCALE);
   readonly hasActions = input(true);
+  readonly todayText = input<string>("Aujourd'hui");
+  readonly hasTodayButton = input<boolean>(false);
 
   readonly valueChange = output<DateRangePickerValue>();
   readonly openedChange = output<boolean>();
@@ -193,6 +199,26 @@ export class DaterangepickerComponent implements ControlValueAccessor, AfterView
   private resizeObserver: ResizeObserver | null = null;
 
   constructor() {
+    effect(() => {
+      if (!this.isDisabled()) return;
+
+      const hadRange = this.selectedRange().some((date) => date !== null);
+      untracked(() => {
+        this.isOpen.set(false);
+        this.isInputsFocused.set(false);
+        this.hasPendingChanges.set(false);
+        this.selectionMode.set("start");
+        this.calendarType.set(DATEPICKER_DEFAULT_CALENDAR_TYPE);
+        if (hadRange || this.textValueStart() || this.textValueEnd()) {
+          this.writeValue(null);
+        }
+        if (hadRange) {
+          this.onChange(null);
+          this.valueChange.emit(null);
+        }
+      });
+    });
+
     effect(() => {
       this.openedChange.emit(this.isOpen());
     });
@@ -411,6 +437,18 @@ export class DaterangepickerComponent implements ControlValueAccessor, AfterView
 
   onEndInputValueChange(value: string): void {
     this.applyBoundTextInputChange("end", value);
+  }
+
+  resetRange(bound: DateRangeInputTarget): void {
+    if (this.isDisabled() || this.readOnly()) return;
+
+    const [start] = this.menuDisplayRange();
+    const nextRange: DateRangeBound = bound === "start" ? [null, null] : [start, null];
+    this.writeValue(nextRange);
+    this.hasPendingChanges.set(false);
+    this.selectionMode.set(bound);
+    this.onChange(nextRange);
+    this.valueChange.emit(nextRange);
   }
 
   private applyBoundTextInputChange(bound: DateRangeInputTarget, rawValue: string): void {

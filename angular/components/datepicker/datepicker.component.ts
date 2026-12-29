@@ -69,6 +69,7 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
 
   readonly width = input<string>(DATEPICKER_DEFAULT_WIDTH);
   readonly placeholder = input<string | undefined>(DATEPICKER_DEFAULT_PLACEHOLDER);
+  readonly showResetIcon = input<boolean>(false);
 
   readonly hasAssistiveText = input<boolean>(false);
   readonly assistiveTextLabel = input<string>("");
@@ -88,6 +89,16 @@ export class DatepickerComponent implements ControlValueAccessor, AfterViewInit 
   readonly disabledDates = input<readonly Date[]>([]);
   readonly locale = input<string>(DATEPICKER_DEFAULT_LOCALE);
   readonly hasActions = input(true);
+  readonly cancelText = input("Annuler");
+  readonly confirmText = input("Confirmer");
+  readonly sanitizedCancelText = computed(() => {
+    const text = this.cancelText();
+    return text.trim().length > 0 ? text : "Annuler";
+  });
+  readonly sanitizedConfirmText = computed(() => {
+    const text = this.confirmText();
+    return text.trim().length > 0 ? text : "Confirmer";
+  });
   readonly hasTodayButton = input(false);
   readonly todayText = input("Aujourd'hui");
   readonly isCompact = input<boolean>(false);

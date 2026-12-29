@@ -46,7 +46,7 @@ Le composant public est `NumberInputComponent` (`<rte-number-input>`). Importez-
 | width | string | `"184px"` | Largeur totale de la disposition (champ + steppers). Les valeurs numériques sont traitées en pixels. |
 | name | string | `""` | Attribut `name` de l’entrée native. |
 | rangeErrorMessages | `NumberInputRangeErrorMessages` | Voir le tableau ci-dessous | Remplace les messages automatiques min/max de plage. Si omis, les valeurs par défaut françaises du core s’appliquent. |
-| value | string | `""` | Liaison unidirectionnelle en texte numérique ; met à jour l’affichage lorsque la valeur est non vide et finie. Préférez `defaultValue` ou les formulaires réactifs pour un usage courant. |
+| value | `string \| number \| null` | `""` | Valeur en texte numérique ou chiffre ; met à jour l’affichage lorsque la valeur est non vide et finie. Préférez `defaultValue` ou reactive forms pour un usage courant. |
 | valueChange | `number \| null` | — | Émet la valeur numérique analysée lors d’une saisie ou d’un pas. Émet `null` si le champ est vide ou non analysable (comme le modèle de formulaire réactif). |
 | inputBlur | `void` | — | Émis lorsque le champ de saisie perd le focus. |
 
@@ -224,3 +224,22 @@ Les boutons icône d’incrémentation et de décrémentation ont `tabIndex="-1"
 ### État désactivé des formulaires réactifs
 
 Avec `formControl` / `formControlName`, l’état désactivé du contrôle de formulaire prime sur l’entrée `disabled`.
+
+### Signal forms : `min` et `max`
+
+Avec les signal forms d’Angular (Angular 21+), `[min]` et `[max]` ne peuvent pas être liés dans le template sur un élément qui utilise `[formField]` : Angular signale l’erreur de compilation `NG8022`. Définissez plutôt les bornes dans le fichier `.ts`, à la création du formulaire ; Angular les transmet au composant.
+
+```typescript
+import { signal } from "@angular/core";
+import { form, max, min } from "@angular/forms/signals";
+
+readonly model = signal<{ power: number | null }>({ power: 50 });
+readonly powerForm = form(this.model, (path) => {
+  min(path.power, 0);
+  max(path.power, 100);
+});
+```
+
+```html
+<rte-number-input id="number-input-signal-form" label="Puissance" [formField]="powerForm.power" />
+```

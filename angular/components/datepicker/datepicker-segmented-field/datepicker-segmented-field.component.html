@@ -12,6 +12,7 @@
   [assistiveTextLabel]="hasAssistiveText() ? assistiveTextLabel() : ''"
   [assistiveTextId]="assistiveTextId()"
   [error]="error()"
+  [showErrorLeftIcon]="false"
   [maxLength]="10"
   [disabled]="disabled()"
   [readOnly]="readOnly()"
@@ -47,7 +48,7 @@
     (paste)="onPaste($event)"
   >
     <div class="date-text">
-      @if (isEmpty()) {
+      @if (!showSegments()) {
         @if (showPlaceholder()) {
           <span class="placeholder">{{ placeholder() }}</span>
         }

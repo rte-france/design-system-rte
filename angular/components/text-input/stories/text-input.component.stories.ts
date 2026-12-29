@@ -76,11 +76,12 @@ export const Default: Story = {
 export const CompactSpacing: Story = {
   args: {
     ...Default.args,
+    compactSpacing: true,
   },
   render: (args) => ({
     props: args,
     template: `
-        <rte-text-input [label]="'Label'" [width]="width" [placeholder]="placeholder" [compactSpacing]="true"></rte-text-input>
+        <rte-text-input [label]="'Label'" [width]="width" [placeholder]="placeholder" [compactSpacing]="compactSpacing"></rte-text-input>
     `,
   }),
 };
@@ -277,10 +278,11 @@ export const RightIconClean: Story = {
   args: {
     ...Default.args,
     rightIconAction: "clean",
+    leftIcon: "search",
   },
   render: (args) => ({
     props: args,
-    template: `<rte-text-input [width]="width" [label]="label" data-testid="input" [rightIconAction]="rightIconAction" [placeholder]="placeholder" [compactSpacing]="compactSpacing"></rte-text-input>`,
+    template: `<rte-text-input [leftIcon]="leftIcon" [width]="width" [label]="label" data-testid="input" [rightIconAction]="rightIconAction" [placeholder]="placeholder" [compactSpacing]="compactSpacing"></rte-text-input>`,
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
