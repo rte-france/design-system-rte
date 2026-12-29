@@ -1,0 +1,84 @@
+<div class="rte-modal-wrapper">
+  <div
+    class="rte-modal-backdrop"
+    [attr.data-open]="isOpen()"
+    [attr.data-interactive]="!!closeOnClickOutside()"
+    (click)="handleClickBackdrop()"
+  ></div>
+  <dialog
+    #modal
+    class="rte-modal-container"
+    [attr.aria-modal]="true"
+    [attr.aria-labelledby]="id() + '-modal-title'"
+    [attr.aria-describedby]="description() ? id() + '-modal-desc' : ariaDescribedby()"
+    [attr.data-size]="size()"
+    [attr.data-open]="isOpen()"
+  >
+    <div class="rte-modal-header">
+      <div class="rte-modal-header-text">
+        @if (icon()) {
+          <rte-icon [name]="icon() ?? ''" [size]="iconSize()" [appearance]="iconAppearance()" />
+        }
+        <h2 class="rte-modal-title" [id]="id() + '-modal-title'">
+          {{ title() }}
+        </h2>
+        <rte-icon-button
+          data-testid="modal-close-button"
+          name="close"
+          size="l"
+          class="close-icon"
+          appearance="neutral"
+          hierarchy="transparent"
+          [ariaLabel]="'Fermer'"
+          (clickEvent)="onClose()"
+        />
+      </div>
+      <rte-divider />
+    </div>
+    @if (description() || customContent()) {
+      <div class="rte-modal-content">
+        @if (description()) {
+          <p class="rte-modal-content-description" [id]="id() + '-modal-desc'">
+            {{ description() }}
+          </p>
+        }
+        @if (customContent()) {
+          <ng-container [ngTemplateOutlet]="customContent()"></ng-container>
+        }
+      </div>
+    }
+    <div class="rte-modal-footer">
+      @if (secondaryActionLabel()) {
+        <button
+          rteButton
+          rteButtonAppearance="neutral"
+          rteButtonHierarchy="transparent"
+          type="button"
+          (click)="secondaryActionClick.emit()"
+        >
+          {{ secondaryActionLabel() }}
+        </button>
+      }
+      @if (primaryActionType() === "split-button") {
+        <rte-split-button
+          [label]="primaryActionLabel() ?? ''"
+          [options]="primarySplitButtonOptions()"
+          [ariaLabelRight]="primarySplitButtonAriaLabelRight() ?? ''"
+          (clickLeftButton)="primaryActionClick.emit()"
+          (clickOption)="primaryActionOptionClick.emit($event)"
+        />
+      } @else {
+        <button
+          rteButton
+          rteButtonAppearance="brand"
+          rteButtonHierarchy="primary"
+          type="button"
+          [rteButtonIsCritical]="primaryActionIsCritical()"
+          (click)="primaryActionClick.emit()"
+        >
+          {{ primaryActionLabel() }}
+        </button>
+      }
+    </div>
+  </dialog>
+</div>

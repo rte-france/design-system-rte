@@ -1,0 +1,49 @@
+@if (rendering()) {
+  <section
+    #banner
+    class="rte-banner rte-banner-container {{ type() }} {{ position() }}"
+    [ngClass]="{ open: visible(), close: !visible() }"
+    [attr.role]="type() === 'error' ? 'alert' : 'status'"
+    [attr.data-compact]="isCompact()"
+    [attr.aria-labelledby]="title() ? titleId() : null"
+    [attr.aria-describedby]="message() ? messageId() : null"
+    [attr.tabindex]="-1"
+  >
+    <div class="rte-banner-icon">
+      <rte-icon [name]="iconName()" [size]="32" [ariaHidden]="true" />
+    </div>
+    <div class="rte-banner-content">
+      @if (title()) {
+        <span class="rte-banner-title" [attr.id]="titleId()">
+          <span class="rte-sr-only">{{ computedBannerTypeLabel() }} </span>{{ title() }}
+        </span>
+      }
+      @if (message()) {
+        <div class="rte-banner-message" [attr.id]="messageId()">
+          <span>{{ message() }}</span>
+        </div>
+      }
+    </div>
+    @if (actionLabel()) {
+      <button
+        rteButton
+        rteButtonHierarchy="text"
+        [rteButtonSize]="actionButtonSize()"
+        [attr.aria-label]="actionLabel()!"
+        (click)="clickAction($event)"
+      >
+        {{ actionLabel() }}
+      </button>
+    }
+    @if (isClosable()) {
+      <button
+        type="button"
+        class="rte-banner-close-icon rte-icon-button neutral size-m compact-spacing"
+        [attr.aria-label]="closeButtonAriaLabel"
+        (click)="closeBanner()"
+      >
+        <rte-icon name="close" [size]="20" />
+      </button>
+    }
+  </section>
+}
