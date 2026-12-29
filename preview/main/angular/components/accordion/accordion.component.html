@@ -1,0 +1,51 @@
+<div class="accordion">
+  <button
+    class="rte-accordion-summary {{ appearance() }} size-{{ size() }}"
+    type="button"
+    [attr.data-is-compact]="computedIsCompact()"
+    [disabled]="disabled()"
+    [attr.aria-expanded]="internalOpen()"
+    [attr.aria-controls]="contentElementId()"
+    (click)="onSummaryClick($event)"
+  >
+    <div class="rte-accordion-summary-row" [id]="summaryElementId()">
+      @if (computedAlignment() === "left") {
+        <rte-icon
+          class="rte-accordion-chevron"
+          name="arrow-chevron-down"
+          aria-hidden="true"
+          [class.animating]="isAnimating()"
+          [size]="iconPixelSize()"
+        />
+      }
+      @if (icon(); as iconName) {
+        <rte-icon aria-hidden="true" [name]="iconName" [size]="iconPixelSize()" />
+      }
+      <span class="rte-accordion-title size-{{ size() }}">{{ title() }}</span>
+      @if (computedAlignment() === "right") {
+        <rte-icon
+          class="rte-accordion-chevron"
+          name="arrow-chevron-down"
+          aria-hidden="true"
+          [class.animating]="isAnimating()"
+          [size]="iconPixelSize()"
+        />
+      }
+    </div>
+  </button>
+  <div
+    #accordionContent
+    class="rte-accordion-panel"
+    role="region"
+    [class.animating]="isAnimating()"
+    [class.is-disabled]="disabled()"
+    [attr.aria-hidden]="!internalOpen()"
+    [attr.aria-labelledby]="summaryElementId()"
+    [attr.data-is-compact]="computedIsCompact()"
+    [id]="contentElementId()"
+    [style.height.px]="panelHeightPx()"
+  >
+    <ng-content />
+  </div>
+  <rte-divider thickness="light" />
+</div>

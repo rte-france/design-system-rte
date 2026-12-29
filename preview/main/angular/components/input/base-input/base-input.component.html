@@ -1,0 +1,139 @@
+<div
+  class="container {{ labelPosition() }}"
+  [ngClass]="{ error: error() }"
+  [style.width]="width()"
+  [attr.data-disabled]="disabled()"
+>
+  @if (label()) {
+    <div class="text">
+      <div class="label-container" [attr.data-show-label-requirement]="showLabelRequirement()">
+        <label
+          id="input-label-{{ id() }}"
+          class="input-label"
+          [attr.data-disabled]="disabled() || null"
+          [attr.for]="useLabelForAttribute() && id() ? id() : null"
+          (click)="onLabelClick($event)"
+        >
+          {{ label() }}
+        </label>
+        @if (required() || showLabelRequirement()) {
+          <rte-required-indicator [required]="required()" [showLabelRequirement]="showLabelRequirement()" />
+        }
+      </div>
+      @if (displayCounter() && labelPosition() === "top") {
+        <p class="input-counter" data-testid="input-counter">{{ characterCount() }}/{{ maxLength() }}</p>
+      }
+    </div>
+  }
+
+  <div class="input-container">
+    <div class="input {{ labelPosition() }}">
+      <div
+        class="input-bar"
+        [ngClass]="{
+          error: error(),
+          highlighted: highlighted(),
+        }"
+        [attr.data-disabled]="disabled() || null"
+        [attr.data-read-only]="readOnly() || null"
+        [attr.data-compact-spacing]="compactSpacing()"
+        (click)="focusInputFromWrapper($event)"
+      >
+        @if (displayedLeftIcon()) {
+          <rte-icon appearance="outlined" class="left-icon" aria-hidden="true" [name]="displayedLeftIcon()!" />
+        }
+
+        @if (showProjectedShell()) {
+          <div
+            class="input-field--projected"
+            [ngClass]="{
+              error: error(),
+              'with-left-icon': displayedLeftIcon(),
+              'with-right-icon': shouldShowRightIcon(),
+            }"
+          >
+            <ng-content select="[rteBaseInputControl]" />
+          </div>
+        } @else {
+          <input
+            #inputRef
+            class="input-field"
+            [id]="id()"
+            [ngClass]="{
+              'with-left-icon': displayedLeftIcon(),
+              'with-right-icon': shouldShowRightIcon(),
+            }"
+            [ngStyle]="customStyle()"
+            [attr.aria-label]="ariaLabel()"
+            [attr.aria-labelledby]="computedAriaLabelledby()"
+            [attr.aria-describedby]="computedAssistiveTextId()"
+            [attr.aria-required]="ariaRequired()"
+            [type]="computedInputType()"
+            [maxLength]="maxLength()"
+            [disabled]="disabled()"
+            [readOnly]="readOnly()"
+            [value]="disabled() ? '' : displayedInputValue()"
+            [attr.placeholder]="computedPlaceholder()"
+            [attr.autocomplete]="autocomplete()"
+            (input)="handleChange($event)"
+            (blur)="inputBlur.emit()"
+            (keydown)="handleKeyDown($event)"
+          />
+        }
+
+        @if (shouldShowRightIcon()) {
+          <rte-icon-button
+            iconAppearance="outlined"
+            appearance="neutral"
+            hierarchy="transparent"
+            class="right-icon"
+            data-testid="right-icon"
+            [size]="rightIconSize()"
+            [compactSpacing]="true"
+            [disabled]="disabled()"
+            [name]="computedRightIconName()!"
+            [ariaLabel]="computedRightIconAriaLabel()"
+            [tabIndex]="disabled() || readOnly() ? -1 : 0"
+            (clickEvent)="onRightIconClickHandler($event)"
+            (keydown)="onRightIconKeyDownHandler($event)"
+          />
+        }
+      </div>
+      <div class="right-slot">
+        <ng-content select="[baseInputRightSlot]"></ng-content>
+        <ng-content select="[baseTextInputRightSlot]"></ng-content>
+      </div>
+    </div>
+
+    @if (computedAssistiveTextLabel()) {
+      <div
+        class="assistive-text"
+        [attr.id]="computedAssistiveTextId()"
+        [attr.role]="computedAssistiveAppearance() === 'error' ? 'alert' : null"
+        [attr.aria-live]="computedAssistiveAppearance() === 'error' ? 'polite' : null"
+      >
+        @if (showAssistiveIcon() && computedAssistiveAppearance() === "error") {
+          <rte-icon name="error" appearance="outlined" class="assistive-icon-error" [size]="12" />
+        }
+        @if (showAssistiveIcon() && computedAssistiveAppearance() === "success") {
+          <rte-icon name="check" appearance="outlined" class="assistive-icon-success" [size]="12" />
+        }
+        @if (computedAssistiveAppearance() === "link") {
+          <rte-link [label]="computedAssistiveTextLabel()" />
+        } @else {
+          <p
+            class="assistive-label"
+            [ngClass]="computedAssistiveAppearance()"
+            [class.assistive-label--error-animated]="computedAssistiveAppearance() === 'error'"
+          >
+            {{ computedAssistiveTextLabel() }}
+          </p>
+        }
+      </div>
+    }
+  </div>
+
+  @if (displayCounter() && labelPosition() === "side") {
+    <p class="input-counter" data-testid="input-counter">{{ characterCount() }}/{{ maxLength() }}</p>
+  }
+</div>
