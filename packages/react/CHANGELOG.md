@@ -1,5 +1,18 @@
 # @design-system-rte/react
 
+## 3.3.0
+
+### Minor Changes
+
+- 3155e03: ## Changes
+
+  - (Tokens) update tokens add content/brand-disabled change chart/category-4 to vert-foret/500 rename decorative/rouge-indication to decorative/rouge-indications rename decorative/rouge-indication-bold to decorative/rouge-indications-bold add primitive vert-digital/750 reassign success tokens to vert-digital/750 in light mode
+
+### Patch Changes
+
+- Updated dependencies [3155e03]
+  - @design-system-rte/core@2.3.0
+
 ## 3.2.0
 
 ### Minor Changes
