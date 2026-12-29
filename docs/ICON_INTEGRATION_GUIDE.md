@@ -98,10 +98,10 @@ This ensures your work starts from the most recent version of the Design System.
 Before making any changes, create a dedicated branch from `main`:
 
 ```bash
-git switch -c chore/add-icons
+git switch -c feat/add-icons
 ```
 
-The branch name can be more descriptive depending on the icons being added, e.g. `chore/add-eraser-icon`. Write down the branch name: you will need it later to push your work.
+The branch name can be more descriptive depending on the icons being added, e.g. `feat/add-eraser-icon`. Write down the branch name: you will need it later to push your work.
 
 ---
 
@@ -202,10 +202,10 @@ A commit saves a snapshot of your changes in the branch, with a message describi
 
    This command automatically adds the changeset files to the commit you just created. Run it **after** committing and **before** pushing.
 
-2. Send your branch to GitHub (replace `chore/add-icons` with the name of your branch):
+2. Send your branch to GitHub (replace `feat/add-icons` with the name of your branch):
 
    ```bash
-   git push --set-upstream origin chore/add-icons
+   git push --set-upstream origin feat/add-icons
    ```
 
    `--set-upstream` links your local branch to the one created on GitHub; it is only needed the first time you push this branch.
@@ -217,15 +217,15 @@ A Pull Request (PR) asks the team to review your branch and merge it into `main`
 1. After `git push`, the terminal displays a link to create the PR, for example:
 
    ```
-   remote: Create a pull request for 'chore/add-icons' on GitHub by visiting:
-   remote:      https://github.com/rte-france/design-system-rte/pull/new/chore/add-icons
+   remote: Create a pull request for 'feat/add-icons' on GitHub by visiting:
+   remote:      https://github.com/rte-france/design-system-rte/pull/new/feat/add-icons
    ```
 
    Open this link: in the VS Code terminal, hold **Cmd** (Mac) or **Ctrl** (Windows) and click it. It opens the PR creation page on GitHub.
    > If you cannot find the link, go to https://github.com/rte-france/design-system-rte: click **Compare & pull request** in the yellow banner showing your branch name, or go to the **Pull requests** tab, click **New pull request**, choose `main` as **base** and your branch as **compare**.
 2. Check that **base** is `main` and **compare** is your branch.
 3. Fill in the PR:
-   - **Title**: the first line of your commit message, e.g. `feat(icons) : add 3 icons`
+   - **Title**: `DSR-[Jira ticket number] : icons - [description of the change]`, e.g. `DSR-190 : icons - add 3 icons`
    - **Description**: the list of added icons, and optionally a link to the Figma page.
 4. Click **Create pull request**.
 5. Ask a developer of the team to review the PR (in the **Reviewers** section on the right, or directly by message).
