@@ -1,5 +1,17 @@
 # @design-system-rte/core
 
+## 2.2.0
+
+### Minor Changes
+
+- 2c724e5: ## Changes
+
+  - (Datepicker) enable customization of the cancel and confirm button text
+
+- e8759d6: ## Changes
+
+  - (Accordion) harmonize prop name and values with figma mockup.
+
 ## 2.1.0
 
 ### Minor Changes
