@@ -5,6 +5,8 @@ interface DatePickerMenuProps {
     updateFullDate: (date: Date | null) => void;
     updateDisplayedDate: (date: Date | null) => void;
     hasActions?: boolean;
+    cancelText: string;
+    confirmText: string;
     onValidate?: () => void;
     onCancel?: () => void;
     displayValue: string;
@@ -16,5 +18,5 @@ interface DatePickerMenuProps {
     todayText: string;
     selectionType?: DatepickerSelectionType;
 }
-declare const DatePickerMenu: ({ isOpen, currentValue, hasActions, updateFullDate, updateDisplayedDate, onValidate, onCancel, displayValue, minDate, maxDate, disabledDates, onChange, hasTodayButton, todayText, selectionType, }: DatePickerMenuProps) => import("react").JSX.Element;
+declare const DatePickerMenu: ({ isOpen, currentValue, hasActions, cancelText, confirmText, updateFullDate, updateDisplayedDate, onValidate, onCancel, displayValue, minDate, maxDate, disabledDates, onChange, hasTodayButton, todayText, selectionType, }: DatePickerMenuProps) => import("react").JSX.Element;
 export default DatePickerMenu;

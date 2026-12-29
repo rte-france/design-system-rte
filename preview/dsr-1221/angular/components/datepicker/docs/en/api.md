@@ -5,6 +5,8 @@ The `rte-datepicker` component is the public API. It implements `ControlValueAcc
 | assistiveTextAppearance | "description" \| "error" | "description" | Assistive text style. Overridden to `"error"` when `error` is `true`. |
 | assistiveTextLabel | string | "" | Assistive text content. Only shown when `hasAssistiveText` is `true`. |
 | calendarType | "date" \| "year" | "date" | In `"year"` mode, accepts any integer year from 1 to 275760. Typed values commit on blur or Enter. Calendar selections commit immediately or on Confirm when actions are enabled. `valueChange` and Angular forms receive January 1 at local midnight, or `null` for invalid or disabled input. |
+| cancelText | string | "Annuler" | Label of the cancel button when `hasActions` is `true`. Example: `cancelText="Revenir"`. |
+| confirmText | string | "Confirmer" | Label of the confirm button when `hasActions` is `true`. Example: `confirmText="Appliquer"`. |
 | disabled | boolean | false | Disables the field and prevents opening the calendar. |
 | disabledDates | readonly Date[] | [] | Individual dates that cannot be selected. |
 | error | boolean | false | Applies the error visual state to the field. |
