@@ -41,6 +41,7 @@
         height: 16px;
         min-width: 24px;
         padding: $positive-spacing_0 $positive-spacing_100;
+        position: relative;
 
         &:not(:disabled)::after {
             content: '';
