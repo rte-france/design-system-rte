@@ -10,8 +10,8 @@ export const ButtonIconSize: Record<ButtonSize, number> = {
 };
 
 export const ButtonBadgeSizeMapping: Record<ButtonSize, BadgeSize> = {
-  xs: "s",
-  s: "m",
+  xs: "xs",
+  s: "s",
   m: "m",
   l: "l",
 };

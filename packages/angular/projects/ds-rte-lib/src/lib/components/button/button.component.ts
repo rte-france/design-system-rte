@@ -65,6 +65,6 @@ export class ButtonComponent {
     const count = this.rteBadgeCount();
     const content = this.rteBadgeContent();
 
-    return (count && count > 0 && content === "number") || content === "icon";
+    return (count && count > 0 && content === "number") || content === "icon" || content === "empty";
   });
 }

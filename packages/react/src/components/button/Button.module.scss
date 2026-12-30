@@ -37,6 +37,10 @@
         padding: $positive-spacing_0 $positive-spacing_100;
         position: relative;
 
+        [data-badge-type]+& {
+            position: static;
+        }
+
         &:not(:disabled)::after {
             content: '';
             position: absolute;

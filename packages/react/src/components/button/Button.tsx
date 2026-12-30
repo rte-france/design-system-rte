@@ -56,14 +56,16 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const shouldDisplayBadge =
-      (badgeCount && badgeCount > 0 && badgeContent === "number") || (badgeContent === "icon" && badgeIcon);
+      (badgeCount && badgeCount > 0 && badgeContent === "number") ||
+      (badgeContent === "icon" && badgeIcon) ||
+      badgeContent === "empty";
 
     if (shouldDisplayBadge) {
       return (
         <Badge
           badgeType={badgeType}
           size={ButtonBadgeSizeMapping[size]}
-          content={size === "s" ? "empty" : badgeContent}
+          content={size === "xs" || size === "s" ? "empty" : badgeContent}
           count={badgeCount}
           icon={badgeIcon}
         >
