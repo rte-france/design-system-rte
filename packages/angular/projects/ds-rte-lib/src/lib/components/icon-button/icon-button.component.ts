@@ -3,12 +3,9 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from "@an
 import { BadgeContent, BadgeType } from "@design-system-rte/core/components/badge/badge.interface";
 import { ButtonType } from "@design-system-rte/core/components/button/button.interface";
 import { resolveIconButtonStyle } from "@design-system-rte/core/components/button/common/button-style.utils";
-import {
-  ButtonAppearance,
-  ButtonSize,
-  ButtonHierarchy,
-} from "@design-system-rte/core/components/button/common/common-button";
+import { ButtonAppearance, ButtonHierarchy } from "@design-system-rte/core/components/button/common/common-button";
 import { ButtonIconSize } from "@design-system-rte/core/components/button/common/common-button.constants";
+import { IconButtonSize } from "@design-system-rte/core/components/button/icon-button/icon-button.interface";
 import { IconAppearance } from "@design-system-rte/core/components/icon/icon.interface";
 
 import { BadgeDirective } from "../badge/badge.directive";
@@ -26,7 +23,7 @@ import { IconComponent } from "../icon/icon.component";
 export class IconButtonComponent {
   readonly disabled = input<boolean>(false);
   readonly name = input.required<RegularIconIdKey | TogglableIconIdKey>();
-  readonly size = input<ButtonSize>("m");
+  readonly size = input<IconButtonSize>("m");
   readonly type = input<ButtonType>("button");
   readonly appearance = input<ButtonAppearance | undefined>(undefined);
   readonly hierarchy = input<ButtonHierarchy | undefined>(undefined);

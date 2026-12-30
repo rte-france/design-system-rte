@@ -15,6 +15,7 @@ import { RouterLink } from "@angular/router";
 import { HeaderAvatarConfig } from "@design-system-rte/core";
 import { BadgeSize } from "@design-system-rte/core/components/badge/badge.interface";
 import { ButtonSize, type ButtonHierarchy } from "@design-system-rte/core/components/button/common/common-button";
+import { IconButtonSize } from "@design-system-rte/core/components/button/icon-button/icon-button.interface";
 import {
   HEADER_DEFAULT_BREADCRUMBS_ARIA_LABEL,
   HEADER_DEFAULT_NAV_ARIA_LABEL,
@@ -179,7 +180,7 @@ export class HeaderComponent {
 
   readonly actionButtonSize = computed<Exclude<ButtonSize, "l">>(() => (this.isCompact() ? "s" : "m"));
 
-  readonly iconButtonSize = computed<ButtonSize>(() => (this.isCompact() ? "m" : "l"));
+  readonly iconButtonSize = computed<IconButtonSize>(() => (this.isCompact() ? "m" : "l"));
 
   readonly badgeSize = computed<BadgeSize>(() => (this.isCompact() ? "m" : "l"));
 

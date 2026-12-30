@@ -35,7 +35,7 @@ const meta = {
     },
     size: {
       control: "select",
-      options: ["s", "m", "l"],
+      options: ["xs", "s", "m", "l"],
     },
     iconPosition: {
       control: "select",
@@ -106,6 +106,7 @@ export const Sizing: Story = {
   render: (args) => {
     return (
       <div style={{ display: "flex", gap: 8 }}>
+        <Button {...args} size="xs" label="Extra small" data-testid="extra-small-button" />
         <Button {...args} size="s" label="Small" data-testid="small-button" />
         <Button {...args} label="Medium" data-testid="medium-button" />
         <Button {...args} size="l" label="Large" data-testid="large-button" />
@@ -114,9 +115,21 @@ export const Sizing: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const extraSmallButton = canvas.getByTestId("extra-small-button");
     const smallButton = canvas.getByTestId("small-button");
     const mediumButton = canvas.getByTestId("medium-button");
     const largeButton = canvas.getByTestId("large-button");
+
+    expect(extraSmallButton.clientHeight).toBe(16);
+    const { left, width, top, bottom } = extraSmallButton.getBoundingClientRect();
+    const centerX = left + width / 2;
+    const hitsButton = (y: number) =>
+      extraSmallButton.contains(extraSmallButton.ownerDocument.elementFromPoint(centerX, y));
+
+    expect(hitsButton(top - 3)).toBe(true);
+    expect(hitsButton(bottom + 3)).toBe(true);
+    expect(hitsButton(top - 5)).toBe(false);
+    expect(hitsButton(bottom + 5)).toBe(false);
 
     expect(smallButton.clientHeight).toBe(24);
     expect(mediumButton.clientHeight).toBe(32);

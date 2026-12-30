@@ -5,6 +5,15 @@
   font-style: normal;
 }
 
+@mixin typography-button-xs {
+  @include typography-button;
+  font-family: $button-xs-semibold-font-family;
+  font-size: $button-xs-semibold-font-size;
+  letter-spacing: $button-xs-semibold-letter-spacing;
+  font-weight: $button-xs-semibold-font-weight;
+  line-height: $button-xs-semibold-line-height;
+}
+
 @mixin typography-button-s {
   @include typography-button;
   font-family: $button-s-semibold-font-family;

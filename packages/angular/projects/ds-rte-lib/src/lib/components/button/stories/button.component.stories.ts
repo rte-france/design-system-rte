@@ -37,7 +37,7 @@ const meta: Meta<ButtonComponent> = {
     },
     rteButtonSize: {
       control: "select",
-      options: ["s", "m", "l"],
+      options: ["xs", "s", "m", "l"],
     },
     rteButtonIcon: {
       control: "select",
@@ -113,6 +113,11 @@ export const Sizing: Story = {
     props: args,
     template: `
     <div style="display: flex; gap: 8px;">
+        <button rteButton
+          rteButtonSize="xs"
+          rteButtonAppearance="brand"
+          rteButtonHierarchy="primary"
+        >Extra small</button>
         <button rteButton 
           rteButtonSize="s"
           rteButtonAppearance="brand"
@@ -136,9 +141,21 @@ export const Sizing: Story = {
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const extraSmallButton = canvas.getByRole("button", { name: "Extra small" });
     const smallButton = canvas.getByTestId("small-button");
     const mediumButton = canvas.getByTestId("medium-button");
     const largeButton = canvas.getByTestId("large-button");
+
+    expect(extraSmallButton.clientHeight).toBe(16);
+    const { left, width, top, bottom } = extraSmallButton.getBoundingClientRect();
+    const centerX = left + width / 2;
+    const hitsButton = (y: number) =>
+      extraSmallButton.contains(extraSmallButton.ownerDocument.elementFromPoint(centerX, y));
+
+    expect(hitsButton(top - 3)).toBe(true);
+    expect(hitsButton(bottom + 3)).toBe(true);
+    expect(hitsButton(top - 5)).toBe(false);
+    expect(hitsButton(bottom + 5)).toBe(false);
 
     expect(smallButton.clientHeight).toBe(24);
     expect(mediumButton.clientHeight).toBe(32);

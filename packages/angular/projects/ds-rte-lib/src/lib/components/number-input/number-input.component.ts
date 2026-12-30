@@ -16,7 +16,7 @@ import {
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
-import { ButtonSize } from "@design-system-rte/core/components/button/common/common-button";
+import { IconButtonSize } from "@design-system-rte/core/components/button/icon-button/icon-button.interface";
 import {
   NUMBER_INPUT_DEFAULT_APPEARANCE,
   NUMBER_INPUT_DEFAULT_DECIMAL_PRECISION,
@@ -174,7 +174,7 @@ export class NumberInputComponent
 
   readonly inputFieldAriaDescribedBy = computed(() => this.inputFieldA11y().ariaDescribedby);
 
-  readonly stepperSize = computed((): Exclude<ButtonSize, "l"> => (this.compactSpacing() ? "s" : "m"));
+  readonly stepperSize = computed((): Exclude<IconButtonSize, "l"> => (this.compactSpacing() ? "s" : "m"));
 
   readonly stepperFallbackValue = computed(() => getNumberInputStepperFallbackValue(this.defaultValue(), this.min()));
 

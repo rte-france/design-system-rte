@@ -1,4 +1,4 @@
-import { ButtonSize } from "@design-system-rte/core/components/button/common/common-button";
+import { IconButtonSize } from "@design-system-rte/core/components/button/icon-button/icon-button.interface";
 import type { NumberInputProps as CoreNumberInputProps } from "@design-system-rte/core/components/number-input/number-input.interface";
 import { forwardRef, InputHTMLAttributes, MouseEvent } from "react";
 
@@ -123,7 +123,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       width,
     });
 
-    const stepperSize: Exclude<ButtonSize, "l"> = compactSpacing ? "s" : "m";
+    const stepperSize: Exclude<IconButtonSize, "l"> = compactSpacing ? "s" : "m";
     const labelId = hasVisibleLabel ? `input-label-${id}` : undefined;
     const computedAssistiveAppearance = showErrorState ? "error" : assistiveAppearance;
     const showAssistiveIconResolved = showErrorState || showAssistiveIcon;
