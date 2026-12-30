@@ -1,0 +1,61 @@
+@if (isDisplayed()) {
+  <div
+    class="rte-radio-button-container"
+    [ngClass]="{ 'read-only': computedIsReadOnly(), disabled: computedIsDisabled() }"
+  >
+    <input
+      type="radio"
+      class="rte-radio-button"
+      [id]="value()"
+      [value]="value()"
+      [size]="labelSize"
+      [name]="groupName()"
+      [ngClass]="{ error: computedIsError(), 'read-only': computedIsReadOnly() }"
+      [disabled]="computedIsDisabled()"
+      [checked]="isChecked()"
+      [attr.aria-label]="accessibleLabel()"
+      [attr.aria-labelledby]="ariaLabelledBy()"
+      [attr.aria-describedby]="ariaDescribedBy()"
+      (change)="onChange()"
+    />
+    <div
+      class="rte-radio-button-background"
+      [ngClass]="{ error: computedIsError(), 'read-only': computedIsReadOnly(), disabled: computedIsDisabled() }"
+    >
+      <div class="rte-radio-button-outer"></div>
+      <div class="rte-radio-button-inner"></div>
+    </div>
+    <div class="rte-radio-button-text">
+      @if (computedLabelText()) {
+        <label
+          class="rte-radio-button-label"
+          [for]="value()"
+          [ngClass]="{
+            error: computedIsError(),
+            'read-only': computedIsReadOnly(),
+            disabled: computedIsDisabled(),
+          }"
+        >
+          {{ computedLabelText() }}
+        </label>
+      }
+      @if (descriptionText()) {
+        <rte-assistive-text
+          appearance="description"
+          [id]="descriptionTextId"
+          [label]="descriptionText()"
+          [isCompact]="true"
+          [isDisabled]="computedIsDisabled()"
+        ></rte-assistive-text>
+      }
+      @if (visibleErrorText()) {
+        <rte-assistive-text
+          appearance="error"
+          [id]="errorTextId"
+          [label]="visibleErrorText()"
+          [isCompact]="true"
+        ></rte-assistive-text>
+      }
+    </div>
+  </div>
+}
