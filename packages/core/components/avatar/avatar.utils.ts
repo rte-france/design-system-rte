@@ -3,6 +3,10 @@ import { DecorativeColor } from "../common/common-types";
 import { AvatarColorType, AvatarSize } from "./avatar.interface";
 import { PaddingMap, StatusIndicatorSizeMap } from "./avatar.size.constants";
 
+const DECORATIVE_TOKEN_NAMES: Partial<Record<DecorativeColor, string>> = {
+  "rouge-indication": "rouge-indications",
+};
+
 export const computeMaskImage = (avatarSize: AvatarSize, hasStatusIndicator: boolean) => {
   if (!hasStatusIndicator) {
     return "none";
@@ -38,7 +42,9 @@ export const computeBackgroundColor = (
 const getBackgroundColorForNonImageLayout = (colorType: AvatarColorType, decorativeColor?: DecorativeColor) => {
   switch (colorType) {
     case "decorative":
-      return decorativeColor ? `var(--decorative-${decorativeColor})` : "var(--background-neutral-regular-default)";
+      return decorativeColor
+        ? `var(--decorative-${DECORATIVE_TOKEN_NAMES[decorativeColor] ?? decorativeColor})`
+        : "var(--background-neutral-regular-default)";
     case "brand":
       return "var(--background-brand-default)";
     default:
