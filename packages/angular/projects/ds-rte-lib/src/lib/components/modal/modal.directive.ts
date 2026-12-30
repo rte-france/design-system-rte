@@ -3,6 +3,7 @@ import {
   ComponentRef,
   contentChild,
   Directive,
+  effect,
   ElementRef,
   inject,
   input,
@@ -59,6 +60,8 @@ export class ModalDirective implements AfterContentInit, OnDestroy {
   readonly rteModalPrimarySplitButtonOptions = input<SplitButtonItemProps[]>([]);
   readonly rteModalPrimarySplitButtonAriaLabelRight = input<string>();
   readonly rteModalPrimaryActionIsCritical = input<boolean>(false);
+  readonly rteModalPrimaryActionDisabled = input<boolean>(false);
+  readonly rteModalSecondaryActionDisabled = input<boolean>(false);
 
   readonly rteModalPrimaryActionClick = output<void>();
   readonly rteModalPrimaryActionOptionClick = output<string>();
@@ -74,6 +77,7 @@ export class ModalDirective implements AfterContentInit, OnDestroy {
   constructor() {
     this.overlayService = inject(OverlayService);
     this.hostElement = this.elementRef.nativeElement;
+    effect(() => this.syncActionsDisabledState());
   }
 
   onTrigger(): void {
@@ -178,6 +182,7 @@ export class ModalDirective implements AfterContentInit, OnDestroy {
       this.modalCompRef.setInput("secondaryActionLabel", this.rteModalSecondaryActionLabel());
       this.modalCompRef.setInput("primaryActionType", this.rteModalPrimaryActionType());
       this.modalCompRef.setInput("primaryActionIsCritical", this.rteModalPrimaryActionIsCritical());
+      this.syncActionsDisabledState();
       this.modalCompRef.setInput("primarySplitButtonOptions", this.rteModalPrimarySplitButtonOptions());
       this.modalCompRef.setInput("primarySplitButtonAriaLabelRight", this.rteModalPrimarySplitButtonAriaLabelRight());
       this.modalCompRef.setInput("customContent", this.customContent());
@@ -185,6 +190,13 @@ export class ModalDirective implements AfterContentInit, OnDestroy {
       this.modalCompRef.setInput("restoreFocusTo", this.modalRestoreFocusTo);
       waitForNextFrame(() => this.modalCompRef?.setInput("isOpen", true));
     }
+  }
+
+  private syncActionsDisabledState(): void {
+    const isPrimaryActionDisabled = this.rteModalPrimaryActionDisabled();
+    const isSecondaryActionDisabled = this.rteModalSecondaryActionDisabled();
+    this.modalCompRef?.setInput("primaryActionDisabled", isPrimaryActionDisabled);
+    this.modalCompRef?.setInput("secondaryActionDisabled", isSecondaryActionDisabled);
   }
 
   private destroyModal(): void {

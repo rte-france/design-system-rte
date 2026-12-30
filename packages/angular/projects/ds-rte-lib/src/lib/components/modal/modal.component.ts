@@ -48,6 +48,8 @@ export class ModalComponent implements OnDestroy {
   readonly secondaryActionLabel = input<string>();
   readonly primaryActionType = input<ModalPrimaryActionType>("button");
   readonly primaryActionIsCritical = input<boolean>(false);
+  readonly primaryActionDisabled = input<boolean>(false);
+  readonly secondaryActionDisabled = input<boolean>(false);
   readonly primarySplitButtonOptions = input<SplitButtonItemProps[]>([]);
   readonly primarySplitButtonAriaLabelRight = input<string>();
 

@@ -145,6 +145,27 @@ Use `[rteModalPrimaryActionIsCritical]="true"` for destructive primary actions (
 </div>
 ```
 
+#### Disabled actions
+
+Use `[rteModalPrimaryActionDisabled]` and `[rteModalSecondaryActionDisabled]` to disable the footer actions, for example until a form in `#customContent` is valid. Changes apply while the modal is open.
+
+```html
+<div
+  rteModal
+  #modalHost="rteModal"
+  [rteModalId]="'modal-disabled-actions'"
+  [rteModalTitle]="'Rejection reason'"
+  [rteModalPrimaryActionLabel]="'Continue'"
+  [rteModalSecondaryActionLabel]="'Cancel'"
+  [rteModalPrimaryActionDisabled]="!isFormValid"
+  [rteModalSecondaryActionDisabled]="isSubmitting"
+  (rteModalPrimaryActionClick)="onSubmit(); modalHost.close()"
+  (rteModalSecondaryActionClick)="modalHost.close()"
+>
+  <button rteButton rteButtonHierarchy="primary" rteModalTrigger>Open Modal</button>
+</div>
+```
+
 #### Primary split button
 
 Set `rteModalPrimaryActionType` to `split-button` and pass menu options plus `rteModalPrimarySplitButtonAriaLabelRight`.

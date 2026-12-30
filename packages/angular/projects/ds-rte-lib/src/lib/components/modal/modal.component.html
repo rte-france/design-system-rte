@@ -54,6 +54,7 @@
           rteButtonAppearance="neutral"
           rteButtonHierarchy="transparent"
           type="button"
+          [disabled]="secondaryActionDisabled()"
           (click)="secondaryActionClick.emit()"
         >
           {{ secondaryActionLabel() }}
@@ -63,6 +64,7 @@
         <rte-split-button
           [label]="primaryActionLabel() ?? ''"
           [options]="primarySplitButtonOptions()"
+          [disabled]="primaryActionDisabled()"
           [ariaLabelRight]="primarySplitButtonAriaLabelRight() ?? ''"
           (clickLeftButton)="primaryActionClick.emit()"
           (clickOption)="primaryActionOptionClick.emit($event)"
@@ -74,6 +76,7 @@
           rteButtonHierarchy="primary"
           type="button"
           [rteButtonIsCritical]="primaryActionIsCritical()"
+          [disabled]="primaryActionDisabled()"
           (click)="primaryActionClick.emit()"
         >
           {{ primaryActionLabel() }}
