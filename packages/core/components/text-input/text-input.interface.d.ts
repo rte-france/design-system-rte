@@ -12,7 +12,7 @@ export interface BaseTextInputProps {
   defaultValue?: string;
   leftIcon?: string;
   rightIconAction?: RightIconAction;
-  rightIconSize?: import("../button/common/common-button").ButtonSize;
+  rightIconSize?: import("../button/icon-button/icon-button.interface").IconButtonSize;
   showLabelRequirement?: boolean;
   assistiveAppearance?: AssistiveAppearance;
   showAssistiveIcon?: boolean;

@@ -1,4 +1,5 @@
 import type { ButtonAppearance, ButtonHierarchy, ButtonSize } from "../common/common-button";
+import type { IconButtonSize } from "../icon-button/icon-button.interface";
 
 export interface ButtonFigmaMainGridSection {
   key: string;
@@ -8,7 +9,7 @@ export interface ButtonFigmaMainGridSection {
   hierarchies?: readonly ButtonHierarchy[];
 }
 
-export const BUTTON_FIGMA_GRID_SIZE: ButtonSize = "m";
+export const BUTTON_FIGMA_GRID_SIZE: IconButtonSize = "m";
 
 export const BUTTON_FIGMA_GRID_HIERARCHIES: readonly ButtonHierarchy[] = [
   "primary",
@@ -18,6 +19,7 @@ export const BUTTON_FIGMA_GRID_HIERARCHIES: readonly ButtonHierarchy[] = [
 ];
 
 export const BUTTON_FIGMA_GRID_SIZE_LABELS: Record<ButtonSize, string> = {
+  xs: "Label Extra Small",
   s: "Label Small",
   m: "Label Medium",
   l: "Label Large",
@@ -46,7 +48,7 @@ export const BUTTON_FIGMA_MAIN_GRID_SECTIONS: readonly ButtonFigmaMainGridSectio
 ];
 
 export interface ButtonFigmaReversedRow {
-  size: ButtonSize;
+  size: IconButtonSize;
   appearance: ButtonAppearance;
   hierarchy: ButtonHierarchy;
   isCritical: boolean;

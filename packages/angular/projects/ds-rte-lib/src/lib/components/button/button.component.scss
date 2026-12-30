@@ -23,21 +23,45 @@
         outline-offset: 4px;
     }
 
-    &.size-s {
-        @include typography-button-s;
-        height: 24px;
+    &.size-xs,
+    &.size-s,
+    &.size-m {
         border-radius: $radius-s;
-        padding: $positive-spacing_050 $positive-spacing_100;
+    }
 
+    &.size-xs,
+    &.size-s {
         .rte-button-label {
             margin: 0 $positive-spacing_050;
         }
     }
 
+    &.size-xs {
+        @include typography-button-xs;
+        height: 16px;
+        min-width: 24px;
+        padding: $positive-spacing_0 $positive-spacing_100;
+        position: relative;
+
+        &:not(:disabled)::after {
+            content: '';
+            position: absolute;
+            inset-inline: 0;
+            top: 50%;
+            height: 24px;
+            transform: translateY(-50%);
+        }
+    }
+
+    &.size-s {
+        @include typography-button-s;
+        height: 24px;
+        padding: $positive-spacing_025 $positive-spacing_100;
+    }
+
     &.size-m {
         @include typography-button-m;
         height: 32px;
-        border-radius: $radius-s;
         padding: $positive-spacing_050 $positive-spacing_150;
 
         .rte-button-label {
@@ -49,7 +73,7 @@
         @include typography-button-l;
         height: 40px;
         border-radius: $radius-m;
-        padding: $positive-spacing_050 $positive-spacing_200;
+        padding: $positive-spacing_075 $positive-spacing_200;
 
         .rte-button-label {
             margin: 0 $positive-spacing_100;

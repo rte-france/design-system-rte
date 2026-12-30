@@ -11,7 +11,7 @@ import {
   signal,
   viewChild,
 } from "@angular/core";
-import { ButtonSize } from "@design-system-rte/core";
+import { IconButtonSize } from "@design-system-rte/core";
 
 import { RegularIconIdKey, TogglableIconIdKey } from "../../icon/icon-registry.service";
 import { IconComponent } from "../../icon/icon.component";
@@ -49,7 +49,7 @@ export class BaseInputComponent<T extends string | number | null = string> {
 
   readonly rightIcon = input<RegularIconIdKey | TogglableIconIdKey | null>(null);
   readonly rightIconAriaLabel = input<string>("");
-  readonly rightIconSize = input<Exclude<ButtonSize, "l">>("s");
+  readonly rightIconSize = input<Exclude<IconButtonSize, "l">>("s");
 
   readonly showLabelRequirement = input<boolean>(false);
   readonly assistiveAppearance = input<"description" | "error" | "success" | "link">("description");

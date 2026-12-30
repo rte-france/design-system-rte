@@ -1,11 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from "@angular/core";
 import { ButtonType } from "@design-system-rte/core/components/button/button.interface";
-import {
-  ButtonAppearance,
-  ButtonHierarchy,
-  ButtonSize,
-} from "@design-system-rte/core/components/button/common/common-button";
+import { ButtonAppearance, ButtonHierarchy } from "@design-system-rte/core/components/button/common/common-button";
 import { ButtonIconSize } from "@design-system-rte/core/components/button/common/common-button.constants";
+import { IconButtonSize } from "@design-system-rte/core/components/button/icon-button/icon-button.interface";
 
 import { RegularIconIdKey, TogglableIconIdKey } from "../icon/icon-registry.service";
 import { IconButtonComponent } from "../icon-button/icon-button.component";
@@ -19,7 +16,7 @@ import { IconButtonComponent } from "../icon-button/icon-button.component";
 export class IconButtonToggleComponent {
   readonly disabled = input<boolean>(false);
   readonly name = input.required<RegularIconIdKey | TogglableIconIdKey>();
-  readonly size = input<ButtonSize>("m");
+  readonly size = input<IconButtonSize>("m");
   readonly appearance = input<ButtonAppearance | undefined>(undefined);
   readonly hierarchy = input<ButtonHierarchy | undefined>(undefined);
   readonly isCritical = input<boolean | undefined>(undefined);
