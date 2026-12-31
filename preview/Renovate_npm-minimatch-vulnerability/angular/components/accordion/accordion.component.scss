@@ -4,12 +4,11 @@
   display: block;
   width: 100%;
   inline-size: 100%;
-  background: linear-gradient(0deg, var(--elevation-surface-shadow-2) 0%, var(--elevation-surface-shadow-2) 100%);
-  background: var(--background-default);
+  background: linear-gradient(var(--elevation-surface-shadow-2), var(--elevation-surface-shadow-2)), var(--background-default);
 }
 
 @mixin disabled {
-  background: var(--background-disabled);
+  background: linear-gradient(var(--elevation-surface-shadow-2), var(--elevation-surface-shadow-2)), var(--background-disabled);
   color: var(--content-disabled);
   cursor: not-allowed;
 }
@@ -33,7 +32,6 @@
 
   &:hover {
     color: var(--content-brand-hover);
-    background: var(--background-default);
     cursor: pointer;
   }
 
@@ -49,7 +47,7 @@
     }
   }
 
-  &.compact-spacing {
+  &[data-is-compact="true"] {
     padding: 0;
     height: 32px;
 
@@ -58,10 +56,11 @@
     }
   }
 
-  &.size-large {
+  &.size-large,
+  &.size-l {
     height: 60px;
 
-    &.compact-spacing {
+    &[data-is-compact="true"] {
       height: 48px;
     }
   }
@@ -92,19 +91,15 @@
     flex: 1 1 auto;
     @include typography-heading-s;
 
-    &.size-large {
+    &.size-large,
+    &.size-l {
       @include typography-heading-l;
     }
   }
 }
 
-.rte-accordion-panel-container {
-  border-block-end: solid 1px var(--border-divider);
-}
-
 .rte-accordion-panel {
-  padding: 0 $positive-spacing_100;
-  transform: translateY(-10px);
+  padding: 0 $positive-spacing_050;
   overflow: hidden;
   opacity: 0;
   transition: all 0.12s cubic-bezier(0, 0, 0.38, 0.9) allow-discrete;
@@ -114,14 +109,17 @@
   }
 
   &.animating {
-    padding: $positive-spacing_200 $positive-spacing_100;
+    padding: $positive-spacing_200 $positive-spacing_050;
     opacity: 1;
     overflow: visible;
-    transform: translateY(0);
+
+    &[data-is-compact="true"] {
+      padding: $positive-spacing_050;
+    }
   }
 
   &.is-disabled {
-    background: var(--background-disabled);
+    background: linear-gradient(var(--elevation-surface-shadow-2), var(--elevation-surface-shadow-2)), var(--background-disabled);
     color: var(--content-disabled);
   }
 }

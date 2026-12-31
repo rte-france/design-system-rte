@@ -34,14 +34,16 @@ import { RteBaseInputControlDirective } from "../rte-base-input-control.directiv
   styleUrl: "./base-input.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BaseInputComponent {
+export class BaseInputComponent<T extends string | number | null = string> {
   readonly id = input<string>("");
   readonly label = input<string>("");
   readonly labelPosition = input<"top" | "side">("top");
   readonly placeholder = input<string | undefined>("");
   readonly required = input<boolean>(false);
   readonly showCounter = input<boolean>(false);
-  readonly value = input<string>("");
+  readonly value = input<string, T>("", {
+    transform: (value: T) => String(value ?? ""),
+  });
   readonly internalValue = signal<string>(this.value());
   readonly leftIcon = input<RegularIconIdKey | TogglableIconIdKey | null>(null);
 

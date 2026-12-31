@@ -38,7 +38,9 @@ export class BannerComponent implements OnInit, OnChanges, AfterViewInit {
   readonly isCompact = input<boolean>(false);
   readonly actionLabel = input<string>();
 
+  /** @deprecated Use 'actionClick' instead */
   readonly click = output<void>();
+  readonly actionClick = output<void>();
 
   readonly visible = signal(false);
   readonly rendering = signal(false);
@@ -86,8 +88,10 @@ export class BannerComponent implements OnInit, OnChanges, AfterViewInit {
     }
   }
 
-  clickAction() {
+  clickAction(event: MouseEvent): void {
+    event.stopPropagation();
     this.click.emit();
+    this.actionClick.emit();
   }
 
   closeBanner() {

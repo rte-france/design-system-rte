@@ -6,17 +6,19 @@ import {
   computed,
   ElementRef,
   input,
+  OnChanges,
   output,
   signal,
   viewChild,
 } from "@angular/core";
 import {
+  CARD_DISABLED_WITHOUT_CLICKABLE_WARNING,
   CARD_MISSING_ACCESSIBLE_NAME_ERROR,
   DEFAULT_CARD_WIDTH,
 } from "@design-system-rte/core/components/card/card.constants";
 import { CardType } from "@design-system-rte/core/components/card/card.interface";
 import { ENTER_KEY, SPACE_KEY } from "@design-system-rte/core/constants/keyboard/keyboard.constants";
-import { logError } from "@design-system-rte/core/utils/log-handlers";
+import { logError, logWarn } from "@design-system-rte/core/utils/log-handlers";
 
 @Component({
   selector: "rte-card",
@@ -25,7 +27,7 @@ import { logError } from "@design-system-rte/core/utils/log-handlers";
   styleUrl: "./card.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CardComponent implements AfterViewInit {
+export class CardComponent implements AfterViewInit, OnChanges {
   private readonly cardElement = viewChild<ElementRef<HTMLDivElement>>("cardElement");
   readonly shouldRender = signal(true);
   readonly width = input<string>(DEFAULT_CARD_WIDTH);
@@ -43,6 +45,12 @@ export class CardComponent implements AfterViewInit {
   readonly tabIndex = computed(() => (this.clickable() && !this.disabled() ? 0 : -1));
 
   readonly isDisabled = computed(() => this.clickable() && this.disabled());
+
+  ngOnChanges(): void {
+    if (this.disabled() && !this.clickable()) {
+      logWarn("Card", CARD_DISABLED_WITHOUT_CLICKABLE_WARNING);
+    }
+  }
 
   ngAfterViewInit(): void {
     const hasAccessibleName =

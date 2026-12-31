@@ -28,7 +28,7 @@ The `NumberInputComponent` (`<rte-number-input>`) is the public API. Import it f
 | width | string | `"184px"` | Total width of the layout (field + steppers). Numeric values are treated as pixels. |
 | name | string | `""` | `name` attribute on the native input. |
 | rangeErrorMessages | `NumberInputRangeErrorMessages` | See table below | Overrides automatic min/max range messages. When omitted, core French defaults apply. |
-| value | string | `""` | One-way binding as numeric text; when non-empty and finite, updates the displayed value. Prefer `defaultValue` or reactive forms for typical use. |
+| value | `string \| number \| null` | `""` | Number or numeric text; when non-empty and finite, updates the displayed value. Prefer `defaultValue` or reactive forms for typical use. |
 | valueChange | `number \| null` | — | Emits the parsed numeric value on input or stepping. Emits `null` when the field is empty or not parseable (same as the reactive form model). |
 | inputBlur | `void` | — | Emits when the input field loses focus. |
 
